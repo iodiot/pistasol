@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="fixture">
+<node id="103" version="1" lat="41.4200000" lon="2.1700000"><tag k="leisure" v="pitch"/><tag k="sport" v="padel"/></node>
+<node id="400" version="1" lat="41.4050000" lon="2.1550000"><tag k="highway" v="bus_stop"/><tag k="name" v="Test Bus"/></node>
+<node id="401" version="1" lat="41.4050000" lon="2.1560000"><tag k="amenity" v="bicycle_rental"/><tag k="network" v="Bicing"/><tag k="name" v="Bicing 1"/></node>
+<node id="402" version="1" lat="41.4050000" lon="2.1570000"><tag k="amenity" v="parking"/></node>
+<node id="1000" version="1" lat="41.3500000" lon="2.1000000"></node>
+<node id="1001" version="1" lat="41.3500000" lon="2.2000000"></node>
+<node id="1002" version="1" lat="41.4500000" lon="2.2000000"></node>
+<node id="1003" version="1" lat="41.4500000" lon="2.1000000"></node>
+<node id="1004" version="1" lat="41.3999000" lon="2.1499000"></node>
+<node id="1005" version="1" lat="41.3999000" lon="2.1504000"></node>
+<node id="1006" version="1" lat="41.4004000" lon="2.1504000"></node>
+<node id="1007" version="1" lat="41.4004000" lon="2.1499000"></node>
+<node id="1008" version="1" lat="41.4000000" lon="2.1500000"></node>
+<node id="1009" version="1" lat="41.4000000" lon="2.1502400"></node>
+<node id="1010" version="1" lat="41.4000900" lon="2.1502400"></node>
+<node id="1011" version="1" lat="41.4000900" lon="2.1500000"></node>
+<node id="1012" version="1" lat="41.4002000" lon="2.1500000"></node>
+<node id="1013" version="1" lat="41.4002000" lon="2.1502400"></node>
+<node id="1014" version="1" lat="41.4002900" lon="2.1502400"></node>
+<node id="1015" version="1" lat="41.4002900" lon="2.1500000"></node>
+<node id="1016" version="1" lat="41.3999800" lon="2.1499800"></node>
+<node id="1017" version="1" lat="41.3999800" lon="2.1502600"></node>
+<node id="1018" version="1" lat="41.4001100" lon="2.1502600"></node>
+<node id="1019" version="1" lat="41.4001100" lon="2.1499800"></node>
+<node id="1021" version="1" lat="41.4000000" lon="2.2200000"></node>
+<node id="1022" version="1" lat="41.4000000" lon="2.2202400"></node>
+<node id="1023" version="1" lat="41.4000900" lon="2.2202400"></node>
+<node id="1024" version="1" lat="41.4000900" lon="2.2200000"></node>
+<node id="1025" version="1" lat="41.4000000" lon="2.1600000"></node>
+<node id="1026" version="1" lat="41.4000000" lon="2.1603000"></node>
+<node id="1027" version="1" lat="41.4001500" lon="2.1603000"></node>
+<node id="1028" version="1" lat="41.4001500" lon="2.1600000"></node>
+<node id="1029" version="1" lat="41.4100000" lon="2.1600000"></node>
+<node id="1030" version="1" lat="41.4100000" lon="2.1602000"></node>
+<node id="1031" version="1" lat="41.4102000" lon="2.1602000"></node>
+<node id="1032" version="1" lat="41.4102000" lon="2.1600000"></node>
+<node id="1033" version="1" lat="41.4100000" lon="2.1610000"></node>
+<node id="1034" version="1" lat="41.4100000" lon="2.1612000"></node>
+<node id="1035" version="1" lat="41.4102000" lon="2.1612000"></node>
+<node id="1036" version="1" lat="41.4102000" lon="2.1610000"></node>
+<node id="1037" version="1" lat="41.4100000" lon="2.1620000"></node>
+<node id="1038" version="1" lat="41.4100000" lon="2.1622000"></node>
+<node id="1039" version="1" lat="41.4102000" lon="2.1622000"></node>
+<node id="1040" version="1" lat="41.4102000" lon="2.1620000"></node>
+<way id="10" version="1"><nd ref="1000"/><nd ref="1001"/><nd ref="1002"/><nd ref="1003"/><nd ref="1000"/></way>
+<way id="101" version="1"><nd ref="1008"/><nd ref="1009"/><nd ref="1010"/><nd ref="1011"/><nd ref="1008"/><tag k="leisure" v="pitch"/><tag k="sport" v="padel"/><tag k="lit" v="yes"/></way>
+<way id="102" version="1"><nd ref="1012"/><nd ref="1013"/><nd ref="1014"/><nd ref="1015"/><nd ref="1012"/><tag k="leisure" v="pitch"/><tag k="sport" v="padel;tennis"/><tag k="lit" v="no"/></way>
+<way id="104" version="1"><nd ref="1021"/><nd ref="1022"/><nd ref="1023"/><nd ref="1024"/><nd ref="1021"/><tag k="leisure" v="pitch"/><tag k="sport" v="padel"/></way>
+<way id="105" version="1"><nd ref="1025"/><nd ref="1026"/><nd ref="1027"/><nd ref="1028"/><nd ref="1025"/><tag k="leisure" v="pitch"/><tag k="sport" v="tennis"/></way>
+<way id="200" version="1"><nd ref="1004"/><nd ref="1005"/><nd ref="1006"/><nd ref="1007"/><nd ref="1004"/><tag k="leisure" v="sports_centre"/><tag k="name" v="Club Test"/><tag k="website" v="https://club.test"/><tag k="phone" v="+34 900 000 000"/><tag k="addr:street" v="Carrer Test"/><tag k="addr:housenumber" v="1"/><tag k="opening_hours" v="Mo-Su 08:00-23:00"/></way>
+<way id="300" version="1"><nd ref="1016"/><nd ref="1017"/><nd ref="1018"/><nd ref="1019"/><nd ref="1016"/><tag k="building" v="roof"/></way>
+<way id="301" version="1"><nd ref="1029"/><nd ref="1030"/><nd ref="1031"/><nd ref="1032"/><nd ref="1029"/><tag k="building" v="yes"/><tag k="height" v="15 m"/></way>
+<way id="302" version="1"><nd ref="1033"/><nd ref="1034"/><nd ref="1035"/><nd ref="1036"/><nd ref="1033"/><tag k="building" v="apartments"/><tag k="building:levels" v="4"/></way>
+<way id="303" version="1"><nd ref="1037"/><nd ref="1038"/><nd ref="1039"/><nd ref="1040"/><nd ref="1037"/><tag k="building" v="yes"/></way>
+<relation id="347950" version="1"><member type="way" ref="10" role="outer"/><tag k="type" v="boundary"/><tag k="boundary" v="administrative"/><tag k="admin_level" v="8"/><tag k="name" v="Barcelona"/></relation>
+</osm>
