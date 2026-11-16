@@ -1,0 +1,84 @@
+"""Court records: orientation, tags and indoor/roof detection."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from shapely.geometry import Point, Polygon
+from shapely.strtree import STRtree
+
+from .geo import fit_court, is_plausible_court, to_metric
+from .osm import RawFeatures
+
+OVERLAP_SHARE = 0.5
+
+
+@dataclass
+class Court:
+    id: str
+    polygon: Polygon | None  # WGS84
+    centroid: Point  # WGS84
+    bearing_deg: float | None
+    length_m: float | None
+    width_m: float | None
+    plausible: bool
+    surface: str | None
+    lit: bool | None
+    indoor: bool | None
+    covered: bool | None
+    access: str | None
+    fee: bool | None
+    name: str | None
+    verified: bool = False
+
+
+def _yes_no(value: str | None) -> bool | None:
+    if value is None:
+        return None
+    v = value.strip().lower()
+    if v in ("yes", "true", "1"):
+        return True
+    if v in ("no", "false", "0"):
+        return False
+    return None
+
+
+def _largest_polygon(geom) -> Polygon | None:
+    if geom.geom_type == "Polygon":
+        return geom
+    if geom.geom_type == "MultiPolygon":
+        return max(geom.geoms, key=lambda g: g.area)
+    return None
+
+
+def build_courts(raw: RawFeatures) -> list[Court]:
+    buildings_m = [to_metric(b.geom) for b in raw.buildings]
+    roofs = [b.tags.get("building") == "roof" for b in raw.buildings]
+    tree = STRtree(buildings_m)
+
+    courts = []
+    for f in raw.courts:
+        polygon = _largest_polygon(f.geom)
+        tags = f.tags
+        indoor, covered = _yes_no(tags.get("indoor")), _yes_no(tags.get("covered"))
+        bearing = length = width = None
+        plausible = False
+        if polygon is not None:
+            poly_m = to_metric(polygon)
+            fit = fit_court(poly_m)
+            bearing, length, width = fit.bearing_deg, fit.length_m, fit.width_m
+            plausible = is_plausible_court(fit)
+            if indoor is None and covered is None:
+                for i in tree.query(poly_m):
+                    if buildings_m[i].intersection(poly_m).area >= OVERLAP_SHARE * poly_m.area:
+                        if roofs[i]:
+                            covered = True
+                        else:
+                            indoor = True
+        courts.append(Court(
+            id=f.osm_id, polygon=polygon,
+            centroid=polygon.centroid if polygon is not None else f.geom.centroid,
+            bearing_deg=bearing, length_m=length, width_m=width, plausible=plausible,
+            surface=tags.get("surface"), lit=_yes_no(tags.get("lit")),
+            indoor=indoor, covered=covered, access=tags.get("access"),
+            fee=_yes_no(tags.get("fee")), name=tags.get("name")))
+    return courts
