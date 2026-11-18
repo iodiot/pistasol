@@ -1,0 +1,68 @@
+"""Hand-written corrections from cities/<id>/overrides.json, applied last."""
+from __future__ import annotations
+
+from .clubs import Club
+from .courts import Court
+
+COURT_FIELDS = {"indoor", "covered", "lit", "bearing_deg", "surface", "access", "fee", "name", "verified"}
+CLUB_FIELDS = {"name", "website", "phone", "address", "opening_hours", "playtomic_url", "note", "verified"}
+LANGUAGES = {"en", "es", "ca", "uk"}
+
+
+def _check(kind: str, item_id: str, fields: dict, allowed: set[str]) -> None:
+    unknown = set(fields) - allowed
+    if unknown:
+        raise ValueError(f"{kind} {item_id}: unknown override fields {sorted(unknown)}")
+    note = fields.get("note")
+    if note is not None:
+        if "en" not in note:
+            raise ValueError(f"{kind} {item_id}: note needs an 'en' text")
+        extra = set(note) - LANGUAGES
+        if extra:
+            raise ValueError(f"{kind} {item_id}: unsupported note languages {sorted(extra)}")
+
+
+def apply_overrides(courts: list[Court], clubs: list[Club], overrides: dict) -> tuple[list[Court], list[Club], list[str]]:
+    warnings: list[str] = []
+    court_by_id = {c.id: c for c in courts}
+    club_by_id = {c.id: c for c in clubs}
+
+    for cid, fields in overrides.get("courts", {}).items():
+        _check("court", cid, fields, COURT_FIELDS)
+        court = court_by_id.get(cid)
+        if court is None:
+            warnings.append(f"stale override: {cid}")
+            continue
+        for key, value in fields.items():
+            setattr(court, key, value)
+
+    for source_id, target_id in overrides.get("merge_clubs", []):
+        source, target = club_by_id.get(source_id), club_by_id.get(target_id)
+        if source is None or target is None:
+            warnings.append(f"stale override: merge {source_id} -> {target_id}")
+            continue
+        target.court_ids = sorted(set(target.court_ids) | set(source.court_ids))
+        del club_by_id[source_id]
+
+    for club_id, fields in overrides.get("clubs", {}).items():
+        _check("club", club_id, fields, CLUB_FIELDS)
+        club = club_by_id.get(club_id)
+        if club is None:
+            warnings.append(f"stale override: {club_id}")
+            continue
+        for key, value in fields.items():
+            setattr(club, key, value)
+
+    hidden = set()
+    for hid in overrides.get("hide", []):
+        if hid in court_by_id:
+            hidden.add(hid)
+        else:
+            warnings.append(f"stale override: {hid}")
+    kept_courts = [c for c in courts if c.id not in hidden]
+    kept_clubs = []
+    for club in club_by_id.values():
+        club.court_ids = [cid for cid in club.court_ids if cid not in hidden]
+        if club.court_ids:
+            kept_clubs.append(club)
+    return kept_courts, sorted(kept_clubs, key=lambda c: c.id), warnings
