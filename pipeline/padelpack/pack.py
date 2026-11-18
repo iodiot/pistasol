@@ -11,6 +11,7 @@ from shapely.geometry import box, mapping
 
 from .city import CityConfig
 from .clubs import Club
+from .geo import to_metric, to_wgs84
 from .courts import Court
 from .heights import Building
 from .transit import TransitPoint
@@ -31,7 +32,7 @@ CREATE TABLE transit(id TEXT PRIMARY KEY, kind TEXT, name TEXT, lon REAL, lat RE
 CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
 """
 
-DEG_PER_M_LAT = 1 / 111_320
+SIMPLIFY_TOLERANCE_M = 0.5
 
 
 def _r(v: float) -> float:
@@ -40,6 +41,11 @@ def _r(v: float) -> float:
 
 def _b(v: bool | None) -> int | None:
     return None if v is None else int(v)
+
+
+def _simplify(geom):
+    simple = to_wgs84(to_metric(geom).simplify(SIMPLIFY_TOLERANCE_M, preserve_topology=True))
+    return simple if not simple.is_empty else geom
 
 
 def _version(out_dir: Path) -> str:
@@ -72,7 +78,7 @@ def write_pack(out_dir: Path, city: CityConfig, courts: list[Court], clubs: list
         (c.id, c.name, _r(c.centroid.x), _r(c.centroid.y), c.address, c.phone, c.website, c.opening_hours,
          c.playtomic_url, json.dumps(c.note, ensure_ascii=False) if c.note else None, int(c.verified)) for c in clubs])
     for i, b in enumerate(buildings, start=1):
-        geom = shapely.set_precision(b.footprint, 1e-7)
+        geom = shapely.set_precision(_simplify(b.footprint), 1e-7)
         db.execute("INSERT INTO buildings VALUES (?,?,?,?,?,?)",
                    (i, b.id, shapely.to_wkb(geom), round(b.height_m, 2), b.height_source, int(b.is_roof)))
         x1, y1, x2, y2 = geom.bounds

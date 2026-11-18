@@ -10,6 +10,16 @@ from .geo import fit_court, is_plausible_court, to_metric
 from .osm import RawFeatures
 
 OVERLAP_SHARE = 0.5
+# Building types that enclose a court. Others (residential, school, ...) usually carry a
+# rooftop court, and a club outline tagged building=* is not an enclosure either.
+ENCLOSING_BUILDINGS = {"yes", "sports_hall", "sports_centre", "hangar", "warehouse", "industrial",
+                       "commercial", "retail", "hall", "stadium"}
+
+
+def _encloses(tags: dict[str, str]) -> bool:
+    if tags.get("club") or tags.get("leisure") in ("sports_centre", "club"):
+        return False
+    return tags.get("building") in ENCLOSING_BUILDINGS
 
 
 @dataclass
@@ -51,8 +61,9 @@ def _largest_polygon(geom) -> Polygon | None:
 
 
 def build_courts(raw: RawFeatures) -> list[Court]:
-    buildings_m = [to_metric(b.geom) for b in raw.buildings]
-    roofs = [b.tags.get("building") == "roof" for b in raw.buildings]
+    relevant = [b for b in raw.buildings if b.tags.get("building") == "roof" or _encloses(b.tags)]
+    buildings_m = [to_metric(b.geom) for b in relevant]
+    roofs = [b.tags.get("building") == "roof" for b in relevant]
     tree = STRtree(buildings_m)
 
     courts = []
@@ -74,6 +85,14 @@ def build_courts(raw: RawFeatures) -> list[Court]:
                             covered = True
                         else:
                             indoor = True
+        elif indoor is None and covered is None:
+            point_m = to_metric(f.geom.centroid)
+            for i in tree.query(point_m):
+                if buildings_m[i].contains(point_m):
+                    if roofs[i]:
+                        covered = True
+                    else:
+                        indoor = True
         courts.append(Court(
             id=f.osm_id, polygon=polygon,
             centroid=polygon.centroid if polygon is not None else f.geom.centroid,

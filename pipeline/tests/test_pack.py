@@ -57,3 +57,15 @@ def test_sea_on_right_of_coastline():
     # coastline running north along x=5 has land on the left (west) and sea on the right (east)
     sea = sea_polygons([LineString([(5, -1), (5, 11)])], box(0, 0, 10, 10))
     assert sea.area == pytest.approx(50) and sea.contains(shapely.Point(8, 5))
+
+
+def test_building_footprint_simplified(test_city, tmp_path):
+    from shapely.geometry import Polygon
+    from padelpack.heights import Building
+    # square ~17 x 22 m with an extra vertex ~0.1 m off the south edge
+    poly = Polygon([(2.16, 41.41), (2.16010, 41.4100009), (2.1602, 41.41), (2.1602, 41.4102), (2.16, 41.4102)])
+    write_pack(tmp_path, test_city, [], [], [Building("way/1", poly, 10.0, "default", False)], [], [], sources=[])
+    wkb = sqlite3.connect(tmp_path / "pack.sqlite").execute("SELECT footprint_wkb FROM buildings").fetchone()[0]
+    stored = shapely.from_wkb(wkb)
+    assert len(stored.exterior.coords) == 5
+    assert stored.area == pytest.approx(poly.area, rel=0.02)

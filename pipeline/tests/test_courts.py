@@ -58,3 +58,35 @@ def test_tags_and_other_buildings():
     assert cs["way/2"].surface == "artificial_turf"
     assert cs["way/3"].indoor is True          # inside a non-roof building
     assert cs["way/4"].plausible is False      # tennis-sized, still returned
+
+
+def _one_court_over(building_tags):
+    court_geom = _square(2.15, 41.40, 0.00024, 0.00009)
+    raw = RawFeatures(boundary=_square(2.0, 41.0, 1, 1),
+                      courts=[RawFeature("way/1", court_geom, {"sport": "padel"})],
+                      buildings=[RawFeature("way/9", _square(2.14999, 41.39999, 0.0003, 0.00012), building_tags)])
+    return build_courts(raw)[0]
+
+
+def test_rooftop_court_on_residential_building_not_indoor():
+    c = _one_court_over({"building": "residential"})
+    assert c.indoor is None and c.covered is None
+
+
+def test_club_outline_tagged_as_building_not_indoor():
+    c = _one_court_over({"building": "yes", "club": "sport"})
+    assert c.indoor is None
+
+
+def test_warehouse_counts_as_indoor():
+    assert _one_court_over({"building": "warehouse"}).indoor is True
+
+
+def test_node_court_inside_hall_is_indoor():
+    from shapely.geometry import Point
+    raw = RawFeatures(boundary=_square(2.0, 41.0, 1, 1),
+                      courts=[RawFeature("node/1", Point(2.15010, 41.40005), {"sport": "padel", "leisure": "pitch"}),
+                              RawFeature("node/2", Point(2.16, 41.41), {"sport": "padel", "leisure": "pitch"})],
+                      buildings=[RawFeature("way/9", _square(2.15, 41.40, 0.0003, 0.00012), {"building": "sports_hall"})])
+    cs = {c.id: c for c in build_courts(raw)}
+    assert cs["node/1"].indoor is True and cs["node/2"].indoor is None
