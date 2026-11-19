@@ -40,6 +40,13 @@ box(105, 2.16000, 41.40000, 2.16030, 41.40015, {"leisure": "pitch", "sport": "te
 box(301, 2.16000, 41.41000, 2.16020, 41.41020, {"building": "yes", "height": "15 m"})
 box(302, 2.16100, 41.41000, 2.16120, 41.41020, {"building": "apartments", "building:levels": "4"})
 box(303, 2.16200, 41.41000, 2.16220, 41.41020, {"building": "yes"})
+# buildings just outside the boundary: ~85 m (kept for shade) and ~850 m (dropped)
+box(304, 2.20100, 41.40000, 2.20120, 41.40020, {"building": "yes"})
+box(305, 2.21000, 41.40000, 2.21020, 41.40020, {"building": "yes"})
+# canopy part with zero levels (dropped)
+box(306, 2.16300, 41.41000, 2.16320, 41.41020, {"building:part": "yes", "building:levels": "0"})
+# sports shop selling padel gear (not a court)
+node(2.158, 41.405, {"shop": "sports", "sport": "padel", "name": "Padel Shop"}, nid=403)
 # transit and parking
 node(2.155, 41.405, {"highway": "bus_stop", "name": "Test Bus"}, nid=400)
 node(2.156, 41.405, {"amenity": "bicycle_rental", "network": "Bicing", "name": "Bicing 1"}, nid=401)

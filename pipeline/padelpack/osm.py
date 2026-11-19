@@ -10,10 +10,15 @@ from shapely.geometry import box
 from shapely.geometry.base import BaseGeometry
 
 from .city import CityConfig
+from .geo import to_metric, to_wgs84
+from .numbers import parse_levels, parse_metres
 
 CLUB_LEISURE = {"sports_centre", "club", "sports_hall"}
 STOP_RAILWAY = {"station", "subway_entrance", "tram_stop", "halt"}
 PARKING = {"parking", "bicycle_parking"}
+NOT_A_PITCH = ("shop", "club", "amenity", "building", "craft", "office")
+# Buildings this far outside the city boundary still cast shade on courts near the border.
+SHADE_MARGIN_M = 300.0
 
 
 @dataclass(frozen=True)
@@ -26,6 +31,7 @@ class RawFeature:
 @dataclass
 class RawFeatures:
     boundary: BaseGeometry
+    shade_area: BaseGeometry | None = None  # boundary buffered by SHADE_MARGIN_M, for buildings and trees
     courts: list[RawFeature] = field(default_factory=list)
     club_areas: list[RawFeature] = field(default_factory=list)
     buildings: list[RawFeature] = field(default_factory=list)
@@ -38,7 +44,11 @@ def _sports(tags: dict[str, str]) -> set[str]:
 
 
 def is_court(tags: dict[str, str]) -> bool:
-    return "padel" in _sports(tags) and tags.get("leisure", "pitch") == "pitch"
+    if "padel" not in _sports(tags):
+        return False
+    if "leisure" in tags:
+        return tags["leisure"] == "pitch"
+    return not any(key in tags for key in NOT_A_PITCH)
 
 
 def is_club_area(tags: dict[str, str]) -> bool:
@@ -48,7 +58,9 @@ def is_club_area(tags: dict[str, str]) -> bool:
 def is_building(tags: dict[str, str]) -> bool:
     if tags.get("building", "no") != "no":
         return True
-    return "building:part" in tags and ("height" in tags or "building:levels" in tags)
+    if "building:part" not in tags:
+        return False
+    return parse_metres(tags.get("height")) is not None or parse_levels(tags.get("building:levels")) is not None
 
 
 def is_stop(tags: dict[str, str]) -> bool:
@@ -123,6 +135,9 @@ def extract(path: Path, city: CityConfig) -> RawFeatures:
     if handler.boundary is None:
         raise ValueError(f"boundary relation {city.boundary_relation_id} not found in {path}")
     boundary = handler.boundary
+    shade_area = to_wgs84(to_metric(boundary).buffer(SHADE_MARGIN_M))
     shapely.prepare(boundary)
-    inside = lambda fs: [f for f in fs if boundary.intersects(f.geom)]  # noqa: E731
-    return RawFeatures(boundary=boundary, **{k: inside(v) for k, v in handler.out.items()})
+    shapely.prepare(shade_area)
+    out = {k: [f for f in v if boundary.intersects(f.geom)] for k, v in handler.out.items() if k != "buildings"}
+    buildings = [f for f in handler.out["buildings"] if shade_area.intersects(f.geom)]
+    return RawFeatures(boundary=boundary, shade_area=shade_area, buildings=buildings, **out)

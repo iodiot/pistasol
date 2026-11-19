@@ -81,7 +81,7 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
     overrides = json.loads((city_dir(city.id, root) / "overrides.json").read_text(encoding="utf-8"))
     courts, clubs, warnings = apply_overrides(courts, clubs, overrides)
     buildings = resolve_buildings(raw.buildings, catastro)
-    trees = load_trees(data / "trees.csv", raw.boundary) if (data / "trees.csv").exists() else []
+    trees = load_trees(data / "trees.csv", raw.shade_area if raw.shade_area is not None else raw.boundary) if (data / "trees.csv").exists() else []
 
     today = dt.date.today().isoformat()
     sources = [{"name": "OpenStreetMap contributors", "licence": "ODbL", "date": today}]

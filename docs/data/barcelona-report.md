@@ -1,11 +1,11 @@
 # City pack review
 
-- Courts: 157
+- Courts: 156
 - Plausible court shapes: 130
 - With orientation: 151
-- Indoor: 1, covered: 0, unknown: 155
+- Indoor: 1, covered: 0, unknown: 154
 - Verified courts: 0
-- Clubs: 37 (named 22, verified 0)
+- Clubs: 36 (named 21, verified 0)
 
 ## Unverified clubs
 
@@ -13,7 +13,6 @@
 |---|---|---|---|---|---|---|
 | `cluster/node/11645379217` | — | 4 | ?,?,?,? | [osm](https://www.openstreetmap.org/node/11645379217) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.412871/2.193726) | — |
 | `cluster/node/13982794861` | The Padel Box | 1 | in | [osm](https://www.openstreetmap.org/node/13982794861) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.380242/2.127306) | — |
-| `cluster/node/9807002618` | Padel's Barcelona | 1 | ? | [osm](https://www.openstreetmap.org/node/9807002618) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.374285/2.142659) | — |
 | `cluster/relation/7328222` | — | 1 | ? | [osm](https://www.openstreetmap.org/relation/7328222) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.405809/2.214629) | — |
 | `cluster/way/1151027451` | — | 1 | ? | [osm](https://www.openstreetmap.org/way/1151027451) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.388966/2.110093) | — |
 | `cluster/way/1265831651` | Fairplay Padel Club | 1 | ? | [osm](https://www.openstreetmap.org/way/1265831651) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.353171/2.134823) | — |
