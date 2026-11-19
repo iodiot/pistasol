@@ -1,6 +1,6 @@
-# Padel Sun Map — design
+# Solombra — design
 
-Working title; the app has no name yet. Date: 2026-12-10.
+App name: **Solombra** (Catalan/Spanish "sol" + "ombra": sun and shade), chosen 2026-12-10; App Store subtitle idea: "Sun & shade on padel and tennis courts". Only an App Store name search was done (no exact match); trademark and domain not checked. Date: 2026-12-10.
 
 ## Intent
 
