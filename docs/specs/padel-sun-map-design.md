@@ -1,6 +1,6 @@
-# Solombra — design
+# Pista Sol — design
 
-App name: **Solombra** (Catalan/Spanish "sol" + "ombra": sun and shade), chosen 2026-12-10; App Store subtitle idea: "Sun & shade on padel and tennis courts". Only an App Store name search was done (no exact match); trademark and domain not checked. Date: 2026-12-10.
+App name: **Pista Sol** (Spanish/Catalan "pista" = court, padel or tennis; "sol" = sun), chosen 2026-12-10 over the earlier "Solombra". App Store search (ES store) found no app with that exact name, but 34 results share the words, so search visibility needs a strong subtitle, e.g. "Sun & shade on padel and tennis courts". Trademark and domain not checked. Date: 2026-12-10.
 
 ## Intent
 
