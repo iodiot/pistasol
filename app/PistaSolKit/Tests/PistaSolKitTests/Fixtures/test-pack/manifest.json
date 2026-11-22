@@ -1,0 +1,31 @@
+{
+  "city": "test",
+  "name": "Test",
+  "version": "20261210.1",
+  "bbox": [
+    2.05,
+    41.31,
+    2.24,
+    41.47
+  ],
+  "center": [
+    2.145,
+    41.39
+  ],
+  "timezone": "Europe/Madrid",
+  "counts": {
+    "courts": 3,
+    "clubs": 2,
+    "buildings": 5,
+    "trees": 0,
+    "transit": 3,
+    "buildings_default_height": 3
+  },
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "licence": "ODbL",
+      "date": "2026-12-10"
+    }
+  ]
+}
