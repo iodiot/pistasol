@@ -1,0 +1,177 @@
+import Foundation
+
+public enum Exposure: String, Sendable, Equatable {
+    case sun, partly, shade, noSun, underRoof, unknown
+}
+
+public enum CourtEnd: String, Sendable {
+    case a = "A", b = "B"
+}
+
+public struct CourtSunState: Sendable, Equatable {
+    public var exposure: Exposure
+    /// Share of the court in the shadow of buildings and trees (drives the exposure colour).
+    public var shadedShare: Double
+    /// Share including the court's own walls; glass lets much light through, so this is shown, not used for colour.
+    public var shadedShareWithWalls: Double
+    public var sunInEyes: CourtEnd?
+    public var sunInEyesUntil: Date?
+    public var sun: SunPosition
+}
+
+public let shadeShareThreshold = 0.6
+public let sunShareThreshold = 0.2
+public let sunInEyesMaxAltitudeDeg = 35.0
+public let sunInEyesMaxAngleDeg = 40.0
+
+/// Buildings and trees around an area, projected once, ready to cast shadows for any sun position.
+public struct ShadowScene: Sendable {
+    public let projection: LocalProjection
+
+    struct Caster: Sendable {
+        let footprint: [LocalPoint]
+        let box: LocalBox
+        let heightM: Double
+    }
+    struct Tree: Sendable {
+        let center: LocalPoint
+        let heightM: Double
+        let radiusM: Double
+    }
+
+    let casters: [Caster]
+    let trees: [Tree]
+
+    public init(buildings: [BuildingFootprint], trees: [TreeCanopy], origin: GeoPoint) {
+        let projection = LocalProjection(origin: origin)
+        self.projection = projection
+        casters = buildings.flatMap { b in
+            b.rings.compactMap { ring -> Caster? in
+                var pts = ring.map(projection.project)
+                if pts.count > 1, pts.first == pts.last { pts.removeLast() }
+                guard pts.count >= 3, b.heightM > 0 else { return nil }
+                return Caster(footprint: pts, box: LocalBox(pts), heightM: b.heightM)
+            }
+        }
+        self.trees = trees.map { Tree(center: projection.project($0.center), heightM: $0.heightM, radiusM: $0.canopyRadiusM) }
+    }
+
+    /// Every building and tree shadow for this sun, in local metres.
+    public func shadows(sun: SunPosition) -> [[LocalPoint]] {
+        shadows(sun: sun, skippingFootprintsContaining: nil)
+    }
+
+    func shadows(sun: SunPosition, skippingFootprintsContaining point: LocalPoint?) -> [[LocalPoint]] {
+        guard sun.isUp else { return [] }
+        var result: [[LocalPoint]] = []
+        result.reserveCapacity(casters.count + trees.count)
+        for c in casters {
+            if let point, c.box.contains(point), contains(c.footprint, point) { continue }  // rooftop court
+            if let s = shadowPolygon(footprint: c.footprint, heightM: c.heightM, sun: sun) { result.append(s) }
+        }
+        for t in trees {
+            if let s = treeShadowPolygon(center: t.center, heightM: t.heightM, radiusM: t.radiusM, sun: sun) { result.append(s) }
+        }
+        return result
+    }
+}
+
+/// Which end's player faces the sun, if any (the player at A faces towards B and vice versa).
+public func sunInEyes(court: Court, sun: SunPosition) -> CourtEnd? {
+    guard court.hasReliableOrientation, let bearing = court.bearingDeg,
+          sun.isUp, sun.altitudeDeg < sunInEyesMaxAltitudeDeg else { return nil }
+    func angle(_ a: Double, _ b: Double) -> Double {
+        let d = abs((a - b).truncatingRemainder(dividingBy: 360))
+        return d > 180 ? 360 - d : d
+    }
+    if angle(sun.azimuthDeg, bearing) <= sunInEyesMaxAngleDeg { return .a }
+    if angle(sun.azimuthDeg, bearing + 180) <= sunInEyesMaxAngleDeg { return .b }
+    return nil
+}
+
+/// Sample points covering the court on the scene's plane, or nil when the court's shape is unknown.
+func courtSamples(_ court: Court, projection: LocalProjection) -> [LocalPoint]? {
+    let centre = courtCentre(court, projection: projection)
+    if court.hasReliableOrientation, let bearing = court.bearingDeg {
+        let (u, v) = courtAxes(bearingDeg: bearing)
+        let length = court.lengthM ?? nominalCourtLengthM, width = court.widthM ?? nominalCourtWidthM
+        var points: [LocalPoint] = []
+        for i in 0..<20 {
+            for j in 0..<10 {
+                let along = (Double(i) + 0.5) / 20 - 0.5, across = (Double(j) + 0.5) / 10 - 0.5
+                points.append(centre + u * (along * length) + v * (across * width))
+            }
+        }
+        return points
+    }
+    guard let polygon = court.polygon, polygon.count >= 3 else { return nil }
+    let ring = polygon.map(projection.project)
+    let box = LocalBox(ring)
+    var points: [LocalPoint] = []
+    for i in 0..<20 {
+        for j in 0..<10 {
+            let p = LocalPoint(x: box.minX + (Double(i) + 0.5) / 20 * (box.maxX - box.minX),
+                               y: box.minY + (Double(j) + 0.5) / 10 * (box.maxY - box.minY))
+            if contains(ring, p) { points.append(p) }
+        }
+    }
+    return points.isEmpty ? [centre] : points
+}
+
+/// Sun and shade on a court for a given sun position.
+public func courtSunState(court: Court, scene: ShadowScene, sun: SunPosition, at date: Date, sunset: Date?) -> CourtSunState {
+    var state = CourtSunState(exposure: .unknown, shadedShare: 0, shadedShareWithWalls: 0, sunInEyes: nil, sunInEyesUntil: nil, sun: sun)
+    if court.isUnderRoof { state.exposure = .underRoof; return state }
+    guard let samples = courtSamples(court, projection: scene.projection) else { return state }
+    guard sun.isUp else {
+        state.exposure = .noSun; state.shadedShare = 1; state.shadedShareWithWalls = 1
+        return state
+    }
+
+    let centre = courtCentre(court, projection: scene.projection)
+    let cityShadows = scene.shadows(sun: sun, skippingFootprintsContaining: centre)
+    let wallShadows = courtWallSegments(court: court, projection: scene.projection).compactMap { wallShadowPolygon($0, sun: sun) }
+    func shaded(by polygons: [[LocalPoint]]) -> [Bool] {
+        let boxes = polygons.map(LocalBox.init)
+        return samples.map { p in polygons.indices.contains { boxes[$0].contains(p) && contains(polygons[$0], p) } }
+    }
+    let byCity = shaded(by: cityShadows), byWalls = shaded(by: wallShadows)
+    let n = Double(samples.count)
+    state.shadedShare = Double(byCity.filter { $0 }.count) / n
+    state.shadedShareWithWalls = Double(zip(byCity, byWalls).filter { $0 || $1 }.count) / n
+    state.exposure = state.shadedShare > shadeShareThreshold ? .shade : state.shadedShare < sunShareThreshold ? .sun : .partly
+
+    if let end = sunInEyes(court: court, sun: sun) {
+        state.sunInEyes = end
+        let limit = (sunset ?? date.addingTimeInterval(8 * 3600)).addingTimeInterval(600)
+        var t = date.addingTimeInterval(300)
+        while t <= limit {
+            let s = sunPosition(at: t, lat: court.center.lat, lon: court.center.lon)
+            if !s.isUp || sunInEyes(court: court, sun: s) != end { state.sunInEyesUntil = t; break }
+            t.addTimeInterval(300)
+        }
+    }
+    return state
+}
+
+/// Sun and shade on a court at a moment, using the real sun position.
+public func courtSunState(court: Court, scene: ShadowScene, at date: Date, sunset: Date?) -> CourtSunState {
+    courtSunState(court: court, scene: scene, sun: sunPosition(at: date, lat: court.center.lat, lon: court.center.lon),
+                  at: date, sunset: sunset)
+}
+
+/// Exposure through the local day in fixed steps, for the sheet's timeline.
+public func dayProfile(court: Court, scene: ShadowScene, day: Date, timeZone: TimeZone,
+                       step: TimeInterval = 900) -> [(Date, Exposure)] {
+    let (start, end) = localDayRange(containing: day, timeZone: timeZone)
+    var result: [(Date, Exposure)] = []
+    var t = start
+    while t < end {
+        let sun = sunPosition(at: t, lat: court.center.lat, lon: court.center.lon)
+        var state = courtSunState(court: court, scene: scene, sun: sun, at: t, sunset: nil)
+        state.sunInEyes = nil
+        result.append((t, state.exposure))
+        t.addTimeInterval(step)
+    }
+    return result
+}
