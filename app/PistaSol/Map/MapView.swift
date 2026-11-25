@@ -1,0 +1,45 @@
+import MapLibre
+import PistaSolKit
+import SwiftUI
+
+struct MapView: UIViewRepresentable {
+    let model: AppModel
+
+    func makeCoordinator() -> MapCoordinator { MapCoordinator(model: model) }
+
+    func makeUIView(context: Context) -> MLNMapView {
+        MLNLoggingConfiguration.shared.loggingLevel = .error
+        MLNLoggingConfiguration.shared.handler = { level, path, line, message in
+            NSLog("MLN[%ld] %@", level.rawValue, message)
+        }
+        let map = MLNMapView(frame: .zero, styleURL: StyleLoader.styleURL(packDirectory: model.packDirectory))
+        map.delegate = context.coordinator
+        map.setCenter(CLLocationCoordinate2D(latitude: model.center.lat, longitude: model.center.lon), zoomLevel: 13, animated: false)
+        map.isPitchEnabled = false
+        map.attributionButton.isHidden = true
+        map.logoView.isHidden = true
+        map.compassViewPosition = .topRight
+        map.maximumZoomLevel = 19
+        map.minimumZoomLevel = 11
+        context.coordinator.mapView = map
+        return map
+    }
+
+    func updateUIView(_ map: MLNMapView, context: Context) {
+        context.coordinator.modelDidChange()
+    }
+}
+
+enum StyleLoader {
+    /// Writes the style with the pack path filled in to a temporary file and returns its URL.
+    static func styleURL(packDirectory: URL) -> URL {
+        let template = Bundle.main.url(forResource: "style-e", withExtension: "json")!
+        let text = (try? String(contentsOf: template, encoding: .utf8)) ?? "{}"
+        var packPath = packDirectory.standardizedFileURL.path(percentEncoded: false)
+        while packPath.hasSuffix("/") { packPath.removeLast() }
+        let filled = text.replacingOccurrences(of: "{PACK}", with: packPath)
+        let out = FileManager.default.temporaryDirectory.appending(path: "style-e.json")
+        try? filled.write(to: out, atomically: true, encoding: .utf8)
+        return out
+    }
+}

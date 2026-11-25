@@ -1,0 +1,222 @@
+{
+ "version": 8,
+ "name": "Pista Sol E",
+ "sources": {
+  "basemap": {
+   "type": "vector",
+   "url": "pmtiles://file://{PACK}/basemap.pmtiles",
+   "attribution": ""
+  }
+ },
+ "layers": [
+  {
+   "id": "land",
+   "type": "background",
+   "paint": {
+    "background-color": "#F3E4CB"
+   }
+  },
+  {
+   "id": "landuse",
+   "type": "fill",
+   "source": "basemap",
+   "source-layer": "landuse",
+   "paint": {
+    "fill-color": [
+     "match",
+     [
+      "get",
+      "class"
+     ],
+     "industrial",
+     "#EAD8BC",
+     "railway",
+     "#E6D5BA",
+     "cemetery",
+     "#DCD8B8",
+     "#EFDDC2"
+    ],
+    "fill-opacity": 0.8
+   }
+  },
+  {
+   "id": "park",
+   "type": "fill",
+   "source": "basemap",
+   "source-layer": "park",
+   "paint": {
+    "fill-color": "#B9C995"
+   }
+  },
+  {
+   "id": "water",
+   "type": "fill",
+   "source": "basemap",
+   "source-layer": "water",
+   "paint": {
+    "fill-color": "#8CC3CF"
+   }
+  },
+  {
+   "id": "road-minor",
+   "type": "line",
+   "source": "basemap",
+   "source-layer": "road",
+   "minzoom": 13,
+   "filter": [
+    "!",
+    [
+     "in",
+     [
+      "get",
+      "class"
+     ],
+     [
+      "literal",
+      [
+       "motorway",
+       "trunk",
+       "primary",
+       "secondary",
+       "tertiary"
+      ]
+     ]
+    ]
+   ],
+   "layout": {
+    "line-cap": "round",
+    "line-join": "round"
+   },
+   "paint": {
+    "line-color": "#FBEFDB",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     13,
+     0.6,
+     17,
+     6
+    ]
+   }
+  },
+  {
+   "id": "road-major",
+   "type": "line",
+   "source": "basemap",
+   "source-layer": "road",
+   "filter": [
+    "in",
+    [
+     "get",
+     "class"
+    ],
+    [
+     "literal",
+     [
+      "motorway",
+      "trunk",
+      "primary",
+      "secondary",
+      "tertiary"
+     ]
+    ]
+   ],
+   "layout": {
+    "line-cap": "round",
+    "line-join": "round"
+   },
+   "paint": {
+    "line-color": "#FFF4DF",
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     10,
+     0.8,
+     13,
+     2.5,
+     17,
+     14
+    ]
+   }
+  },
+  {
+   "id": "shadow-anchor",
+   "type": "background",
+   "layout": {
+    "visibility": "none"
+   },
+   "paint": {
+    "background-color": "#000000"
+   }
+  },
+  {
+   "id": "building",
+   "type": "fill",
+   "source": "basemap",
+   "source-layer": "building",
+   "minzoom": 13,
+   "paint": {
+    "fill-color": "#E7A47C",
+    "fill-opacity": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     13,
+     0.6,
+     15,
+     1
+    ]
+   }
+  },
+  {
+   "id": "pitch",
+   "type": "fill",
+   "source": "basemap",
+   "source-layer": "pitch",
+   "minzoom": 14,
+   "paint": {
+    "fill-color": "#D9C9A6",
+    "fill-outline-color": "#FFFFFF"
+   }
+  },
+  {
+   "id": "place-points",
+   "type": "circle",
+   "source": "basemap",
+   "source-layer": "place",
+   "filter": [
+    "in",
+    [
+     "get",
+     "class"
+    ],
+    [
+     "literal",
+     [
+      "suburb",
+      "quarter",
+      "neighbourhood"
+     ]
+    ]
+   ],
+   "paint": {
+    "circle-radius": 1,
+    "circle-opacity": 0.01
+   }
+  }
+ ]
+}
