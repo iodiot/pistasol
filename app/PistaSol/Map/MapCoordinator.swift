@@ -245,6 +245,30 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             sunPathSource?.shape = nil
         }
         model.courtStates = snapshot.states
+        updateSelectedProfile()
+    }
+
+    /// Day profile for the selected court, recomputed when the selection or the day changes.
+    private var profileKey: String?
+    private func updateSelectedProfile() {
+        guard let court = model.selectedCourt else { model.selectedProfile = nil; profileKey = nil; return }
+        let day = localDayRange(containing: model.date, timeZone: model.timeZone).start
+        let key = "\(court.id)|\(day.timeIntervalSince1970)"
+        guard key != profileKey else { return }
+        profileKey = key
+        let pack = model.pack, timeZone = model.timeZone
+        let radius = 400.0
+        Task.detached(priority: .utility) {
+            let bounds = GeoBounds(minLon: court.center.lon, minLat: court.center.lat, maxLon: court.center.lon, maxLat: court.center.lat)
+                .expanded(byMetres: radius)
+            // own cache so the viewport's cached scene is not replaced
+            let scene = (try? ShadowSceneCache(pack: pack).scene(for: bounds))?.scene ?? ShadowScene(buildings: [], trees: [], origin: court.center)
+            let profile = dayProfile(court: court, scene: scene, day: day, timeZone: timeZone)
+            await MainActor.run { [weak self] in
+                guard let self, self.profileKey == key else { return }
+                self.model.selectedProfile = profile
+            }
+        }
     }
 
     // MARK: - Taps

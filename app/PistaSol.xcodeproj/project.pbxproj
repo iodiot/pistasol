@@ -8,7 +8,9 @@
 
 /* Begin PBXBuildFile section */
 		3A297033C6062A0D73DF7522 /* StyleE.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FE15D773929AA708B2DE1DE /* StyleE.swift */; };
+		5681F7781A54F68720CEBF37 /* TopBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C39697C489091DED5D4CCE0 /* TopBar.swift */; };
 		59872AAD596D789A83AE23ED /* PistaSolApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA55D78EDDD8E2EE816049C1 /* PistaSolApp.swift */; };
+		6972D63DA06A935B83AF3846 /* TimeControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D64A19B979879B5EE632FDE /* TimeControls.swift */; };
 		6BD591B60F5E5233F72D420E /* PistaSolKit in Frameworks */ = {isa = PBXBuildFile; productRef = 3110B7A1185685C59406A52F /* PistaSolKit */; };
 		A04BD96B27AE4026405C1CD7 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CC934E24AE98D4339A013BD /* AppModel.swift */; };
 		A2359628100002A844C12E80 /* MapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFBF1EAA8875FE7B1AD46D82 /* MapView.swift */; };
@@ -22,9 +24,11 @@
 /* Begin PBXFileReference section */
 		0B62E55D961201F91102E245 /* PistaSol.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PistaSol.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		34EFE49C172BF75948A0AC8D /* style-e.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "style-e.json"; sourceTree = "<group>"; };
+		3C39697C489091DED5D4CCE0 /* TopBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopBar.swift; sourceTree = "<group>"; };
 		412EC308A3EE34020653B8BD /* PistaSolKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PistaSolKit; path = PistaSolKit; sourceTree = SOURCE_ROOT; };
 		4C61D7FD5E8267A26F78BF55 /* ShadowFeatures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShadowFeatures.swift; sourceTree = "<group>"; };
 		5072609CA11A9A4F7DB5A068 /* SunPathOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunPathOverlay.swift; sourceTree = "<group>"; };
+		7D64A19B979879B5EE632FDE /* TimeControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeControls.swift; sourceTree = "<group>"; };
 		8FE15D773929AA708B2DE1DE /* StyleE.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleE.swift; sourceTree = "<group>"; };
 		9CC934E24AE98D4339A013BD /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		B74F70D5A4A7865F76D3F137 /* MapCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapCoordinator.swift; sourceTree = "<group>"; };
@@ -45,6 +49,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		11814240BC758EAE4B15D8A8 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				7D64A19B979879B5EE632FDE /* TimeControls.swift */,
+				3C39697C489091DED5D4CCE0 /* TopBar.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
 		337EC6BC2C37CC9FE51B7468 /* Packages */ = {
 			isa = PBXGroup;
 			children = (
@@ -97,6 +110,7 @@
 				DA55D78EDDD8E2EE816049C1 /* PistaSolApp.swift */,
 				6A9F80BF3D87638291E3B858 /* Map */,
 				C395F67189E9361566FD7BC9 /* Resources */,
+				11814240BC758EAE4B15D8A8 /* UI */,
 			);
 			path = PistaSol;
 			sourceTree = "<group>";
@@ -209,6 +223,8 @@
 				CEA47722E735ACA8EC859411 /* ShadowFeatures.swift in Sources */,
 				3A297033C6062A0D73DF7522 /* StyleE.swift in Sources */,
 				F5080CBF777BE7E8AB64455C /* SunPathOverlay.swift in Sources */,
+				6972D63DA06A935B83AF3846 /* TimeControls.swift in Sources */,
+				5681F7781A54F68720CEBF37 /* TopBar.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

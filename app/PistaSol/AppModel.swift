@@ -21,6 +21,8 @@ final class AppModel {
     var isScrubbing = false
     /// Sun state per court id for the current date, filled by the map after each refresh.
     var courtStates: [String: CourtSunState] = [:]
+    /// Sun/shade through the day for the selected court, for the slider track and the sheet.
+    var selectedProfile: [(Date, Exposure)]?
     /// Debug/screenshot hook: initial camera from launch arguments (-PSCamera "lon,lat,zoom").
     let initialCamera: (lon: Double, lat: Double, zoom: Double)?
 

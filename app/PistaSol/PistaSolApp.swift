@@ -24,6 +24,25 @@ struct ContentView: View {
         ZStack {
             MapView(model: model).ignoresSafeArea()
             PlaceLabelsOverlay(labels: model.placeLabels).ignoresSafeArea().allowsHitTesting(false)
+            VStack {
+                TopBar(model: model)
+                Spacer()
+                BottomPanel(model: model)
+            }
         }
+    }
+}
+
+/// Bottom card: the time slider (the court sheet joins it in the next step).
+struct BottomPanel: View {
+    @Bindable var model: AppModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            TimeControls(model: model)
+        }
+        .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 8)
+        .background(RoundedRectangle(cornerRadius: 22).fill(Color(StyleE.sheet)).shadow(color: .black.opacity(0.12), radius: 8, y: -2))
+        .padding(.horizontal, 10)
     }
 }

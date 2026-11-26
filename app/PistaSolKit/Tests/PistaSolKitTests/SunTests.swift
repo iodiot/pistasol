@@ -45,3 +45,30 @@ func sunriseSunsetMatchReference(day: String, rise: String, set: String) throws 
     // reference (astral): 07:39:56 CEST
     #expect(abs(rise.timeIntervalSince(utc("2026-03-29T05:39:56"))) <= 120)
 }
+
+@Test(arguments: [("2026-03-29T12:00:00", 23.0), ("2026-10-25T12:00:00", 25.0), ("2026-06-21T12:00:00", 24.0)])
+func localDayLengthOnDSTDays(day: String, hours: Double) {
+    let (start, end) = localDayRange(containing: utc(day), timeZone: madrid)
+    #expect(end.timeIntervalSince(start) == hours * 3600)
+}
+
+@Test func sliderMinutesRoundTripOnDSTDays() {
+    for day in ["2026-03-29T12:00:00", "2026-10-25T12:00:00"] {
+        for minutes in stride(from: 0.0, through: 1380.0, by: 45) {
+            let d = dateForSlider(minutes: minutes, day: utc(day), timeZone: madrid)
+            #expect(abs(sliderMinutes(for: d, timeZone: madrid) - minutes) < 0.001)
+        }
+    }
+}
+
+@Test func sliderRangeStartsBeforeSunriseAndEndsAt22() throws {
+    let winter = sliderRange(day: utc("2026-12-21T12:00:00"), lat: bcn.lat, lon: bcn.lon, timeZone: madrid)
+    #expect(winter.lowerBound == 6 * 60)            // sunrise 08:14 local, so 06:00 wins
+    #expect(winter.upperBound == 22 * 60)
+    let summer = sliderRange(day: utc("2026-06-21T12:00:00"), lat: bcn.lat, lon: bcn.lon, timeZone: madrid)
+    #expect(summer.lowerBound < 6 * 60 && summer.lowerBound > 5 * 60)   // sunrise 06:18 local minus 30 min
+}
+
+@Test func clockLabelUsesLocalWallTime() {
+    #expect(clockLabel(utc("2026-06-21T16:30:00"), timeZone: madrid) == "18:30")
+}
