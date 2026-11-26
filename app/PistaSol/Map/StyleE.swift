@@ -18,6 +18,9 @@ enum StyleE {
     static let sheetText = UIColor(hex: 0x4A2F20)
     static let secondaryText = UIColor(hex: 0x9A7A66)
     static let night = UIColor(hex: 0x1D2440)
+    /// Deep indigo "ink" for the sun path and selection: stands out on terracotta, where the red accent got lost.
+    static let ink = UIColor(hex: 0x2B2D5C)
+    static let halo = UIColor(hex: 0xFFF8EC)
 
     static func serif(_ size: CGFloat, italic: Bool = false, bold: Bool = false) -> Font {
         let name = bold ? (italic ? "Georgia-BoldItalic" : "Georgia-Bold") : (italic ? "Georgia-Italic" : "Georgia")

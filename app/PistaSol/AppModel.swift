@@ -14,18 +14,42 @@ final class AppModel {
     let packDirectory: URL
     let courts: [Court]
     let clubs: [Club]
-    var date: Date = .now
+    let sceneCache: ShadowSceneCache
+    var date: Date
     var selectedCourtID: String?
     var placeLabels: [PlaceLabel] = []
+    var isScrubbing = false
+    /// Sun state per court id for the current date, filled by the map after each refresh.
+    var courtStates: [String: CourtSunState] = [:]
+    /// Debug/screenshot hook: initial camera from launch arguments (-PSCamera "lon,lat,zoom").
+    let initialCamera: (lon: Double, lat: Double, zoom: Double)?
 
     var timeZone: TimeZone { pack.timeZone }
     var center: GeoPoint { GeoPoint(lon: pack.manifest.center[0], lat: pack.manifest.center[1]) }
+    var selectedCourt: Court? { courts.first { $0.id == selectedCourtID } }
+    func club(for court: Court) -> Club? { clubs.first { $0.id == court.clubID } }
 
     init(pack: CityPack, directory: URL) throws {
         self.pack = pack
         packDirectory = directory
         courts = try pack.courts()
         clubs = try pack.clubs()
+        sceneCache = ShadowSceneCache(pack: pack)
+        let defaults = UserDefaults.standard
+        date = Self.launchDate(defaults.string(forKey: "PSDate"), timeZone: pack.timeZone) ?? .now
+        let camera = defaults.string(forKey: "PSCamera")?.split(separator: ",").compactMap { Double($0) }
+        initialCamera = camera?.count == 3 ? (camera![0], camera![1], camera![2]) : nil
+        selectedCourtID = defaults.string(forKey: "PSCourt")
+    }
+
+    /// Parses "2026-12-21T10:00" as local time in the city's time zone.
+    static func launchDate(_ text: String?, timeZone: TimeZone) -> Date? {
+        guard let text else { return nil }
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = timeZone
+        f.dateFormat = "yyyy-MM-dd'T'HH:mm"
+        return f.date(from: text)
     }
 
     static func load() -> AppModel? {

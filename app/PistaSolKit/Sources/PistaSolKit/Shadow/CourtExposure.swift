@@ -24,6 +24,14 @@ public let sunShareThreshold = 0.2
 public let sunInEyesMaxAltitudeDeg = 35.0
 public let sunInEyesMaxAngleDeg = 40.0
 
+/// All shadows for one sun position, computed once and shared by the map and every court.
+public struct ShadowSet: Sendable {
+    public let polygons: [[LocalPoint]]
+    let boxes: [LocalBox]
+    /// Index into the scene's casters for building shadows, nil for trees.
+    let casterIndex: [Int?]
+}
+
 /// Buildings and trees around an area, projected once, ready to cast shadows for any sun position.
 public struct ShadowScene: Sendable {
     public let projection: LocalProjection
@@ -58,21 +66,27 @@ public struct ShadowScene: Sendable {
 
     /// Every building and tree shadow for this sun, in local metres.
     public func shadows(sun: SunPosition) -> [[LocalPoint]] {
-        shadows(sun: sun, skippingFootprintsContaining: nil)
+        shadowSet(sun: sun).polygons
     }
 
-    func shadows(sun: SunPosition, skippingFootprintsContaining point: LocalPoint?) -> [[LocalPoint]] {
-        guard sun.isUp else { return [] }
-        var result: [[LocalPoint]] = []
-        result.reserveCapacity(casters.count + trees.count)
-        for c in casters {
-            if let point, c.box.contains(point), contains(c.footprint, point) { continue }  // rooftop court
-            if let s = shadowPolygon(footprint: c.footprint, heightM: c.heightM, sun: sun) { result.append(s) }
+    public func shadowSet(sun: SunPosition) -> ShadowSet {
+        guard sun.isUp else { return ShadowSet(polygons: [], boxes: [], casterIndex: []) }
+        var polygons: [[LocalPoint]] = []
+        var index: [Int?] = []
+        polygons.reserveCapacity(casters.count + trees.count)
+        for (i, c) in casters.enumerated() {
+            if let s = shadowPolygon(footprint: c.footprint, heightM: c.heightM, sun: sun) {
+                polygons.append(s)
+                index.append(i)
+            }
         }
         for t in trees {
-            if let s = treeShadowPolygon(center: t.center, heightM: t.heightM, radiusM: t.radiusM, sun: sun) { result.append(s) }
+            if let s = treeShadowPolygon(center: t.center, heightM: t.heightM, radiusM: t.radiusM, sun: sun) {
+                polygons.append(s)
+                index.append(nil)
+            }
         }
-        return result
+        return ShadowSet(polygons: polygons, boxes: polygons.map(LocalBox.init), casterIndex: index)
     }
 }
 
@@ -120,6 +134,12 @@ func courtSamples(_ court: Court, projection: LocalProjection) -> [LocalPoint]? 
 
 /// Sun and shade on a court for a given sun position.
 public func courtSunState(court: Court, scene: ShadowScene, sun: SunPosition, at date: Date, sunset: Date?) -> CourtSunState {
+    courtSunState(court: court, scene: scene, shadowSet: scene.shadowSet(sun: sun), sun: sun, at: date, sunset: sunset)
+}
+
+/// Sun and shade on a court using shadows already computed for this sun.
+public func courtSunState(court: Court, scene: ShadowScene, shadowSet: ShadowSet, sun: SunPosition,
+                          at date: Date, sunset: Date?) -> CourtSunState {
     var state = CourtSunState(exposure: .unknown, shadedShare: 0, shadedShareWithWalls: 0, sunInEyes: nil, sunInEyesUntil: nil, sun: sun)
     if court.isUnderRoof { state.exposure = .underRoof; return state }
     guard let samples = courtSamples(court, projection: scene.projection) else { return state }
@@ -129,7 +149,17 @@ public func courtSunState(court: Court, scene: ShadowScene, sun: SunPosition, at
     }
 
     let centre = courtCentre(court, projection: scene.projection)
-    let cityShadows = scene.shadows(sun: sun, skippingFootprintsContaining: centre)
+    let courtBox = LocalBox(samples)
+    // shadows overlapping the court, minus the building the court stands on (rooftop courts)
+    let cityShadows = shadowSet.polygons.indices.filter { i in
+        let b = shadowSet.boxes[i]
+        guard b.maxX >= courtBox.minX, b.minX <= courtBox.maxX, b.maxY >= courtBox.minY, b.minY <= courtBox.maxY else { return false }
+        if let c = shadowSet.casterIndex[i] {
+            let caster = scene.casters[c]
+            if caster.box.contains(centre), contains(caster.footprint, centre) { return false }
+        }
+        return true
+    }.map { shadowSet.polygons[$0] }
     let wallShadows = courtWallSegments(court: court, projection: scene.projection).compactMap { wallShadowPolygon($0, sun: sun) }
     func shaded(by polygons: [[LocalPoint]]) -> [Bool] {
         let boxes = polygons.map(LocalBox.init)

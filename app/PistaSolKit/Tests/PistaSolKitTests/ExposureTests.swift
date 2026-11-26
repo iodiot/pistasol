@@ -98,3 +98,21 @@ let emptyScene = ShadowScene(buildings: [], trees: [], origin: origin)
     #expect(s.exposure == .sun)
     #expect(s.shadedShareWithWalls > 0.5)
 }
+
+@Test func precomputedShadowSetGivesTheSameState() {
+    let scene = ShadowScene(buildings: [building("b", x0: -20, y0: -40, x1: 20, y1: -12, height: 30),
+                                        building("roof", x0: -15, y0: -9, x1: 15, y1: 9, height: 10)], trees: [], origin: origin)
+    let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 30)
+    let set = scene.shadowSet(sun: sun)
+    #expect(set.polygons.count == 2)
+    let t = utc("2026-06-21T12:00:00")
+    let direct = courtSunState(court: openCourt(), scene: scene, sun: sun, at: t, sunset: nil)
+    let shared = courtSunState(court: openCourt(), scene: scene, shadowSet: set, sun: sun, at: t, sunset: nil)
+    #expect(direct == shared && shared.exposure == .shade)
+}
+
+@Test func convexHullDropsDuplicates() {
+    let pts = [LocalPoint(x: 0, y: 0), LocalPoint(x: 1, y: 0), LocalPoint(x: 1, y: 1), LocalPoint(x: 0, y: 1),
+               LocalPoint(x: 0, y: 0), LocalPoint(x: 0.5, y: 0.5)]
+    #expect(convexHull(pts).count == 4)
+}

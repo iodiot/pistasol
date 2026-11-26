@@ -2,7 +2,10 @@ import Foundation
 
 /// Convex hull (Andrew's monotone chain), counter-clockwise, without the closing point.
 public func convexHull(_ points: [LocalPoint]) -> [LocalPoint] {
-    let pts = Array(Set(points)).sorted { $0.x == $1.x ? $0.y < $1.y : $0.x < $1.x }
+    let sorted = points.sorted { $0.x == $1.x ? $0.y < $1.y : $0.x < $1.x }
+    var pts: [LocalPoint] = []
+    pts.reserveCapacity(sorted.count)
+    for p in sorted where pts.last != p { pts.append(p) }
     guard pts.count > 2 else { return pts }
     func cross(_ o: LocalPoint, _ a: LocalPoint, _ b: LocalPoint) -> Double {
         (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x)

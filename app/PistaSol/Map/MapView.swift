@@ -14,7 +14,14 @@ struct MapView: UIViewRepresentable {
         }
         let map = MLNMapView(frame: .zero, styleURL: StyleLoader.styleURL(packDirectory: model.packDirectory))
         map.delegate = context.coordinator
-        map.setCenter(CLLocationCoordinate2D(latitude: model.center.lat, longitude: model.center.lon), zoomLevel: 13, animated: false)
+        if let cam = model.initialCamera {
+            map.setCenter(CLLocationCoordinate2D(latitude: cam.lat, longitude: cam.lon), zoomLevel: cam.zoom, animated: false)
+        } else {
+            map.setCenter(CLLocationCoordinate2D(latitude: model.center.lat, longitude: model.center.lon), zoomLevel: 13, animated: false)
+        }
+        let tap = UITapGestureRecognizer(target: context.coordinator, action: #selector(MapCoordinator.handleTap(_:)))
+        map.gestureRecognizers?.filter { $0 is UITapGestureRecognizer }.forEach { tap.require(toFail: $0) }
+        map.addGestureRecognizer(tap)
         map.isPitchEnabled = false
         map.attributionButton.isHidden = true
         map.logoView.isHidden = true
@@ -26,6 +33,8 @@ struct MapView: UIViewRepresentable {
     }
 
     func updateUIView(_ map: MLNMapView, context: Context) {
+        _ = model.date
+        _ = model.selectedCourtID
         context.coordinator.modelDidChange()
     }
 }

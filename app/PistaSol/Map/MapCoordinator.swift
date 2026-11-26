@@ -1,22 +1,53 @@
 import MapLibre
+import os
 import PistaSolKit
 import SwiftUI
 
 @MainActor
 final class MapCoordinator: NSObject, MLNMapViewDelegate {
+    nonisolated static let shadowMinZoom = 15.0
+    static let scrubInterval: TimeInterval = 0.066
+    private static let signposter = OSSignposter(subsystem: "io.github.iodiot.pistasol", category: "shadows")
+
     let model: AppModel
     weak var mapView: MLNMapView?
     private var styleLoaded = false
+    private var shadowSource: MLNShapeSource?
+    private var courtSource: MLNShapeSource?
+    private var sunPathSource: MLNShapeSource?
+
+    private var requestID = 0
+    private var running = false
+    private var pending = false
+    private var lastStart = Date.distantPast
+    private var lastDate: Date?
+    private var lastSelection: String?
 
     init(model: AppModel) {
         self.model = model
     }
 
-    func modelDidChange() {}
+    // MARK: - Model changes
+
+    func modelDidChange() {
+        guard styleLoaded else { return }
+        if lastDate != model.date || lastSelection != model.selectedCourtID {
+            lastDate = model.date
+            lastSelection = model.selectedCourtID
+            scheduleRefresh()
+        }
+    }
+
+    // MARK: - Delegate
 
     nonisolated func mapView(_ mapView: MLNMapView, didFinishLoading style: MLNStyle) {
         MainActor.assumeIsolated {
+            guard let style = self.mapView?.style else { return }
+            installLayers(style)
             styleLoaded = true
+            lastDate = model.date
+            lastSelection = model.selectedCourtID
+            scheduleRefresh()
             updatePlaceLabels()
         }
     }
@@ -34,8 +65,199 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     }
 
     nonisolated func mapView(_ mapView: MLNMapView, regionDidChangeAnimated animated: Bool) {
-        MainActor.assumeIsolated { updatePlaceLabels() }
+        MainActor.assumeIsolated {
+            updatePlaceLabels()
+            scheduleRefresh()
+        }
     }
+
+    // MARK: - Layers
+
+    private func installLayers(_ style: MLNStyle) {
+        let shadows = MLNShapeSource(identifier: "shadows", shape: nil, options: nil)
+        let courts = MLNShapeSource(identifier: "courts", shape: nil, options: nil)
+        let sunPath = MLNShapeSource(identifier: "sunpath", shape: nil, options: nil)
+        [shadows, courts, sunPath].forEach(style.addSource)
+        shadowSource = shadows
+        courtSource = courts
+        sunPathSource = sunPath
+
+        let shadowFill = MLNFillStyleLayer(identifier: "shadows-fill", source: shadows)
+        shadowFill.fillColor = NSExpression(forConstantValue: StyleE.shadow)
+        shadowFill.fillAntialiased = NSExpression(forConstantValue: false)
+        if let building = style.layer(withIdentifier: "building") {
+            style.insertLayer(shadowFill, below: building)
+        } else {
+            style.addLayer(shadowFill)
+        }
+
+        let courtFill = MLNFillStyleLayer(identifier: "courts-fill", source: courts)
+        courtFill.fillColor = NSExpression(
+            forMLNMatchingKey: NSExpression(forKeyPath: "exposure"),
+            in: [
+                NSExpression(forConstantValue: Exposure.sun.rawValue): NSExpression(forConstantValue: StyleE.courtSun),
+                NSExpression(forConstantValue: Exposure.partly.rawValue): NSExpression(forConstantValue: StyleE.courtSun),
+                NSExpression(forConstantValue: Exposure.shade.rawValue): NSExpression(forConstantValue: StyleE.courtShade),
+                NSExpression(forConstantValue: Exposure.underRoof.rawValue): NSExpression(forConstantValue: StyleE.courtRoof),
+            ],
+            default: NSExpression(forConstantValue: StyleE.courtNoSun))
+        style.addLayer(courtFill)
+
+        let courtLine = MLNLineStyleLayer(identifier: "courts-line", source: courts)
+        courtLine.lineColor = NSExpression(
+            forMLNMatchingKey: NSExpression(forKeyPath: "stroke"),
+            in: [NSExpression(forConstantValue: "selected"): NSExpression(forConstantValue: StyleE.ink),
+                 NSExpression(forConstantValue: "partly"): NSExpression(forConstantValue: StyleE.courtShade)],
+            default: NSExpression(forConstantValue: UIColor.white))
+        courtLine.lineWidth = NSExpression(forKeyPath: "strokeWidth")
+        style.addLayer(courtLine)
+
+        let halo = MLNLineStyleLayer(identifier: "sunpath-halo", source: sunPath)
+        halo.predicate = NSPredicate(format: "kind IN {'ring', 'arc', 'north', 'ray'}")
+        halo.lineColor = NSExpression(forConstantValue: StyleE.halo)
+        halo.lineOpacity = NSExpression(forConstantValue: 0.85)
+        halo.lineWidth = NSExpression(forMLNMatchingKey: NSExpression(forKeyPath: "kind"),
+                                      in: [NSExpression(forConstantValue: "arc"): NSExpression(forConstantValue: 5.5)],
+                                      default: NSExpression(forConstantValue: 3.5))
+        halo.lineCap = NSExpression(forConstantValue: "round")
+        style.addLayer(halo)
+
+        let ring = MLNLineStyleLayer(identifier: "sunpath-ring", source: sunPath)
+        ring.predicate = NSPredicate(format: "kind == 'ring'")
+        ring.lineColor = NSExpression(forConstantValue: StyleE.ink)
+        ring.lineWidth = NSExpression(forConstantValue: 1.2)
+        ring.lineDashPattern = NSExpression(forConstantValue: [3, 3])
+        style.addLayer(ring)
+
+        let arc = MLNLineStyleLayer(identifier: "sunpath-arc", source: sunPath)
+        arc.predicate = NSPredicate(format: "kind IN {'arc', 'north', 'ray'}")
+        arc.lineColor = NSExpression(forConstantValue: StyleE.ink)
+        arc.lineWidth = NSExpression(forMLNMatchingKey: NSExpression(forKeyPath: "kind"),
+                                     in: [NSExpression(forConstantValue: "arc"): NSExpression(forConstantValue: 2.2)],
+                                     default: NSExpression(forConstantValue: 1.2))
+        arc.lineCap = NSExpression(forConstantValue: "round")
+        style.addLayer(arc)
+
+        let dots = MLNCircleStyleLayer(identifier: "sunpath-dots", source: sunPath)
+        dots.predicate = NSPredicate(format: "kind IN {'tick', 'sun'}")
+        dots.circleColor = NSExpression(forMLNMatchingKey: NSExpression(forKeyPath: "kind"),
+                                        in: [NSExpression(forConstantValue: "sun"): NSExpression(forConstantValue: StyleE.courtSun)],
+                                        default: NSExpression(forConstantValue: StyleE.ink))
+        dots.circleRadius = NSExpression(forMLNMatchingKey: NSExpression(forKeyPath: "kind"),
+                                         in: [NSExpression(forConstantValue: "sun"): NSExpression(forConstantValue: 7)],
+                                         default: NSExpression(forConstantValue: 2.2))
+        dots.circleStrokeColor = NSExpression(forMLNMatchingKey: NSExpression(forKeyPath: "kind"),
+                                              in: [NSExpression(forConstantValue: "sun"): NSExpression(forConstantValue: StyleE.ink)],
+                                              default: NSExpression(forConstantValue: StyleE.halo))
+        dots.circleStrokeWidth = NSExpression(forMLNMatchingKey: NSExpression(forKeyPath: "kind"),
+                                              in: [NSExpression(forConstantValue: "sun"): NSExpression(forConstantValue: 2.5)],
+                                              default: NSExpression(forConstantValue: 1.5))
+        style.addLayer(dots)
+    }
+
+    // MARK: - Refresh (latest request wins)
+
+    func scheduleRefresh() {
+        guard styleLoaded else { return }
+        if running { pending = true; return }
+        let wait = model.isScrubbing ? max(0, Self.scrubInterval - Date().timeIntervalSince(lastStart)) : 0
+        running = true
+        Task { @MainActor in
+            if wait > 0 { try? await Task.sleep(for: .seconds(wait)) }
+            await refresh()
+            running = false
+            if pending { pending = false; scheduleRefresh() }
+        }
+    }
+
+    private struct Snapshot: Sendable {
+        var shadows: [[GeoPoint]]
+        var states: [String: CourtSunState]
+    }
+
+    private func refresh() async {
+        guard let map = mapView else { return }
+        lastStart = Date()
+        requestID += 1
+        let id = requestID
+        let date = model.date
+        let courts = model.courts
+        let cache = model.sceneCache
+        let zoom = map.zoomLevel
+        let vb = map.visibleCoordinateBounds
+        let bounds = GeoBounds(minLon: vb.sw.longitude, minLat: vb.sw.latitude, maxLon: vb.ne.longitude, maxLat: vb.ne.latitude)
+        let timeZone = model.timeZone
+        let signpostID = Self.signposter.makeSignpostID()
+        let interval = Self.signposter.beginInterval("refresh", id: signpostID)
+        let started = Date()
+
+        let snapshot = await Task.detached(priority: .userInitiated) { () -> Snapshot in
+            let centre = GeoPoint(lon: (bounds.minLon + bounds.maxLon) / 2, lat: (bounds.minLat + bounds.maxLat) / 2)
+            let sun = sunPosition(at: date, lat: centre.lat, lon: centre.lon)
+            let cached: CachedScene? = zoom >= Self.shadowMinZoom ? try? cache.scene(for: bounds.expanded(byMetres: 150)) : nil
+            let empty = ShadowScene(buildings: [], trees: [], origin: centre)
+            var shadows: [[GeoPoint]] = []
+            let shadowSet = cached?.scene.shadowSet(sun: sun)
+            if let cached, let shadowSet {
+                shadows = shadowSet.polygons.map { $0.map(cached.scene.projection.unproject) }
+            }
+            let sunset = sunTimes(on: date, lat: centre.lat, lon: centre.lon, timeZone: timeZone).sunset
+            var states: [String: CourtSunState] = [:]
+            for court in courts {
+                let inScene = cached.map { scene in
+                    scene.bounds.minLon <= court.center.lon && court.center.lon <= scene.bounds.maxLon
+                        && scene.bounds.minLat <= court.center.lat && court.center.lat <= scene.bounds.maxLat
+                } ?? false
+                if inScene, let cached, let shadowSet {
+                    states[court.id] = courtSunState(court: court, scene: cached.scene, shadowSet: shadowSet, sun: sun, at: date, sunset: sunset)
+                } else {
+                    states[court.id] = courtSunState(court: court, scene: empty, sun: sun, at: date, sunset: sunset)
+                }
+            }
+            return Snapshot(shadows: shadows, states: states)
+        }.value
+
+        let computed = Date()
+        guard id == requestID else { Self.signposter.endInterval("refresh", interval); return }   // superseded
+        apply(snapshot)
+        Self.signposter.endInterval("refresh", interval)
+        Logger(subsystem: "io.github.iodiot.pistasol", category: "shadows").notice(
+            "refresh compute \(Int(computed.timeIntervalSince(started) * 1000)) ms, apply \(Int(Date().timeIntervalSince(computed) * 1000)) ms, \(snapshot.shadows.count) shadows")
+    }
+
+    private func apply(_ snapshot: Snapshot) {
+        shadowSource?.shape = MLNShapeCollectionFeature(shapes: snapshot.shadows.map { ShadowFeatures.polygon($0) })
+        let selected = model.selectedCourtID
+        let courtFeatures = model.courts.map { court -> MLNPolygonFeature in
+            let state = snapshot.states[court.id]
+            let isSelected = court.id == selected
+            let stroke = isSelected ? "selected" : state?.exposure == .partly ? "partly" : "plain"
+            return ShadowFeatures.polygon(ShadowFeatures.courtRing(court), attributes: [
+                "id": court.id, "exposure": state?.exposure.rawValue ?? Exposure.unknown.rawValue,
+                "stroke": stroke, "strokeWidth": isSelected ? 2.5 : stroke == "partly" ? 2 : 1,
+            ])
+        }
+        courtSource?.shape = MLNShapeCollectionFeature(shapes: courtFeatures)
+        if let court = model.selectedCourt {
+            sunPathSource?.shape = MLNShapeCollectionFeature(
+                shapes: SunPathOverlay.features(court: court, date: model.date, timeZone: model.timeZone))
+        } else {
+            sunPathSource?.shape = nil
+        }
+        model.courtStates = snapshot.states
+    }
+
+    // MARK: - Taps
+
+    @objc func handleTap(_ gesture: UITapGestureRecognizer) {
+        guard let map = mapView, gesture.state == .ended else { return }
+        let p = gesture.location(in: map)
+        let rect = CGRect(x: p.x - 14, y: p.y - 14, width: 28, height: 28)
+        let hit = map.visibleFeatures(in: rect, styleLayerIdentifiers: ["courts-fill"]).first
+        model.selectedCourtID = hit?.attribute(forKey: "id") as? String
+    }
+
+    // MARK: - Place labels
 
     /// Area names drawn by SwiftUI in Georgia italic, positioned from the basemap's place points.
     func updatePlaceLabels() {
