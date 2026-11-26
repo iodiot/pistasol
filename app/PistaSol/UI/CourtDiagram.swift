@@ -1,0 +1,58 @@
+import PistaSolKit
+import SwiftUI
+
+/// Top view of the court (A left, B right) with the shadows that fall on it right now.
+struct CourtDiagramView: View {
+    let diagram: CourtDiagram?
+    let exposure: Exposure?
+
+    var body: some View {
+        Canvas { ctx, size in
+            let court = CGRect(origin: .zero, size: size).insetBy(dx: 6, dy: 6)
+            let sx = court.width / 20, sy = court.height / 10
+            func pt(_ p: LocalPoint) -> CGPoint { CGPoint(x: court.midX + p.x * sx, y: court.midY + p.y * sy) }
+            func path(_ ring: [LocalPoint]) -> Path {
+                var path = Path()
+                path.addLines(ring.map(pt))
+                path.closeSubpath()
+                return path
+            }
+            let rounded = Path(roundedRect: court, cornerRadius: 3)
+            let underRoof = exposure == .underRoof
+            let unknown = diagram == nil && !underRoof
+            ctx.fill(rounded, with: .color(underRoof ? Color(StyleE.courtRoof)
+                                           : unknown ? Color(StyleE.courtNoSun) : Color(red: 0.25, green: 0.56, blue: 0.77)))
+            if let diagram {
+                var clipped = ctx
+                clipped.clip(to: rounded)
+                for ring in diagram.wallShadows { clipped.fill(path(ring), with: .color(Color(red: 0.12, green: 0.16, blue: 0.35).opacity(0.18))) }
+                for ring in diagram.cityShadows { clipped.fill(path(ring), with: .color(Color(red: 0.12, green: 0.16, blue: 0.35).opacity(0.42))) }
+            }
+            ctx.stroke(rounded, with: .color(.white), lineWidth: 1.5)
+            var lines = Path()
+            lines.move(to: CGPoint(x: court.midX, y: court.minY - 3)); lines.addLine(to: CGPoint(x: court.midX, y: court.maxY + 3))
+            for side in [-1.0, 1.0] {
+                let x = court.midX + side * 6.95 * sx
+                lines.move(to: CGPoint(x: x, y: court.minY)); lines.addLine(to: CGPoint(x: x, y: court.maxY))
+            }
+            lines.move(to: CGPoint(x: court.midX - 6.95 * sx, y: court.midY)); lines.addLine(to: CGPoint(x: court.midX + 6.95 * sx, y: court.midY))
+            ctx.stroke(lines, with: .color(.white.opacity(0.9)), lineWidth: 1)
+            if unknown {
+                ctx.draw(Text("?").font(StyleE.serif(28, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.midX, y: court.midY))
+                return
+            }
+            ctx.draw(Text("A").font(StyleE.serif(11, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.minX + 2.2 * sx, y: court.midY))
+            ctx.draw(Text("B").font(StyleE.serif(11, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.maxX - 2.2 * sx, y: court.midY))
+            if let diagram, diagram.sunAltitudeDeg > 0 {
+                // sun marker on an ellipse around the court, in the direction the light comes from
+                let a = diagram.sunRelativeDeg * .pi / 180
+                let r = CGSize(width: size.width / 2 - 4, height: size.height / 2 - 4)
+                let c = CGPoint(x: size.width / 2 + cos(a) * r.width, y: size.height / 2 + sin(a) * r.height)
+                let dot = Path(ellipseIn: CGRect(x: c.x - 6, y: c.y - 6, width: 12, height: 12))
+                ctx.fill(dot, with: .color(Color(StyleE.courtSun)))
+                ctx.stroke(dot, with: .color(Color(StyleE.ink)), lineWidth: 2)
+            }
+        }
+        .accessibilityLabel("Court diagram")
+    }
+}

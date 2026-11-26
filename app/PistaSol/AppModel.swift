@@ -23,6 +23,8 @@ final class AppModel {
     var courtStates: [String: CourtSunState] = [:]
     /// Sun/shade through the day for the selected court, for the slider track and the sheet.
     var selectedProfile: [(Date, Exposure)]?
+    /// Shadows on the selected court in its own frame, for the sheet's diagram.
+    var selectedDiagram: CourtDiagram?
     /// Debug/screenshot hook: initial camera from launch arguments (-PSCamera "lon,lat,zoom").
     let initialCamera: (lon: Double, lat: Double, zoom: Double)?
 

@@ -15,6 +15,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     private var shadowSource: MLNShapeSource?
     private var courtSource: MLNShapeSource?
     private var sunPathSource: MLNShapeSource?
+    private var nightLayer: MLNBackgroundStyleLayer?
 
     private var requestID = 0
     private var running = false
@@ -90,6 +91,12 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         } else {
             style.addLayer(shadowFill)
         }
+
+        let night = MLNBackgroundStyleLayer(identifier: "night")
+        night.backgroundColor = NSExpression(forConstantValue: StyleE.night)
+        night.backgroundOpacity = NSExpression(forConstantValue: 0)
+        style.addLayer(night)
+        nightLayer = night
 
         let courtFill = MLNFillStyleLayer(identifier: "courts-fill", source: courts)
         courtFill.fillColor = NSExpression(
@@ -173,6 +180,8 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     private struct Snapshot: Sendable {
         var shadows: [[GeoPoint]]
         var states: [String: CourtSunState]
+        var diagram: CourtDiagram?
+        var sunUp: Bool
     }
 
     private func refresh() async {
@@ -187,6 +196,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         let vb = map.visibleCoordinateBounds
         let bounds = GeoBounds(minLon: vb.sw.longitude, minLat: vb.sw.latitude, maxLon: vb.ne.longitude, maxLat: vb.ne.latitude)
         let timeZone = model.timeZone
+        let selected = model.selectedCourt
         let signpostID = Self.signposter.makeSignpostID()
         let interval = Self.signposter.beginInterval("refresh", id: signpostID)
         let started = Date()
@@ -214,7 +224,18 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
                     states[court.id] = courtSunState(court: court, scene: empty, sun: sun, at: date, sunset: sunset)
                 }
             }
-            return Snapshot(shadows: shadows, states: states)
+            var diagram: CourtDiagram?
+            if let selected {
+                let inScene = cached.map { $0.bounds.minLon <= selected.center.lon && selected.center.lon <= $0.bounds.maxLon
+                    && $0.bounds.minLat <= selected.center.lat && selected.center.lat <= $0.bounds.maxLat } ?? false
+                let selSun = sunPosition(at: date, lat: selected.center.lat, lon: selected.center.lon)
+                if inScene, let cached, let shadowSet {
+                    diagram = courtDiagram(court: selected, scene: cached.scene, shadowSet: shadowSet, sun: selSun)
+                } else {
+                    diagram = courtDiagram(court: selected, scene: empty, shadowSet: empty.shadowSet(sun: selSun), sun: selSun)
+                }
+            }
+            return Snapshot(shadows: shadows, states: states, diagram: diagram, sunUp: sun.isUp)
         }.value
 
         let computed = Date()
@@ -245,6 +266,8 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             sunPathSource?.shape = nil
         }
         model.courtStates = snapshot.states
+        model.selectedDiagram = snapshot.diagram
+        nightLayer?.backgroundOpacity = NSExpression(forConstantValue: snapshot.sunUp ? 0 : 0.35)
         updateSelectedProfile()
     }
 

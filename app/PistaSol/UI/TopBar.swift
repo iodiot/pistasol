@@ -33,7 +33,7 @@ struct TopBar: View {
             }
         }
         .padding(.horizontal, 14)
-        .sheet(isPresented: $showCities) { CityPicker(model: model).presentationDetents([.height(220)]) }
+        .sheet(isPresented: $showCities) { CityPicker(model: model).presentationDetents([.height(260), .large]) }
         .sheet(isPresented: $showDate) { DateSheet(model: model).presentationDetents([.medium, .large]) }
     }
 
@@ -57,6 +57,7 @@ struct CityPicker: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
+        NavigationStack {
         VStack(alignment: .leading, spacing: 14) {
             Text("City").font(StyleE.serif(20, bold: true))
             Button { dismiss() } label: {
@@ -67,10 +68,14 @@ struct CityPicker: View {
                 }
             }
             Text("More cities are coming.").font(StyleE.serif(13, italic: true)).foregroundStyle(Color(StyleE.secondaryText))
+            NavigationLink("Data sources") { AttributionView(manifest: model.pack.manifest) }
+                .font(StyleE.serif(15))
             Spacer()
         }
         .foregroundStyle(Color(StyleE.sheetText))
         .padding(24)
+        .background(Color(StyleE.sheet))
+        }
         .presentationBackground(Color(StyleE.sheet))
     }
 }

@@ -39,6 +39,9 @@ struct BottomPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
+            if let court = model.selectedCourt {
+                CourtSheet(model: model, court: court)
+            }
             TimeControls(model: model)
         }
         .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 8)

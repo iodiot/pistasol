@@ -1,0 +1,95 @@
+import PistaSolKit
+import SwiftUI
+
+struct CourtSheet: View {
+    @Bindable var model: AppModel
+    let court: Court
+
+    var body: some View {
+        let state = model.courtStates[court.id]
+        let club = model.club(for: court)
+        let sun = sunPosition(at: model.date, lat: court.center.lat, lon: court.center.lon)
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(club?.name ?? "Padel court").font(StyleE.serif(18, bold: true)).lineLimit(1)
+                    Text(courtFactsLine(court: court)).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
+                }
+                Spacer()
+                Button { model.selectedCourtID = nil } label: {
+                    Image(systemName: "xmark").font(.system(size: 13, weight: .bold))
+                        .padding(8).background(Circle().fill(Color(StyleE.land)))
+                }
+                .accessibilityLabel("Close")
+            }
+            HStack(alignment: .top, spacing: 14) {
+                CourtDiagramView(diagram: model.selectedDiagram, exposure: state?.exposure)
+                    .frame(width: 150, height: 75)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(clockLabel(model.date, timeZone: model.timeZone)).font(StyleE.serif(24, bold: true))
+                    Text(sun.isUp ? "sun \(Int(sun.altitudeDeg.rounded()))° · \(compassName(sun.azimuthDeg))" : "sun is down")
+                        .font(StyleE.serif(11)).foregroundStyle(Color(StyleE.secondaryText))
+                    Text(exposureText(state?.exposure)).font(StyleE.serif(12))
+                    if let end = state?.sunInEyes {
+                        Text("\(end.rawValue): sun in eyes").font(StyleE.serif(12, bold: true)).foregroundStyle(Color(StyleE.accent))
+                        if let until = state?.sunInEyesUntil {
+                            Text("until \(clockLabel(until, timeZone: model.timeZone))").font(StyleE.serif(11))
+                                .foregroundStyle(Color(StyleE.secondaryText))
+                        }
+                    }
+                }
+            }
+            Text(sunTimesLine).font(StyleE.serif(11)).foregroundStyle(Color(StyleE.secondaryText))
+            HStack(spacing: 8) {
+                if let url = URL(string: "maps://?daddr=\(court.center.lat),\(court.center.lon)") {
+                    ActionButton(title: "Directions", icon: "arrow.triangle.turn.up.right.diamond", url: url)
+                }
+                if let site = club?.website, let url = URL(string: site) {
+                    ActionButton(title: "Website", icon: "safari", url: url)
+                }
+                if let phone = club?.phone?.filter({ "+0123456789".contains($0) }), !phone.isEmpty, let url = URL(string: "tel:\(phone)") {
+                    ActionButton(title: "Call", icon: "phone", url: url)
+                }
+                if let link = club?.playtomicURL, let url = URL(string: link) {
+                    ActionButton(title: "Playtomic", icon: "calendar", url: url)
+                }
+            }
+        }
+        .foregroundStyle(Color(StyleE.sheetText))
+    }
+
+    private func exposureText(_ e: Exposure?) -> String {
+        switch e {
+        case .sun: "In the sun"
+        case .partly: "Partly in shade"
+        case .shade: "In the shade"
+        case .noSun: "No sun"
+        case .underRoof: "Under a roof"
+        default: "Orientation unknown"
+        }
+    }
+
+    private var sunTimesLine: String {
+        let t = sunTimes(on: model.date, lat: court.center.lat, lon: court.center.lon, timeZone: model.timeZone)
+        var parts: [String] = []
+        if let r = t.sunrise { parts.append("Sunrise \(clockLabel(r, timeZone: model.timeZone))") }
+        if let g = t.goldenHourStart { parts.append("Golden hour \(clockLabel(g, timeZone: model.timeZone))") }
+        if let s = t.sunset { parts.append("Sunset \(clockLabel(s, timeZone: model.timeZone))") }
+        return parts.joined(separator: " · ")
+    }
+}
+
+private struct ActionButton: View {
+    let title: String
+    let icon: String
+    let url: URL
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        Button { openURL(url) } label: {
+            Label(title, systemImage: icon).font(StyleE.serif(12, bold: true)).lineLimit(1)
+                .padding(.horizontal, 10).padding(.vertical, 7)
+                .background(Capsule().fill(Color(StyleE.land)))
+        }
+    }
+}
