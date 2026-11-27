@@ -104,8 +104,7 @@ struct DateSheet: View {
     /// Changing the day keeps the time of day.
     private var dayBinding: Binding<Date> {
         Binding(get: { model.date }, set: { newDay in
-            let minutes = sliderMinutes(for: model.date, timeZone: model.timeZone)
-            model.date = dateForSlider(minutes: minutes, day: newDay, timeZone: model.timeZone)
+            model.date = sameWallTime(as: model.date, onDayOf: newDay, timeZone: model.timeZone)
         })
     }
 }

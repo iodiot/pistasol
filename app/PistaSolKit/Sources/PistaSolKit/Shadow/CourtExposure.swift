@@ -70,17 +70,30 @@ public struct ShadowScene: Sendable {
     }
 
     public func shadowSet(sun: SunPosition) -> ShadowSet {
+        shadowSet(sun: sun, reaching: nil)
+    }
+
+    /// Shadows that can reach `target` (a box on this scene's plane); all shadows when `target` is nil.
+    public func shadowSet(sun: SunPosition, reaching target: LocalBox?) -> ShadowSet {
         guard sun.isUp else { return ShadowSet(polygons: [], boxes: [], casterIndex: []) }
         var polygons: [[LocalPoint]] = []
         var index: [Int?] = []
-        polygons.reserveCapacity(casters.count + trees.count)
+        polygons.reserveCapacity(target == nil ? casters.count + trees.count : 16)
+        func reaches(_ box: LocalBox, height: Double, pad: Double) -> Bool {
+            guard let target, let v = shadowVector(heightM: height, sun: sun) else { return true }
+            let minX = min(box.minX, box.minX + v.x) - pad, maxX = max(box.maxX, box.maxX + v.x) + pad
+            let minY = min(box.minY, box.minY + v.y) - pad, maxY = max(box.maxY, box.maxY + v.y) + pad
+            return maxX >= target.minX && minX <= target.maxX && maxY >= target.minY && minY <= target.maxY
+        }
         for (i, c) in casters.enumerated() {
+            guard reaches(c.box, height: c.heightM, pad: 0) else { continue }
             if let s = shadowPolygon(footprint: c.footprint, heightM: c.heightM, sun: sun) {
                 polygons.append(s)
                 index.append(i)
             }
         }
         for t in trees {
+            guard reaches(LocalBox([t.center]), height: t.heightM, pad: t.radiusM) else { continue }
             if let s = treeShadowPolygon(center: t.center, heightM: t.heightM, radiusM: t.radiusM, sun: sun) {
                 polygons.append(s)
                 index.append(nil)
@@ -134,7 +147,9 @@ func courtSamples(_ court: Court, projection: LocalProjection) -> [LocalPoint]? 
 
 /// Sun and shade on a court for a given sun position.
 public func courtSunState(court: Court, scene: ShadowScene, sun: SunPosition, at date: Date, sunset: Date?) -> CourtSunState {
-    courtSunState(court: court, scene: scene, shadowSet: scene.shadowSet(sun: sun), sun: sun, at: date, sunset: sunset)
+    let target = courtSamples(court, projection: scene.projection).map(LocalBox.init)
+    return courtSunState(court: court, scene: scene, shadowSet: scene.shadowSet(sun: sun, reaching: target),
+                         sun: sun, at: date, sunset: sunset)
 }
 
 /// Sun and shade on a court using shadows already computed for this sun.

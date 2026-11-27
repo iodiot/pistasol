@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "PistaSolKit",
-    platforms: [.iOS("27.1"), .macOS("27.0")],
+    platforms: [.iOS("27.0"), .macOS("27.0")],
     products: [.library(name: "PistaSolKit", targets: ["PistaSolKit"])],
     targets: [
         .target(name: "PistaSolKit", linkerSettings: [.linkedLibrary("sqlite3")]),

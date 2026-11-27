@@ -17,3 +17,31 @@ import Testing
     let scene = try cache.scene(for: GeoBounds(minLon: 2.1499, minLat: 41.3999, maxLon: 2.1503, maxLat: 41.4002))
     #expect(scene.scene.casters.count >= 1)
 }
+
+@Test func shadowSetForATargetKeepsOnlyCastersThatReachIt() {
+    let scene = ShadowScene(buildings: [building("near", x0: -20, y0: -40, x1: 20, y1: -12, height: 30),
+                                        building("far", x0: 200, y0: 200, x1: 220, y1: 220, height: 30),
+                                        building("behind", x0: -5, y0: 30, x1: 5, y1: 40, height: 30)],
+                            trees: [], origin: origin)
+    let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 30)  // shadows point north
+    let court = LocalBox([LocalPoint(x: -5, y: -10), LocalPoint(x: 5, y: 10)])
+    let set = scene.shadowSet(sun: sun, reaching: court)
+    #expect(set.polygons.count == 1)   // only the block south of the court reaches it
+}
+
+@Test func courtScenesAreBuiltOncePerCourt() throws {
+    let pack = try CityPack(directory: fixturePack)
+    let cache = CourtSceneCache(pack: pack)
+    let court = try #require(try pack.courts().first { $0.id == "way/101" })
+    let a = try cache.scene(for: court)
+    let b = try cache.scene(for: court)
+    #expect(a === b)
+    #expect(a.scene.casters.contains { $0.heightM > 0 })   // the roof over way/101 is loaded
+}
+
+@Test func zoomedOutStateMatchesCourtScene() throws {
+    // a court shaded by a tall block must read as shade whatever the map zoom: state comes from its own scene
+    let scene = ShadowScene(buildings: [building("b", x0: -20, y0: -40, x1: 20, y1: -12, height: 30)], trees: [], origin: origin)
+    let s = courtSunState(court: openCourt(), scene: scene, sun: SunPosition(azimuthDeg: 180, altitudeDeg: 30), at: utc("2026-06-21T12:00:00"), sunset: nil)
+    #expect(s.exposure == .shade)
+}

@@ -72,3 +72,13 @@ func localDayLengthOnDSTDays(day: String, hours: Double) {
 @Test func clockLabelUsesLocalWallTime() {
     #expect(clockLabel(utc("2026-06-21T16:30:00"), timeZone: madrid) == "18:30")
 }
+
+@Test(arguments: [("2026-12-10T17:00:00", "2026-03-29T12:00:00"), ("2026-12-10T17:00:00", "2026-10-25T12:00:00"),
+                  ("2026-03-29T16:00:00", "2026-03-30T12:00:00")])
+func changingTheDayKeepsTheWallClockTime(from: String, toDay: String) {
+    let moved = sameWallTime(as: utc(from), onDayOf: utc(toDay), timeZone: madrid)
+    #expect(clockLabel(moved, timeZone: madrid) == clockLabel(utc(from), timeZone: madrid))
+    var cal = Calendar(identifier: .gregorian)
+    cal.timeZone = madrid
+    #expect(cal.isDate(moved, inSameDayAs: utc(toDay)))
+}

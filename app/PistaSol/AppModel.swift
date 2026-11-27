@@ -15,6 +15,7 @@ final class AppModel {
     let courts: [Court]
     let clubs: [Club]
     let sceneCache: ShadowSceneCache
+    let courtScenes: CourtSceneCache
     var date: Date
     var selectedCourtID: String?
     var placeLabels: [PlaceLabel] = []
@@ -39,6 +40,7 @@ final class AppModel {
         courts = try pack.courts()
         clubs = try pack.clubs()
         sceneCache = ShadowSceneCache(pack: pack)
+        courtScenes = CourtSceneCache(pack: pack)
         let defaults = UserDefaults.standard
         date = Self.launchDate(defaults.string(forKey: "PSDate"), timeZone: pack.timeZone) ?? .now
         let camera = defaults.string(forKey: "PSCamera")?.split(separator: ",").compactMap { Double($0) }

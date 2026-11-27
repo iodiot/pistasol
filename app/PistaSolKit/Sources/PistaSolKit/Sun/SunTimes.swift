@@ -71,3 +71,12 @@ public func clockLabel(_ date: Date, timeZone: TimeZone) -> String {
     let c = cal.dateComponents([.hour, .minute], from: date)
     return String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0)
 }
+
+/// The same wall-clock time (hour and minute) on another local day; used when the day changes.
+public func sameWallTime(as date: Date, onDayOf day: Date, timeZone: TimeZone) -> Date {
+    var cal = Calendar(identifier: .gregorian)
+    cal.timeZone = timeZone
+    let c = cal.dateComponents([.hour, .minute], from: date)
+    let start = cal.startOfDay(for: day)
+    return cal.date(bySettingHour: c.hour ?? 0, minute: c.minute ?? 0, second: 0, of: start) ?? start
+}

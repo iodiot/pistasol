@@ -192,6 +192,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         let date = model.date
         let courts = model.courts
         let cache = model.sceneCache
+        let courtScenes = model.courtScenes
         let zoom = map.zoomLevel
         let vb = map.visibleCoordinateBounds
         let bounds = GeoBounds(minLon: vb.sw.longitude, minLat: vb.sw.latitude, maxLon: vb.ne.longitude, maxLat: vb.ne.latitude)
@@ -212,28 +213,18 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
                 shadows = shadowSet.polygons.map { $0.map(cached.scene.projection.unproject) }
             }
             let sunset = sunTimes(on: date, lat: centre.lat, lon: centre.lon, timeZone: timeZone).sunset
+            // every court is judged from its own 200 m scene, so its colour does not depend on the map zoom
             var states: [String: CourtSunState] = [:]
             for court in courts {
-                let inScene = cached.map { scene in
-                    scene.bounds.minLon <= court.center.lon && court.center.lon <= scene.bounds.maxLon
-                        && scene.bounds.minLat <= court.center.lat && court.center.lat <= scene.bounds.maxLat
-                } ?? false
-                if inScene, let cached, let shadowSet {
-                    states[court.id] = courtSunState(court: court, scene: cached.scene, shadowSet: shadowSet, sun: sun, at: date, sunset: sunset)
-                } else {
-                    states[court.id] = courtSunState(court: court, scene: empty, sun: sun, at: date, sunset: sunset)
-                }
+                let courtSun = sunPosition(at: date, lat: court.center.lat, lon: court.center.lon)
+                let scene = (try? courtScenes.scene(for: court))?.scene ?? empty
+                states[court.id] = courtSunState(court: court, scene: scene, sun: courtSun, at: date, sunset: sunset)
             }
             var diagram: CourtDiagram?
             if let selected {
-                let inScene = cached.map { $0.bounds.minLon <= selected.center.lon && selected.center.lon <= $0.bounds.maxLon
-                    && $0.bounds.minLat <= selected.center.lat && selected.center.lat <= $0.bounds.maxLat } ?? false
                 let selSun = sunPosition(at: date, lat: selected.center.lat, lon: selected.center.lon)
-                if inScene, let cached, let shadowSet {
-                    diagram = courtDiagram(court: selected, scene: cached.scene, shadowSet: shadowSet, sun: selSun)
-                } else {
-                    diagram = courtDiagram(court: selected, scene: empty, shadowSet: empty.shadowSet(sun: selSun), sun: selSun)
-                }
+                let scene = (try? courtScenes.scene(for: selected))?.scene ?? empty
+                diagram = courtDiagram(court: selected, scene: scene, shadowSet: scene.shadowSet(sun: selSun), sun: selSun)
             }
             return Snapshot(shadows: shadows, states: states, diagram: diagram, sunUp: sun.isUp)
         }.value
@@ -279,13 +270,9 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         let key = "\(court.id)|\(day.timeIntervalSince1970)"
         guard key != profileKey else { return }
         profileKey = key
-        let pack = model.pack, timeZone = model.timeZone
-        let radius = 400.0
+        let courtScenes = model.courtScenes, timeZone = model.timeZone
         Task.detached(priority: .utility) {
-            let bounds = GeoBounds(minLon: court.center.lon, minLat: court.center.lat, maxLon: court.center.lon, maxLat: court.center.lat)
-                .expanded(byMetres: radius)
-            // own cache so the viewport's cached scene is not replaced
-            let scene = (try? ShadowSceneCache(pack: pack).scene(for: bounds))?.scene ?? ShadowScene(buildings: [], trees: [], origin: court.center)
+            let scene = (try? courtScenes.scene(for: court))?.scene ?? ShadowScene(buildings: [], trees: [], origin: court.center)
             let profile = dayProfile(court: court, scene: scene, day: day, timeZone: timeZone)
             await MainActor.run { [weak self] in
                 guard let self, self.profileKey == key else { return }

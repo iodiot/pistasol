@@ -2,7 +2,7 @@ name: PistaSol
 options:
   bundleIdPrefix: io.github.iodiot
   deploymentTarget:
-    iOS: "27.1"
+    iOS: "27.0"
 packages:
   MapLibre:
     url: https://github.com/maplibre/maplibre-gl-native-distribution
