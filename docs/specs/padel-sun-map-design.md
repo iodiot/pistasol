@@ -116,6 +116,17 @@ A pipeline (Python, my call) produces one versioned pack per city:
 - `cities/<city>/` city config (bbox, admin area, timezone) and `overrides.json`.
 - Specs under `docs/specs/`, plans under `docs/plans/`.
 
+## Pricing (decided 2026-12-10)
+
+The app is free: no ads, no subscription, no in-app purchases. Open-Meteo's free (non-commercial) tier is therefore acceptable for air quality and pollen; WeatherKit stays the weather source.
+
+## Weather and amenities in the court card (decided 2026-12-10)
+
+- **Compact card**, under the time: temperature and feels-like; wind speed, direction arrow and gusts; chance of rain; then the sun-in-eyes line. A yellow warning chip appears only when something affects play: gusts ≥ 30 km/h ("Windy: lobs drift"), rain chance ≥ 40 %, rain in the last 3 h ("Rained 2 h ago — court may be wet"), UV index ≥ 8, temperature ≥ 32 °C.
+- **Expanded card** (drag up): an hourly strip for the day (court sun/partly/shade/night, weather icon and temperature, wind, rain chance) with a hint above it: "Best time today: 20:00–21:30 — shade, 21°, light wind" (court in shade or partly, no rain, gusts below 30, inside opening hours when known). Below: air quality and pollen, club amenities, opening hours, buttons.
+- **Amenities:** from OSM, everything within 150 m of the club (car and bike parking, Bicing, metro/bus/tram stops, cafés, restaurants, bars, drinking water, toilets, fitness, EV charging, sports shops) with count and nearest distance; on-site facilities that OSM rarely has (showers, lockers, changing rooms, racket rental, café on site) come from the club's own website during the manual data pass, via overrides.
+- Beyond the WeatherKit forecast horizon only the sun is shown. Apple Weather attribution (mark + legal link) is shown wherever weather appears.
+
 ## Left to the builder
 
 - MapLibre style JSON details, tile build tool, exact pack format (PMTiles/MBTiles + GeoJSON/SQLite), as long as the app works offline for map and courts.
