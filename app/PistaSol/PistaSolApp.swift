@@ -26,6 +26,8 @@ struct ContentView: View {
             PlaceLabelsOverlay(labels: model.placeLabels).ignoresSafeArea().allowsHitTesting(false)
             VStack {
                 TopBar(model: model)
+                    // devices whose safe area has no top inset (iPhone Duo) still need air under the rounded corner
+                    .padding(.top, 10)
                 Spacer()
                 BottomPanel(model: model)
             }
@@ -47,5 +49,9 @@ struct BottomPanel: View {
         .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 8)
         .background(RoundedRectangle(cornerRadius: 22).fill(Color(StyleE.sheet)).shadow(color: .black.opacity(0.12), radius: 8, y: -2))
         .padding(.horizontal, 10)
+        .padding(.bottom, 6)
+        // The iPhone Duo reserves a trailing inset for its status column, which only sits at the top;
+        // the bottom card keeps even side margins instead.
+        .ignoresSafeArea(.container, edges: [.leading, .trailing])
     }
 }
