@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Pista Sol — icon concepts</title>
+<style>
+  body { margin: 0; padding: 28px; background: #f4f3ef; font: 15px/1.45 -apple-system, sans-serif; color: #1d1d1f; }
+  h2 { margin: 0 0 4px; font-size: 24px; }
+  .sub { color: #6b6b70; margin: 0 0 24px; max-width: 900px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+  .card { background: #fff; border-radius: 20px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .row { display: flex; align-items: flex-end; gap: 18px; }
+  .big svg { width: 180px; height: 180px; display: block; }
+  .small { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .small svg { width: 60px; height: 60px; display: block; }
+  .tiny svg { width: 29px; height: 29px; }
+  .home { background: linear-gradient(160deg, #3a4a6b, #8a6d5a); border-radius: 14px; padding: 12px; display: flex; gap: 10px; }
+  .home svg { width: 60px; height: 60px; }
+  h3 { margin: 14px 0 4px; font-size: 17px; }
+  p { margin: 0; color: #55555a; font-size: 14px; }
+  .n { display: inline-block; width: 22px; height: 22px; border-radius: 11px; background: #2B2D5C; color: #fff; text-align: center; font-size: 12px; line-height: 22px; margin-right: 6px; }
+</style>
+</head>
+<body>
+<h2>Pista Sol — варианты иконки</h2>
+<p class="sub">Шесть направлений в палитре карты (крем, терракота, бирюза, золото солнца, синие тени, «чернила»). У каждого большой размер и реальный на домашнем экране — мелкие детали там должны читаться.</p>
+<div class="grid" id="grid"></div>
+
+<script>
+const R = 230; // iOS-like corner radius on a 1024 canvas
+const mask = (id, body) => `<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="${id}"><rect width="1024" height="1024" rx="${R}"/></clipPath></defs>
+  <g clip-path="url(#${id})">${body}</g></svg>`;
+
+const C = { cream: "#F3E4CB", terra: "#E7A47C", terraDark: "#C9805A", sea: "#8CC3CF", gold: "#FFC53D",
+            blue: "#5B7CFA", ink: "#2B2D5C", court: "#3F8FC4", shade: "#D2A988", white: "#FFFAF0", green: "#B9C995" };
+
+// court top view centred at (cx, cy), w x h, rotated
+function court(cx, cy, w, h, rot, fill = C.court, line = C.white, lw = 10) {
+  const x = cx - w / 2, y = cy - h / 2;
+  return `<g transform="rotate(${rot} ${cx} ${cy})">
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${lw * 1.5}" fill="${fill}" stroke="${line}" stroke-width="${lw}"/>
+    <line x1="${cx}" y1="${y - lw}" x2="${cx}" y2="${y + h + lw}" stroke="${line}" stroke-width="${lw * 1.4}"/>
+    <line x1="${cx - w * 0.3475}" y1="${y}" x2="${cx - w * 0.3475}" y2="${y + h}" stroke="${line}" stroke-width="${lw * 0.8}"/>
+    <line x1="${cx + w * 0.3475}" y1="${y}" x2="${cx + w * 0.3475}" y2="${y + h}" stroke="${line}" stroke-width="${lw * 0.8}"/>
+    <line x1="${cx - w * 0.3475}" y1="${cy}" x2="${cx + w * 0.3475}" y2="${cy}" stroke="${line}" stroke-width="${lw * 0.8}"/>
+  </g>`;
+}
+
+const icons = [
+  {
+    name: "Солнце над кортом",
+    desc: "Корт сверху, как на карте, по нему ползёт тень, сверху золотое солнце. Сразу понятно, о чём приложение.",
+    svg: id => mask(id, `
+      <rect width="1024" height="1024" fill="${C.cream}"/>
+      <circle cx="790" cy="230" r="120" fill="${C.gold}"/>
+      ${court(470, 600, 600, 300, -28)}
+      <g transform="rotate(-28 470 600)"><clipPath id="${id}c"><rect x="170" y="450" width="600" height="300" rx="15"/></clipPath>
+        <polygon clip-path="url(#${id}c)" points="170,450 400,450 330,750 170,750" fill="${C.ink}" opacity=".35"/></g>`)
+  },
+  {
+    name: "Пол-корта в тени",
+    desc: "Корт по диагонали делится на золотую и синюю половины: солнце и тень. Самый простой и узнаваемый силуэт на маленьком размере.",
+    svg: id => mask(id, `
+      <rect width="1024" height="1024" fill="${C.white}"/>
+      <g transform="rotate(-20 512 512)">
+        <clipPath id="${id}c"><rect x="182" y="342" width="660" height="340" rx="40"/></clipPath>
+        <g clip-path="url(#${id}c)">
+          <rect x="182" y="342" width="660" height="340" fill="${C.gold}"/>
+          <polygon points="182,342 470,342 600,682 182,682" fill="${C.blue}"/>
+        </g>
+        <rect x="182" y="342" width="660" height="340" rx="40" fill="none" stroke="${C.ink}" stroke-width="24"/>
+        <line x1="512" y1="320" x2="512" y2="704" stroke="${C.ink}" stroke-width="22"/>
+      </g>`)
+  },
+  {
+    name: "Путь солнца",
+    desc: "Тёмный «чернильный» фон, пунктирное кольцо и дуга солнца с золотым диском, в центре корт. Прямо из карты, выглядит дорого и ночью, и днём.",
+    svg: id => mask(id, `
+      <rect width="1024" height="1024" fill="${C.ink}"/>
+      <circle cx="512" cy="540" r="330" fill="none" stroke="${C.white}" stroke-width="12" stroke-dasharray="36 28" opacity=".55"/>
+      <path d="M 220 700 Q 512 180 804 700" fill="none" stroke="${C.gold}" stroke-width="26" stroke-linecap="round"/>
+      ${[0.18, 0.34, 0.5, 0.66, 0.82].map(t => { const x = 220 + 584 * t; const y = (1-t)*(1-t)*700 + 2*(1-t)*t*180 + t*t*700; return `<circle cx="${x}" cy="${y}" r="16" fill="${C.gold}"/>`; }).join("")}
+      <circle cx="700" cy="372" r="70" fill="${C.gold}" stroke="${C.white}" stroke-width="14"/>
+      ${court(512, 610, 300, 150, -30, C.court, C.white, 8)}`)
+  },
+  {
+    name: "Мяч-солнце над городом",
+    desc: "Мяч для падела встаёт солнцем над терракотовыми крышами Эшампле. Тёплый, «туристический» образ Барселоны.",
+    svg: id => mask(id, `
+      <rect width="1024" height="1024" fill="#F7D9A8"/>
+      <circle cx="512" cy="560" r="250" fill="#E5F25A"/>
+      <path d="M 300 420 C 420 500 420 620 300 700" fill="none" stroke="${C.white}" stroke-width="24" stroke-linecap="round"/>
+      <path d="M 724 420 C 604 500 604 620 724 700" fill="none" stroke="${C.white}" stroke-width="24" stroke-linecap="round"/>
+      ${[[0,600,130,C.terraDark],[120,640,150,C.terra],[250,580,120,C.terraDark],[360,660,170,C.terra],[520,620,130,C.terraDark],[640,570,150,C.terra],[780,640,120,C.terraDark],[890,600,140,C.terra]]
+        .map(([x,y,w,c]) => `<rect x="${x}" y="${y}" width="${w}" height="${1024-y}" fill="${c}"/>` + 
+          Array.from({length: 3}, (_, r) => Array.from({length: Math.floor(w/45)}, (_, k) => `<rect x="${x+18+k*45}" y="${y+40+r*70}" width="20" height="34" fill="${C.cream}" opacity=".55"/>`).join("")).join("")).join("")}
+      <rect y="900" width="1024" height="124" fill="${C.sea}"/>`)
+  },
+  {
+    name: "Квартал Эшампле с тенью",
+    desc: "Восьмиугольный квартал со срезанными углами — символ Барселоны — отбрасывает длинную тень, внутри маленький корт. Самый «городской» вариант.",
+    svg: id => mask(id, `
+      <rect width="1024" height="1024" fill="${C.cream}"/>
+      <polygon points="430,250 680,250 780,350 940,600 940,700 640,820 390,820 290,720 130,470 130,370" fill="${C.shade}"/>
+      <polygon points="330,190 640,190 740,290 740,600 640,700 330,700 230,600 230,290" fill="${C.terra}"/>
+      ${court(485, 445, 300, 150, 0, C.gold, C.white, 9)}
+      <circle cx="160" cy="150" r="70" fill="${C.gold}"/>`)
+  },
+  {
+    name: "Ракетка-солнечные часы",
+    desc: "Ракетка для падела работает как гномон солнечных часов: её тень показывает время. Игра слов «время игры по солнцу».",
+    svg: id => mask(id, `
+      <rect width="1024" height="1024" fill="${C.white}"/>
+      ${Array.from({length: 9}, (_, i) => { const a = (-160 + i * 17.5) * Math.PI / 180; return `<line x1="${512 + Math.cos(a) * 330}" y1="${700 + Math.sin(a) * 330}" x2="${512 + Math.cos(a) * 380}" y2="${700 + Math.sin(a) * 380}" stroke="${C.ink}" stroke-width="16" stroke-linecap="round" opacity=".7"/>`; }).join("")}
+      <g transform="rotate(38 512 700)"><ellipse cx="512" cy="420" rx="120" ry="150" fill="${C.ink}" opacity=".22"/><rect x="492" y="560" width="40" height="150" rx="16" fill="${C.ink}" opacity=".22"/></g>
+      <ellipse cx="512" cy="400" rx="140" ry="170" fill="${C.blue}"/>
+      ${[[-60,-70],[0,-70],[60,-70],[-60,0],[0,0],[60,0],[-60,70],[0,70],[60,70]].map(([dx,dy]) => `<circle cx="${512+dx}" cy="${400+dy}" r="18" fill="${C.white}"/>`).join("")}
+      <rect x="488" y="560" width="48" height="170" rx="20" fill="${C.ink}"/>
+      <circle cx="800" cy="200" r="90" fill="${C.gold}"/>`)
+  },
+];
+
+const grid = document.getElementById("grid");
+icons.forEach((ic, i) => {
+  const d = document.createElement("div");
+  d.className = "card";
+  d.innerHTML = `<div class="row"><div class="big">${ic.svg("b" + i)}</div>
+    <div class="small"><div class="home">${ic.svg("h" + i)}</div><div class="tiny">${ic.svg("t" + i)}</div></div></div>
+    <h3><span class="n">${i + 1}</span>${ic.name}</h3><p>${ic.desc}</p>`;
+  grid.appendChild(d);
+});
+</script>
+</body>
+</html>
