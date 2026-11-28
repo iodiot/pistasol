@@ -15,6 +15,15 @@ class CityConfig:
     bbox: tuple[float, float, float, float]  # min_lon, min_lat, max_lon, max_lat
     timezone: str
     sources: dict[str, str] = field(default_factory=dict)
+    basemap_margin_deg: float = 0.12
+    # Courts, clubs and shade are kept this far around the city boundary (neighbouring towns count too).
+    area_buffer_m: float = 0.0
+
+    @property
+    def basemap_bbox(self) -> tuple[float, float, float, float]:
+        """Area drawn on the map: the city bbox plus a margin, so the edges of the view look natural."""
+        m = self.basemap_margin_deg
+        return (self.bbox[0] - m, self.bbox[1] - m, self.bbox[2] + m, self.bbox[3] + m)
 
 
 def city_dir(city_id: str, root: Path) -> Path:
@@ -31,4 +40,6 @@ def load_city(city_id: str, root: Path) -> CityConfig:
         bbox=tuple(float(v) for v in raw["bbox"]),
         timezone=raw["timezone"],
         sources=dict(raw.get("sources", {})),
+        basemap_margin_deg=float(raw.get("basemap_margin_deg", 0.12)),
+        area_buffer_m=float(raw.get("area_buffer_m", 0.0)),
     )

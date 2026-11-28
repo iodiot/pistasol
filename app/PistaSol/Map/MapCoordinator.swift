@@ -61,6 +61,15 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         MainActor.assumeIsolated { updatePlaceLabels() }
     }
 
+    /// Keep the map centre over the city pack's area so the view never drifts into empty map.
+    nonisolated func mapView(_ mapView: MLNMapView, shouldChangeFrom oldCamera: MLNMapCamera, to newCamera: MLNMapCamera) -> Bool {
+        let c = newCamera.centerCoordinate
+        return MainActor.assumeIsolated {
+            let b = model.pack.manifest.bbox
+            return c.longitude >= b[0] && c.longitude <= b[2] && c.latitude >= b[1] && c.latitude <= b[3]
+        }
+    }
+
     nonisolated func mapView(_ mapView: MLNMapView, regionIsChangingWith reason: MLNCameraChangeReason) {
         MainActor.assumeIsolated { updatePlaceLabels() }
     }

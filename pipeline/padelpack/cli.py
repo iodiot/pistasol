@@ -55,7 +55,7 @@ def clip(city: CityConfig, data: Path) -> Path:
     out = data / "city.osm.pbf"
     if shutil.which("osmium") is None:
         raise RuntimeError("osmium-tool not found: brew install osmium-tool")
-    bbox = ",".join(str(v) for v in city.bbox)
+    bbox = ",".join(str(v) for v in city.basemap_bbox)
     subprocess.run(["osmium", "extract", "-b", bbox, "-s", "smart", "--overwrite", "-o", str(out),
                     str(data / "extract.osm.pbf")], check=True)
     return out

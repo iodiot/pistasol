@@ -27,7 +27,7 @@ struct MapView: UIViewRepresentable {
         map.logoView.isHidden = true
         map.compassViewPosition = .topRight
         map.maximumZoomLevel = 19
-        map.minimumZoomLevel = 11
+        map.minimumZoomLevel = 12
         context.coordinator.mapView = map
         return map
     }

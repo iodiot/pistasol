@@ -31,6 +31,7 @@ class RawFeature:
 @dataclass
 class RawFeatures:
     boundary: BaseGeometry
+    area: BaseGeometry | None = None  # boundary buffered by city.area_buffer_m: what the pack covers
     shade_area: BaseGeometry | None = None  # boundary buffered by SHADE_MARGIN_M, for buildings and trees
     courts: list[RawFeature] = field(default_factory=list)
     club_areas: list[RawFeature] = field(default_factory=list)
@@ -135,9 +136,11 @@ def extract(path: Path, city: CityConfig) -> RawFeatures:
     if handler.boundary is None:
         raise ValueError(f"boundary relation {city.boundary_relation_id} not found in {path}")
     boundary = handler.boundary
-    shade_area = to_wgs84(to_metric(boundary).buffer(SHADE_MARGIN_M))
-    shapely.prepare(boundary)
+    boundary_m = to_metric(boundary)
+    area = to_wgs84(boundary_m.buffer(city.area_buffer_m)) if city.area_buffer_m > 0 else boundary
+    shade_area = to_wgs84(boundary_m.buffer(city.area_buffer_m + SHADE_MARGIN_M))
+    shapely.prepare(area)
     shapely.prepare(shade_area)
-    out = {k: [f for f in v if boundary.intersects(f.geom)] for k, v in handler.out.items() if k != "buildings"}
+    out = {k: [f for f in v if area.intersects(f.geom)] for k, v in handler.out.items() if k != "buildings"}
     buildings = [f for f in handler.out["buildings"] if shade_area.intersects(f.geom)]
-    return RawFeatures(boundary=boundary, shade_area=shade_area, buildings=buildings, **out)
+    return RawFeatures(boundary=boundary, area=area, shade_area=shade_area, buildings=buildings, **out)

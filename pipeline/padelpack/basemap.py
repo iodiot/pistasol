@@ -104,7 +104,7 @@ def export_layers(osm_path: Path, city: CityConfig, out_dir: Path) -> dict[str, 
     paths = {layer: out_dir / f"{layer}.geojsonseq" for layer in LAYERS}
     sinks = {layer: open(path, "w", encoding="utf-8") for layer, path in paths.items()}
     try:
-        bbox = box(*city.bbox)
+        bbox = box(*city.basemap_bbox)
         handler = _Basemap(bbox, sinks)
         handler.apply_file(str(osm_path), locations=True)
         sea = sea_polygons(handler.coastlines, bbox)

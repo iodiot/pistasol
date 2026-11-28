@@ -69,3 +69,12 @@ def test_building_footprint_simplified(test_city, tmp_path):
     stored = shapely.from_wkb(wkb)
     assert len(stored.exterior.coords) == 5
     assert stored.area == pytest.approx(poly.area, rel=0.02)
+
+
+def test_sea_with_a_bay_and_harbour_pier():
+    # coast runs north along x=5, then a pier sticks out east at y=6..7 and comes back; land is west
+    coast = LineString([(5, -1), (5, 6), (9, 6), (9, 7), (5, 7), (5, 11)])
+    sea = sea_polygons([coast], box(0, 0, 10, 10))
+    assert sea.contains(shapely.Point(8, 2)) and sea.contains(shapely.Point(8, 9))
+    assert not sea.contains(shapely.Point(7, 6.5))      # the pier is land
+    assert not sea.contains(shapely.Point(2, 5))

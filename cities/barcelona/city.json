@@ -3,10 +3,17 @@
   "name": "Barcelona",
   "osm_extract_url": "https://download.geofabrik.de/europe/spain/cataluna-latest.osm.pbf",
   "boundary_relation_id": 347950,
-  "bbox": [2.05, 41.31, 2.24, 41.47],
+  "bbox": [
+    1.989,
+    41.269,
+    2.292,
+    41.516
+  ],
   "timezone": "Europe/Madrid",
   "sources": {
     "trees_csv": "https://opendata-ajuntament.barcelona.cat/data/dataset/27b3f8a7-e536-4eea-b025-ce094817b2bd/resource/23124fd5-521f-40f8-85b8-efb1e71c2ec8/download",
     "catastro_buildings_atom": "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/08/ES.SDGC.BU.atom_08.xml"
-  }
+  },
+  "area_buffer_m": 5000,
+  "basemap_margin_deg": 0.05
 }

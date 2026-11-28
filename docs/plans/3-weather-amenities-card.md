@@ -61,11 +61,12 @@
 
 **Interfaces:**
 - `enum PlayWarning: Sendable, Equatable { case windy(gustKmh: Int), rainLikely(percent: Int), wetCourt(hoursAgo: Int), highUV(Int), heat(Int) }`
+- `enum CourtWind: Sendable, Equatable { case calm, along(from: CourtEnd, kmh: Int), across(kmh: Int), diagonal(from: CourtEnd, kmh: Int) }` and `func courtWind(court: Court, weather: HourlyWeather) -> CourtWind?` — wind relative to the court axis: within ±30° of the axis = along (lobs from the upwind end drift long, from the downwind end fall short), within ±30° of the perpendicular = across, else diagonal; calm below 8 km/h; nil without a reliable orientation or for indoor/covered courts. The card shows it in words ("Wind along the court from A: lobs from A drift long") and as an arrow on the court diagram.
 - `func playWarnings(court: Court, weather: DayWeather, at: Date) -> [PlayWarning]` (thresholds from Global Constraints; none for `court.isUnderRoof`)
 - `struct BestTime: Sendable, Equatable { start: Date; end: Date; exposure: Exposure; temperatureC: Double?; windWord: String? }`
 - `func bestTime(court: Court, profile: [(Date, Exposure)], weather: DayWeather?, openingHours: String?, from: Date, timeZone: TimeZone) -> BestTime?`; `opening_hours` parsing limited to the common `Mo-Su HH:MM-HH:MM` / `Mo-Fr …; Sa-Su …` forms, otherwise treated as unknown (always open).
 
-- [ ] Failing tests: gusts 35 → `.windy(35)`; rain chance 0.5 → `.rainLikely(50)`; 1.2 mm two hours earlier → `.wetCourt(2)`; covered court with gusts 50 → `[]` (Review Focus 3); profile shade 20:00–21:30 with calm dry weather → that window; shade 20:00–21:45 with rain chance 0.6 at 20:00–21:00 → 21:00–21:45; a 15-minute window alone → nil; `weather == nil` → window from sun only (Review Focus 2); opening hours `Mo-Su 09:00-21:00` clips the end to 21:00. → implement → `swift test` → commit `PistaSolKit: play warnings and best time`.
+- [ ] Failing tests: court bearing 0, wind from 180° at 20 km/h → `.along(from: .a, kmh: 20)`; from 90° → `.across(20)`; from 135° → `.diagonal(from: .a, …)`; 5 km/h → `.calm`; covered court → nil. Gusts 35 → `.windy(35)`; rain chance 0.5 → `.rainLikely(50)`; 1.2 mm two hours earlier → `.wetCourt(2)`; covered court with gusts 50 → `[]` (Review Focus 3); profile shade 20:00–21:30 with calm dry weather → that window; shade 20:00–21:45 with rain chance 0.6 at 20:00–21:00 → 21:00–21:45; a 15-minute window alone → nil; `weather == nil` → window from sun only (Review Focus 2); opening hours `Mo-Su 09:00-21:00` clips the end to 21:00. → implement → `swift test` → commit `PistaSolKit: play warnings and best time`.
 
 ### Task 4: WeatherKit and Open-Meteo in the app
 

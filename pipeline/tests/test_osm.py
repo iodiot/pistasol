@@ -44,3 +44,13 @@ def test_is_court_rejects_shops_and_clubs():
     assert not is_court({"shop": "sports", "sport": "padel"})
     assert not is_court({"club": "sport", "sport": "padel"})
     assert not is_court({"building": "yes", "sport": "padel"})
+
+
+def test_area_buffer_includes_nearby_towns(test_city):
+    import dataclasses
+    from conftest import FIXTURES
+    from padelpack.osm import extract
+    wide = dataclasses.replace(test_city, area_buffer_m=5000)
+    raw = extract(FIXTURES / "mini.osm", wide)
+    assert "way/104" in {f.osm_id for f in raw.courts}       # ~1.7 km past the city boundary
+    assert raw.area.contains(raw.boundary)
