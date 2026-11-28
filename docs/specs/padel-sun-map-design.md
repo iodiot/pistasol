@@ -127,6 +127,11 @@ The app is free: no ads, no subscription, no in-app purchases. Open-Meteo's free
 - **Amenities:** from OSM, everything within 150 m of the club (car and bike parking, Bicing, metro/bus/tram stops, cafés, restaurants, bars, drinking water, toilets, fitness, EV charging, sports shops) with count and nearest distance; on-site facilities that OSM rarely has (showers, lockers, changing rooms, racket rental, café on site) come from the club's own website during the manual data pass, via overrides.
 - Beyond the WeatherKit forecast horizon only the sun is shown. Apple Weather attribution (mark + legal link) is shown wherever weather appears.
 
+## Search and location (decided 2026-12-10)
+
+- Search courts and clubs by name (and address), accent-insensitive, from the top bar; results fly the map to the court and select it.
+- "Where am I": with when-in-use location permission the map shows the user's position, a button recentres on it, and the search sheet lists the nearest courts with distances. Without permission the nearby list is measured from the map centre.
+
 ## Left to the builder
 
 - MapLibre style JSON details, tile build tool, exact pack format (PMTiles/MBTiles + GeoJSON/SQLite), as long as the app works offline for map and courts.
