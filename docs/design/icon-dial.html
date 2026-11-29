@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Pista Sol — dial icon colourways</title>
+<style>
+  body { margin: 0; padding: 18px; background: #f4f3ef; font: 15px/1.45 -apple-system, sans-serif; color: #1d1d1f; }
+  h2 { margin: 0 0 4px; font-size: 24px; }
+  .sub { color: #6b6b70; margin: 0 0 20px; max-width: 900px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: #fff; border-radius: 20px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .row { display: flex; align-items: flex-end; gap: 16px; }
+  .big svg { width: 170px; height: 170px; display: block; }
+  .small { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .home { background: linear-gradient(160deg, #3a4a6b, #8a6d5a); border-radius: 14px; padding: 12px; }
+  .home.light { background: linear-gradient(160deg, #e9e4dc, #cfd8e6); }
+  .home svg { width: 60px; height: 60px; display: block; }
+  .tiny svg { width: 29px; height: 29px; display: block; }
+  h3 { margin: 12px 0 4px; font-size: 17px; }
+  p { margin: 0; color: #55555a; font-size: 14px; }
+  .n { display: inline-block; min-width: 30px; height: 22px; border-radius: 11px; background: #C9805A; color: #fff; text-align: center; font-size: 12px; line-height: 22px; margin-right: 6px; padding: 0 4px; }
+</style>
+</head>
+<body>
+<h2>«Циферблат» в тонах карты</h2>
+<p class="sub">Один знак — циферблат с делениями, дуга солнца, солнце на ободе как стрелка, корт в центре — в тёплой «туристической» палитре Барселоны.</p>
+<div class="grid" id="grid"></div>
+<script>
+const R = 230;
+const C = { cream: "#F3E4CB", paper: "#FFFAF0", terra: "#E7A47C", terraDeep: "#C9805A", brick: "#A8583A", sea: "#8CC3CF",
+            seaDeep: "#4E9AAE", gold: "#FFC53D", ink: "#2B2D5C", court: "#3F8FC4", white: "#FFFAF0", text: "#4A2F20" };
+function court(cx, cy, w, h, rot, fill, line, lw) {
+  const x = cx - w / 2, y = cy - h / 2;
+  return `<g transform="rotate(${rot} ${cx} ${cy})">
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${lw * 1.5}" fill="${fill}" stroke="${line}" stroke-width="${lw}"/>
+    <line x1="${cx}" y1="${y - lw}" x2="${cx}" y2="${y + h + lw}" stroke="${line}" stroke-width="${lw * 1.4}"/>
+    <line x1="${cx - w * 0.3475}" y1="${y}" x2="${cx - w * 0.3475}" y2="${y + h}" stroke="${line}" stroke-width="${lw * 0.8}"/>
+    <line x1="${cx + w * 0.3475}" y1="${y}" x2="${cx + w * 0.3475}" y2="${y + h}" stroke="${line}" stroke-width="${lw * 0.8}"/>
+    <line x1="${cx - w * 0.3475}" y1="${cy}" x2="${cx + w * 0.3475}" y2="${cy}" stroke="${line}" stroke-width="${lw * 0.8}"/>
+  </g>`;
+}
+const P = (a, r) => [512 + Math.sin(a) * r, 512 - Math.cos(a) * r];
+
+/** The dial. o: bg (fill or gradient id), face (optional disc), rim, ticks, arc, sun, sunStroke, courtFill, courtLine, octagon */
+function dial(id, o) {
+  const r = 350;
+  let defs = o.defs ? o.defs(id) : "";
+  let face = "";
+  if (o.face) {
+    face = o.octagon
+      ? `<polygon points="${[...Array(8)].map((_, i) => { const a = (i * 45 + 22.5) * Math.PI / 180; return P(a, 410).join(","); }).join(" ")}" fill="${o.face}"/>`
+      : `<circle cx="512" cy="512" r="400" fill="${o.face}"/>`;
+  }
+  const rim = o.octagon
+    ? `<polygon points="${[...Array(8)].map((_, i) => { const a = (i * 45 + 22.5) * Math.PI / 180; return P(a, r + 22).join(","); }).join(" ")}" fill="none" stroke="${o.rim}" stroke-width="14" stroke-linejoin="round" opacity="${o.rimOpacity ?? .35}"/>`
+    : `<circle cx="512" cy="512" r="${r}" fill="none" stroke="${o.rim}" stroke-width="14" opacity="${o.rimOpacity ?? .3}"/>`;
+  const ticks = Array.from({length: 12}, (_, i) => {
+    const a = i * 30 * Math.PI / 180, big = i % 3 === 0;
+    const [x1, y1] = P(a, r), [x2, y2] = P(a, big ? 290 : 315);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o.ticks}" stroke-width="${big ? 22 : 12}" stroke-linecap="round" opacity=".9"/>`;
+  }).join("");
+  const [ax, ay] = P(-1.2, r), [bx, by] = P(1.05, r);
+  const arc = `<path d="M ${ax} ${ay} A ${r} ${r} 0 0 1 ${bx} ${by}" fill="none" stroke="${o.arc}" stroke-width="30" stroke-linecap="round"/>`;
+  const sun = `<circle cx="${bx}" cy="${by}" r="78" fill="${o.sun}" stroke="${o.sunStroke}" stroke-width="20"/>`;
+  return `<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+    <defs><clipPath id="${id}"><rect width="1024" height="1024" rx="${R}"/></clipPath>${defs}</defs>
+    <g clip-path="url(#${id})"><rect width="1024" height="1024" fill="${typeof o.bg === "function" ? o.bg(id) : o.bg}"/>
+    ${face}${rim}${ticks}${arc}${sun}${court(512, 540, 330, 165, -30, o.courtFill, o.courtLine, 10)}</g></svg>`;
+}
+
+const variants = [
+  { n: "T1", name: "Терракота", desc: "Фон цвета крыш, деления и обод кремовые, солнце золотое с кирпичной обводкой. Самый «барселонский».",
+    o: { bg: C.terra, rim: C.paper, rimOpacity: .45, ticks: C.paper, arc: C.gold, sun: C.gold, sunStroke: C.brick, courtFill: C.court, courtLine: C.paper } },
+  { n: "T2", name: "Крем и терракота", desc: "Кремовая бумага карты, деления и дуга терракотовые, корт синий. Светлый, как карта в приложении.",
+    o: { bg: C.cream, rim: C.terraDeep, ticks: C.terraDeep, arc: C.terraDeep, sun: C.gold, sunStroke: C.terraDeep, courtFill: C.court, courtLine: C.paper } },
+  { n: "T3", name: "Море", desc: "Бирюза моря у Барселонеты, кремовые деления, золотое солнце. Свежо и заметно на любых обоях.",
+    o: { bg: C.sea, rim: C.paper, rimOpacity: .5, ticks: C.paper, arc: C.gold, sun: C.gold, sunStroke: C.seaDeep, courtFill: C.terraDeep, courtLine: C.paper } },
+  { n: "T4", name: "Закат на терракоте", desc: "Градиент от золота к кирпичу — вечерний свет на фасадах, когда солнце бьёт в глаза. Тёплый и объёмный.",
+    o: { defs: id => `<linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2B05E"/><stop offset=".55" stop-color="${C.terraDeep}"/><stop offset="1" stop-color="${C.brick}"/></linearGradient>`,
+         bg: id => `url(#${id}g)`, rim: C.paper, rimOpacity: .45, ticks: C.paper, arc: "#FFE08A", sun: "#FFE08A", sunStroke: C.brick, courtFill: C.court, courtLine: C.paper } },
+  { n: "T5", name: "Восьмиугольник Эшампле", desc: "Циферблат в форме квартала со срезанными углами: кремовый «квартал» на терракоте, тёмно-синие деления.",
+    o: { bg: C.terra, face: C.cream, octagon: true, rim: C.ink, rimOpacity: .25, ticks: C.ink, arc: C.terraDeep, sun: C.gold, sunStroke: C.ink, courtFill: C.court, courtLine: C.paper } },
+  { n: "3d", name: "Исходный тёмный", desc: "Для сравнения: «чернильный» фон из первого набора.",
+    o: { bg: C.ink, rim: C.paper, rimOpacity: .25, ticks: C.paper, arc: C.gold, sun: C.gold, sunStroke: C.ink, courtFill: C.court, courtLine: C.paper } },
+];
+const grid = document.getElementById("grid");
+variants.forEach((v, i) => {
+  const d = document.createElement("div");
+  d.className = "card";
+  const s = k => dial(k + i, v.o);
+  d.innerHTML = `<div class="row"><div class="big">${s("b")}</div>
+    <div class="small"><div class="home">${s("h")}</div><div class="home light">${s("l")}</div><div class="tiny">${s("t")}</div></div></div>
+    <h3><span class="n">${v.n}</span>${v.name}</h3><p>${v.desc}</p>`;
+  grid.appendChild(d);
+});
+</script>
+</body>
+</html>
