@@ -20,6 +20,7 @@
 		C19B0E8462E7590D652B53F9 /* CourtDiagram.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DFA0910ADE3690D8A42EAFE /* CourtDiagram.swift */; };
 		CEA47722E735ACA8EC859411 /* ShadowFeatures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C61D7FD5E8267A26F78BF55 /* ShadowFeatures.swift */; };
 		DBAFCBAAF0E1A76795BB9557 /* style-e.json in Resources */ = {isa = PBXBuildFile; fileRef = 34EFE49C172BF75948A0AC8D /* style-e.json */; };
+		DC93973C6955994F3672A0B4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2D7750E78559CB3B5CFCCF78 /* Assets.xcassets */; };
 		F5080CBF777BE7E8AB64455C /* SunPathOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5072609CA11A9A4F7DB5A068 /* SunPathOverlay.swift */; };
 		F52CD0B41B659F4FC8EC7872 /* MapLibre in Frameworks */ = {isa = PBXBuildFile; productRef = 5C6D59AB8A2D1BF35C1ACF6C /* MapLibre */; };
 /* End PBXBuildFile section */
@@ -27,6 +28,7 @@
 /* Begin PBXFileReference section */
 		02105C67970FC57327735A9A /* AttributionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttributionView.swift; sourceTree = "<group>"; };
 		0B62E55D961201F91102E245 /* PistaSol.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PistaSol.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2D7750E78559CB3B5CFCCF78 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		34EFE49C172BF75948A0AC8D /* style-e.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "style-e.json"; sourceTree = "<group>"; };
 		3C39697C489091DED5D4CCE0 /* TopBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopBar.swift; sourceTree = "<group>"; };
 		412EC308A3EE34020653B8BD /* PistaSolKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PistaSolKit; path = PistaSolKit; sourceTree = SOURCE_ROOT; };
@@ -107,6 +109,7 @@
 		C395F67189E9361566FD7BC9 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				2D7750E78559CB3B5CFCCF78 /* Assets.xcassets */,
 				34EFE49C172BF75948A0AC8D /* style-e.json */,
 			);
 			path = Resources;
@@ -192,6 +195,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DC93973C6955994F3672A0B4 /* Assets.xcassets in Resources */,
 				DBAFCBAAF0E1A76795BB9557 /* style-e.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
