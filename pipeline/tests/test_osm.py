@@ -29,7 +29,7 @@ def test_club_area(raw):
 
 def test_stops_and_parking(raw):
     assert {s.osm_id for s in raw.stops} == {"node/400", "node/401"}
-    assert [p.osm_id for p in raw.parking] == ["node/402"]
+    assert [p.osm_id for p in raw.parking] == ["node/402", "node/405"]
 
 
 def test_shade_area_reaches_past_boundary(raw):

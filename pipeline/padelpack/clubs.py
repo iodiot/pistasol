@@ -1,7 +1,7 @@
 """Groups courts into clubs: by enclosing club area, otherwise by proximity."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from shapely.geometry import MultiPoint, Point
 from shapely.strtree import STRtree
@@ -26,6 +26,7 @@ class Club:
     playtomic_url: str | None = None
     note: dict[str, str] | None = None
     verified: bool = False
+    on_site: dict[str, bool] = field(default_factory=dict)  # showers, lockers… from overrides
 
 
 def _address(tags: dict[str, str]) -> str | None:

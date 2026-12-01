@@ -11,6 +11,7 @@ from pathlib import Path
 
 import requests
 
+from .amenities import build_amenities
 from .basemap import export_layers
 from .city import CityConfig, city_dir, load_city
 from .clubs import build_clubs
@@ -90,7 +91,8 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
     if catastro:
         sources.append({"name": "Dirección General del Catastro", "licence": "CC BY 4.0", "date": today})
 
-    write_pack(out, city, courts, clubs, buildings, trees, transit_points(raw), sources)
+    write_pack(out, city, courts, clubs, buildings, trees, transit_points(raw), sources,
+               amenities=build_amenities(clubs, raw))
     if tiles:
         layers = export_layers(osm, city, data / "layers")
         build_tiles(layers, out / "basemap.pmtiles")

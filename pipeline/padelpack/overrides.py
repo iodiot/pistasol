@@ -5,7 +5,8 @@ from .clubs import Club
 from .courts import Court
 
 COURT_FIELDS = {"indoor", "covered", "lit", "bearing_deg", "surface", "access", "fee", "name", "verified"}
-CLUB_FIELDS = {"name", "website", "phone", "address", "opening_hours", "playtomic_url", "note", "verified"}
+ON_SITE_FIELDS = {"showers", "lockers", "changing_rooms", "racket_rental", "cafe_on_site"}
+CLUB_FIELDS = {"name", "website", "phone", "address", "opening_hours", "playtomic_url", "note", "verified"} | ON_SITE_FIELDS
 LANGUAGES = {"en", "es", "ca", "uk"}
 
 
@@ -51,7 +52,10 @@ def apply_overrides(courts: list[Court], clubs: list[Club], overrides: dict) -> 
             warnings.append(f"stale override: {club_id}")
             continue
         for key, value in fields.items():
-            setattr(club, key, value)
+            if key in ON_SITE_FIELDS:
+                club.on_site[key] = bool(value)
+            else:
+                setattr(club, key, value)
 
     hidden = set()
     for hid in overrides.get("hide", []):

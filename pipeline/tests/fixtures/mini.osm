@@ -5,6 +5,8 @@
 <node id="401" version="1" lat="41.4050000" lon="2.1560000"><tag k="amenity" v="bicycle_rental"/><tag k="network" v="Bicing"/><tag k="name" v="Bicing 1"/></node>
 <node id="402" version="1" lat="41.4050000" lon="2.1570000"><tag k="amenity" v="parking"/></node>
 <node id="403" version="1" lat="41.4050000" lon="2.1580000"><tag k="shop" v="sports"/><tag k="sport" v="padel"/><tag k="name" v="Padel Shop"/></node>
+<node id="404" version="1" lat="41.4001500" lon="2.1508700"><tag k="amenity" v="cafe"/><tag k="name" v="Cafe Test"/></node>
+<node id="405" version="1" lat="41.4001500" lon="2.1549400"><tag k="amenity" v="parking"/></node>
 <node id="1000" version="1" lat="41.3500000" lon="2.1000000"></node>
 <node id="1001" version="1" lat="41.3500000" lon="2.2000000"></node>
 <node id="1002" version="1" lat="41.4500000" lon="2.2000000"></node>

@@ -10,6 +10,7 @@ import shapely
 from shapely.geometry import box, mapping
 
 from .city import CityConfig
+from .amenities import Amenity
 from .clubs import Club
 from .geo import to_metric, to_wgs84
 from .courts import Court
@@ -29,6 +30,7 @@ CREATE VIRTUAL TABLE buildings_rtree USING rtree(rowid, min_lon, max_lon, min_la
 CREATE TABLE trees(rowid INTEGER PRIMARY KEY, id TEXT, lon REAL, lat REAL, height_m REAL, canopy_radius_m REAL);
 CREATE VIRTUAL TABLE trees_rtree USING rtree(rowid, min_lon, max_lon, min_lat, max_lat);
 CREATE TABLE transit(id TEXT PRIMARY KEY, kind TEXT, name TEXT, lon REAL, lat REAL, lines TEXT);
+CREATE TABLE club_amenities(club_id TEXT, kind TEXT, count INT, nearest_m REAL, source TEXT, PRIMARY KEY(club_id, kind));
 CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
 """
 
@@ -60,7 +62,8 @@ def _version(out_dir: Path) -> str:
 
 
 def write_pack(out_dir: Path, city: CityConfig, courts: list[Court], clubs: list[Club], buildings: list[Building],
-               trees: list[Tree], transit: list[TransitPoint], sources: list[dict]) -> Path:
+               trees: list[Tree], transit: list[TransitPoint], sources: list[dict],
+               amenities: list[Amenity] | None = None) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     version = _version(out_dir)
     db_path = out_dir / "pack.sqlite"
@@ -89,6 +92,8 @@ def write_pack(out_dir: Path, city: CityConfig, courts: list[Court], clubs: list
         db.execute("INSERT INTO trees_rtree VALUES (?,?,?,?,?)", (i, t.point.x, t.point.x, t.point.y, t.point.y))
     db.executemany("INSERT INTO transit VALUES (?,?,?,?,?,?)", [
         (p.id, p.kind, p.name, _r(p.point.x), _r(p.point.y), p.lines) for p in transit])
+    db.executemany("INSERT INTO club_amenities VALUES (?,?,?,?,?)", [
+        (a.club_id, a.kind, a.count, a.nearest_m, a.source) for a in (amenities or [])])
     db.executemany("INSERT INTO meta VALUES (?,?)", [("city", city.id), ("version", version), ("timezone", city.timezone)])
     db.commit()
     db.execute("VACUUM")

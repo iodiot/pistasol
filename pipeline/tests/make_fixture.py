@@ -47,6 +47,9 @@ box(305, 2.21000, 41.40000, 2.21020, 41.40020, {"building": "yes"})
 box(306, 2.16300, 41.41000, 2.16320, 41.41020, {"building:part": "yes", "building:levels": "0"})
 # sports shop selling padel gear (not a court)
 node(2.158, 41.405, {"shop": "sports", "sport": "padel", "name": "Padel Shop"}, nid=403)
+# amenities around the club way/200 (centroid ~2.15015, 41.40015)
+node(2.15087, 41.40015, {"amenity": "cafe", "name": "Cafe Test"}, nid=404)          # ~60 m east
+node(2.15494, 41.40015, {"amenity": "parking"}, nid=405)                            # ~400 m east
 # transit and parking
 node(2.155, 41.405, {"highway": "bus_stop", "name": "Test Bus"}, nid=400)
 node(2.156, 41.405, {"amenity": "bicycle_rental", "network": "Bicing", "name": "Bicing 1"}, nid=401)

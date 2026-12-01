@@ -42,7 +42,7 @@ def test_buildings_rtree_finds_roof(pack_dir):
 def test_clubs_and_transit(pack_dir):
     db = sqlite3.connect(pack_dir / "pack.sqlite")
     assert db.execute("SELECT name FROM clubs WHERE id='way/200'").fetchone()[0] == "Club Test"
-    assert db.execute("SELECT count(*) FROM transit").fetchone()[0] == 3
+    assert db.execute("SELECT count(*) FROM transit").fetchone()[0] == 4
 
 
 def test_manifest(pack_dir):

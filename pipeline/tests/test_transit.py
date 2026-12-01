@@ -6,7 +6,7 @@ from padelpack.transit import transit_points
 
 def test_fixture_transit(raw):
     kinds = {p.id: (p.kind, p.name) for p in transit_points(raw)}
-    assert kinds == {"node/400": ("bus", "Test Bus"), "node/401": ("bicing", "Bicing 1"), "node/402": ("parking", None)}
+    assert kinds == {"node/400": ("bus", "Test Bus"), "node/401": ("bicing", "Bicing 1"), "node/402": ("parking", None), "node/405": ("parking", None)}
 
 
 def test_kind_mapping():

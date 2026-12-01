@@ -16,6 +16,7 @@ from .numbers import parse_levels, parse_metres
 CLUB_LEISURE = {"sports_centre", "club", "sports_hall"}
 STOP_RAILWAY = {"station", "subway_entrance", "tram_stop", "halt"}
 PARKING = {"parking", "bicycle_parking"}
+AMENITY_TAGS = {"cafe", "restaurant", "bar", "drinking_water", "toilets", "charging_station"}
 NOT_A_PITCH = ("shop", "club", "amenity", "building", "craft", "office")
 # Buildings this far outside the city boundary still cast shade on courts near the border.
 SHADE_MARGIN_M = 300.0
@@ -38,6 +39,7 @@ class RawFeatures:
     buildings: list[RawFeature] = field(default_factory=list)
     stops: list[RawFeature] = field(default_factory=list)
     parking: list[RawFeature] = field(default_factory=list)
+    amenities: list[RawFeature] = field(default_factory=list)
 
 
 def _sports(tags: dict[str, str]) -> set[str]:
@@ -75,6 +77,11 @@ def is_parking(tags: dict[str, str]) -> bool:
     return tags.get("amenity") in PARKING
 
 
+def is_amenity(tags: dict[str, str]) -> bool:
+    return (tags.get("amenity") in AMENITY_TAGS or tags.get("leisure") == "fitness_centre"
+            or tags.get("shop") == "sports")
+
+
 class _Handler(osmium.SimpleHandler):
     def __init__(self, city: CityConfig):
         super().__init__()
@@ -82,7 +89,7 @@ class _Handler(osmium.SimpleHandler):
         self.bbox = box(*city.bbox)
         self.wkb = osmium.geom.WKBFactory()
         self.boundary: BaseGeometry | None = None
-        self.out: dict[str, list[RawFeature]] = {k: [] for k in ("courts", "club_areas", "buildings", "stops", "parking")}
+        self.out: dict[str, list[RawFeature]] = {k: [] for k in ("courts", "club_areas", "buildings", "stops", "parking", "amenities")}
 
     def _classify(self, tags: dict[str, str]) -> list[str]:
         kinds = []
@@ -96,6 +103,8 @@ class _Handler(osmium.SimpleHandler):
             kinds.append("stops")
         if is_parking(tags):
             kinds.append("parking")
+        if is_amenity(tags):
+            kinds.append("amenities")
         return kinds
 
     def _add(self, kinds: list[str], osm_id: str, geom: BaseGeometry, tags: dict[str, str]) -> None:
