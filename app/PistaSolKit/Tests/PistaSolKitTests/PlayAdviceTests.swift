@@ -1,0 +1,122 @@
+import Foundation
+import Testing
+@testable import PistaSolKit
+
+// MARK: wind relative to the court
+
+@Test func windAlongTheCourtFromA() {
+    // bearing 0: A is the south end; wind from the south blows from A towards B
+    #expect(courtWind(court: openCourt(), weather: hour("2026-06-15T18:00:00", wind: 20, from: 180)) == .along(from: .a, kmh: 20))
+    #expect(courtWind(court: openCourt(), weather: hour("2026-06-15T18:00:00", wind: 20, from: 0)) == .along(from: .b, kmh: 20))
+}
+
+@Test func windAcrossDiagonalCalm() {
+    #expect(courtWind(court: openCourt(), weather: hour("2026-06-15T18:00:00", wind: 20, from: 90)) == .across(kmh: 20))
+    #expect(courtWind(court: openCourt(), weather: hour("2026-06-15T18:00:00", wind: 20, from: 135)) == .diagonal(from: .a, kmh: 20))
+    #expect(courtWind(court: openCourt(), weather: hour("2026-06-15T18:00:00", wind: 5, from: 90)) == .calm)
+}
+
+@Test func noCourtWindUnderARoofOrWithoutOrientation() {
+    #expect(courtWind(court: openCourt(covered: true), weather: hour("2026-06-15T18:00:00", wind: 20)) == nil)
+    #expect(courtWind(court: court(bearing: nil), weather: hour("2026-06-15T18:00:00", wind: 20)) == nil)
+}
+
+// MARK: warnings
+
+@Test func warningsFromThresholds() {
+    let at = utc("2026-06-15T18:10:00")
+    let day = DayWeather(hours: [hour("2026-06-15T16:00:00", mm: 1.2), hour("2026-06-15T17:00:00"),
+                                 hour("2026-06-15T18:00:00", temp: 33, gust: 35, rain: 0.5, uv: 9)])
+    let w = playWarnings(court: openCourt(), weather: day, at: at)
+    #expect(w.contains(.windy(gustKmh: 35)))
+    #expect(w.contains(.rainLikely(percent: 50)))
+    #expect(w.contains(.wetCourt(hoursAgo: 2)))
+    #expect(w.contains(.highUV(9)))
+    #expect(w.contains(.heat(33)))
+}
+
+@Test func calmDryDayHasNoWarnings() {
+    let day = DayWeather(hours: [hour("2026-06-15T18:00:00")])
+    #expect(playWarnings(court: openCourt(), weather: day, at: utc("2026-06-15T18:10:00")).isEmpty)
+}
+
+@Test func coveredCourtIgnoresWindRainAndUV() {
+    let day = DayWeather(hours: [hour("2026-06-15T18:00:00", gust: 50, rain: 0.9, uv: 10)])
+    #expect(playWarnings(court: openCourt(covered: true), weather: day, at: utc("2026-06-15T18:10:00")).isEmpty)
+}
+
+// MARK: best time
+
+/// A 15-minute profile for 15 June (local) with shade between the given local times, sun elsewhere by day.
+func profile(shadeFrom: String, to: String) -> [(Date, Exposure)] {
+    let (start, end) = localDayRange(containing: utc("2026-06-15T12:00:00"), timeZone: madrid)
+    let a = AppLike.local("2026-06-15T" + shadeFrom), b = AppLike.local("2026-06-15T" + to)
+    var out: [(Date, Exposure)] = []
+    var t = start
+    while t < end {
+        let up = sunPosition(at: t, lat: bcn.lat, lon: bcn.lon).isUp
+        out.append((t, t >= a && t < b ? .shade : up ? .sun : .noSun))
+        t.addTimeInterval(900)
+    }
+    return out
+}
+
+enum AppLike {
+    static func local(_ s: String) -> Date {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX"); f.timeZone = madrid; f.dateFormat = "yyyy-MM-dd'T'HH:mm"
+        return f.date(from: s)!
+    }
+}
+
+func calmDay() -> DayWeather {
+    let start = localDayRange(containing: utc("2026-06-15T12:00:00"), timeZone: madrid).start
+    return DayWeather(hours: (0..<24).map { h in
+        HourlyWeather(date: start.addingTimeInterval(Double(h) * 3600), temperatureC: 22, feelsLikeC: 22, windKmh: 6,
+                      gustKmh: 10, windFromDeg: 180, rainChance: 0, rainMm: 0, uvIndex: 3, symbol: "sun.max")
+    })
+}
+
+@Test func bestTimeIsTheShadyWindow() throws {
+    let best = try #require(bestTime(court: openCourt(), profile: profile(shadeFrom: "20:00", to: "21:30"), weather: calmDay(),
+                                     openingHours: nil, from: AppLike.local("2026-06-15T12:00"), timeZone: madrid))
+    #expect(clockLabel(best.start, timeZone: madrid) == "20:00" && clockLabel(best.end, timeZone: madrid) == "21:30")
+    #expect(best.exposure == .shade && best.windWord == "light")
+}
+
+@Test func rainCutsTheWindow() throws {
+    var day = calmDay()
+    day.hours = day.hours.map { h in
+        var h = h
+        if clockLabel(h.date, timeZone: madrid) == "20:00" { h.rainChance = 0.6 }
+        return h
+    }
+    let best = try #require(bestTime(court: openCourt(), profile: profile(shadeFrom: "20:00", to: "21:45"), weather: day,
+                                     openingHours: nil, from: AppLike.local("2026-06-15T12:00"), timeZone: madrid))
+    #expect(clockLabel(best.start, timeZone: madrid) == "21:00" && clockLabel(best.end, timeZone: madrid) == "21:45")
+}
+
+@Test func tooShortWindowGivesNothing() {
+    #expect(bestTime(court: openCourt(), profile: profile(shadeFrom: "20:00", to: "20:15"), weather: calmDay(),
+                     openingHours: nil, from: AppLike.local("2026-06-15T12:00"), timeZone: madrid) == nil)
+}
+
+@Test func withoutWeatherUsesSunOnly() throws {
+    let best = try #require(bestTime(court: openCourt(), profile: profile(shadeFrom: "20:00", to: "21:30"), weather: nil,
+                                     openingHours: nil, from: AppLike.local("2026-06-15T12:00"), timeZone: madrid))
+    #expect(clockLabel(best.start, timeZone: madrid) == "20:00" && best.temperatureC == nil)
+}
+
+@Test func openingHoursClipTheWindow() throws {
+    let best = try #require(bestTime(court: openCourt(), profile: profile(shadeFrom: "20:00", to: "21:30"), weather: calmDay(),
+                                     openingHours: "Mo-Su 09:00-21:00", from: AppLike.local("2026-06-15T12:00"), timeZone: madrid))
+    #expect(clockLabel(best.end, timeZone: madrid) == "21:00")
+}
+
+@Test func openingHoursParsing() {
+    let monday = AppLike.local("2026-06-15T12:00")      // a Monday
+    let saturday = AppLike.local("2026-06-20T12:00")
+    #expect(openInterval("Mo-Fr 08:00-23:00; Sa-Su 09:00-21:00", on: monday, timeZone: madrid).map { clockLabel($0.end, timeZone: madrid) } == "23:00")
+    #expect(openInterval("Mo-Fr 08:00-23:00; Sa-Su 09:00-21:00", on: saturday, timeZone: madrid).map { clockLabel($0.start, timeZone: madrid) } == "09:00")
+    #expect(openInterval("by appointment", on: monday, timeZone: madrid) == nil)
+}
