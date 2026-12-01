@@ -90,6 +90,16 @@ public final class CityPack: @unchecked Sendable {
         }
     }
 
+    /// Amenities around and at a club; empty for packs built before the table existed.
+    public func amenities(clubID: String) throws -> [Amenity] {
+        let exists = try query("SELECT count(*) FROM sqlite_master WHERE type='table' AND name='club_amenities'") { $0.double(0) ?? 0 }
+        guard (exists.first ?? 0) > 0 else { return [] }
+        return try query("SELECT kind, count, nearest_m, source FROM club_amenities WHERE club_id = ? ORDER BY nearest_m",
+                         text: [clubID]) { row in
+            Amenity(kind: row.text(0) ?? "", count: Int(row.double(1) ?? 0), nearestM: row.double(2) ?? 0, source: row.text(3) ?? "osm")
+        }
+    }
+
     // MARK: - SQLite plumbing
 
     struct Row {
@@ -104,7 +114,7 @@ public final class CityPack: @unchecked Sendable {
         }
     }
 
-    private func query<T>(_ sql: String, bind: [Double] = [], _ make: (Row) throws -> T) throws -> [T] {
+    private func query<T>(_ sql: String, bind: [Double] = [], text: [String] = [], _ make: (Row) throws -> T) throws -> [T] {
         lock.lock()
         defer { lock.unlock() }
         var stmt: OpaquePointer?
@@ -113,6 +123,8 @@ public final class CityPack: @unchecked Sendable {
         }
         defer { sqlite3_finalize(stmt) }
         for (i, value) in bind.enumerated() { sqlite3_bind_double(stmt, Int32(i + 1), value) }
+        let transient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
+        for (i, value) in text.enumerated() { sqlite3_bind_text(stmt, Int32(bind.count + i + 1), value, -1, transient) }
         var out: [T] = []
         while true {
             let rc = sqlite3_step(stmt)
