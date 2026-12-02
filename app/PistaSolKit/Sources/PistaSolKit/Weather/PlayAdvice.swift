@@ -139,7 +139,9 @@ public func bestTime(court: Court, profile: [(Date, Exposure)], weather: Forecas
     }
     guard let r = best else { return nil }
     let slice = profile[r]
-    let exposure: Exposure = slice.contains { $0.1 == .shade } ? .shade : slice.first!.1
+    let shadeSteps = slice.filter { $0.1 == .shade }.count
+    let exposure: Exposure = shadeSteps * 2 >= slice.count ? .shade
+        : slice.contains { $0.1 == .partly } ? .partly : slice.first!.1
     let hours = slice.compactMap { weather?.hour(at: $0.0) }
     let temp = hours.isEmpty ? nil : hours.map(\.temperatureC).reduce(0, +) / Double(hours.count)
     let wind = hours.map(\.windKmh).max()

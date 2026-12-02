@@ -120,3 +120,13 @@ func calmDay() -> ForecastDay {
     #expect(openInterval("Mo-Fr 08:00-23:00; Sa-Su 09:00-21:00", on: saturday, timeZone: madrid).map { clockLabel($0.start, timeZone: madrid) } == "09:00")
     #expect(openInterval("by appointment", on: monday, timeZone: madrid) == nil)
 }
+
+@Test func bestTimeWordFollowsTheMajority() throws {
+    // shade 20:00–20:30 then partly until 21:30: mostly partly → .partly
+    var p = profile(shadeFrom: "20:00", to: "20:30")
+    let partlyFrom = AppLike.local("2026-06-15T20:30"), partlyTo = AppLike.local("2026-06-15T21:30")
+    p = p.map { ($0.0, $0.0 >= partlyFrom && $0.0 < partlyTo ? .partly : $0.1) }
+    let best = try #require(bestTime(court: openCourt(), profile: p, weather: nil, openingHours: nil,
+                                     from: AppLike.local("2026-06-15T12:00"), timeZone: madrid))
+    #expect(best.exposure == .partly)
+}

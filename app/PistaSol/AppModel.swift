@@ -34,6 +34,15 @@ final class AppModel {
     var center: GeoPoint { GeoPoint(lon: pack.manifest.center[0], lat: pack.manifest.center[1]) }
     var selectedCourt: Court? { courts.first { $0.id == selectedCourtID } }
     func club(for court: Court) -> Club? { clubs.first { $0.id == court.clubID } }
+    private var amenityCache: [String: [Amenity]] = [:]
+    func amenities(for court: Court) -> [Amenity] {
+        let key = court.clubID ?? ""
+        if let hit = amenityCache[key] { return hit }
+        let rows = (try? pack.amenities(clubID: key)) ?? []
+        amenityCache[key] = rows
+        return rows
+    }
+
     /// Weather is cached per club (or per court when it has no club).
     func weatherPlace(for court: Court) -> String { court.clubID ?? court.id }
 

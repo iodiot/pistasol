@@ -63,7 +63,7 @@ struct WeatherRow: View {
         case .along(let end, _):
             "Wind along the court from \(end.rawValue): lobs from \(end.rawValue) drift long, from \(end == .a ? "B" : "A") fall short"
         case .across: "Crosswind: lobs drift sideways"
-        case .diagonal(let end, _): "Wind across the court from the \(end.rawValue) side"
+        case .diagonal(let end, _): "Wind at an angle from the \(end.rawValue) end"
         }
     }
 }

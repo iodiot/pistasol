@@ -48,14 +48,37 @@ struct ContentView: View {
 /// Bottom card: the time slider (the court sheet joins it in the next step).
 struct BottomPanel: View {
     @Bindable var model: AppModel
+    @State private var expanded = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             if let court = model.selectedCourt {
-                CourtSheet(model: model, court: court)
+                Capsule().fill(Color(StyleE.secondaryText).opacity(0.4)).frame(width: 40, height: 5)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle().inset(by: -12))
+                    .onTapGesture { withAnimation(.snappy) { expanded.toggle() } }
+                    .gesture(DragGesture(minimumDistance: 8).onEnded { g in
+                        withAnimation(.snappy) { expanded = g.translation.height < 0 }
+                    })
+                    .accessibilityLabel(expanded ? "Collapse" : "Expand")
+                if expanded {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 10) {
+                            CourtSheet(model: model, court: court)
+                            CourtDetail(model: model, court: court)
+                        }
+                    }
+                    .frame(maxHeight: 560)
+                } else {
+                    CourtSheet(model: model, court: court)
+                        .gesture(DragGesture(minimumDistance: 20).onEnded { g in
+                            if g.translation.height < -30 { withAnimation(.snappy) { expanded = true } }
+                        })
+                }
             }
             TimeControls(model: model)
         }
+        .onChange(of: model.selectedCourtID) { _, id in if id == nil { expanded = false } }
         .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 8)
         .background(RoundedRectangle(cornerRadius: 22).fill(Color(StyleE.sheet)).shadow(color: .black.opacity(0.12), radius: 8, y: -2))
         .padding(.horizontal, 10)
