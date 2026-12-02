@@ -22,7 +22,7 @@ public struct HourlyWeather: Sendable, Equatable {
 }
 
 /// Hourly forecast (and recent past hours) for one location.
-public struct DayWeather: Sendable, Equatable {
+public struct ForecastDay: Sendable, Equatable {
     public var hours: [HourlyWeather]   // sorted by date
 
     public init(hours: [HourlyWeather]) {
@@ -44,7 +44,7 @@ public struct DayWeather: Sendable, Equatable {
 /// Where weather comes from; the app plugs in WeatherKit, tests use fixed data.
 public protocol WeatherProvider: Sendable {
     /// Hourly weather for the local day of `day`, or nil when the day is beyond the forecast horizon.
-    func day(for location: GeoPoint, day: Date, timeZone: TimeZone) async throws -> DayWeather?
+    func day(for location: GeoPoint, day: Date, timeZone: TimeZone) async throws -> ForecastDay?
 }
 
 public struct AirQuality: Sendable, Equatable {

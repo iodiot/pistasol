@@ -25,7 +25,7 @@ import Testing
 
 @Test func warningsFromThresholds() {
     let at = utc("2026-06-15T18:10:00")
-    let day = DayWeather(hours: [hour("2026-06-15T16:00:00", mm: 1.2), hour("2026-06-15T17:00:00"),
+    let day = ForecastDay(hours: [hour("2026-06-15T16:00:00", mm: 1.2), hour("2026-06-15T17:00:00"),
                                  hour("2026-06-15T18:00:00", temp: 33, gust: 35, rain: 0.5, uv: 9)])
     let w = playWarnings(court: openCourt(), weather: day, at: at)
     #expect(w.contains(.windy(gustKmh: 35)))
@@ -36,12 +36,12 @@ import Testing
 }
 
 @Test func calmDryDayHasNoWarnings() {
-    let day = DayWeather(hours: [hour("2026-06-15T18:00:00")])
+    let day = ForecastDay(hours: [hour("2026-06-15T18:00:00")])
     #expect(playWarnings(court: openCourt(), weather: day, at: utc("2026-06-15T18:10:00")).isEmpty)
 }
 
 @Test func coveredCourtIgnoresWindRainAndUV() {
-    let day = DayWeather(hours: [hour("2026-06-15T18:00:00", gust: 50, rain: 0.9, uv: 10)])
+    let day = ForecastDay(hours: [hour("2026-06-15T18:00:00", gust: 50, rain: 0.9, uv: 10)])
     #expect(playWarnings(court: openCourt(covered: true), weather: day, at: utc("2026-06-15T18:10:00")).isEmpty)
 }
 
@@ -69,9 +69,9 @@ enum AppLike {
     }
 }
 
-func calmDay() -> DayWeather {
+func calmDay() -> ForecastDay {
     let start = localDayRange(containing: utc("2026-06-15T12:00:00"), timeZone: madrid).start
-    return DayWeather(hours: (0..<24).map { h in
+    return ForecastDay(hours: (0..<24).map { h in
         HourlyWeather(date: start.addingTimeInterval(Double(h) * 3600), temperatureC: 22, feelsLikeC: 22, windKmh: 6,
                       gustKmh: 10, windFromDeg: 180, rainChance: 0, rainMm: 0, uvIndex: 3, symbol: "sun.max")
     })

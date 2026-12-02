@@ -40,7 +40,7 @@ public func courtWind(court: Court, weather: HourlyWeather) -> CourtWind? {
 }
 
 /// Things that affect play at `at`. Indoor or covered courts only get the heat warning.
-public func playWarnings(court: Court, weather: DayWeather, at: Date) -> [PlayWarning] {
+public func playWarnings(court: Court, weather: ForecastDay, at: Date) -> [PlayWarning] {
     guard let h = weather.hour(at: at) else { return [] }
     var out: [PlayWarning] = []
     if !court.isUnderRoof {
@@ -100,7 +100,7 @@ public func openInterval(_ openingHours: String?, on day: Date, timeZone: TimeZo
 
 /// Longest stretch (≥ 30 min) from max(from, 08:00) to 22:00 local with the court shaded (or under a roof, or lit after
 /// dark), no likely rain, gusts below the windy limit and, when known, the club open. Ties go to the earliest.
-public func bestTime(court: Court, profile: [(Date, Exposure)], weather: DayWeather?, openingHours: String?,
+public func bestTime(court: Court, profile: [(Date, Exposure)], weather: ForecastDay?, openingHours: String?,
                      from: Date, timeZone: TimeZone) -> BestTime? {
     guard let first = profile.first?.0 else { return nil }
     var cal = Calendar(identifier: .gregorian)

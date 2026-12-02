@@ -26,7 +26,7 @@ func hour(_ iso: String, temp: Double = 22, gust: Double = 10, wind: Double = 6,
 }
 
 @Test func dayWeatherFindsTheHourAndRecentRain() {
-    let day = DayWeather(hours: [hour("2026-06-15T15:00:00", mm: 0.8), hour("2026-06-15T16:00:00", mm: 0.4),
+    let day = ForecastDay(hours: [hour("2026-06-15T15:00:00", mm: 0.8), hour("2026-06-15T16:00:00", mm: 0.4),
                                  hour("2026-06-15T17:00:00", temp: 25), hour("2026-06-15T18:00:00")])
     #expect(day.hour(at: utc("2026-06-15T17:40:00"))?.temperatureC == 25)
     #expect(day.hour(at: utc("2026-06-15T21:00:00")) == nil)

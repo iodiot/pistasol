@@ -20,6 +20,12 @@ struct PistaSolApp: App {
 struct ContentView: View {
     @Bindable var model: AppModel
 
+    /// Changes only when the selected court or the local day changes, not while scrubbing within a day.
+    private var weatherKey: String {
+        guard let court = model.selectedCourt else { return "" }
+        return WeatherStore.key(model.weatherPlace(for: court), model.date, model.timeZone)
+    }
+
     var body: some View {
         ZStack {
             MapView(model: model).ignoresSafeArea()
@@ -31,6 +37,10 @@ struct ContentView: View {
                 Spacer()
                 BottomPanel(model: model)
             }
+        }
+        .task(id: weatherKey) {
+            guard let court = model.selectedCourt else { return }
+            model.weatherStore.load(place: model.weatherPlace(for: court), at: court.center, day: model.date, timeZone: model.timeZone)
         }
     }
 }

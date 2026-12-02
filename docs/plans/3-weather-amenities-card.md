@@ -48,12 +48,12 @@
 
 **Interfaces:**
 - `struct HourlyWeather: Sendable, Equatable { date: Date; temperatureC: Double; feelsLikeC: Double; windKmh: Double; gustKmh: Double; windFromDeg: Double; rainChance: Double /*0…1*/; rainMm: Double; uvIndex: Int; symbol: String }`
-- `struct DayWeather: Sendable { hours: [HourlyWeather]; func hour(at: Date) -> HourlyWeather?; func rainInLast(hours: Double, before: Date) -> Double }`
+- `struct ForecastDay: Sendable { hours: [HourlyWeather]; func hour(at: Date) -> HourlyWeather?; func rainInLast(hours: Double, before: Date) -> Double }`
 - `struct AirQuality: Sendable { date: Date; europeanAQI: Int?; grassPollen: Double?; olivePollen: Double?; birchPollen: Double? }`, `func decodeOpenMeteoAir(_ data: Data, timeZone: TimeZone) throws -> [AirQuality]`, `func openMeteoAirURL(lat: Double, lon: Double, day: Date, timeZone: TimeZone) -> URL`
-- `protocol WeatherProvider: Sendable { func day(for location: GeoPoint, day: Date, timeZone: TimeZone) async throws -> DayWeather? }` (nil beyond the horizon)
+- `protocol WeatherProvider: Sendable { func day(for location: GeoPoint, day: Date, timeZone: TimeZone) async throws -> ForecastDay? }` (nil beyond the horizon)
 - `struct Amenity: Sendable { kind: String; count: Int; nearestM: Double; source: String }`, `CityPack.amenities(clubID:) throws -> [Amenity]` (empty when the table is missing, so old packs still load).
 
-- [ ] Failing tests: decoding the fixture gives 24 rows with the first `europeanAQI == 52`; `openMeteoAirURL` contains `timezone=Europe%2FMadrid` and the four hourly fields; `DayWeather.hour(at:)` returns the hour containing the time; `rainInLast(hours: 3, before:)` sums correctly; `amenities(clubID: "way/200")` on the fixture pack returns `cafe`. → implement → `swift test` → commit `PistaSolKit: weather, air and amenity models`.
+- [ ] Failing tests: decoding the fixture gives 24 rows with the first `europeanAQI == 52`; `openMeteoAirURL` contains `timezone=Europe%2FMadrid` and the four hourly fields; `ForecastDay.hour(at:)` returns the hour containing the time; `rainInLast(hours: 3, before:)` sums correctly; `amenities(clubID: "way/200")` on the fixture pack returns `cafe`. → implement → `swift test` → commit `PistaSolKit: weather, air and amenity models`.
 
 ### Task 3: Play warnings and best time
 
@@ -62,9 +62,9 @@
 **Interfaces:**
 - `enum PlayWarning: Sendable, Equatable { case windy(gustKmh: Int), rainLikely(percent: Int), wetCourt(hoursAgo: Int), highUV(Int), heat(Int) }`
 - `enum CourtWind: Sendable, Equatable { case calm, along(from: CourtEnd, kmh: Int), across(kmh: Int), diagonal(from: CourtEnd, kmh: Int) }` and `func courtWind(court: Court, weather: HourlyWeather) -> CourtWind?` — wind relative to the court axis: within ±30° of the axis = along (lobs from the upwind end drift long, from the downwind end fall short), within ±30° of the perpendicular = across, else diagonal; calm below 8 km/h; nil without a reliable orientation or for indoor/covered courts. The card shows it in words ("Wind along the court from A: lobs from A drift long") and as an arrow on the court diagram.
-- `func playWarnings(court: Court, weather: DayWeather, at: Date) -> [PlayWarning]` (thresholds from Global Constraints; none for `court.isUnderRoof`)
+- `func playWarnings(court: Court, weather: ForecastDay, at: Date) -> [PlayWarning]` (thresholds from Global Constraints; none for `court.isUnderRoof`)
 - `struct BestTime: Sendable, Equatable { start: Date; end: Date; exposure: Exposure; temperatureC: Double?; windWord: String? }`
-- `func bestTime(court: Court, profile: [(Date, Exposure)], weather: DayWeather?, openingHours: String?, from: Date, timeZone: TimeZone) -> BestTime?`; `opening_hours` parsing limited to the common `Mo-Su HH:MM-HH:MM` / `Mo-Fr …; Sa-Su …` forms, otherwise treated as unknown (always open).
+- `func bestTime(court: Court, profile: [(Date, Exposure)], weather: ForecastDay?, openingHours: String?, from: Date, timeZone: TimeZone) -> BestTime?`; `opening_hours` parsing limited to the common `Mo-Su HH:MM-HH:MM` / `Mo-Fr …; Sa-Su …` forms, otherwise treated as unknown (always open).
 
 - [ ] Failing tests: court bearing 0, wind from 180° at 20 km/h → `.along(from: .a, kmh: 20)`; from 90° → `.across(20)`; from 135° → `.diagonal(from: .a, …)`; 5 km/h → `.calm`; covered court → nil. Gusts 35 → `.windy(35)`; rain chance 0.5 → `.rainLikely(50)`; 1.2 mm two hours earlier → `.wetCourt(2)`; covered court with gusts 50 → `[]` (Review Focus 3); profile shade 20:00–21:30 with calm dry weather → that window; shade 20:00–21:45 with rain chance 0.6 at 20:00–21:00 → 21:00–21:45; a 15-minute window alone → nil; `weather == nil` → window from sun only (Review Focus 2); opening hours `Mo-Su 09:00-21:00` clips the end to 21:00. → implement → `swift test` → commit `PistaSolKit: play warnings and best time`.
 
@@ -73,8 +73,8 @@
 **Files:** Create `app/PistaSol/Weather/WeatherKitProvider.swift`, `app/PistaSol/Weather/AirClient.swift`, `app/PistaSol/Weather/WeatherStore.swift`; modify `app/project.yml` (entitlement `com.apple.developer.weatherkit`), `AppModel.swift`.
 
 **Interfaces:**
-- `struct WeatherKitProvider: WeatherProvider` (maps `WeatherService.shared.weather(for:including: .hourly(startDate:endDate:))` to `DayWeather`, km/h, 0…1 chance; returns nil beyond the returned range).
-- `@Observable @MainActor final class WeatherStore { func dayWeather(for club: String, at: GeoPoint, day: Date) async -> Result<DayWeather?, Error>; func air(...) async -> [AirQuality]; var attribution: WeatherAttribution? }` — in-memory cache keyed by club id + local day; failures cached for 10 min (Review Focus 1).
+- `struct WeatherKitProvider: WeatherProvider` (maps `WeatherService.shared.weather(for:including: .hourly(startDate:endDate:))` to `ForecastDay`, km/h, 0…1 chance; returns nil beyond the returned range).
+- `@Observable @MainActor final class WeatherStore { func dayWeather(for club: String, at: GeoPoint, day: Date) async -> Result<ForecastDay?, Error>; func air(...) async -> [AirQuality]; var attribution: WeatherAttribution? }` — in-memory cache keyed by club id + local day; failures cached for 10 min (Review Focus 1).
 - [ ] **Manual step:** WeatherKit must be enabled for the App ID `io.github.iodiot.pistasol` (Xcode → Signing & Capabilities → + WeatherKit with automatic signing, or the developer portal). Ask the user to confirm it is enabled before verifying on the simulator.
 - [ ] Verify on the iPhone 18 Pro simulator: selecting a court logs one WeatherKit request and one Open-Meteo request; scrubbing logs none; airplane-style failure (disable network via a launch argument `-PSNoNetwork 1` that makes the providers throw) shows "Weather unavailable". Commit `App: WeatherKit and Open-Meteo with per-club cache`.
 
@@ -83,7 +83,7 @@
 **Files:** Create `app/PistaSol/UI/WeatherRow.swift`, `app/PistaSol/UI/WarningChips.swift`; modify `CourtSheet.swift`.
 
 - [ ] Weather row under the time: SF Symbol from `symbol`, "24° · feels 26°", wind "14 km/h" with an arrow rotated by `windFromDeg + 180`, "gusts 28", rain "10%"; hidden for days without weather; "Weather unavailable" on failure. Warning chips below (only when `playWarnings` is non-empty). Apple Weather mark + "Legal" link in small type at the card bottom when weather is shown.
-- [ ] Verify with screenshots on iPhone 18 Pro: a summer evening court with sun in eyes, a windy day (use `-PSFakeWeather windy` launch argument that swaps in a fixed `DayWeather` for screenshots), an indoor court. Commit `App: weather row and play warnings in the court card`.
+- [ ] Verify with screenshots on iPhone 18 Pro: a summer evening court with sun in eyes, a windy day (use `-PSFakeWeather windy` launch argument that swaps in a fixed `ForecastDay` for screenshots), an indoor court. Commit `App: weather row and play warnings in the court card`.
 
 ### Task 6: Expanded court card
 

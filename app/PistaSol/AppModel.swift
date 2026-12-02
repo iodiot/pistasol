@@ -16,6 +16,7 @@ final class AppModel {
     let clubs: [Club]
     let sceneCache: ShadowSceneCache
     let courtScenes: CourtSceneCache
+    let weatherStore: WeatherStore
     var date: Date
     var selectedCourtID: String?
     var placeLabels: [PlaceLabel] = []
@@ -33,6 +34,8 @@ final class AppModel {
     var center: GeoPoint { GeoPoint(lon: pack.manifest.center[0], lat: pack.manifest.center[1]) }
     var selectedCourt: Court? { courts.first { $0.id == selectedCourtID } }
     func club(for court: Court) -> Club? { clubs.first { $0.id == court.clubID } }
+    /// Weather is cached per club (or per court when it has no club).
+    func weatherPlace(for court: Court) -> String { court.clubID ?? court.id }
 
     init(pack: CityPack, directory: URL) throws {
         self.pack = pack
@@ -42,6 +45,10 @@ final class AppModel {
         sceneCache = ShadowSceneCache(pack: pack)
         courtScenes = CourtSceneCache(pack: pack)
         let defaults = UserDefaults.standard
+        let offline = defaults.bool(forKey: "PSNoNetwork")
+        let provider: any WeatherProvider = offline ? FailingWeatherProvider()
+            : defaults.string(forKey: "PSFakeWeather").map { FakeWeatherProvider(kind: $0) } ?? WeatherKitProvider()
+        weatherStore = WeatherStore(provider: provider, airClient: AirClient(offline: offline))
         date = Self.launchDate(defaults.string(forKey: "PSDate"), timeZone: pack.timeZone) ?? .now
         let camera = defaults.string(forKey: "PSCamera")?.split(separator: ",").compactMap { Double($0) }
         initialCamera = camera?.count == 3 ? (camera![0], camera![1], camera![2]) : nil
