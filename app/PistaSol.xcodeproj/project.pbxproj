@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0D2F5A1D51711244EFCBDA1C /* WeatherRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 977C5E8B53148263120B9844 /* WeatherRow.swift */; };
 		148D7C8A0A486BC4C7C2A550 /* WeatherStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115F82B05C421EB005C59012 /* WeatherStore.swift */; };
 		3A297033C6062A0D73DF7522 /* StyleE.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FE15D773929AA708B2DE1DE /* StyleE.swift */; };
 		3C65E2670062AD45FD2EE8F1 /* AttributionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02105C67970FC57327735A9A /* AttributionView.swift */; };
@@ -41,6 +42,7 @@
 		7D64A19B979879B5EE632FDE /* TimeControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeControls.swift; sourceTree = "<group>"; };
 		7DFA0910ADE3690D8A42EAFE /* CourtDiagram.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourtDiagram.swift; sourceTree = "<group>"; };
 		8FE15D773929AA708B2DE1DE /* StyleE.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleE.swift; sourceTree = "<group>"; };
+		977C5E8B53148263120B9844 /* WeatherRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherRow.swift; sourceTree = "<group>"; };
 		9CC934E24AE98D4339A013BD /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		B7302A3685EDEC964508219C /* AirClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirClient.swift; sourceTree = "<group>"; };
 		B74F70D5A4A7865F76D3F137 /* MapCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapCoordinator.swift; sourceTree = "<group>"; };
@@ -72,6 +74,7 @@
 				F749CD9BD8407B88D0DFF4E1 /* CourtSheet.swift */,
 				7D64A19B979879B5EE632FDE /* TimeControls.swift */,
 				3C39697C489091DED5D4CCE0 /* TopBar.swift */,
+				977C5E8B53148263120B9844 /* WeatherRow.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -262,6 +265,7 @@
 				6972D63DA06A935B83AF3846 /* TimeControls.swift in Sources */,
 				5681F7781A54F68720CEBF37 /* TopBar.swift in Sources */,
 				A72BFF3D9C8592F833206C89 /* WeatherKitProvider.swift in Sources */,
+				0D2F5A1D51711244EFCBDA1C /* WeatherRow.swift in Sources */,
 				148D7C8A0A486BC4C7C2A550 /* WeatherStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

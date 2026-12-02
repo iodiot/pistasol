@@ -23,7 +23,7 @@ struct CourtSheet: View {
                 .accessibilityLabel("Close")
             }
             HStack(alignment: .top, spacing: 14) {
-                CourtDiagramView(diagram: model.selectedDiagram, exposure: state?.exposure)
+                CourtDiagramView(diagram: model.selectedDiagram, exposure: state?.exposure, windRelativeDeg: windRelative)
                     .frame(width: 150, height: 75)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(clockLabel(model.date, timeZone: model.timeZone)).font(StyleE.serif(24, bold: true))
@@ -39,6 +39,9 @@ struct CourtSheet: View {
                     }
                 }
             }
+            WeatherRow(court: court,
+                       state: model.weatherStore.state(place: model.weatherPlace(for: court), day: model.date, timeZone: model.timeZone),
+                       date: model.date, attribution: model.weatherStore.attribution)
             Text(sunTimesLine).font(StyleE.serif(11)).foregroundStyle(Color(StyleE.secondaryText))
             HStack(spacing: 8) {
                 if let url = URL(string: "maps://?daddr=\(court.center.lat),\(court.center.lon)") {
@@ -56,6 +59,14 @@ struct CourtSheet: View {
             }
         }
         .foregroundStyle(Color(StyleE.sheetText))
+    }
+
+    /// Direction the wind blows towards, relative to the court axis A→B (for the arrow on the diagram).
+    private var windRelative: Double? {
+        guard case .loaded(let day?)? = model.weatherStore.state(place: model.weatherPlace(for: court), day: model.date, timeZone: model.timeZone),
+              let h = day.hour(at: model.date), h.windKmh >= calmWindKmh, let bearing = court.bearingDeg,
+              court.hasReliableOrientation, !court.isUnderRoof else { return nil }
+        return h.windFromDeg + 180 - bearing
     }
 
     private func exposureText(_ e: Exposure?) -> String {

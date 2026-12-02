@@ -5,6 +5,7 @@ import SwiftUI
 struct CourtDiagramView: View {
     let diagram: CourtDiagram?
     let exposure: Exposure?
+    var windRelativeDeg: Double? = nil
 
     var body: some View {
         Canvas { ctx, size in
@@ -43,6 +44,20 @@ struct CourtDiagramView: View {
             }
             ctx.draw(Text("A").font(StyleE.serif(11, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.minX + 2.2 * sx, y: court.midY))
             ctx.draw(Text("B").font(StyleE.serif(11, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.maxX - 2.2 * sx, y: court.midY))
+            if let w = windRelativeDeg {
+                // arrow across the court centre in the direction the wind blows
+                let a = w * .pi / 180
+                let d = CGPoint(x: cos(a), y: sin(a))
+                let len = min(court.width, court.height * 2) * 0.28
+                let tip = CGPoint(x: court.midX + d.x * len, y: court.midY + d.y * len)
+                let tail = CGPoint(x: court.midX - d.x * len, y: court.midY - d.y * len)
+                var arrow = Path()
+                arrow.move(to: tail); arrow.addLine(to: tip)
+                let back = CGPoint(x: tip.x - d.x * 9, y: tip.y - d.y * 9)
+                arrow.move(to: tip); arrow.addLine(to: CGPoint(x: back.x - d.y * 6, y: back.y + d.x * 6))
+                arrow.move(to: tip); arrow.addLine(to: CGPoint(x: back.x + d.y * 6, y: back.y - d.x * 6))
+                ctx.stroke(arrow, with: .color(Color(StyleE.ink)), style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+            }
             if let diagram, diagram.sunAltitudeDeg > 0 {
                 // sun marker on an ellipse around the court, in the direction the light comes from
                 let a = diagram.sunRelativeDeg * .pi / 180

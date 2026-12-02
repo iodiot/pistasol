@@ -1,0 +1,107 @@
+import PistaSolKit
+import SwiftUI
+import WeatherKit
+
+/// Weather for the chosen hour, play warnings and wind relative to the court.
+struct WeatherRow: View {
+    let court: Court
+    let state: WeatherStore.State?
+    let date: Date
+    let attribution: WeatherAttribution?
+
+    var body: some View {
+        switch state {
+        case .loading?:
+            Text("Loading weather…").font(StyleE.serif(12, italic: true)).foregroundStyle(Color(StyleE.secondaryText))
+        case .failed?:
+            Text("Weather unavailable").font(StyleE.serif(12, italic: true)).foregroundStyle(Color(StyleE.secondaryText))
+        case .loaded(let day?)?:
+            if let h = day.hour(at: date) {
+                loaded(day: day, hour: h)
+            }
+        default:
+            EmptyView()
+        }
+    }
+
+    @ViewBuilder
+    private func loaded(day: ForecastDay, hour h: HourlyWeather) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 12) {
+                Label("\(Int(h.temperatureC.rounded()))° · feels \(Int(h.feelsLikeC.rounded()))°", systemImage: h.symbol)
+                HStack(spacing: 3) {
+                    Image(systemName: "location.north.fill").rotationEffect(.degrees(h.windFromDeg + 180))
+                    Text("\(Int(h.windKmh.rounded())) km/h · gusts \(Int(h.gustKmh.rounded()))")
+                }
+                Label("\(Int((h.rainChance * 100).rounded()))%", systemImage: "drop.fill")
+            }
+            .font(StyleE.serif(12))
+            .labelStyle(.titleAndIcon)
+            if let wind = courtWind(court: court, weather: h), let text = windText(wind) {
+                Text(text).font(StyleE.serif(12, italic: true))
+            }
+            let warnings = playWarnings(court: court, weather: day, at: date)
+            if !warnings.isEmpty {
+                WarningChips(warnings: warnings)
+            }
+            if let attribution {
+                HStack(spacing: 6) {
+                    AsyncImage(url: attribution.combinedMarkLightURL) { image in
+                        image.resizable().scaledToFit()
+                    } placeholder: { Text(" Weather").font(.system(size: 9)) }
+                    .frame(height: 10)
+                    Link("Legal", destination: attribution.legalPageURL).font(.system(size: 9))
+                }
+                .foregroundStyle(Color(StyleE.secondaryText))
+            }
+        }
+    }
+
+    private func windText(_ wind: CourtWind) -> String? {
+        switch wind {
+        case .calm: nil
+        case .along(let end, _):
+            "Wind along the court from \(end.rawValue): lobs from \(end.rawValue) drift long, from \(end == .a ? "B" : "A") fall short"
+        case .across: "Crosswind: lobs drift sideways"
+        case .diagonal(let end, _): "Wind across the court from the \(end.rawValue) side"
+        }
+    }
+}
+
+struct WarningChips: View {
+    let warnings: [PlayWarning]
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 6) {
+                ForEach(Array(warnings.enumerated()), id: \.offset) { _, w in
+                    Label(text(w), systemImage: icon(w))
+                        .font(StyleE.serif(11, bold: true))
+                        .foregroundStyle(Color(StyleE.sheetText))
+                        .padding(.horizontal, 9).padding(.vertical, 5)
+                        .background(Capsule().fill(Color(UIColor(hex: 0xFFE7A3))))
+                }
+            }
+        }
+    }
+
+    private func text(_ w: PlayWarning) -> String {
+        switch w {
+        case .windy(let g): "Windy: gusts \(g) km/h, lobs drift"
+        case .rainLikely(let p): "Rain likely (\(p)%)"
+        case .wetCourt(let h): "Rained \(h) h ago — court may be wet"
+        case .highUV(let uv): "UV \(uv): sunscreen"
+        case .heat(let t): "Hot: \(t)°"
+        }
+    }
+
+    private func icon(_ w: PlayWarning) -> String {
+        switch w {
+        case .windy: "wind"
+        case .rainLikely: "cloud.rain"
+        case .wetCourt: "drop.triangle"
+        case .highUV: "sun.max.trianglebadge.exclamationmark"
+        case .heat: "thermometer.sun"
+        }
+    }
+}
