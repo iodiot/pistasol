@@ -21,6 +21,13 @@ final class AppModel {
     var selectedCourtID: String?
     var placeLabels: [PlaceLabel] = []
     var isScrubbing = false
+    let location = LocationController()
+    /// Where the map should fly next (search result, "where am I"); the map clears it.
+    var flyTo: GeoPoint?
+    var flyZoom: Double = 16.5
+    /// Updated by the map on every camera change.
+    var mapCentre: GeoPoint = GeoPoint(lon: 2.17, lat: 41.39)
+    var toast: String?
     /// Sun state per court id for the current date, filled by the map after each refresh.
     var courtStates: [String: CourtSunState] = [:]
     /// Sun/shade through the day for the selected court, for the slider track and the sheet.
@@ -32,6 +39,11 @@ final class AppModel {
 
     var timeZone: TimeZone { pack.timeZone }
     var center: GeoPoint { GeoPoint(lon: pack.manifest.center[0], lat: pack.manifest.center[1]) }
+
+    func isInsideCity(_ p: GeoPoint) -> Bool {
+        let b = pack.manifest.bbox
+        return p.lon >= b[0] && p.lon <= b[2] && p.lat >= b[1] && p.lat <= b[3]
+    }
     var selectedCourt: Court? { courts.first { $0.id == selectedCourtID } }
     func club(for court: Court) -> Club? { clubs.first { $0.id == court.clubID } }
     private var amenityCache: [String: [Amenity]] = [:]

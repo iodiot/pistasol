@@ -18,6 +18,7 @@
 		6972D63DA06A935B83AF3846 /* TimeControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D64A19B979879B5EE632FDE /* TimeControls.swift */; };
 		6BD591B60F5E5233F72D420E /* PistaSolKit in Frameworks */ = {isa = PBXBuildFile; productRef = 3110B7A1185685C59406A52F /* PistaSolKit */; };
 		7CD653FCB64F01BC790327D7 /* HourlyStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5D4B1D7A66A91585A66AD05 /* HourlyStrip.swift */; };
+		83554839480531FC6374A77A /* SearchSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B26240D6F507295EF3123F47 /* SearchSheet.swift */; };
 		A04BD96B27AE4026405C1CD7 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CC934E24AE98D4339A013BD /* AppModel.swift */; };
 		A2359628100002A844C12E80 /* MapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFBF1EAA8875FE7B1AD46D82 /* MapView.swift */; };
 		A72BFF3D9C8592F833206C89 /* WeatherKitProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6A79DEB186099A4FAD4A63A /* WeatherKitProvider.swift */; };
@@ -25,6 +26,7 @@
 		B88A039F0D7664E1DF2DBB84 /* CourtSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F749CD9BD8407B88D0DFF4E1 /* CourtSheet.swift */; };
 		C19B0E8462E7590D652B53F9 /* CourtDiagram.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DFA0910ADE3690D8A42EAFE /* CourtDiagram.swift */; };
 		CEA47722E735ACA8EC859411 /* ShadowFeatures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C61D7FD5E8267A26F78BF55 /* ShadowFeatures.swift */; };
+		D354FFB947862E5635547D6F /* LocationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8443520832832F7F6233F14E /* LocationController.swift */; };
 		DBAFCBAAF0E1A76795BB9557 /* style-e.json in Resources */ = {isa = PBXBuildFile; fileRef = 34EFE49C172BF75948A0AC8D /* style-e.json */; };
 		DC93973C6955994F3672A0B4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2D7750E78559CB3B5CFCCF78 /* Assets.xcassets */; };
 		F5080CBF777BE7E8AB64455C /* SunPathOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5072609CA11A9A4F7DB5A068 /* SunPathOverlay.swift */; };
@@ -44,9 +46,11 @@
 		5072609CA11A9A4F7DB5A068 /* SunPathOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunPathOverlay.swift; sourceTree = "<group>"; };
 		7D64A19B979879B5EE632FDE /* TimeControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeControls.swift; sourceTree = "<group>"; };
 		7DFA0910ADE3690D8A42EAFE /* CourtDiagram.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourtDiagram.swift; sourceTree = "<group>"; };
+		8443520832832F7F6233F14E /* LocationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationController.swift; sourceTree = "<group>"; };
 		8FE15D773929AA708B2DE1DE /* StyleE.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleE.swift; sourceTree = "<group>"; };
 		977C5E8B53148263120B9844 /* WeatherRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherRow.swift; sourceTree = "<group>"; };
 		9CC934E24AE98D4339A013BD /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		B26240D6F507295EF3123F47 /* SearchSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchSheet.swift; sourceTree = "<group>"; };
 		B5D4B1D7A66A91585A66AD05 /* HourlyStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HourlyStrip.swift; sourceTree = "<group>"; };
 		B7302A3685EDEC964508219C /* AirClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirClient.swift; sourceTree = "<group>"; };
 		B74F70D5A4A7865F76D3F137 /* MapCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapCoordinator.swift; sourceTree = "<group>"; };
@@ -81,6 +85,7 @@
 				7DFA0910ADE3690D8A42EAFE /* CourtDiagram.swift */,
 				F749CD9BD8407B88D0DFF4E1 /* CourtSheet.swift */,
 				B5D4B1D7A66A91585A66AD05 /* HourlyStrip.swift */,
+				B26240D6F507295EF3123F47 /* SearchSheet.swift */,
 				7D64A19B979879B5EE632FDE /* TimeControls.swift */,
 				3C39697C489091DED5D4CCE0 /* TopBar.swift */,
 				977C5E8B53148263120B9844 /* WeatherRow.swift */,
@@ -108,6 +113,7 @@
 		6A9F80BF3D87638291E3B858 /* Map */ = {
 			isa = PBXGroup;
 			children = (
+				8443520832832F7F6233F14E /* LocationController.swift */,
 				B74F70D5A4A7865F76D3F137 /* MapCoordinator.swift */,
 				CFBF1EAA8875FE7B1AD46D82 /* MapView.swift */,
 				4C61D7FD5E8267A26F78BF55 /* ShadowFeatures.swift */,
@@ -268,9 +274,11 @@
 				C19B0E8462E7590D652B53F9 /* CourtDiagram.swift in Sources */,
 				B88A039F0D7664E1DF2DBB84 /* CourtSheet.swift in Sources */,
 				7CD653FCB64F01BC790327D7 /* HourlyStrip.swift in Sources */,
+				D354FFB947862E5635547D6F /* LocationController.swift in Sources */,
 				AD5732B1168E7EB805FA0830 /* MapCoordinator.swift in Sources */,
 				A2359628100002A844C12E80 /* MapView.swift in Sources */,
 				59872AAD596D789A83AE23ED /* PistaSolApp.swift in Sources */,
+				83554839480531FC6374A77A /* SearchSheet.swift in Sources */,
 				CEA47722E735ACA8EC859411 /* ShadowFeatures.swift in Sources */,
 				3A297033C6062A0D73DF7522 /* StyleE.swift in Sources */,
 				F5080CBF777BE7E8AB64455C /* SunPathOverlay.swift in Sources */,
@@ -353,6 +361,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Pista Sol";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Pista Sol shows the courts around you.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -381,6 +390,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Pista Sol";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Pista Sol shows the courts around you.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;

@@ -1,3 +1,4 @@
+import PistaSolKit
 import SwiftUI
 
 @main
@@ -35,8 +36,28 @@ struct ContentView: View {
                     // devices whose safe area has no top inset (iPhone Duo) still need air under the rounded corner
                     .padding(.top, 10)
                 Spacer()
+                HStack {
+                    Spacer()
+                    LocateButton(model: model)
+                }
+                .padding(.horizontal, 16)
                 BottomPanel(model: model)
             }
+        }
+        .overlay(alignment: .top) {
+            if let toast = model.toast {
+                Text(toast).font(StyleE.serif(14, bold: true)).foregroundStyle(Color(StyleE.sheet))
+                    .padding(.horizontal, 16).padding(.vertical, 10)
+                    .background(Capsule().fill(Color(StyleE.ink)))
+                    .padding(.top, 70)
+                    .task { try? await Task.sleep(for: .seconds(2.5)); model.toast = nil }
+            }
+        }
+        .onChange(of: model.location.location?.latitude) { _, _ in
+            guard model.location.pendingRecentre, let c = model.location.location else { return }
+            model.location.pendingRecentre = false
+            let p = GeoPoint(lon: c.longitude, lat: c.latitude)
+            if model.isInsideCity(p) { model.flyZoom = 15; model.flyTo = p } else { model.toast = "You're outside Barcelona" }
         }
         .task(id: weatherKey) {
             guard let court = model.selectedCourt else { return }
@@ -86,5 +107,28 @@ struct BottomPanel: View {
         // The iPhone Duo reserves a trailing inset for its status column, which only sits at the top;
         // the bottom card keeps even side margins instead.
         .ignoresSafeArea(.container, edges: [.leading, .trailing])
+    }
+}
+
+/// Round ink button above the bottom card that recentres the map on the user.
+struct LocateButton: View {
+    @Bindable var model: AppModel
+
+    var body: some View {
+        Button {
+            if model.location.denied {
+                model.toast = "Location is off for Pista Sol in Settings"
+            } else {
+                model.location.locate()
+            }
+        } label: {
+            Image(systemName: model.location.location == nil ? "location" : "location.fill")
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(Color(StyleE.sheet))
+                .frame(width: 46, height: 46)
+                .background(Circle().fill(Color(StyleE.ink)))
+                .shadow(color: .black.opacity(0.18), radius: 4, y: 2)
+        }
+        .accessibilityLabel("Show my location")
     }
 }

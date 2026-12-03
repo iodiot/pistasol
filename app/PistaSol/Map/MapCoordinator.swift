@@ -32,6 +32,10 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
 
     func modelDidChange() {
         guard styleLoaded else { return }
+        if let target = model.flyTo, let map = mapView {
+            model.flyTo = nil
+            map.setCenter(CLLocationCoordinate2D(latitude: target.lat, longitude: target.lon), zoomLevel: model.flyZoom, animated: true)
+        }
         if lastDate != model.date || lastSelection != model.selectedCourtID {
             lastDate = model.date
             lastSelection = model.selectedCourtID
@@ -76,6 +80,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
 
     nonisolated func mapView(_ mapView: MLNMapView, regionDidChangeAnimated animated: Bool) {
         MainActor.assumeIsolated {
+            if let c = self.mapView?.centerCoordinate { model.mapCentre = GeoPoint(lon: c.longitude, lat: c.latitude) }
             updatePlaceLabels()
             scheduleRefresh()
         }

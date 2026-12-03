@@ -35,6 +35,8 @@ struct MapView: UIViewRepresentable {
     func updateUIView(_ map: MLNMapView, context: Context) {
         _ = model.date
         _ = model.selectedCourtID
+        _ = model.flyTo
+        map.showsUserLocation = model.location.location != nil
         context.coordinator.modelDidChange()
     }
 }

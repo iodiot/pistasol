@@ -5,21 +5,24 @@ struct TopBar: View {
     @Bindable var model: AppModel
     @State private var showCities = false
     @State private var showDate = false
+    @State private var showSearch = false
 
     var body: some View {
         HStack(spacing: 10) {
             Button { showCities = true } label: {
-                HStack(spacing: 6) {
-                    Text(model.pack.manifest.name).font(StyleE.serif(15, bold: true)).lineLimit(1).fixedSize()
-                    Image(systemName: "chevron.down").font(.system(size: 10, weight: .bold))
-                    Text("\(model.courts.count) courts").font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
-                        .lineLimit(1).fixedSize()
+                ViewThatFits(in: .horizontal) {
+                    cityLabel(withCount: true)
+                    cityLabel(withCount: false)
                 }
-                .foregroundStyle(Color(StyleE.sheetText))
-                .padding(.horizontal, 14).padding(.vertical, 9)
-                .background(Capsule().fill(Color(StyleE.sheet).opacity(0.96)))
-                .shadow(color: .black.opacity(0.08), radius: 4, y: 1)
             }
+            Button { showSearch = true } label: {
+                Image(systemName: "magnifyingglass").font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(Color(StyleE.sheetText))
+                    .frame(width: 38, height: 38)
+                    .background(Circle().fill(Color(StyleE.sheet).opacity(0.96)))
+                    .shadow(color: .black.opacity(0.08), radius: 4, y: 1)
+            }
+            .accessibilityLabel("Find a court")
             Spacer()
             Button { showDate = true } label: {
                 HStack(spacing: 5) {
@@ -34,7 +37,23 @@ struct TopBar: View {
         }
         .padding(.horizontal, 14)
         .sheet(isPresented: $showCities) { CityPicker(model: model).presentationDetents([.height(260), .large]) }
+        .sheet(isPresented: $showSearch) { SearchSheet(model: model).presentationDetents([.medium, .large]) }
         .sheet(isPresented: $showDate) { DateSheet(model: model).presentationDetents([.medium, .large]) }
+    }
+
+    private func cityLabel(withCount: Bool) -> some View {
+        HStack(spacing: 6) {
+            Text(model.pack.manifest.name).font(StyleE.serif(15, bold: true)).lineLimit(1).fixedSize()
+            Image(systemName: "chevron.down").font(.system(size: 10, weight: .bold))
+            if withCount {
+                Text("\(model.courts.count) courts").font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
+                    .lineLimit(1).fixedSize()
+            }
+        }
+        .foregroundStyle(Color(StyleE.sheetText))
+        .padding(.horizontal, 14).padding(.vertical, 9)
+        .background(Capsule().fill(Color(StyleE.sheet).opacity(0.96)))
+        .shadow(color: .black.opacity(0.08), radius: 4, y: 1)
     }
 
     private var isSunUp: Bool {

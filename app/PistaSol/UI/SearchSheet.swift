@@ -1,0 +1,72 @@
+import PistaSolKit
+import SwiftUI
+
+/// Search by name or address, plus the courts nearest to you (or to the map centre without location).
+struct SearchSheet: View {
+    @Bindable var model: AppModel
+    @Environment(\.dismiss) private var dismiss
+    @State private var query = ""
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if query.trimmingCharacters(in: .whitespaces).isEmpty {
+                    Section(model.location.location == nil ? "Near the map centre" : "Near you") {
+                        ForEach(nearby, id: \.court.id) { row in
+                            Button { open(row.court) } label: {
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(title(row.court)).font(StyleE.serif(15, bold: true))
+                                        Text(courtFactsLine(court: row.court)).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
+                                    }
+                                    Spacer()
+                                    Text(distance(row.distanceM)).font(StyleE.serif(13)).foregroundStyle(Color(StyleE.secondaryText))
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    let hits = searchClubsAndCourts(query, clubs: model.clubs, courts: model.courts)
+                    if hits.isEmpty {
+                        Text("No courts found").font(StyleE.serif(14, italic: true)).foregroundStyle(Color(StyleE.secondaryText))
+                    }
+                    ForEach(hits, id: \.courtID) { hit in
+                        Button { if let c = model.courts.first(where: { $0.id == hit.courtID }) { open(c) } } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(hit.title).font(StyleE.serif(15, bold: true))
+                                if !hit.subtitle.isEmpty {
+                                    Text(hit.subtitle).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(Color(StyleE.sheet))
+            .foregroundStyle(Color(StyleE.sheetText))
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Club or address")
+            .navigationTitle("Find a court")
+            .navigationBarTitleDisplayMode(.inline)
+        }
+        .presentationBackground(Color(StyleE.sheet))
+    }
+
+    private var nearby: [(court: Court, distanceM: Double)] {
+        let origin = model.location.location.map { GeoPoint(lon: $0.longitude, lat: $0.latitude) } ?? model.mapCentre
+        return nearbyCourts(from: origin, courts: model.courts)
+    }
+
+    private func title(_ c: Court) -> String { model.club(for: c)?.name ?? "Padel court" }
+
+    private func distance(_ m: Double) -> String {
+        m < 1000 ? "\(Int((m / 10).rounded() * 10)) m" : String(format: "%.1f km", m / 1000)
+    }
+
+    private func open(_ court: Court) {
+        model.flyZoom = 16.5
+        model.flyTo = court.center
+        model.selectedCourtID = court.id
+        dismiss()
+    }
+}
