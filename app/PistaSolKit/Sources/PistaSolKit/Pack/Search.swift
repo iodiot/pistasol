@@ -63,3 +63,10 @@ public func filterCourts(_ courts: [Court], outdoorOnly: Bool, litOnly: Bool, pu
         return true
     }
 }
+
+/// Where "near you" is measured from: the user when inside the pack's area, otherwise the map centre.
+public func nearbyOrigin(user: GeoPoint?, mapCentre: GeoPoint, bbox: [Double]) -> GeoPoint {
+    guard let user, bbox.count == 4,
+          user.lon >= bbox[0], user.lon <= bbox[2], user.lat >= bbox[1], user.lat <= bbox[3] else { return mapCentre }
+    return user
+}

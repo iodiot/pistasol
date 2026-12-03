@@ -56,7 +56,12 @@ struct ContentView: View {
                     .task { try? await Task.sleep(for: .seconds(2.5)); model.toast = nil }
             }
         }
-        .onChange(of: model.location.location?.latitude) { _, _ in
+        .onChange(of: model.location.notice) { _, notice in
+            guard let notice else { return }
+            model.toast = notice
+            model.location.notice = nil
+        }
+        .onChange(of: model.location.fixCount) { _, _ in
             guard model.location.pendingRecentre, let c = model.location.location else { return }
             model.location.pendingRecentre = false
             let p = GeoPoint(lon: c.longitude, lat: c.latitude)

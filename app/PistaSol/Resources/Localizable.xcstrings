@@ -2512,6 +2512,28 @@
           }
         }
       }
+    },
+    "Can't find your location right now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora no se puede encontrar tu ubicación"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ara no es pot trobar la teva ubicació"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зараз не вдається визначити, де ви"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

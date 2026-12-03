@@ -11,7 +11,7 @@ struct SearchSheet: View {
         NavigationStack {
             List {
                 if query.trimmingCharacters(in: .whitespaces).isEmpty {
-                    Section(model.location.location == nil ? LocalizedStringKey("Near the map centre") : LocalizedStringKey("Near you")) {
+                    Section(usesUser ? LocalizedStringKey("Near you") : LocalizedStringKey("Near the map centre")) {
                         ForEach(nearby, id: \.court.id) { row in
                             Button { open(row.court) } label: {
                                 HStack {
@@ -52,8 +52,14 @@ struct SearchSheet: View {
         .presentationBackground(Color(StyleE.sheet))
     }
 
+    private var usesUser: Bool {
+        guard let c = model.location.location else { return false }
+        return model.isInsideCity(GeoPoint(lon: c.longitude, lat: c.latitude))
+    }
+
     private var nearby: [(court: Court, distanceM: Double)] {
-        let origin = model.location.location.map { GeoPoint(lon: $0.longitude, lat: $0.latitude) } ?? model.mapCentre
+        let user = model.location.location.map { GeoPoint(lon: $0.longitude, lat: $0.latitude) }
+        let origin = nearbyOrigin(user: user, mapCentre: model.mapCentre, bbox: model.pack.manifest.bbox)
         return nearbyCourts(from: origin, courts: model.courts)
     }
 

@@ -56,3 +56,13 @@ let courts = [courtAt("k1", club: "c1", lon: 2.13, lat: 41.39), courtAt("k2", cl
     #expect(filterCourts(all, outdoorOnly: false, litOnly: false, publicOnly: true).map(\.id) == ["i", "c", "l", "u"])
     #expect(filterCourts(all, outdoorOnly: false, litOnly: false, publicOnly: false).count == 5)
 }
+
+@Test func nearbyOriginFallsBackToTheMapOutsideTheCity() {
+    let user = GeoPoint(lon: -3.70, lat: 40.42)            // Madrid
+    let centre = GeoPoint(lon: 2.17, lat: 41.39)
+    let bbox = [1.99, 41.27, 2.29, 41.52]
+    #expect(nearbyOrigin(user: user, mapCentre: centre, bbox: bbox) == centre)
+    let inside = GeoPoint(lon: 2.16, lat: 41.38)
+    #expect(nearbyOrigin(user: inside, mapCentre: centre, bbox: bbox) == inside)
+    #expect(nearbyOrigin(user: nil, mapCentre: centre, bbox: bbox) == centre)
+}

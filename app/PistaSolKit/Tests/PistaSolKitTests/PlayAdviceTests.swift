@@ -116,9 +116,9 @@ func calmDay() -> ForecastDay {
 @Test func openingHoursParsing() {
     let monday = AppLike.local("2026-06-15T12:00")      // a Monday
     let saturday = AppLike.local("2026-06-20T12:00")
-    #expect(openInterval("Mo-Fr 08:00-23:00; Sa-Su 09:00-21:00", on: monday, timeZone: madrid).map { clockLabel($0.end, timeZone: madrid) } == "23:00")
-    #expect(openInterval("Mo-Fr 08:00-23:00; Sa-Su 09:00-21:00", on: saturday, timeZone: madrid).map { clockLabel($0.start, timeZone: madrid) } == "09:00")
-    #expect(openInterval("by appointment", on: monday, timeZone: madrid) == nil)
+    #expect(labels(openIntervals("Mo-Fr 08:00-23:00; Sa-Su 09:00-21:00", on: monday, timeZone: madrid)) == ["08:00-23:00"])
+    #expect(labels(openIntervals("Mo-Fr 08:00-23:00; Sa-Su 09:00-21:00", on: saturday, timeZone: madrid)) == ["09:00-21:00"])
+    #expect(openIntervals("by appointment", on: monday, timeZone: madrid) == nil)
 }
 
 @Test func bestTimeWordFollowsTheMajority() throws {
@@ -129,4 +129,45 @@ func calmDay() -> ForecastDay {
     let best = try #require(bestTime(court: openCourt(), profile: p, weather: nil, openingHours: nil,
                                      from: AppLike.local("2026-06-15T12:00"), timeZone: madrid))
     #expect(best.exposure == .partly)
+}
+
+// MARK: opening hours, real-world forms
+
+func labels(_ iv: [(start: Date, end: Date)]?) -> [String]? {
+    iv?.map { "\(clockLabel($0.start, timeZone: madrid))-\(clockLabel($0.end, timeZone: madrid))" }
+}
+
+@Test func openingHoursWithAMiddayBreak() {
+    let sat = AppLike.local("2026-06-20T12:00")
+    #expect(labels(openIntervals("Mo-Fr 08:00-23:00; Sa-Su 09:00-14:30, 16:30-21:30", on: sat, timeZone: madrid))
+            == ["09:00-14:30", "16:30-21:30"])
+}
+
+@Test func laterRuleOverridesEarlierForTheSameDay() {
+    let sat = AppLike.local("2026-06-20T12:00")
+    #expect(labels(openIntervals("Mo-Su 08:00-23:00; Sa 09:00-14:00", on: sat, timeZone: madrid)) == ["09:00-14:00"])
+}
+
+@Test func closingAfterMidnightRunsToTheEndOfTheDay() {
+    let mon = AppLike.local("2026-06-15T12:00")
+    #expect(labels(openIntervals("Mo-Su 07:00-01:00", on: mon, timeZone: madrid)) == ["07:00-00:00"])
+}
+
+@Test func offMeansClosedAndUnknownSyntaxMeansUnknown() {
+    let sun = AppLike.local("2026-06-21T12:00"), mon = AppLike.local("2026-06-15T12:00")
+    #expect(labels(openIntervals("Mo-Fr 08:00-22:00; Sa,Su off", on: sun, timeZone: madrid)) == [])
+    #expect(openIntervals("Jun-Sep Su 09:00-14:00", on: mon, timeZone: madrid) == nil)
+    #expect(labels(openIntervals("Mo-Fr 08:00-22:00", on: sun, timeZone: madrid)) == [])   // not listed → closed
+}
+
+@Test func bestTimeSkipsTheMiddayBreak() throws {
+    // shade all afternoon on Saturday 20 June; club closed 14:30–16:30
+    let (start, end) = localDayRange(containing: AppLike.local("2026-06-20T12:00"), timeZone: madrid)
+    let a = AppLike.local("2026-06-20T13:00"), b = AppLike.local("2026-06-20T17:00")
+    var p: [(Date, Exposure)] = []
+    var t = start
+    while t < end { p.append((t, t >= a && t < b ? .shade : .sun)); t.addTimeInterval(900) }
+    let best = try #require(bestTime(court: openCourt(), profile: p, weather: nil,
+                                     openingHours: "Sa-Su 09:00-14:30, 16:30-21:30", from: start, timeZone: madrid))
+    #expect(clockLabel(best.start, timeZone: madrid) == "13:00" && clockLabel(best.end, timeZone: madrid) == "14:30")
 }
