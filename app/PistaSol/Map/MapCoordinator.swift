@@ -23,6 +23,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     private var lastStart = Date.distantPast
     private var lastDate: Date?
     private var lastSelection: String?
+    private var lastFilters = ""
 
     init(model: AppModel) {
         self.model = model
@@ -36,9 +37,11 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             model.flyTo = nil
             map.setCenter(CLLocationCoordinate2D(latitude: target.lat, longitude: target.lon), zoomLevel: model.flyZoom, animated: true)
         }
-        if lastDate != model.date || lastSelection != model.selectedCourtID {
+        let filterKey = "\(model.outdoorOnly)\(model.litOnly)\(model.publicOnly)"
+        if lastDate != model.date || lastSelection != model.selectedCourtID || lastFilters != filterKey {
             lastDate = model.date
             lastSelection = model.selectedCourtID
+            lastFilters = filterKey
             scheduleRefresh()
         }
     }
@@ -254,7 +257,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     private func apply(_ snapshot: Snapshot) {
         shadowSource?.shape = MLNShapeCollectionFeature(shapes: snapshot.shadows.map { ShadowFeatures.polygon($0) })
         let selected = model.selectedCourtID
-        let courtFeatures = model.courts.map { court -> MLNPolygonFeature in
+        let courtFeatures = model.visibleCourts.map { court -> MLNPolygonFeature in
             let state = snapshot.states[court.id]
             let isSelected = court.id == selected
             let stroke = isSelected ? "selected" : state?.exposure == .partly ? "partly" : "plain"

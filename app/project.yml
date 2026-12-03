@@ -1,6 +1,7 @@
 name: PistaSol
 options:
   bundleIdPrefix: io.github.iodiot
+  developmentLanguage: en
   deploymentTarget:
     iOS: "27.0"
 packages:
@@ -39,5 +40,7 @@ targets:
         ENABLE_USER_SCRIPT_SANDBOXING: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_ENTITLEMENTS: PistaSol/PistaSol.entitlements
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
         MARKETING_VERSION: "0.1"
         CURRENT_PROJECT_VERSION: "1"

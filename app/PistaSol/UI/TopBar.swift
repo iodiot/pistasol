@@ -46,7 +46,7 @@ struct TopBar: View {
             Text(model.pack.manifest.name).font(StyleE.serif(15, bold: true)).lineLimit(1).fixedSize()
             Image(systemName: "chevron.down").font(.system(size: 10, weight: .bold))
             if withCount {
-                Text("\(model.courts.count) courts").font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
+                Text("\(model.visibleCourts.count) courts").font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
                     .lineLimit(1).fixedSize()
             }
         }

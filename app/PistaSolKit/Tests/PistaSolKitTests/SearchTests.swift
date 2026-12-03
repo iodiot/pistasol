@@ -43,3 +43,16 @@ let courts = [courtAt("k1", club: "c1", lon: 2.13, lat: 41.39), courtAt("k2", cl
     #expect(rows.map(\.court.clubID) == ["c1", "c2", "c3"])
     #expect(rows[0].distanceM < 50)
 }
+
+@Test func filters() {
+    var indoor = courtAt("i", club: nil, lon: 2.1, lat: 41.4); indoor.indoor = true
+    var covered = courtAt("c", club: nil, lon: 2.1, lat: 41.4); covered.covered = true
+    var lit = courtAt("l", club: nil, lon: 2.1, lat: 41.4); lit.lit = true; lit.access = "yes"
+    var dark = courtAt("d", club: nil, lon: 2.1, lat: 41.4); dark.lit = false; dark.access = "private"
+    let unknown = courtAt("u", club: nil, lon: 2.1, lat: 41.4)
+    let all = [indoor, covered, lit, dark, unknown]
+    #expect(filterCourts(all, outdoorOnly: true, litOnly: false, publicOnly: false).map(\.id) == ["l", "d", "u"])
+    #expect(filterCourts(all, outdoorOnly: false, litOnly: true, publicOnly: false).map(\.id) == ["l"])
+    #expect(filterCourts(all, outdoorOnly: false, litOnly: false, publicOnly: true).map(\.id) == ["i", "c", "l", "u"])
+    #expect(filterCourts(all, outdoorOnly: false, litOnly: false, publicOnly: false).count == 5)
+}

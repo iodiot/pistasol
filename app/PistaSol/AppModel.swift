@@ -28,6 +28,11 @@ final class AppModel {
     /// Updated by the map on every camera change.
     var mapCentre: GeoPoint = GeoPoint(lon: 2.17, lat: 41.39)
     var toast: String?
+    var outdoorOnly = false
+    var litOnly = false
+    var publicOnly = false
+    var filtersActive: Bool { outdoorOnly || litOnly || publicOnly }
+    var visibleCourts: [Court] { filterCourts(courts, outdoorOnly: outdoorOnly, litOnly: litOnly, publicOnly: publicOnly) }
     /// Sun state per court id for the current date, filled by the map after each refresh.
     var courtStates: [String: CourtSunState] = [:]
     /// Sun/shade through the day for the selected court, for the slider track and the sheet.

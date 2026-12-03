@@ -17,6 +17,7 @@
 		59872AAD596D789A83AE23ED /* PistaSolApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA55D78EDDD8E2EE816049C1 /* PistaSolApp.swift */; };
 		6972D63DA06A935B83AF3846 /* TimeControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D64A19B979879B5EE632FDE /* TimeControls.swift */; };
 		6BD591B60F5E5233F72D420E /* PistaSolKit in Frameworks */ = {isa = PBXBuildFile; productRef = 3110B7A1185685C59406A52F /* PistaSolKit */; };
+		79D66CFACC9369B2CA4F1011 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A357AFA8A6725648AB71A846 /* Localizable.xcstrings */; };
 		7CD653FCB64F01BC790327D7 /* HourlyStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5D4B1D7A66A91585A66AD05 /* HourlyStrip.swift */; };
 		83554839480531FC6374A77A /* SearchSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B26240D6F507295EF3123F47 /* SearchSheet.swift */; };
 		A04BD96B27AE4026405C1CD7 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CC934E24AE98D4339A013BD /* AppModel.swift */; };
@@ -29,14 +30,17 @@
 		D354FFB947862E5635547D6F /* LocationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8443520832832F7F6233F14E /* LocationController.swift */; };
 		DBAFCBAAF0E1A76795BB9557 /* style-e.json in Resources */ = {isa = PBXBuildFile; fileRef = 34EFE49C172BF75948A0AC8D /* style-e.json */; };
 		DC93973C6955994F3672A0B4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2D7750E78559CB3B5CFCCF78 /* Assets.xcassets */; };
+		F15F95D149612D8C77678674 /* Filters.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3CAF6C0DC2D037B91073229 /* Filters.swift */; };
 		F5080CBF777BE7E8AB64455C /* SunPathOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5072609CA11A9A4F7DB5A068 /* SunPathOverlay.swift */; };
 		F52CD0B41B659F4FC8EC7872 /* MapLibre in Frameworks */ = {isa = PBXBuildFile; productRef = 5C6D59AB8A2D1BF35C1ACF6C /* MapLibre */; };
 		FAF9F32A6476A580FC5C2D2C /* CourtDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC8A317063C96DABFDE45B6F /* CourtDetail.swift */; };
+		FC161372EF7EEECC9494FC5C /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 10A50D506897BA1D3D168971 /* InfoPlist.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		02105C67970FC57327735A9A /* AttributionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttributionView.swift; sourceTree = "<group>"; };
 		0B62E55D961201F91102E245 /* PistaSol.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PistaSol.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		10A50D506897BA1D3D168971 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		115F82B05C421EB005C59012 /* WeatherStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherStore.swift; sourceTree = "<group>"; };
 		2D7750E78559CB3B5CFCCF78 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		34EFE49C172BF75948A0AC8D /* style-e.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "style-e.json"; sourceTree = "<group>"; };
@@ -50,7 +54,9 @@
 		8FE15D773929AA708B2DE1DE /* StyleE.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleE.swift; sourceTree = "<group>"; };
 		977C5E8B53148263120B9844 /* WeatherRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherRow.swift; sourceTree = "<group>"; };
 		9CC934E24AE98D4339A013BD /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		A357AFA8A6725648AB71A846 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		B26240D6F507295EF3123F47 /* SearchSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchSheet.swift; sourceTree = "<group>"; };
+		B3CAF6C0DC2D037B91073229 /* Filters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Filters.swift; sourceTree = "<group>"; };
 		B5D4B1D7A66A91585A66AD05 /* HourlyStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HourlyStrip.swift; sourceTree = "<group>"; };
 		B7302A3685EDEC964508219C /* AirClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirClient.swift; sourceTree = "<group>"; };
 		B74F70D5A4A7865F76D3F137 /* MapCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapCoordinator.swift; sourceTree = "<group>"; };
@@ -84,6 +90,7 @@
 				FC8A317063C96DABFDE45B6F /* CourtDetail.swift */,
 				7DFA0910ADE3690D8A42EAFE /* CourtDiagram.swift */,
 				F749CD9BD8407B88D0DFF4E1 /* CourtSheet.swift */,
+				B3CAF6C0DC2D037B91073229 /* Filters.swift */,
 				B5D4B1D7A66A91585A66AD05 /* HourlyStrip.swift */,
 				B26240D6F507295EF3123F47 /* SearchSheet.swift */,
 				7D64A19B979879B5EE632FDE /* TimeControls.swift */,
@@ -145,6 +152,8 @@
 			isa = PBXGroup;
 			children = (
 				2D7750E78559CB3B5CFCCF78 /* Assets.xcassets */,
+				10A50D506897BA1D3D168971 /* InfoPlist.xcstrings */,
+				A357AFA8A6725648AB71A846 /* Localizable.xcstrings */,
 				34EFE49C172BF75948A0AC8D /* style-e.json */,
 			);
 			path = Resources;
@@ -209,7 +218,10 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				ca,
 				en,
+				es,
+				uk,
 			);
 			mainGroup = 6272C589C2713742A34F57CB;
 			minimizedProjectReferenceProxies = 1;
@@ -233,6 +245,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				DC93973C6955994F3672A0B4 /* Assets.xcassets in Resources */,
+				FC161372EF7EEECC9494FC5C /* InfoPlist.xcstrings in Resources */,
+				79D66CFACC9369B2CA4F1011 /* Localizable.xcstrings in Resources */,
 				DBAFCBAAF0E1A76795BB9557 /* style-e.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -273,6 +287,7 @@
 				FAF9F32A6476A580FC5C2D2C /* CourtDetail.swift in Sources */,
 				C19B0E8462E7590D652B53F9 /* CourtDiagram.swift in Sources */,
 				B88A039F0D7664E1DF2DBB84 /* CourtSheet.swift in Sources */,
+				F15F95D149612D8C77678674 /* Filters.swift in Sources */,
 				7CD653FCB64F01BC790327D7 /* HourlyStrip.swift in Sources */,
 				D354FFB947862E5635547D6F /* LocationController.swift in Sources */,
 				AD5732B1168E7EB805FA0830 /* MapCoordinator.swift in Sources */,
@@ -369,10 +384,12 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.iodiot.pistasol;
 				PRODUCT_NAME = PistaSol;
 				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -398,10 +415,12 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.iodiot.pistasol;
 				PRODUCT_NAME = PistaSol;
 				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};

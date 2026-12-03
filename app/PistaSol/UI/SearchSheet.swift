@@ -11,13 +11,13 @@ struct SearchSheet: View {
         NavigationStack {
             List {
                 if query.trimmingCharacters(in: .whitespaces).isEmpty {
-                    Section(model.location.location == nil ? "Near the map centre" : "Near you") {
+                    Section(model.location.location == nil ? LocalizedStringKey("Near the map centre") : LocalizedStringKey("Near you")) {
                         ForEach(nearby, id: \.court.id) { row in
                             Button { open(row.court) } label: {
                                 HStack {
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(title(row.court)).font(StyleE.serif(15, bold: true))
-                                        Text(courtFactsLine(court: row.court)).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
+                                        Text(factsLine(row.court)).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
                                     }
                                     Spacer()
                                     Text(distance(row.distanceM)).font(StyleE.serif(13)).foregroundStyle(Color(StyleE.secondaryText))
@@ -33,7 +33,7 @@ struct SearchSheet: View {
                     ForEach(hits, id: \.courtID) { hit in
                         Button { if let c = model.courts.first(where: { $0.id == hit.courtID }) { open(c) } } label: {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(hit.title).font(StyleE.serif(15, bold: true))
+                                Text(hit.clubID.flatMap { id in model.clubs.first { $0.id == id }?.name } ?? String(localized: "Padel court")).font(StyleE.serif(15, bold: true))
                                 if !hit.subtitle.isEmpty {
                                     Text(hit.subtitle).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
                                 }
@@ -57,7 +57,7 @@ struct SearchSheet: View {
         return nearbyCourts(from: origin, courts: model.courts)
     }
 
-    private func title(_ c: Court) -> String { model.club(for: c)?.name ?? "Padel court" }
+    private func title(_ c: Court) -> String { model.club(for: c)?.name ?? String(localized: "Padel court") }
 
     private func distance(_ m: Double) -> String {
         m < 1000 ? "\(Int((m / 10).rounded() * 10)) m" : String(format: "%.1f km", m / 1000)

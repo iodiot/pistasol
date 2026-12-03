@@ -12,8 +12,8 @@ struct CourtSheet: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(club?.name ?? "Padel court").font(StyleE.serif(18, bold: true)).lineLimit(1)
-                    Text(courtFactsLine(court: court)).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
+                    Text(club?.name ?? String(localized: "Padel court")).font(StyleE.serif(18, bold: true)).lineLimit(1)
+                    Text(factsLine(court)).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
                 }
                 Spacer()
                 Button { model.selectedCourtID = nil } label: {
@@ -27,7 +27,10 @@ struct CourtSheet: View {
                     .frame(width: 150, height: 75)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(clockLabel(model.date, timeZone: model.timeZone)).font(StyleE.serif(24, bold: true))
-                    Text(sun.isUp ? "sun \(Int(sun.altitudeDeg.rounded()))° · \(compassName(sun.azimuthDeg))" : "sun is down")
+                    Group {
+                        if sun.isUp { Text("sun \(Int(sun.altitudeDeg.rounded()))° · \(compassName(sun.azimuthDeg))") }
+                        else { Text("sun is down") }
+                    }
                         .font(StyleE.serif(11)).foregroundStyle(Color(StyleE.secondaryText))
                     Text(exposureText(state?.exposure)).font(StyleE.serif(12))
                     if let end = state?.sunInEyes {
@@ -69,7 +72,7 @@ struct CourtSheet: View {
         return h.windFromDeg + 180 - bearing
     }
 
-    private func exposureText(_ e: Exposure?) -> String {
+    private func exposureText(_ e: Exposure?) -> LocalizedStringKey {
         switch e {
         case .sun: "In the sun"
         case .partly: "Partly in shade"
@@ -83,15 +86,15 @@ struct CourtSheet: View {
     private var sunTimesLine: String {
         let t = sunTimes(on: model.date, lat: court.center.lat, lon: court.center.lon, timeZone: model.timeZone)
         var parts: [String] = []
-        if let r = t.sunrise { parts.append("Sunrise \(clockLabel(r, timeZone: model.timeZone))") }
-        if let g = t.goldenHourStart { parts.append("Golden hour \(clockLabel(g, timeZone: model.timeZone))") }
-        if let s = t.sunset { parts.append("Sunset \(clockLabel(s, timeZone: model.timeZone))") }
+        if let r = t.sunrise { let c = clockLabel(r, timeZone: model.timeZone); parts.append(String(localized: "Sunrise \(c)")) }
+        if let g = t.goldenHourStart { let c = clockLabel(g, timeZone: model.timeZone); parts.append(String(localized: "Golden hour \(c)")) }
+        if let s = t.sunset { let c = clockLabel(s, timeZone: model.timeZone); parts.append(String(localized: "Sunset \(c)")) }
         return parts.joined(separator: " · ")
     }
 }
 
 private struct ActionButton: View {
-    let title: String
+    let title: LocalizedStringKey
     let icon: String
     let url: URL
     @Environment(\.openURL) private var openURL

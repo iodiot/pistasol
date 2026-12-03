@@ -19,19 +19,19 @@ struct AmenitiesSection: View {
         if !(onSite.isEmpty && travel.isEmpty && near.isEmpty) {
             VStack(alignment: .leading, spacing: 10) {
                 if !onSite.isEmpty {
-                    group("At the club", onSite.map { Self.atClub[$0.kind]! }.joined(separator: " · "))
+                    group("At the club", onSite.map { loc(Self.atClub[$0.kind]!) }.joined(separator: " · "))
                 }
                 if !travel.isEmpty {
-                    group("Getting there", travel.map { "\(Self.gettingThere[$0.kind]!) \(Int($0.nearestM)) m" }.joined(separator: " · "))
+                    group("Getting there", travel.map { "\(loc(Self.gettingThere[$0.kind]!)) \(Int($0.nearestM)) m" }.joined(separator: " · "))
                 }
                 if !near.isEmpty {
-                    group("Within 150 m", near.map { "\(Self.around[$0.kind]!) \($0.count)" }.joined(separator: " · "))
+                    group("Within 150 m", near.map { "\(loc(Self.around[$0.kind]!)) \($0.count)" }.joined(separator: " · "))
                 }
             }
         }
     }
 
-    private func group(_ title: String, _ text: String) -> some View {
+    private func group(_ title: LocalizedStringKey, _ text: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title).font(StyleE.serif(13, bold: true))
             Text(text).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))

@@ -36,9 +36,12 @@ struct ContentView: View {
                     // devices whose safe area has no top inset (iPhone Duo) still need air under the rounded corner
                     .padding(.top, 10)
                 Spacer()
-                HStack {
+                HStack(alignment: .bottom) {
                     Spacer()
-                    LocateButton(model: model)
+                    VStack(spacing: 10) {
+                        FiltersButton(model: model)
+                        LocateButton(model: model)
+                    }
                 }
                 .padding(.horizontal, 16)
                 BottomPanel(model: model)
@@ -46,7 +49,7 @@ struct ContentView: View {
         }
         .overlay(alignment: .top) {
             if let toast = model.toast {
-                Text(toast).font(StyleE.serif(14, bold: true)).foregroundStyle(Color(StyleE.sheet))
+                Text(LocalizedStringKey(toast)).font(StyleE.serif(14, bold: true)).foregroundStyle(Color(StyleE.sheet))
                     .padding(.horizontal, 16).padding(.vertical, 10)
                     .background(Capsule().fill(Color(StyleE.ink)))
                     .padding(.top, 70)
@@ -81,7 +84,7 @@ struct BottomPanel: View {
                     .gesture(DragGesture(minimumDistance: 8).onEnded { g in
                         withAnimation(.snappy) { expanded = g.translation.height < 0 }
                     })
-                    .accessibilityLabel(expanded ? "Collapse" : "Expand")
+                    .accessibilityLabel(expanded ? Text("Collapse") : Text("Expand"))
                 if expanded {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 10) {

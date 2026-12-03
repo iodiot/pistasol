@@ -46,19 +46,20 @@ struct CourtDetail: View {
     }
 
     private func bestText(_ b: BestTime) -> String {
-        var detail = [b.exposure == .shade ? "shade" : b.exposure == .partly ? "partly shaded"
-                      : b.exposure == .underRoof ? "under a roof" : "lit court"]
+        var detail = [b.exposure == .shade ? String(localized: "shade") : b.exposure == .partly ? String(localized: "partly shaded")
+                      : b.exposure == .underRoof ? String(localized: "under a roof") : String(localized: "lit court")]
         if let t = b.temperatureC { detail.append("\(Int(t.rounded()))°") }
-        if let w = b.windWord { detail.append("\(w) wind") }
-        return "Best time: \(clockLabel(b.start, timeZone: model.timeZone))–\(clockLabel(b.end, timeZone: model.timeZone)) — "
-            + detail.joined(separator: ", ")
+        if let w = b.windWord { detail.append(loc("\(w) wind")) }
+        let from = clockLabel(b.start, timeZone: model.timeZone), to = clockLabel(b.end, timeZone: model.timeZone)
+        let details = detail.joined(separator: ", ")
+        return String(localized: "Best time: \(from)–\(to) — \(details)")
     }
 
     private func airLine(_ rows: [AirQuality]) -> String? {
         guard let r = rows.last(where: { $0.date <= model.date }) ?? rows.first, let aqi = r.europeanAQI else { return nil }
-        let word = aqi < 20 ? "good" : aqi < 40 ? "fair" : aqi < 60 ? "moderate" : aqi < 80 ? "poor" : "very poor"
+        let word = loc(aqi < 20 ? "air good" : aqi < 40 ? "air fair" : aqi < 60 ? "air moderate" : aqi < 80 ? "air poor" : "air very poor")
         let pollen = [r.grassPollen, r.olivePollen, r.birchPollen].compactMap { $0 }.max() ?? 0
-        let pWord = pollen < 10 ? "low" : pollen < 50 ? "moderate" : "high"
-        return "Air: \(word) (EAQI \(aqi)) · pollen \(pWord)"
+        let pWord = loc(pollen < 10 ? "pollen low" : pollen < 50 ? "pollen moderate" : "pollen high")
+        return String(localized: "Air: \(word) (EAQI \(aqi)) · pollen \(pWord)")
     }
 }

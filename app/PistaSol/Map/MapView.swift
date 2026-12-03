@@ -36,6 +36,7 @@ struct MapView: UIViewRepresentable {
         _ = model.date
         _ = model.selectedCourtID
         _ = model.flyTo
+        _ = model.outdoorOnly; _ = model.litOnly; _ = model.publicOnly
         map.showsUserLocation = model.location.location != nil
         context.coordinator.modelDidChange()
     }

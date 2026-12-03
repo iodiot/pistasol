@@ -57,13 +57,16 @@ struct WeatherRow: View {
         }
     }
 
-    private func windText(_ wind: CourtWind) -> String? {
+    private func windText(_ wind: CourtWind) -> LocalizedStringKey? {
         switch wind {
-        case .calm: nil
+        case .calm: return nil
         case .along(let end, _):
-            "Wind along the court from \(end.rawValue): lobs from \(end.rawValue) drift long, from \(end == .a ? "B" : "A") fall short"
-        case .across: "Crosswind: lobs drift sideways"
-        case .diagonal(let end, _): "Wind at an angle from the \(end.rawValue) end"
+            let from = end.rawValue, other = end == .a ? "B" : "A"
+            return "Wind along the court from \(from): lobs from \(from) drift long, from \(other) fall short"
+        case .across: return "Crosswind: lobs drift sideways"
+        case .diagonal(let end, _):
+            let from = end.rawValue
+            return "Wind at an angle from the \(from) end"
         }
     }
 }
@@ -85,7 +88,7 @@ struct WarningChips: View {
         }
     }
 
-    private func text(_ w: PlayWarning) -> String {
+    private func text(_ w: PlayWarning) -> LocalizedStringKey {
         switch w {
         case .windy(let g): "Windy: gusts \(g) km/h, lobs drift"
         case .rainLikely(let p): "Rain likely (\(p)%)"
