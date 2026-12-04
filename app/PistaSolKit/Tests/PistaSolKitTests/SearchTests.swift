@@ -66,3 +66,12 @@ let courts = [courtAt("k1", club: "c1", lon: 2.13, lat: 41.39), courtAt("k2", cl
     #expect(nearbyOrigin(user: inside, mapCentre: centre, bbox: bbox) == inside)
     #expect(nearbyOrigin(user: nil, mapCentre: centre, bbox: bbox) == centre)
 }
+
+@Test func forgivingSpellings() {
+    let bela = [club("b1", "Bela Padel Center", lon: 2.12, lat: 41.34)]
+    let k = [courtAt("kb", club: "b1", lon: 2.12, lat: 41.34)]
+    #expect(searchClubsAndCourts("bella paddle", clubs: bela, courts: k).first?.clubID == "b1")
+    #expect(searchClubsAndCourts("Paddel", clubs: bela, courts: k).first?.clubID == "b1")
+    #expect(searchClubsAndCourts("pádel center", clubs: bela, courts: k).first?.clubID == "b1")
+    #expect(searchClubsAndCourts("tennis", clubs: bela, courts: k).isEmpty)
+}

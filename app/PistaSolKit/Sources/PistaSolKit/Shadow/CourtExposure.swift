@@ -220,3 +220,36 @@ public func dayProfile(court: Court, scene: ShadowScene, day: Date, timeZone: Ti
     }
     return result
 }
+
+/// Small squares (one per court sample) where buildings and trees shade the court, for drawing the shade on the map.
+public func courtShadeCells(court: Court, scene: ShadowScene, shadowSet: ShadowSet, sun: SunPosition) -> [[GeoPoint]] {
+    guard sun.isUp, !court.isUnderRoof, let samples = courtSamples(court, projection: scene.projection) else { return [] }
+    // cell edge vectors: along/across the court for a reliable orientation, axis-aligned otherwise
+    let du: LocalPoint, dv: LocalPoint
+    if court.hasReliableOrientation, let bearing = court.bearingDeg {
+        let (u, v) = courtAxes(bearingDeg: bearing)
+        du = u * ((court.lengthM ?? nominalCourtLengthM) / 20)
+        dv = v * ((court.widthM ?? nominalCourtWidthM) / 10)
+    } else {
+        let box = LocalBox(samples)
+        du = LocalPoint(x: max(0.5, (box.maxX - box.minX) / 19), y: 0)
+        dv = LocalPoint(x: 0, y: max(0.5, (box.maxY - box.minY) / 9))
+    }
+    let centre = courtCentre(court, projection: scene.projection)
+    let courtBox = LocalBox(samples)
+    let polys = shadowSet.polygons.indices.filter { i in
+        let b = shadowSet.boxes[i]
+        guard b.maxX >= courtBox.minX, b.minX <= courtBox.maxX, b.maxY >= courtBox.minY, b.minY <= courtBox.maxY else { return false }
+        if let c = shadowSet.casterIndex[i] {
+            let caster = scene.casters[c]
+            if caster.box.contains(centre), contains(caster.footprint, centre) { return false }
+        }
+        return true
+    }
+    let half = (du + dv) * 0.5
+    return samples.compactMap { s in
+        guard polys.contains(where: { shadowSet.boxes[$0].contains(s) && contains(shadowSet.polygons[$0], s) }) else { return nil }
+        let a = s - half
+        return [a, a + du, a + du + dv, a + dv].map(scene.projection.unproject)
+    }
+}

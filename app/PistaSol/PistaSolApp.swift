@@ -14,6 +14,8 @@ struct PistaSolApp: App {
                     Text("City data is missing from the app.").font(StyleE.serif(17))
                 }
             }
+            // The map style and every card are designed for light; dark mode made the lists unreadable.
+            .preferredColorScheme(.light)
         }
     }
 }

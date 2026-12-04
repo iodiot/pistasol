@@ -116,3 +116,21 @@ let emptyScene = ShadowScene(buildings: [], trees: [], origin: origin)
                LocalPoint(x: 0, y: 0), LocalPoint(x: 0.5, y: 0.5)]
     #expect(convexHull(pts).count == 4)
 }
+
+@Test func shadeCellsCoverTheShadedPartOfTheCourt() {
+    let scene = ShadowScene(buildings: [building("b", x0: -20, y0: -40, x1: 20, y1: -12, height: 30)], trees: [], origin: origin)
+    let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 30)
+    let cells = courtShadeCells(court: openCourt(), scene: scene, shadowSet: scene.shadowSet(sun: sun), sun: sun)
+    #expect(cells.count > 120 && cells.count <= 200)
+    #expect(cells.allSatisfy { $0.count == 4 })
+    // cells tile the 20 x 10 court: each is 1 m x 1 m
+    let p = cells[0].map(scene.projection.project)
+    #expect(abs(hypot(p[1].x - p[0].x, p[1].y - p[0].y) - 1) < 0.01)
+}
+
+@Test func noShadeCellsInTheOpenOrAtNight() {
+    let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 30)
+    #expect(courtShadeCells(court: openCourt(), scene: emptyScene, shadowSet: emptyScene.shadowSet(sun: sun), sun: sun).isEmpty)
+    let night = SunPosition(azimuthDeg: 0, altitudeDeg: -10)
+    #expect(courtShadeCells(court: openCourt(), scene: emptyScene, shadowSet: emptyScene.shadowSet(sun: night), sun: night).isEmpty)
+}

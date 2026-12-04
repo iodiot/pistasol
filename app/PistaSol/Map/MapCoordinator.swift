@@ -15,6 +15,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     private var shadowSource: MLNShapeSource?
     private var courtSource: MLNShapeSource?
     private var sunPathSource: MLNShapeSource?
+    private var courtShadeSource: MLNShapeSource?
     private var nightLayer: MLNBackgroundStyleLayer?
 
     private var requestID = 0
@@ -127,6 +128,16 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             default: NSExpression(forConstantValue: StyleE.courtNoSun))
         style.addLayer(courtFill)
 
+        // shade falling on the courts themselves, drawn over the court colour
+        let courtShade = MLNShapeSource(identifier: "court-shade", shape: nil, options: nil)
+        style.addSource(courtShade)
+        courtShadeSource = courtShade
+        let shadeFill = MLNFillStyleLayer(identifier: "court-shade-fill", source: courtShade)
+        shadeFill.fillColor = NSExpression(forConstantValue: StyleE.ink)
+        shadeFill.fillOpacity = NSExpression(forConstantValue: 0.38)
+        shadeFill.fillAntialiased = NSExpression(forConstantValue: false)
+        style.addLayer(shadeFill)
+
         let courtLine = MLNLineStyleLayer(identifier: "courts-line", source: courts)
         courtLine.lineColor = NSExpression(
             forMLNMatchingKey: NSExpression(forKeyPath: "stroke"),
@@ -199,6 +210,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         var states: [String: CourtSunState]
         var diagram: CourtDiagram?
         var sunUp: Bool
+        var shadeCells: [[GeoPoint]] = []
     }
 
     private func refresh() async {
@@ -232,10 +244,19 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             let sunset = sunTimes(on: date, lat: centre.lat, lon: centre.lon, timeZone: timeZone).sunset
             // every court is judged from its own 200 m scene, so its colour does not depend on the map zoom
             var states: [String: CourtSunState] = [:]
+            var shadeCells: [[GeoPoint]] = []
+            let near = bounds.expanded(byMetres: 50)
             for court in courts {
                 let courtSun = sunPosition(at: date, lat: court.center.lat, lon: court.center.lon)
                 let scene = (try? courtScenes.scene(for: court))?.scene ?? empty
                 states[court.id] = courtSunState(court: court, scene: scene, sun: courtSun, at: date, sunset: sunset)
+                if zoom >= Self.shadowMinZoom, near.minLon <= court.center.lon, court.center.lon <= near.maxLon,
+                   near.minLat <= court.center.lat, court.center.lat <= near.maxLat {
+                    let target = LocalBox([scene.projection.project(court.center)].flatMap { c in
+                        [LocalPoint(x: c.x - 20, y: c.y - 20), LocalPoint(x: c.x + 20, y: c.y + 20)] })
+                    shadeCells += courtShadeCells(court: court, scene: scene,
+                                                  shadowSet: scene.shadowSet(sun: courtSun, reaching: target), sun: courtSun)
+                }
             }
             var diagram: CourtDiagram?
             if let selected {
@@ -243,7 +264,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
                 let scene = (try? courtScenes.scene(for: selected))?.scene ?? empty
                 diagram = courtDiagram(court: selected, scene: scene, shadowSet: scene.shadowSet(sun: selSun), sun: selSun)
             }
-            return Snapshot(shadows: shadows, states: states, diagram: diagram, sunUp: sun.isUp)
+            return Snapshot(shadows: shadows, states: states, diagram: diagram, sunUp: sun.isUp, shadeCells: shadeCells)
         }.value
 
         let computed = Date()
@@ -267,6 +288,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             ])
         }
         courtSource?.shape = MLNShapeCollectionFeature(shapes: courtFeatures)
+        courtShadeSource?.shape = MLNShapeCollectionFeature(shapes: snapshot.shadeCells.map { ShadowFeatures.polygon($0) })
         if let court = model.selectedCourt {
             sunPathSource?.shape = MLNShapeCollectionFeature(
                 shapes: SunPathOverlay.features(court: court, date: model.date, timeZone: model.timeZone))

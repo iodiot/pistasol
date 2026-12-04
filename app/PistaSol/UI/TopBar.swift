@@ -96,6 +96,7 @@ struct CityPicker: View {
         .background(Color(StyleE.sheet))
         }
         .presentationBackground(Color(StyleE.sheet))
+        .preferredColorScheme(.light)
     }
 }
 
@@ -118,6 +119,7 @@ struct DateSheet: View {
         .foregroundStyle(Color(StyleE.sheetText))
         .padding(20)
         .presentationBackground(Color(StyleE.sheet))
+        .preferredColorScheme(.light)
     }
 
     /// Changing the day keeps the time of day.
