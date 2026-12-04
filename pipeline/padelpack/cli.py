@@ -78,7 +78,7 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
         log.info("catastro: unavailable")
 
     courts = build_courts(raw)
-    clubs = build_clubs(courts, raw.club_areas)
+    clubs = build_clubs(courts, raw.club_areas, raw.padel_places)
     overrides = json.loads((city_dir(city.id, root) / "overrides.json").read_text(encoding="utf-8"))
     courts, clubs, warnings = apply_overrides(courts, clubs, overrides)
     buildings = resolve_buildings(raw.buildings, catastro)

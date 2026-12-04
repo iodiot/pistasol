@@ -12,7 +12,7 @@ let fixturePack = Bundle.module.url(forResource: "test-pack", withExtension: nil
 
 @Test func readsCourtsIncludingNodeCourt() throws {
     let courts = try CityPack(directory: fixturePack).courts()
-    #expect(courts.count == 3)
+    #expect(courts.count == 4)   // 3 mapped + 1 unmapped club court
     let node = try #require(courts.first { $0.id == "node/103" })
     #expect(node.polygon == nil && node.bearingDeg == nil && !node.hasReliableOrientation)
     let roofed = try #require(courts.first { $0.id == "way/101" })

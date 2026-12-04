@@ -24,7 +24,7 @@ def pack_dir(raw, test_city, tmp_path):
 
 def test_courts_table(pack_dir):
     db = sqlite3.connect(pack_dir / "pack.sqlite")
-    assert db.execute("SELECT count(*) FROM courts").fetchone()[0] == 3
+    assert db.execute("SELECT count(*) FROM courts").fetchone()[0] == 4   # + the unmapped GO! Padel court
     assert db.execute("SELECT polygon_geojson FROM courts WHERE id='node/103'").fetchone()[0] is None
     poly = db.execute("SELECT polygon_geojson, club_id, covered, bearing_deg FROM courts WHERE id='way/101'").fetchone()
     assert json.loads(poly[0])["type"] == "Polygon" and poly[1] == "way/200" and poly[2] == 1
@@ -49,7 +49,7 @@ def test_manifest(pack_dir):
     m = json.loads((pack_dir / "manifest.json").read_text())
     assert m["city"] == "test" and m["timezone"] == "Europe/Madrid"
     assert {"name": "OpenStreetMap", "licence": "ODbL", "date": "2026-12-10"} in m["sources"]
-    assert m["counts"]["courts"] == 3 and len(m["bbox"]) == 4 and len(m["center"]) == 2
+    assert m["counts"]["courts"] == 4 and len(m["bbox"]) == 4 and len(m["center"]) == 2
     assert m["version"].count(".") == 1
 
 

@@ -4,6 +4,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import re
+
 import osmium
 import shapely
 from shapely.geometry import box
@@ -16,6 +18,8 @@ from .numbers import parse_levels, parse_metres
 CLUB_LEISURE = {"sports_centre", "club", "sports_hall"}
 STOP_RAILWAY = {"station", "subway_entrance", "tram_stop", "halt"}
 PARKING = {"parking", "bicycle_parking"}
+PADEL_NAME = re.compile(r"p[aà]d+el(?!l)", re.IGNORECASE)
+NOT_A_CLUB_AMENITY = {"cafe", "restaurant", "bar", "pub", "fast_food", "parking", "bicycle_parking"}
 AMENITY_TAGS = {"cafe", "restaurant", "bar", "drinking_water", "toilets", "charging_station"}
 NOT_A_PITCH = ("shop", "club", "amenity", "building", "craft", "office")
 # Buildings this far outside the city boundary still cast shade on courts near the border.
@@ -40,6 +44,7 @@ class RawFeatures:
     stops: list[RawFeature] = field(default_factory=list)
     parking: list[RawFeature] = field(default_factory=list)
     amenities: list[RawFeature] = field(default_factory=list)
+    padel_places: list[RawFeature] = field(default_factory=list)  # named padel clubs (often without mapped courts)
 
 
 def _sports(tags: dict[str, str]) -> set[str]:
@@ -77,6 +82,16 @@ def is_parking(tags: dict[str, str]) -> bool:
     return tags.get("amenity") in PARKING
 
 
+def is_padel_place(tags: dict[str, str]) -> bool:
+    """A named padel club or centre: name mentions padel (or sport=padel), and it is not a court, café, shop or office."""
+    name = tags.get("name", "")
+    if not name or is_court(tags):
+        return False
+    if tags.get("amenity") in NOT_A_CLUB_AMENITY or "shop" in tags or "office" in tags or "highway" in tags:
+        return False
+    return bool(PADEL_NAME.search(name)) or "padel" in _sports(tags)
+
+
 def is_amenity(tags: dict[str, str]) -> bool:
     return (tags.get("amenity") in AMENITY_TAGS or tags.get("leisure") == "fitness_centre"
             or tags.get("shop") == "sports")
@@ -89,7 +104,7 @@ class _Handler(osmium.SimpleHandler):
         self.bbox = box(*city.bbox)
         self.wkb = osmium.geom.WKBFactory()
         self.boundary: BaseGeometry | None = None
-        self.out: dict[str, list[RawFeature]] = {k: [] for k in ("courts", "club_areas", "buildings", "stops", "parking", "amenities")}
+        self.out: dict[str, list[RawFeature]] = {k: [] for k in ("courts", "club_areas", "buildings", "stops", "parking", "amenities", "padel_places")}
 
     def _classify(self, tags: dict[str, str]) -> list[str]:
         kinds = []
@@ -105,6 +120,8 @@ class _Handler(osmium.SimpleHandler):
             kinds.append("parking")
         if is_amenity(tags):
             kinds.append("amenities")
+        if is_padel_place(tags):
+            kinds.append("padel_places")
         return kinds
 
     def _add(self, kinds: list[str], osm_id: str, geom: BaseGeometry, tags: dict[str, str]) -> None:
@@ -117,7 +134,7 @@ class _Handler(osmium.SimpleHandler):
         if not n.tags:
             return
         tags = {t.k: t.v for t in n.tags}
-        kinds = [k for k in self._classify(tags) if k != "buildings"]
+        kinds = [k for k in self._classify(tags) if k not in ("buildings", "club_areas")]   # a point cannot contain courts
         if kinds:
             self._add(kinds, f"node/{n.id}", shapely.from_wkb(self.wkb.create_point(n)), tags)
 
