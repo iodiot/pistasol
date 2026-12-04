@@ -87,8 +87,8 @@ public struct ShadowScene: Sendable {
         }
         for (i, c) in casters.enumerated() {
             guard reaches(c.box, height: c.heightM, pad: 0) else { continue }
-            if let s = shadowPolygon(footprint: c.footprint, heightM: c.heightM, sun: sun) {
-                polygons.append(s)
+            for piece in exactShadowPolygons(footprint: c.footprint, heightM: c.heightM, sun: sun) {
+                polygons.append(piece)
                 index.append(i)
             }
         }

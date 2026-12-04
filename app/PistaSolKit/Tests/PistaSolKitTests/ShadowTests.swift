@@ -63,3 +63,20 @@ func court(bearing: Double?, plausible: Bool = true, polygon: [GeoPoint]? = nil)
     #expect(courtWallSegments(court: court(bearing: nil), projection: proj).isEmpty)
     #expect(courtWallSegments(court: court(bearing: 30, plausible: false), projection: proj).isEmpty)
 }
+
+@Test func exactShadowKeepsTheCourtyardOfAUShapedBuilding() {
+    // U open to the north: courtyard x 10…20, y 10…30; sun from the north-east, high, so the courtyard stays lit
+    let u = [LocalPoint(x: 0, y: 0), LocalPoint(x: 30, y: 0), LocalPoint(x: 30, y: 30), LocalPoint(x: 20, y: 30),
+             LocalPoint(x: 20, y: 10), LocalPoint(x: 10, y: 10), LocalPoint(x: 10, y: 30), LocalPoint(x: 0, y: 30)]
+    let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 70)     // from the south: shadows go north, ~3.6 m for 10 m
+    let pieces = exactShadowPolygons(footprint: u, heightM: 10, sun: sun)
+    let courtyard = LocalPoint(x: 15, y: 25)
+    #expect(!pieces.contains { contains($0, courtyard) })
+    #expect(contains(convexHull(u), courtyard))                 // the old hull would have filled it
+    #expect(pieces.contains { contains($0, LocalPoint(x: 5, y: 32)) })   // shade north of the west wing
+}
+
+@Test func exactShadowIsEmptyWhenTheSunIsDown() {
+    let sq = [LocalPoint(x: 0, y: 0), LocalPoint(x: 10, y: 0), LocalPoint(x: 10, y: 10), LocalPoint(x: 0, y: 10)]
+    #expect(exactShadowPolygons(footprint: sq, heightM: 10, sun: SunPosition(azimuthDeg: 0, altitudeDeg: -3)).isEmpty)
+}

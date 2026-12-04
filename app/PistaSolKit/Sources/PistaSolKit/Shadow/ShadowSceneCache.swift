@@ -39,7 +39,7 @@ public final class ShadowSceneCache: @unchecked Sendable {
 /// One small scene per court (buildings and trees around it), built on first use and kept:
 /// court colours then do not depend on how far the map is zoomed out.
 public final class CourtSceneCache: @unchecked Sendable {
-    public static let radiusM = 200.0
+    public static let radiusM = 250.0
     private let pack: CityPack
     private let lock = NSLock()
     private var scenes: [String: CachedScene] = [:]

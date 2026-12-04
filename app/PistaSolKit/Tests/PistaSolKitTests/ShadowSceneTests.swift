@@ -26,7 +26,7 @@ import Testing
     let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 30)  // shadows point north
     let court = LocalBox([LocalPoint(x: -5, y: -10), LocalPoint(x: 5, y: 10)])
     let set = scene.shadowSet(sun: sun, reaching: court)
-    #expect(set.polygons.count == 1)   // only the block south of the court reaches it
+    #expect(Set(set.casterIndex.compactMap { $0 }).count == 1)   // only the block south of the court reaches it
 }
 
 @Test func courtScenesAreBuiltOncePerCourt() throws {

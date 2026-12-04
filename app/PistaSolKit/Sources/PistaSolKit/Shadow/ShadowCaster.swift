@@ -28,3 +28,15 @@ public func treeShadowPolygon(center: LocalPoint, heightM: Double, radiusM: Doub
     }
     return convexHull(circle + [center])
 }
+
+/// Exact shadow of a prism, as pieces to be drawn opaque: the footprint plus, for every wall, the quad swept by
+/// that wall along the shadow vector. Unlike the convex hull this keeps courtyards and L/U shapes right.
+public func exactShadowPolygons(footprint: [LocalPoint], heightM: Double, sun: SunPosition) -> [[LocalPoint]] {
+    guard footprint.count >= 3, let v = shadowVector(heightM: heightM, sun: sun) else { return [] }
+    var pieces: [[LocalPoint]] = [footprint]
+    for i in footprint.indices {
+        let a = footprint[i], b = footprint[(i + 1) % footprint.count]
+        pieces.append([a, b, b + v, a + v])
+    }
+    return pieces
+}
