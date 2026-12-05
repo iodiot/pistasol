@@ -35,29 +35,48 @@ struct WeatherRow: View {
                     Text("\(Int(h.windKmh.rounded())) km/h · gusts \(Int(h.gustKmh.rounded()))")
                 }
                 Label("\(Int((h.rainChance * 100).rounded()))%", systemImage: "drop.fill")
+                if windLine(h) == nil {
+                    Spacer(minLength: 4)
+                    attributionMark
+                }
             }
             .font(StyleE.serif(12))
+            .lineLimit(1)
             .labelStyle(.titleAndIcon)
-            if let wind = courtWind(court: court, weather: h), let text = windText(wind) {
-                Label { Text(text).font(StyleE.serif(12, italic: true)) } icon: {
-                    Image(systemName: "wind").foregroundStyle(Color(StyleE.wind))
+            if let text = windLine(h) {
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Label { Text(text).font(StyleE.serif(12, italic: true)) } icon: {
+                        Image(systemName: "wind").foregroundStyle(Color(StyleE.wind))
+                    }
+                    Spacer(minLength: 4)
+                    attributionMark
                 }
             }
             let warnings = playWarnings(court: court, weather: day, at: date)
             if !warnings.isEmpty {
                 WarningChips(warnings: warnings)
             }
-            if let attribution {
-                HStack(spacing: 6) {
-                    AsyncImage(url: attribution.combinedMarkLightURL) { image in
-                        image.resizable().scaledToFit()
-                    } placeholder: { Text(" Weather").font(.system(size: 9)) }
-                    .frame(height: 10)
-                    Link("Legal", destination: attribution.legalPageURL).font(.system(size: 9))
-                }
-                .foregroundStyle(Color(StyleE.secondaryText))
-            }
         }
+    }
+
+    /// Apple Weather mark, required wherever WeatherKit data is shown; tapping it opens the legal page.
+    @ViewBuilder
+    private var attributionMark: some View {
+        if let attribution {
+            Link(destination: attribution.legalPageURL) {
+                AsyncImage(url: attribution.combinedMarkLightURL) { image in
+                    image.resizable().scaledToFit()
+                } placeholder: { Text(" Weather").font(.system(size: 8)) }
+                .frame(height: 9)
+                .opacity(0.7)
+            }
+            .accessibilityLabel(Text("Apple Weather, legal information"))
+            .fixedSize()
+        }
+    }
+
+    private func windLine(_ h: HourlyWeather) -> LocalizedStringKey? {
+        courtWind(court: court, weather: h).flatMap(windText)
     }
 
     private func windText(_ wind: CourtWind) -> LocalizedStringKey? {
