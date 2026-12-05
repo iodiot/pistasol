@@ -57,13 +57,13 @@ struct CourtSheet: View {
             HStack(spacing: 8) {
                 DirectionsMenu(lat: court.center.lat, lon: court.center.lon, name: model.club(for: court)?.name)
                 if let site = club?.website, let url = URL(string: site) {
-                    ActionButton(title: "Website", icon: "safari", url: url)
+                    ActionButton(title: "Website", icon: "globe", url: url)
                 }
                 if let phone = club?.phone?.filter({ "+0123456789".contains($0) }), !phone.isEmpty, let url = URL(string: "tel:\(phone)") {
-                    ActionButton(title: "Call", icon: "phone", url: url)
+                    ActionButton(title: "Call", icon: "phone.fill", url: url)
                 }
                 if let link = club?.playtomicURL, let url = URL(string: link) {
-                    ActionButton(title: "Playtomic", icon: "calendar", url: url)
+                    ActionButton(title: "Playtomic", icon: "calendar.badge.plus", url: url)
                 }
             }
         }
@@ -148,9 +148,11 @@ private struct ActionButton: View {
 
     var body: some View {
         Button { openURL(url) } label: {
-            Label(title, systemImage: icon).font(StyleE.serif(12, bold: true)).lineLimit(1)
-                .padding(.horizontal, 10).padding(.vertical, 7)
-                .background(Capsule().fill(Color(StyleE.land)))
+            Image(systemName: icon).font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(Color(StyleE.sheet))
+                .frame(width: 36, height: 36)
+                .background(Circle().fill(Color(StyleE.ink)))
         }
+        .accessibilityLabel(Text(title))
     }
 }
