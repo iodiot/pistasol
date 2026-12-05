@@ -80,3 +80,11 @@ func court(bearing: Double?, plausible: Bool = true, polygon: [GeoPoint]? = nil)
     let sq = [LocalPoint(x: 0, y: 0), LocalPoint(x: 10, y: 0), LocalPoint(x: 10, y: 10), LocalPoint(x: 0, y: 10)]
     #expect(exactShadowPolygons(footprint: sq, heightM: 10, sun: SunPosition(azimuthDeg: 0, altitudeDeg: -3)).isEmpty)
 }
+
+@Test func clippingToAConvexWindow() {
+    let square = [LocalPoint(x: 0, y: 0), LocalPoint(x: 10, y: 0), LocalPoint(x: 10, y: 10), LocalPoint(x: 0, y: 10)]
+    let window = [LocalPoint(x: 5, y: -5), LocalPoint(x: 20, y: -5), LocalPoint(x: 20, y: 20), LocalPoint(x: 5, y: 20)]
+    let c = clip(square, to: window)
+    #expect(abs(area(c) - 50) < 1e-9)
+    #expect(clip(square, to: [LocalPoint(x: 30, y: 30), LocalPoint(x: 40, y: 30), LocalPoint(x: 40, y: 40)]).isEmpty)
+}

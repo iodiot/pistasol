@@ -24,6 +24,9 @@ enum StyleE {
     static let ink = UIColor(hex: 0x2B2D5C)
     static let halo = UIColor(hex: 0xFFF8EC)
 
+    /// Shade drawn on a court: ink at 38 % over the court's own colour, precomputed so it can be drawn opaque.
+    static func shaded(_ base: UIColor) -> UIColor { base.mixed(with: ink, amount: 0.38) }
+
     static func serif(_ size: CGFloat, italic: Bool = false, bold: Bool = false) -> Font {
         let name = bold ? (italic ? "Georgia-BoldItalic" : "Georgia-Bold") : (italic ? "Georgia-Italic" : "Georgia")
         return .custom(name, size: size)
@@ -34,6 +37,14 @@ extension UIColor {
     convenience init(hex: UInt32) {
         self.init(red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
                   blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+    }
+
+    func mixed(with other: UIColor, amount t: CGFloat) -> UIColor {
+        var r1: CGFloat = 0, g1: CGFloat = 0, b1: CGFloat = 0, a1: CGFloat = 0
+        var r2: CGFloat = 0, g2: CGFloat = 0, b2: CGFloat = 0, a2: CGFloat = 0
+        getRed(&r1, green: &g1, blue: &b1, alpha: &a1)
+        other.getRed(&r2, green: &g2, blue: &b2, alpha: &a2)
+        return UIColor(red: r1 + (r2 - r1) * t, green: g1 + (g2 - g1) * t, blue: b1 + (b2 - b1) * t, alpha: 1)
     }
 
     var hexString: String {

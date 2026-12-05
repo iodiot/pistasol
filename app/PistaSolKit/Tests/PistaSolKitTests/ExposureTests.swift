@@ -134,3 +134,15 @@ let emptyScene = ShadowScene(buildings: [], trees: [], origin: origin)
     let night = SunPosition(azimuthDeg: 0, altitudeDeg: -10)
     #expect(courtShadeCells(court: openCourt(), scene: emptyScene, shadowSet: emptyScene.shadowSet(sun: night), sun: night).isEmpty)
 }
+
+@Test func shadeOnTheCourtIsClippedToTheCourt() {
+    let scene = ShadowScene(buildings: [building("b", x0: -20, y0: -40, x1: 20, y1: -12, height: 30)], trees: [], origin: origin)
+    let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 30)
+    let pieces = courtShadePolygons(court: openCourt(), scene: scene, shadowSet: scene.shadowSet(sun: sun), sun: sun)
+    #expect(!pieces.isEmpty)
+    let local = pieces.map { $0.map(scene.projection.project) }
+    // everything lies on the 20 x 10 court (x ±5, y ±10)
+    #expect(local.allSatisfy { $0.allSatisfy { abs($0.x) <= 5.001 && abs($0.y) <= 10.001 } })
+    #expect(local.contains { contains($0, LocalPoint(x: 0, y: -8)) })
+    #expect(courtShadePolygons(court: openCourt(), scene: emptyScene, shadowSet: emptyScene.shadowSet(sun: sun), sun: sun).isEmpty)
+}

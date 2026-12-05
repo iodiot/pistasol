@@ -24,7 +24,7 @@ struct CourtSheet: View {
             }
             HStack(alignment: .top, spacing: 14) {
                 CourtDiagramView(diagram: model.selectedDiagram, exposure: state?.exposure, windRelativeDeg: windRelative)
-                    .frame(width: 150, height: 75)
+                    .frame(width: 164, height: 96)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(clockLabel(model.date, timeZone: model.timeZone)).font(StyleE.serif(24, bold: true))
                     Group {
@@ -47,9 +47,7 @@ struct CourtSheet: View {
                        date: model.date, attribution: model.weatherStore.attribution)
             Text(sunTimesLine).font(StyleE.serif(11)).foregroundStyle(Color(StyleE.secondaryText))
             HStack(spacing: 8) {
-                if let url = URL(string: "maps://?daddr=\(court.center.lat),\(court.center.lon)") {
-                    ActionButton(title: "Directions", icon: "arrow.triangle.turn.up.right.diamond", url: url)
-                }
+                DirectionsMenu(lat: court.center.lat, lon: court.center.lon, name: model.club(for: court)?.name)
                 if let site = club?.website, let url = URL(string: site) {
                     ActionButton(title: "Website", icon: "safari", url: url)
                 }
@@ -91,6 +89,33 @@ struct CourtSheet: View {
         if let s = t.sunset { let c = clockLabel(s, timeZone: model.timeZone); parts.append(String(localized: "Sunset \(c)")) }
         return parts.joined(separator: " · ")
     }
+}
+
+/// Directions in Apple Maps or Google Maps (the app if installed, otherwise the website).
+private struct DirectionsMenu: View {
+    let lat: Double
+    let lon: Double
+    let name: String?
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        Menu {
+            Button { open("maps://?daddr=\(lat),\(lon)") } label: { Label("Apple Maps", systemImage: "map") }
+            Button {
+                let web = "https://www.google.com/maps/dir/?api=1&destination=\(lat),\(lon)"
+                if let app = URL(string: "comgooglemaps://?daddr=\(lat),\(lon)&directionsmode=transit") {
+                    openURL(app) { accepted in if !accepted { open(web) } }
+                }
+            } label: { Label("Google Maps", systemImage: "globe") }
+        } label: {
+            Label("Directions", systemImage: "arrow.triangle.turn.up.right.diamond")
+                .font(StyleE.serif(12, bold: true)).lineLimit(1)
+                .padding(.horizontal, 10).padding(.vertical, 7)
+                .background(Capsule().fill(Color(StyleE.land)))
+        }
+    }
+
+    private func open(_ s: String) { if let u = URL(string: s) { openURL(u) } }
 }
 
 private struct ActionButton: View {

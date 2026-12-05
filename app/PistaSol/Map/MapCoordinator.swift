@@ -9,7 +9,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     /// Shadows around the selected court are full strength up to here and fade into the land by fadeEndM.
     nonisolated static let fadeStartM = 160.0
     nonisolated static let fadeEndM = 240.0
-    static let scrubInterval: TimeInterval = 0.066
+    static let scrubInterval: TimeInterval = 0.033   // refresh takes ~15 ms in Release, so ~30 updates a second
     private static let signposter = OSSignposter(subsystem: "io.github.iodiot.pistasol", category: "shadows")
 
     let model: AppModel
@@ -28,6 +28,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     private var lastDate: Date?
     private var lastSelection: String?
     private var lastFilters = ""
+    private var lastScrubbing = false
 
     init(model: AppModel) {
         self.model = model
@@ -42,6 +43,8 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             map.setCenter(CLLocationCoordinate2D(latitude: target.lat, longitude: target.lon), zoomLevel: model.flyZoom, animated: true)
         }
         let filterKey = "\(model.outdoorOnly)\(model.litOnly)\(model.publicOnly)"
+        if lastScrubbing && !model.isScrubbing { lastScrubbing = false; scheduleRefresh() }
+        lastScrubbing = model.isScrubbing
         if lastDate != model.date || lastSelection != model.selectedCourtID || lastFilters != filterKey {
             lastDate = model.date
             lastSelection = model.selectedCourtID
@@ -139,9 +142,12 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         style.addSource(courtShade)
         courtShadeSource = courtShade
         let shadeFill = MLNFillStyleLayer(identifier: "court-shade-fill", source: courtShade)
-        shadeFill.fillColor = NSExpression(forConstantValue: StyleE.ink)
-        shadeFill.fillOpacity = NSExpression(forConstantValue: 0.38)
-        shadeFill.fillAntialiased = NSExpression(forConstantValue: false)
+        shadeFill.fillColor = NSExpression(
+            forMLNMatchingKey: NSExpression(forKeyPath: "exposure"),
+            in: [NSExpression(forConstantValue: Exposure.sun.rawValue): NSExpression(forConstantValue: StyleE.shaded(StyleE.courtSun)),
+                 NSExpression(forConstantValue: Exposure.partly.rawValue): NSExpression(forConstantValue: StyleE.shaded(StyleE.courtSun)),
+                 NSExpression(forConstantValue: Exposure.shade.rawValue): NSExpression(forConstantValue: StyleE.shaded(StyleE.courtShade))],
+            default: NSExpression(forConstantValue: StyleE.shaded(StyleE.courtNoSun)))
         style.addLayer(shadeFill)
 
         let courtLine = MLNLineStyleLayer(identifier: "courts-line", source: courts)
@@ -216,7 +222,8 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         var states: [String: CourtSunState]
         var diagram: CourtDiagram?
         var sunUp: Bool
-        var shadeCells: [[GeoPoint]] = []
+        var courtShade: [(ring: [GeoPoint], exposure: String)] = []
+        var partial = false   // only courts in view were recomputed (while scrubbing)
     }
 
     private func refresh() async {
@@ -231,6 +238,8 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         let bounds = GeoBounds(minLon: vb.sw.longitude, minLat: vb.sw.latitude, maxLon: vb.ne.longitude, maxLat: vb.ne.latitude)
         let timeZone = model.timeZone
         let selected = model.selectedCourt
+        let scrubbing = model.isScrubbing
+        let previous = model.courtStates
         let signpostID = Self.signposter.makeSignpostID()
         let interval = Self.signposter.beginInterval("refresh", id: signpostID)
         let started = Date()
@@ -241,23 +250,27 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             let empty = ShadowScene(buildings: [], trees: [], origin: centre)
             let sunset = sunTimes(on: date, lat: centre.lat, lon: centre.lon, timeZone: timeZone).sunset
             // every court is judged from its own scene, so its colour does not depend on the map zoom
-            var states: [String: CourtSunState] = [:]
+            // while scrubbing only courts in view (and the selected club) are recomputed; the rest keep their state
+            var states: [String: CourtSunState] = scrubbing ? previous : [:]
+            let view = bounds.expanded(byMetres: 100)
             for court in courts {
+                if scrubbing, court.clubID != selected?.clubID || selected == nil,
+                   !(view.minLon <= court.center.lon && court.center.lon <= view.maxLon
+                     && view.minLat <= court.center.lat && court.center.lat <= view.maxLat) { continue }
                 let courtSun = sunPosition(at: date, lat: court.center.lat, lon: court.center.lon)
                 let scene = (try? courtScenes.scene(for: court))?.scene ?? empty
                 states[court.id] = courtSunState(court: court, scene: scene, sun: courtSun, at: date, sunset: sunset)
             }
             // shadows only around the selected court, fading out towards the edge of its scene
             var shadows: [(ring: [GeoPoint], fade: Double)] = []
-            var shadeCells: [[GeoPoint]] = []
+            var courtShade: [(ring: [GeoPoint], exposure: String)] = []
             var diagram: CourtDiagram?
             if let selected {
                 let selSun = sunPosition(at: date, lat: selected.center.lat, lon: selected.center.lon)
                 let scene = (try? courtScenes.scene(for: selected))?.scene ?? empty
                 let set = scene.shadowSet(sun: selSun)
-                for piece in set.polygons {
-                    let c = piece.reduce(LocalPoint(x: 0, y: 0), +) * (1 / Double(piece.count))
-                    let d = hypot(c.x, c.y)                      // scene origin is the court centre
+                // a building's pieces share one distance, so each building fades as a whole (no torn edges)
+                for (piece, d) in zip(set.polygons, pieceDistances(set, scene: scene)) {
                     let fade = min(1, max(0, (d - Self.fadeStartM) / (Self.fadeEndM - Self.fadeStartM)))
                     if fade < 1 { shadows.append((piece.map(scene.projection.unproject), fade)) }
                 }
@@ -265,10 +278,14 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
                 for court in courts where court.id == selected.id || (selected.clubID != nil && court.clubID == selected.clubID) {
                     let cs = (try? courtScenes.scene(for: court))?.scene ?? empty
                     let cSun = sunPosition(at: date, lat: court.center.lat, lon: court.center.lon)
-                    shadeCells += courtShadeCells(court: court, scene: cs, shadowSet: cs.shadowSet(sun: cSun), sun: cSun)
+                    let exposure = states[court.id]?.exposure.rawValue ?? Exposure.unknown.rawValue
+                    for ring in courtShadePolygons(court: court, scene: cs, shadowSet: cs.shadowSet(sun: cSun), sun: cSun) {
+                        courtShade.append((ring, exposure))
+                    }
                 }
             }
-            return Snapshot(shadows: shadows, states: states, diagram: diagram, sunUp: sun.isUp, shadeCells: shadeCells)
+            return Snapshot(shadows: shadows, states: states, diagram: diagram, sunUp: sun.isUp, courtShade: courtShade,
+                            partial: scrubbing)
         }.value
 
         let computed = Date()
@@ -292,7 +309,9 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             ])
         }
         courtSource?.shape = MLNShapeCollectionFeature(shapes: courtFeatures)
-        courtShadeSource?.shape = MLNShapeCollectionFeature(shapes: snapshot.shadeCells.map { ShadowFeatures.polygon($0) })
+        courtShadeSource?.shape = MLNShapeCollectionFeature(shapes: snapshot.courtShade.map {
+            ShadowFeatures.polygon($0.ring, attributes: ["exposure": $0.exposure])
+        })
         if let court = model.selectedCourt {
             sunPathSource?.shape = MLNShapeCollectionFeature(
                 shapes: SunPathOverlay.features(court: court, date: model.date, timeZone: model.timeZone))

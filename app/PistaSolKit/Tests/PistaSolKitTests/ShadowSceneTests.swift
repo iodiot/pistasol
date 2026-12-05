@@ -45,3 +45,11 @@ import Testing
     let s = courtSunState(court: openCourt(), scene: scene, sun: SunPosition(azimuthDeg: 180, altitudeDeg: 30), at: utc("2026-06-21T12:00:00"), sunset: nil)
     #expect(s.exposure == .shade)
 }
+
+@Test func allPiecesOfABuildingShareOneDistance() {
+    let scene = ShadowScene(buildings: [building("b", x0: 100, y0: -10, x1: 120, y1: 10, height: 20)], trees: [], origin: origin)
+    let set = scene.shadowSet(sun: SunPosition(azimuthDeg: 180, altitudeDeg: 30))
+    let d = pieceDistances(set, scene: scene)
+    #expect(d.count == set.polygons.count && Set(d).count == 1)
+    #expect(abs(d[0] - 110) < 0.5)
+}
