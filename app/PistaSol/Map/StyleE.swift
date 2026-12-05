@@ -23,6 +23,8 @@ enum StyleE {
     /// Deep indigo "ink" for the sun path and selection: stands out on terracotta, where the red accent got lost.
     static let ink = UIColor(hex: 0x2B2D5C)
     static let halo = UIColor(hex: 0xFFF8EC)
+    /// Wind: a deep sea blue, distinct from the ink sun path and the court colours.
+    static let wind = UIColor(hex: 0x1F7A99)
 
     /// Shade drawn on a court: ink at 38 % over the court's own colour, precomputed so it can be drawn opaque.
     static func shaded(_ base: UIColor) -> UIColor { base.mixed(with: ink, amount: 0.38) }

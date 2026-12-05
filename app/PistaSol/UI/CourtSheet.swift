@@ -23,8 +23,24 @@ struct CourtSheet: View {
                 .accessibilityLabel("Close")
             }
             HStack(alignment: .top, spacing: 14) {
-                CourtDiagramView(diagram: model.selectedDiagram, exposure: state?.exposure, windRelativeDeg: windRelative)
-                    .frame(width: 164, height: 96)
+                VStack(spacing: 2) {
+                    CourtDiagramView(diagram: model.selectedDiagram, exposure: state?.exposure, windRelativeDeg: windRelative)
+                        .frame(width: 164, height: 96)
+                    HStack(spacing: 10) {
+                        HStack(spacing: 3) {
+                            Circle().fill(Color(StyleE.courtSun)).overlay(Circle().stroke(Color(StyleE.ink), lineWidth: 1.5))
+                                .frame(width: 9, height: 9)
+                            Text("Sun")
+                        }
+                        if windRelative != nil {
+                            HStack(spacing: 3) {
+                                Image(systemName: "arrow.right").foregroundStyle(Color(StyleE.wind))
+                                Text("Wind")
+                            }
+                        }
+                    }
+                    .font(StyleE.serif(10)).foregroundStyle(Color(StyleE.secondaryText))
+                }
                 VStack(alignment: .leading, spacing: 3) {
                     Text(clockLabel(model.date, timeZone: model.timeZone)).font(StyleE.serif(24, bold: true))
                     Group {

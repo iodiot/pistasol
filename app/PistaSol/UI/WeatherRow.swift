@@ -31,6 +31,7 @@ struct WeatherRow: View {
                 Label("\(Int(h.temperatureC.rounded()))° · feels \(Int(h.feelsLikeC.rounded()))°", systemImage: h.symbol)
                 HStack(spacing: 3) {
                     Image(systemName: "location.north.fill").rotationEffect(.degrees(h.windFromDeg + 180))
+                        .foregroundStyle(Color(StyleE.wind))
                     Text("\(Int(h.windKmh.rounded())) km/h · gusts \(Int(h.gustKmh.rounded()))")
                 }
                 Label("\(Int((h.rainChance * 100).rounded()))%", systemImage: "drop.fill")
@@ -38,7 +39,9 @@ struct WeatherRow: View {
             .font(StyleE.serif(12))
             .labelStyle(.titleAndIcon)
             if let wind = courtWind(court: court, weather: h), let text = windText(wind) {
-                Text(text).font(StyleE.serif(12, italic: true))
+                Label { Text(text).font(StyleE.serif(12, italic: true)) } icon: {
+                    Image(systemName: "wind").foregroundStyle(Color(StyleE.wind))
+                }
             }
             let warnings = playWarnings(court: court, weather: day, at: date)
             if !warnings.isEmpty {

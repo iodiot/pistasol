@@ -37,6 +37,7 @@ struct MapView: UIViewRepresentable {
         _ = model.selectedCourtID
         _ = model.flyTo
         _ = model.isScrubbing
+        if let c = model.selectedCourt { _ = model.weatherStore.state(place: model.weatherPlace(for: c), day: model.date, timeZone: model.timeZone) }
         _ = model.outdoorOnly; _ = model.litOnly; _ = model.publicOnly
         map.showsUserLocation = model.location.location != nil
         context.coordinator.modelDidChange()

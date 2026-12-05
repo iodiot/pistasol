@@ -58,7 +58,8 @@ struct CourtDiagramView: View {
                 let back = CGPoint(x: tip.x - d.x * 9, y: tip.y - d.y * 9)
                 arrow.move(to: tip); arrow.addLine(to: CGPoint(x: back.x - d.y * 6, y: back.y + d.x * 6))
                 arrow.move(to: tip); arrow.addLine(to: CGPoint(x: back.x + d.y * 6, y: back.y - d.x * 6))
-                ctx.stroke(arrow, with: .color(Color(StyleE.ink)), style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                ctx.stroke(arrow, with: .color(Color(StyleE.halo)), style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
+                ctx.stroke(arrow, with: .color(Color(StyleE.wind)), style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
             }
             if let diagram, diagram.sunAltitudeDeg > 0 {
                 // sun marker on an ellipse around the court, in the direction the light comes from
