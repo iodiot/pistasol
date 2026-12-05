@@ -10,8 +10,8 @@ struct CourtDiagramView: View {
     var body: some View {
         Canvas { ctx, size in
             // the court sits inside a margin; the sun travels on an ellipse in that margin, never outside the frame
-            let sunR: CGFloat = 6
-            let court = CGRect(origin: .zero, size: size).insetBy(dx: 18, dy: 16)
+            let sunR: CGFloat = max(6, size.height * 0.05)
+            let court = CGRect(origin: .zero, size: size).insetBy(dx: size.width * 0.09, dy: size.height * 0.13)
             let sx = court.width / 20, sy = court.height / 10
             func pt(_ p: LocalPoint) -> CGPoint { CGPoint(x: court.midX + p.x * sx, y: court.midY + p.y * sy) }
             func path(_ ring: [LocalPoint]) -> Path {
@@ -44,8 +44,9 @@ struct CourtDiagramView: View {
                 ctx.draw(Text("?").font(StyleE.serif(28, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.midX, y: court.midY))
                 return
             }
-            ctx.draw(Text("A").font(StyleE.serif(11, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.minX + 2.2 * sx, y: court.midY))
-            ctx.draw(Text("B").font(StyleE.serif(11, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.maxX - 2.2 * sx, y: court.midY))
+            let letter = max(11, size.height * 0.11)
+            ctx.draw(Text("A").font(StyleE.serif(letter, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.minX + 2.2 * sx, y: court.midY))
+            ctx.draw(Text("B").font(StyleE.serif(letter, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.maxX - 2.2 * sx, y: court.midY))
             if let w = windRelativeDeg {
                 // arrow across the court centre in the direction the wind blows
                 let a = w * .pi / 180

@@ -20,6 +20,7 @@ struct CourtDetail: View {
                     .font(StyleE.serif(13, bold: true)).foregroundStyle(Color(StyleE.ink))
             }
             HourlyStrip(model: model, court: court, weather: weather)
+            Text(sunTimes(court)).font(StyleE.serif(11)).foregroundStyle(Color(StyleE.secondaryText))
             if let air = airLine(model.weatherStore.airQuality(place: place, day: model.date, timeZone: model.timeZone)) {
                 Label(air, systemImage: "aqi.medium").font(StyleE.serif(12))
             }
@@ -43,6 +44,15 @@ struct CourtDetail: View {
         let from = Calendar.current.isDate(dayStart, equalTo: .now, toGranularity: .day) ? Date.now : dayStart
         return bestTime(court: court, profile: profile, weather: weather, openingHours: club?.openingHours,
                         from: from, timeZone: model.timeZone)
+    }
+
+    private func sunTimes(_ court: Court) -> String {
+        let t = PistaSolKit.sunTimes(on: model.date, lat: court.center.lat, lon: court.center.lon, timeZone: model.timeZone)
+        var parts: [String] = []
+        if let r = t.sunrise { let c = clockLabel(r, timeZone: model.timeZone); parts.append(String(localized: "Sunrise \(c)")) }
+        if let g = t.goldenHourStart { let c = clockLabel(g, timeZone: model.timeZone); parts.append(String(localized: "Golden hour \(c)")) }
+        if let s = t.sunset { let c = clockLabel(s, timeZone: model.timeZone); parts.append(String(localized: "Sunset \(c)")) }
+        return parts.joined(separator: " · ")
     }
 
     private func bestText(_ b: BestTime) -> String {

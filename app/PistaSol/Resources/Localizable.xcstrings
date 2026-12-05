@@ -2622,6 +2622,28 @@
           }
         }
       }
+    },
+    "Club parking": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking del club"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pàrquing del club"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Парковка клубу"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

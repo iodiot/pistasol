@@ -22,46 +22,38 @@ struct CourtSheet: View {
                 }
                 .accessibilityLabel("Close")
             }
-            HStack(alignment: .top, spacing: 14) {
-                VStack(spacing: 2) {
-                    CourtDiagramView(diagram: model.selectedDiagram, exposure: state?.exposure, windRelativeDeg: windRelative)
-                        .frame(width: 164, height: 96)
-                    HStack(spacing: 10) {
-                        HStack(spacing: 3) {
-                            Circle().fill(Color(StyleE.courtSun)).overlay(Circle().stroke(Color(StyleE.ink), lineWidth: 1.5))
-                                .frame(width: 9, height: 9)
-                            Text("Sun")
+            // the court diagram is the main thing: full width, the sun circling around it
+            CourtDiagramView(diagram: model.selectedDiagram, exposure: state?.exposure, windRelativeDeg: windRelative)
+                .aspectRatio(2.0, contentMode: .fit)
+                .frame(maxWidth: .infinity)
+            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                Text(clockLabel(model.date, timeZone: model.timeZone)).font(StyleE.serif(26, bold: true))
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 6) {
+                        Text(exposureText(state?.exposure)).font(StyleE.serif(13, bold: true))
+                        Group {
+                            if sun.isUp { Text("sun \(Int(sun.altitudeDeg.rounded()))° · \(compassName(sun.azimuthDeg))") }
+                            else { Text("sun is down") }
                         }
-                        if windRelative != nil {
-                            HStack(spacing: 3) {
-                                Image(systemName: "arrow.right").foregroundStyle(Color(StyleE.wind))
-                                Text("Wind")
+                        .font(StyleE.serif(11)).foregroundStyle(Color(StyleE.secondaryText))
+                    }
+                    if let end = state?.sunInEyes {
+                        HStack(spacing: 4) {
+                            Text("\(end.rawValue): sun in eyes").font(StyleE.serif(12, bold: true)).foregroundStyle(Color(StyleE.accent))
+                            if let until = state?.sunInEyesUntil {
+                                Text("until \(clockLabel(until, timeZone: model.timeZone))").font(StyleE.serif(11))
+                                    .foregroundStyle(Color(StyleE.secondaryText))
                             }
                         }
                     }
-                    .font(StyleE.serif(10)).foregroundStyle(Color(StyleE.secondaryText))
                 }
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(clockLabel(model.date, timeZone: model.timeZone)).font(StyleE.serif(24, bold: true))
-                    Group {
-                        if sun.isUp { Text("sun \(Int(sun.altitudeDeg.rounded()))° · \(compassName(sun.azimuthDeg))") }
-                        else { Text("sun is down") }
-                    }
-                        .font(StyleE.serif(11)).foregroundStyle(Color(StyleE.secondaryText))
-                    Text(exposureText(state?.exposure)).font(StyleE.serif(12))
-                    if let end = state?.sunInEyes {
-                        Text("\(end.rawValue): sun in eyes").font(StyleE.serif(12, bold: true)).foregroundStyle(Color(StyleE.accent))
-                        if let until = state?.sunInEyesUntil {
-                            Text("until \(clockLabel(until, timeZone: model.timeZone))").font(StyleE.serif(11))
-                                .foregroundStyle(Color(StyleE.secondaryText))
-                        }
-                    }
-                }
+                Spacer(minLength: 0)
+                DiagramLegend(showWind: windRelative != nil)
             }
             WeatherRow(court: court,
                        state: model.weatherStore.state(place: model.weatherPlace(for: court), day: model.date, timeZone: model.timeZone),
                        date: model.date, attribution: model.weatherStore.attribution)
-            Text(sunTimesLine).font(StyleE.serif(11)).foregroundStyle(Color(StyleE.secondaryText))
+            AmenityIconsRow(amenities: model.amenities(for: court))
             HStack(spacing: 8) {
                 DirectionsMenu(lat: court.center.lat, lon: court.center.lon, name: model.club(for: court)?.name)
                 if let site = club?.website, let url = URL(string: site) {
@@ -97,14 +89,6 @@ struct CourtSheet: View {
         }
     }
 
-    private var sunTimesLine: String {
-        let t = sunTimes(on: model.date, lat: court.center.lat, lon: court.center.lon, timeZone: model.timeZone)
-        var parts: [String] = []
-        if let r = t.sunrise { let c = clockLabel(r, timeZone: model.timeZone); parts.append(String(localized: "Sunrise \(c)")) }
-        if let g = t.goldenHourStart { let c = clockLabel(g, timeZone: model.timeZone); parts.append(String(localized: "Golden hour \(c)")) }
-        if let s = t.sunset { let c = clockLabel(s, timeZone: model.timeZone); parts.append(String(localized: "Sunset \(c)")) }
-        return parts.joined(separator: " · ")
-    }
 }
 
 /// Directions in Apple Maps or Google Maps (the app if installed, otherwise the website).
@@ -132,6 +116,28 @@ private struct DirectionsMenu: View {
     }
 
     private func open(_ s: String) { if let u = URL(string: s) { openURL(u) } }
+}
+
+/// Sun dot and wind arrow key for the diagram.
+private struct DiagramLegend: View {
+    let showWind: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            HStack(spacing: 4) {
+                Circle().fill(Color(StyleE.courtSun)).overlay(Circle().stroke(Color(StyleE.ink), lineWidth: 1.5))
+                    .frame(width: 9, height: 9)
+                Text("Sun")
+            }
+            if showWind {
+                HStack(spacing: 4) {
+                    Image(systemName: "arrow.right").foregroundStyle(Color(StyleE.wind))
+                    Text("Wind")
+                }
+            }
+        }
+        .font(StyleE.serif(10)).foregroundStyle(Color(StyleE.secondaryText))
+    }
 }
 
 private struct ActionButton: View {
