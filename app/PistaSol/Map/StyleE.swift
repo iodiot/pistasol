@@ -9,7 +9,9 @@ enum StyleE {
     static let water = UIColor(hex: 0x8CC3CF)
     static let park = UIColor(hex: 0xB9C995)
     static let accent = UIColor(hex: 0xE8613C)
-    static let shadow = UIColor(hex: 0xD2A988)
+    /// Cool grey-mauve: land blended with 25 % ink, opaque so overlapping shadows never darken.
+    /// (The earlier warm tan read as more terracotta, not as shade.)
+    static let shadow = UIColor(hex: 0xC1B6AF)
     static let courtSun = UIColor(hex: 0xFFC53D)
     static let courtShade = UIColor(hex: 0x5B7CFA)
     static let courtNoSun = UIColor(hex: 0xC9B9A6)
@@ -21,6 +23,11 @@ enum StyleE {
     /// Deep indigo "ink" for the sun path and selection: stands out on terracotta, where the red accent got lost.
     static let ink = UIColor(hex: 0x2B2D5C)
     static let halo = UIColor(hex: 0xFFF8EC)
+    /// Wind: a deep sea blue, distinct from the ink sun path and the court colours.
+    static let wind = UIColor(hex: 0x1F7A99)
+
+    /// Shade drawn on a court: ink at 38 % over the court's own colour, precomputed so it can be drawn opaque.
+    static func shaded(_ base: UIColor) -> UIColor { base.mixed(with: ink, amount: 0.38) }
 
     static func serif(_ size: CGFloat, italic: Bool = false, bold: Bool = false) -> Font {
         let name = bold ? (italic ? "Georgia-BoldItalic" : "Georgia-Bold") : (italic ? "Georgia-Italic" : "Georgia")
@@ -32,6 +39,14 @@ extension UIColor {
     convenience init(hex: UInt32) {
         self.init(red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
                   blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+    }
+
+    func mixed(with other: UIColor, amount t: CGFloat) -> UIColor {
+        var r1: CGFloat = 0, g1: CGFloat = 0, b1: CGFloat = 0, a1: CGFloat = 0
+        var r2: CGFloat = 0, g2: CGFloat = 0, b2: CGFloat = 0, a2: CGFloat = 0
+        getRed(&r1, green: &g1, blue: &b1, alpha: &a1)
+        other.getRed(&r2, green: &g2, blue: &b2, alpha: &a2)
+        return UIColor(red: r1 + (r2 - r1) * t, green: g1 + (g2 - g1) * t, blue: b1 + (b2 - b1) * t, alpha: 1)
     }
 
     var hexString: String {

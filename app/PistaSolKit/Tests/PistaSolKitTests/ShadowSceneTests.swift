@@ -26,7 +26,7 @@ import Testing
     let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 30)  // shadows point north
     let court = LocalBox([LocalPoint(x: -5, y: -10), LocalPoint(x: 5, y: 10)])
     let set = scene.shadowSet(sun: sun, reaching: court)
-    #expect(set.polygons.count == 1)   // only the block south of the court reaches it
+    #expect(Set(set.casterIndex.compactMap { $0 }).count == 1)   // only the block south of the court reaches it
 }
 
 @Test func courtScenesAreBuiltOncePerCourt() throws {
@@ -44,4 +44,12 @@ import Testing
     let scene = ShadowScene(buildings: [building("b", x0: -20, y0: -40, x1: 20, y1: -12, height: 30)], trees: [], origin: origin)
     let s = courtSunState(court: openCourt(), scene: scene, sun: SunPosition(azimuthDeg: 180, altitudeDeg: 30), at: utc("2026-06-21T12:00:00"), sunset: nil)
     #expect(s.exposure == .shade)
+}
+
+@Test func allPiecesOfABuildingShareOneDistance() {
+    let scene = ShadowScene(buildings: [building("b", x0: 100, y0: -10, x1: 120, y1: 10, height: 20)], trees: [], origin: origin)
+    let set = scene.shadowSet(sun: SunPosition(azimuthDeg: 180, altitudeDeg: 30))
+    let d = pieceDistances(set, scene: scene)
+    #expect(d.count == set.polygons.count && Set(d).count == 1)
+    #expect(abs(d[0] - 110) < 0.5)
 }

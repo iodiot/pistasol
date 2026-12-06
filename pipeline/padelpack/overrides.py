@@ -5,7 +5,7 @@ from .clubs import Club
 from .courts import Court
 
 COURT_FIELDS = {"indoor", "covered", "lit", "bearing_deg", "surface", "access", "fee", "name", "verified"}
-ON_SITE_FIELDS = {"showers", "lockers", "changing_rooms", "racket_rental", "cafe_on_site"}
+ON_SITE_FIELDS = {"showers", "lockers", "changing_rooms", "racket_rental", "cafe_on_site", "parking_on_site"}
 CLUB_FIELDS = {"name", "website", "phone", "address", "opening_hours", "playtomic_url", "note", "verified"} | ON_SITE_FIELDS
 LANGUAGES = {"en", "es", "ca", "uk"}
 

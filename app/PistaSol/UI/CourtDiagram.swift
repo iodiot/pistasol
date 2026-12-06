@@ -9,7 +9,9 @@ struct CourtDiagramView: View {
 
     var body: some View {
         Canvas { ctx, size in
-            let court = CGRect(origin: .zero, size: size).insetBy(dx: 6, dy: 6)
+            // the court sits inside a margin; the sun travels on an ellipse in that margin, never outside the frame
+            let sunR: CGFloat = max(6, size.height * 0.05)
+            let court = CGRect(origin: .zero, size: size).insetBy(dx: size.width * 0.09, dy: size.height * 0.13)
             let sx = court.width / 20, sy = court.height / 10
             func pt(_ p: LocalPoint) -> CGPoint { CGPoint(x: court.midX + p.x * sx, y: court.midY + p.y * sy) }
             func path(_ ring: [LocalPoint]) -> Path {
@@ -42,8 +44,9 @@ struct CourtDiagramView: View {
                 ctx.draw(Text("?").font(StyleE.serif(28, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.midX, y: court.midY))
                 return
             }
-            ctx.draw(Text("A").font(StyleE.serif(11, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.minX + 2.2 * sx, y: court.midY))
-            ctx.draw(Text("B").font(StyleE.serif(11, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.maxX - 2.2 * sx, y: court.midY))
+            let letter = max(11, size.height * 0.11)
+            ctx.draw(Text("A").font(StyleE.serif(letter, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.minX + 2.2 * sx, y: court.midY))
+            ctx.draw(Text("B").font(StyleE.serif(letter, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.maxX - 2.2 * sx, y: court.midY))
             if let w = windRelativeDeg {
                 // arrow across the court centre in the direction the wind blows
                 let a = w * .pi / 180
@@ -56,14 +59,19 @@ struct CourtDiagramView: View {
                 let back = CGPoint(x: tip.x - d.x * 9, y: tip.y - d.y * 9)
                 arrow.move(to: tip); arrow.addLine(to: CGPoint(x: back.x - d.y * 6, y: back.y + d.x * 6))
                 arrow.move(to: tip); arrow.addLine(to: CGPoint(x: back.x + d.y * 6, y: back.y - d.x * 6))
-                ctx.stroke(arrow, with: .color(Color(StyleE.ink)), style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                ctx.stroke(arrow, with: .color(Color(StyleE.halo)), style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
+                ctx.stroke(arrow, with: .color(Color(StyleE.wind)), style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
             }
             if let diagram, diagram.sunAltitudeDeg > 0 {
                 // sun marker on an ellipse around the court, in the direction the light comes from
                 let a = diagram.sunRelativeDeg * .pi / 180
-                let r = CGSize(width: size.width / 2 - 4, height: size.height / 2 - 4)
+                let r = CGSize(width: size.width / 2 - sunR - 2, height: size.height / 2 - sunR - 2)
                 let c = CGPoint(x: size.width / 2 + cos(a) * r.width, y: size.height / 2 + sin(a) * r.height)
-                let dot = Path(ellipseIn: CGRect(x: c.x - 6, y: c.y - 6, width: 12, height: 12))
+                var orbit = Path(ellipseIn: CGRect(x: size.width / 2 - r.width, y: size.height / 2 - r.height,
+                                                   width: r.width * 2, height: r.height * 2))
+                orbit = orbit.strokedPath(StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                ctx.fill(orbit, with: .color(Color(StyleE.ink).opacity(0.25)))
+                let dot = Path(ellipseIn: CGRect(x: c.x - sunR, y: c.y - sunR, width: sunR * 2, height: sunR * 2))
                 ctx.fill(dot, with: .color(Color(StyleE.courtSun)))
                 ctx.stroke(dot, with: .color(Color(StyleE.ink)), lineWidth: 2)
             }

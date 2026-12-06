@@ -50,6 +50,10 @@ node(2.158, 41.405, {"shop": "sports", "sport": "padel", "name": "Padel Shop"}, 
 # amenities around the club way/200 (centroid ~2.15015, 41.40015)
 node(2.15087, 41.40015, {"amenity": "cafe", "name": "Cafe Test"}, nid=404)          # ~60 m east
 node(2.15494, 41.40015, {"amenity": "parking"}, nid=405)                            # ~400 m east
+# named padel places: one next to the unnamed node court 103, one far from any court (indoor club, no mapped courts)
+node(2.1702, 41.4201, {"leisure": "sports_centre", "name": "Bela Padel Center", "website": "https://bela.test"}, nid=406)
+node(2.1900, 41.4300, {"leisure": "sports_centre", "sport": "padel", "name": "GO! Padel Indoor"}, nid=407)
+node(2.1550, 41.4060, {"amenity": "cafe", "name": "Padel Bar"}, nid=408)        # a café, not a club
 # transit and parking
 node(2.155, 41.405, {"highway": "bus_stop", "name": "Test Bus"}, nid=400)
 node(2.156, 41.405, {"amenity": "bicycle_rental", "network": "Bicing", "name": "Bicing 1"}, nid=401)

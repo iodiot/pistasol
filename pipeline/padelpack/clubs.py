@@ -71,7 +71,30 @@ def _clusters(courts: list[Court]) -> list[list[Court]]:
     return list(groups.values())
 
 
-def build_clubs(courts: list[Court], club_areas: list[RawFeature]) -> list[Club]:
+NAME_RADIUS_M = 150.0
+
+
+def _name_from_places(clubs: list[Club], places: list[RawFeature]) -> None:
+    """Unnamed clubs take the name (and contacts) of the nearest named padel place within 150 m."""
+    if not places:
+        return
+    pts = [to_metric(p.geom if p.geom.geom_type == "Point" else p.geom.representative_point()) for p in places]
+    for club in clubs:
+        if club.name:
+            continue
+        c = to_metric(club.centroid)
+        best = min(range(len(places)), key=lambda i: pts[i].distance(c))
+        if pts[best].distance(c) > NAME_RADIUS_M:
+            continue
+        t = places[best].tags
+        club.name = t.get("name")
+        club.website = club.website or t.get("website") or t.get("contact:website")
+        club.phone = club.phone or t.get("phone") or t.get("contact:phone")
+        club.opening_hours = club.opening_hours or t.get("opening_hours")
+        club.address = club.address or _address(t)
+
+
+def build_clubs(courts: list[Court], club_areas: list[RawFeature], padel_places: list[RawFeature] = ()) -> list[Club]:
     areas = sorted(club_areas, key=lambda a: a.geom.area)  # smallest enclosing area wins
     by_area: dict[str, list[Court]] = {}
     loose: list[Court] = []
@@ -84,9 +107,19 @@ def build_clubs(courts: list[Court], club_areas: list[RawFeature]) -> list[Club]
 
     area_index = {a.osm_id: a for a in club_areas}
     clubs = [_club_from_area(area_index[aid], cs) for aid, cs in by_area.items()]
+    unmapped = [c for c in loose if c.id.endswith("#court")]
+    loose = [c for c in loose if not c.id.endswith("#court")]
+    place_by_id = {p.osm_id: p for p in padel_places}
+    for court in unmapped:
+        place = place_by_id.get(court.id.removesuffix("#court"))
+        t = place.tags if place else {}
+        clubs.append(Club(id=court.id.removesuffix("#court"), name=court.name, court_ids=[court.id], centroid=court.centroid,
+                          address=_address(t), phone=t.get("phone") or t.get("contact:phone"),
+                          website=t.get("website") or t.get("contact:website"), opening_hours=t.get("opening_hours")))
     for group in _clusters(loose):
         group.sort(key=lambda c: c.id)
         centroid = MultiPoint([c.centroid for c in group]).centroid
         clubs.append(Club(id=f"cluster/{group[0].id}", name=next((c.name for c in group if c.name), None),
                           court_ids=[c.id for c in group], centroid=centroid))
+    _name_from_places(clubs, list(padel_places))
     return sorted(clubs, key=lambda c: c.id)

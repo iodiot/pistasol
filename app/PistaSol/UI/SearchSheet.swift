@@ -43,6 +43,7 @@ struct SearchSheet: View {
                 }
             }
             .scrollContentBackground(.hidden)
+            .listRowBackground(Color.white)
             .background(Color(StyleE.sheet))
             .foregroundStyle(Color(StyleE.sheetText))
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Club or address")
@@ -50,6 +51,7 @@ struct SearchSheet: View {
             .navigationBarTitleDisplayMode(.inline)
         }
         .presentationBackground(Color(StyleE.sheet))
+        .preferredColorScheme(.light)
     }
 
     private var usesUser: Bool {

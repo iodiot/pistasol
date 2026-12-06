@@ -87,8 +87,8 @@ public struct ShadowScene: Sendable {
         }
         for (i, c) in casters.enumerated() {
             guard reaches(c.box, height: c.heightM, pad: 0) else { continue }
-            if let s = shadowPolygon(footprint: c.footprint, heightM: c.heightM, sun: sun) {
-                polygons.append(s)
+            for piece in exactShadowPolygons(footprint: c.footprint, heightM: c.heightM, sun: sun) {
+                polygons.append(piece)
                 index.append(i)
             }
         }
@@ -219,4 +219,87 @@ public func dayProfile(court: Court, scene: ShadowScene, day: Date, timeZone: Ti
         t.addTimeInterval(step)
     }
     return result
+}
+
+/// Small squares (one per court sample) where buildings and trees shade the court, for drawing the shade on the map.
+public func courtShadeCells(court: Court, scene: ShadowScene, shadowSet: ShadowSet, sun: SunPosition) -> [[GeoPoint]] {
+    guard sun.isUp, !court.isUnderRoof, let samples = courtSamples(court, projection: scene.projection) else { return [] }
+    // cell edge vectors: along/across the court for a reliable orientation, axis-aligned otherwise
+    let du: LocalPoint, dv: LocalPoint
+    if court.hasReliableOrientation, let bearing = court.bearingDeg {
+        let (u, v) = courtAxes(bearingDeg: bearing)
+        du = u * ((court.lengthM ?? nominalCourtLengthM) / 20)
+        dv = v * ((court.widthM ?? nominalCourtWidthM) / 10)
+    } else {
+        let box = LocalBox(samples)
+        du = LocalPoint(x: max(0.5, (box.maxX - box.minX) / 19), y: 0)
+        dv = LocalPoint(x: 0, y: max(0.5, (box.maxY - box.minY) / 9))
+    }
+    let centre = courtCentre(court, projection: scene.projection)
+    let courtBox = LocalBox(samples)
+    let polys = shadowSet.polygons.indices.filter { i in
+        let b = shadowSet.boxes[i]
+        guard b.maxX >= courtBox.minX, b.minX <= courtBox.maxX, b.maxY >= courtBox.minY, b.minY <= courtBox.maxY else { return false }
+        if let c = shadowSet.casterIndex[i] {
+            let caster = scene.casters[c]
+            if caster.box.contains(centre), contains(caster.footprint, centre) { return false }
+        }
+        return true
+    }
+    let half = (du + dv) * 0.5
+    return samples.compactMap { s in
+        guard polys.contains(where: { shadowSet.boxes[$0].contains(s) && contains(shadowSet.polygons[$0], s) }) else { return nil }
+        let a = s - half
+        return [a, a + du, a + du + dv, a + dv].map(scene.projection.unproject)
+    }
+}
+
+/// The court outline on the scene's plane: the oriented 20 x 10 rectangle when the orientation is known,
+/// otherwise the mapped polygon.
+func courtOutline(_ court: Court, projection: LocalProjection) -> [LocalPoint]? {
+    let centre = courtCentre(court, projection: projection)
+    if court.hasReliableOrientation, let bearing = court.bearingDeg {
+        let (u, v) = courtAxes(bearingDeg: bearing)
+        let hl = (court.lengthM ?? nominalCourtLengthM) / 2, hw = (court.widthM ?? nominalCourtWidthM) / 2
+        return [centre - u * hl - v * hw, centre + u * hl - v * hw, centre + u * hl + v * hw, centre - u * hl + v * hw]
+    }
+    guard let polygon = court.polygon, polygon.count >= 4 else { return nil }
+    var ring = polygon.map(projection.project)
+    if ring.first == ring.last { ring.removeLast() }
+    return convexHull(ring)
+}
+
+/// Shade on the court itself, exact: every building/tree shadow piece clipped to the court outline.
+public func courtShadePolygons(court: Court, scene: ShadowScene, shadowSet: ShadowSet, sun: SunPosition) -> [[GeoPoint]] {
+    guard sun.isUp, !court.isUnderRoof, let outline = courtOutline(court, projection: scene.projection) else { return [] }
+    let centre = courtCentre(court, projection: scene.projection)
+    let box = LocalBox(outline)
+    var out: [[GeoPoint]] = []
+    for i in shadowSet.polygons.indices {
+        let b = shadowSet.boxes[i]
+        guard b.maxX >= box.minX, b.minX <= box.maxX, b.maxY >= box.minY, b.minY <= box.maxY else { continue }
+        if let c = shadowSet.casterIndex[i] {
+            let caster = scene.casters[c]
+            if caster.box.contains(centre), contains(caster.footprint, centre) { continue }   // rooftop court
+        }
+        let piece = clip(shadowSet.polygons[i], to: outline)
+        if !piece.isEmpty { out.append(piece.map(scene.projection.unproject)) }
+    }
+    return out
+}
+
+/// Distance from the scene origin for every shadow piece: the caster's centre for buildings (so a building's pieces
+/// fade together), the piece's own centre for trees.
+public func pieceDistances(_ set: ShadowSet, scene: ShadowScene) -> [Double] {
+    set.polygons.indices.map { i in
+        let c: LocalPoint
+        if let k = set.casterIndex[i] {
+            let b = scene.casters[k].box
+            c = LocalPoint(x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2)
+        } else {
+            let p = set.polygons[i]
+            c = p.reduce(LocalPoint(x: 0, y: 0), +) * (1 / Double(p.count))
+        }
+        return hypot(c.x, c.y)
+    }
 }

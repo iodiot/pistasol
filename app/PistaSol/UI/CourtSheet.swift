@@ -22,42 +22,48 @@ struct CourtSheet: View {
                 }
                 .accessibilityLabel("Close")
             }
-            HStack(alignment: .top, spacing: 14) {
-                CourtDiagramView(diagram: model.selectedDiagram, exposure: state?.exposure, windRelativeDeg: windRelative)
-                    .frame(width: 150, height: 75)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(clockLabel(model.date, timeZone: model.timeZone)).font(StyleE.serif(24, bold: true))
-                    Group {
-                        if sun.isUp { Text("sun \(Int(sun.altitudeDeg.rounded()))° · \(compassName(sun.azimuthDeg))") }
-                        else { Text("sun is down") }
-                    }
+            // the court diagram is the main thing: full width, the sun circling around it
+            CourtDiagramView(diagram: model.selectedDiagram, exposure: state?.exposure, windRelativeDeg: windRelative)
+                .aspectRatio(2.0, contentMode: .fit)
+                .frame(maxWidth: .infinity)
+            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                Text(clockLabel(model.date, timeZone: model.timeZone)).font(StyleE.serif(26, bold: true))
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 6) {
+                        Text(exposureText(state?.exposure)).font(StyleE.serif(13, bold: true))
+                        Group {
+                            if sun.isUp { Text("sun \(Int(sun.altitudeDeg.rounded()))° · \(compassName(sun.azimuthDeg))") }
+                            else { Text("sun is down") }
+                        }
                         .font(StyleE.serif(11)).foregroundStyle(Color(StyleE.secondaryText))
-                    Text(exposureText(state?.exposure)).font(StyleE.serif(12))
+                    }
                     if let end = state?.sunInEyes {
-                        Text("\(end.rawValue): sun in eyes").font(StyleE.serif(12, bold: true)).foregroundStyle(Color(StyleE.accent))
-                        if let until = state?.sunInEyesUntil {
-                            Text("until \(clockLabel(until, timeZone: model.timeZone))").font(StyleE.serif(11))
-                                .foregroundStyle(Color(StyleE.secondaryText))
+                        HStack(spacing: 4) {
+                            Text("\(end.rawValue): sun in eyes").font(StyleE.serif(12, bold: true)).foregroundStyle(Color(StyleE.accent))
+                            if let until = state?.sunInEyesUntil {
+                                Text("until \(clockLabel(until, timeZone: model.timeZone))").font(StyleE.serif(11))
+                                    .foregroundStyle(Color(StyleE.secondaryText))
+                            }
                         }
                     }
                 }
+                Spacer(minLength: 0)
+                DiagramLegend(showWind: windRelative != nil)
             }
             WeatherRow(court: court,
                        state: model.weatherStore.state(place: model.weatherPlace(for: court), day: model.date, timeZone: model.timeZone),
                        date: model.date, attribution: model.weatherStore.attribution)
-            Text(sunTimesLine).font(StyleE.serif(11)).foregroundStyle(Color(StyleE.secondaryText))
+            AmenityIconsRow(amenities: model.amenities(for: court))
             HStack(spacing: 8) {
-                if let url = URL(string: "maps://?daddr=\(court.center.lat),\(court.center.lon)") {
-                    ActionButton(title: "Directions", icon: "arrow.triangle.turn.up.right.diamond", url: url)
-                }
+                DirectionsMenu(lat: court.center.lat, lon: court.center.lon, name: model.club(for: court)?.name)
                 if let site = club?.website, let url = URL(string: site) {
-                    ActionButton(title: "Website", icon: "safari", url: url)
+                    ActionButton(title: "Website", icon: "globe", url: url)
                 }
                 if let phone = club?.phone?.filter({ "+0123456789".contains($0) }), !phone.isEmpty, let url = URL(string: "tel:\(phone)") {
-                    ActionButton(title: "Call", icon: "phone", url: url)
+                    ActionButton(title: "Call", icon: "phone.fill", url: url)
                 }
                 if let link = club?.playtomicURL, let url = URL(string: link) {
-                    ActionButton(title: "Playtomic", icon: "calendar", url: url)
+                    ActionButton(title: "Playtomic", icon: "calendar.badge.plus", url: url)
                 }
             }
         }
@@ -83,13 +89,54 @@ struct CourtSheet: View {
         }
     }
 
-    private var sunTimesLine: String {
-        let t = sunTimes(on: model.date, lat: court.center.lat, lon: court.center.lon, timeZone: model.timeZone)
-        var parts: [String] = []
-        if let r = t.sunrise { let c = clockLabel(r, timeZone: model.timeZone); parts.append(String(localized: "Sunrise \(c)")) }
-        if let g = t.goldenHourStart { let c = clockLabel(g, timeZone: model.timeZone); parts.append(String(localized: "Golden hour \(c)")) }
-        if let s = t.sunset { let c = clockLabel(s, timeZone: model.timeZone); parts.append(String(localized: "Sunset \(c)")) }
-        return parts.joined(separator: " · ")
+}
+
+/// Directions in Apple Maps or Google Maps (the app if installed, otherwise the website).
+private struct DirectionsMenu: View {
+    let lat: Double
+    let lon: Double
+    let name: String?
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        Menu {
+            Button { open("maps://?daddr=\(lat),\(lon)") } label: { Label("Apple Maps", systemImage: "map") }
+            Button {
+                let web = "https://www.google.com/maps/dir/?api=1&destination=\(lat),\(lon)"
+                if let app = URL(string: "comgooglemaps://?daddr=\(lat),\(lon)&directionsmode=transit") {
+                    openURL(app) { accepted in if !accepted { open(web) } }
+                }
+            } label: { Label("Google Maps", systemImage: "globe") }
+        } label: {
+            Label("Directions", systemImage: "arrow.triangle.turn.up.right.diamond")
+                .font(StyleE.serif(12, bold: true)).lineLimit(1)
+                .padding(.horizontal, 10).padding(.vertical, 7)
+                .background(Capsule().fill(Color(StyleE.land)))
+        }
+    }
+
+    private func open(_ s: String) { if let u = URL(string: s) { openURL(u) } }
+}
+
+/// Sun dot and wind arrow key for the diagram.
+private struct DiagramLegend: View {
+    let showWind: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            HStack(spacing: 4) {
+                Circle().fill(Color(StyleE.courtSun)).overlay(Circle().stroke(Color(StyleE.ink), lineWidth: 1.5))
+                    .frame(width: 9, height: 9)
+                Text("Sun")
+            }
+            if showWind {
+                HStack(spacing: 4) {
+                    Image(systemName: "arrow.right").foregroundStyle(Color(StyleE.wind))
+                    Text("Wind")
+                }
+            }
+        }
+        .font(StyleE.serif(10)).foregroundStyle(Color(StyleE.secondaryText))
     }
 }
 
@@ -101,9 +148,11 @@ private struct ActionButton: View {
 
     var body: some View {
         Button { openURL(url) } label: {
-            Label(title, systemImage: icon).font(StyleE.serif(12, bold: true)).lineLimit(1)
-                .padding(.horizontal, 10).padding(.vertical, 7)
-                .background(Capsule().fill(Color(StyleE.land)))
+            Image(systemName: icon).font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(Color(StyleE.sheet))
+                .frame(width: 36, height: 36)
+                .background(Circle().fill(Color(StyleE.ink)))
         }
+        .accessibilityLabel(Text(title))
     }
 }

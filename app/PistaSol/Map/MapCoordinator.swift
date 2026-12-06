@@ -6,7 +6,10 @@ import SwiftUI
 @MainActor
 final class MapCoordinator: NSObject, MLNMapViewDelegate {
     nonisolated static let shadowMinZoom = 15.0
-    static let scrubInterval: TimeInterval = 0.066
+    /// Shadows around the selected court are full strength up to here and fade into the land by fadeEndM.
+    nonisolated static let fadeStartM = 160.0
+    nonisolated static let fadeEndM = 240.0
+    static let scrubInterval: TimeInterval = 0.033   // refresh takes ~15 ms in Release, so ~30 updates a second
     private static let signposter = OSSignposter(subsystem: "io.github.iodiot.pistasol", category: "shadows")
 
     let model: AppModel
@@ -15,7 +18,15 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     private var shadowSource: MLNShapeSource?
     private var courtSource: MLNShapeSource?
     private var sunPathSource: MLNShapeSource?
+    private var courtShadeSource: MLNShapeSource?
     private var nightLayer: MLNBackgroundStyleLayer?
+    private var clubSource: MLNShapeSource?
+    private var pulseLayer: MLNCircleStyleLayer?
+    private var pulseTimer: Timer?
+    private let pulseStart = Date()
+    /// Club markers show when zoomed out and fade away as the courts themselves become readable.
+    nonisolated static let clubMarkerFullZoom = 14.0
+    nonisolated static let clubMarkerGoneZoom = 15.5
 
     private var requestID = 0
     private var running = false
@@ -24,6 +35,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     private var lastDate: Date?
     private var lastSelection: String?
     private var lastFilters = ""
+    private var lastScrubbing = false
 
     init(model: AppModel) {
         self.model = model
@@ -31,13 +43,22 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
 
     // MARK: - Model changes
 
+    private var lastWeatherKey: String?
+
     func modelDidChange() {
         guard styleLoaded else { return }
+        if let court = model.selectedCourt {
+            let state = model.weatherStore.state(place: model.weatherPlace(for: court), day: model.date, timeZone: model.timeZone)
+            let key = "\(court.id)|\(String(describing: state))"
+            if key != lastWeatherKey { lastWeatherKey = key; scheduleRefresh() }
+        }
         if let target = model.flyTo, let map = mapView {
             model.flyTo = nil
             map.setCenter(CLLocationCoordinate2D(latitude: target.lat, longitude: target.lon), zoomLevel: model.flyZoom, animated: true)
         }
         let filterKey = "\(model.outdoorOnly)\(model.litOnly)\(model.publicOnly)"
+        if lastScrubbing && !model.isScrubbing { lastScrubbing = false; scheduleRefresh() }
+        lastScrubbing = model.isScrubbing
         if lastDate != model.date || lastSelection != model.selectedCourtID || lastFilters != filterKey {
             lastDate = model.date
             lastSelection = model.selectedCourtID
@@ -101,7 +122,10 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         sunPathSource = sunPath
 
         let shadowFill = MLNFillStyleLayer(identifier: "shadows-fill", source: shadows)
-        shadowFill.fillColor = NSExpression(forConstantValue: StyleE.shadow)
+        // opaque colour that blends into the land towards the edge of the selected court's scene
+        shadowFill.fillColor = NSExpression(forMLNInterpolating: NSExpression(forKeyPath: "fade"), curveType: .linear,
+                                            parameters: nil,
+                                            stops: NSExpression(forConstantValue: [0: StyleE.shadow, 1: StyleE.land]))
         shadowFill.fillAntialiased = NSExpression(forConstantValue: false)
         if let building = style.layer(withIdentifier: "building") {
             style.insertLayer(shadowFill, below: building)
@@ -127,6 +151,19 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             default: NSExpression(forConstantValue: StyleE.courtNoSun))
         style.addLayer(courtFill)
 
+        // shade falling on the courts themselves, drawn over the court colour
+        let courtShade = MLNShapeSource(identifier: "court-shade", shape: nil, options: nil)
+        style.addSource(courtShade)
+        courtShadeSource = courtShade
+        let shadeFill = MLNFillStyleLayer(identifier: "court-shade-fill", source: courtShade)
+        shadeFill.fillColor = NSExpression(
+            forMLNMatchingKey: NSExpression(forKeyPath: "exposure"),
+            in: [NSExpression(forConstantValue: Exposure.sun.rawValue): NSExpression(forConstantValue: StyleE.shaded(StyleE.courtSun)),
+                 NSExpression(forConstantValue: Exposure.partly.rawValue): NSExpression(forConstantValue: StyleE.shaded(StyleE.courtSun)),
+                 NSExpression(forConstantValue: Exposure.shade.rawValue): NSExpression(forConstantValue: StyleE.shaded(StyleE.courtShade))],
+            default: NSExpression(forConstantValue: StyleE.shaded(StyleE.courtNoSun)))
+        style.addLayer(shadeFill)
+
         let courtLine = MLNLineStyleLayer(identifier: "courts-line", source: courts)
         courtLine.lineColor = NSExpression(
             forMLNMatchingKey: NSExpression(forKeyPath: "stroke"),
@@ -135,6 +172,8 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             default: NSExpression(forConstantValue: UIColor.white))
         courtLine.lineWidth = NSExpression(forKeyPath: "strokeWidth")
         style.addLayer(courtLine)
+
+        installClubMarkers(style)
 
         let halo = MLNLineStyleLayer(identifier: "sunpath-halo", source: sunPath)
         halo.predicate = NSPredicate(format: "kind IN {'ring', 'arc', 'north', 'ray'}")
@@ -161,6 +200,21 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
                                      default: NSExpression(forConstantValue: 1.2))
         arc.lineCap = NSExpression(forConstantValue: "round")
         style.addLayer(arc)
+
+        let windHalo = MLNLineStyleLayer(identifier: "wind-halo", source: sunPath)
+        windHalo.predicate = NSPredicate(format: "kind == 'wind'")
+        windHalo.lineColor = NSExpression(forConstantValue: StyleE.halo)
+        windHalo.lineWidth = NSExpression(forConstantValue: 7)
+        windHalo.lineCap = NSExpression(forConstantValue: "round")
+        windHalo.lineJoin = NSExpression(forConstantValue: "round")
+        style.addLayer(windHalo)
+        let windLine = MLNLineStyleLayer(identifier: "wind-line", source: sunPath)
+        windLine.predicate = NSPredicate(format: "kind == 'wind'")
+        windLine.lineColor = NSExpression(forConstantValue: StyleE.wind)
+        windLine.lineWidth = NSExpression(forConstantValue: 3.5)
+        windLine.lineCap = NSExpression(forConstantValue: "round")
+        windLine.lineJoin = NSExpression(forConstantValue: "round")
+        style.addLayer(windLine)
 
         let dots = MLNCircleStyleLayer(identifier: "sunpath-dots", source: sunPath)
         dots.predicate = NSPredicate(format: "kind IN {'tick', 'sun'}")
@@ -195,10 +249,12 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     }
 
     private struct Snapshot: Sendable {
-        var shadows: [[GeoPoint]]
+        var shadows: [(ring: [GeoPoint], fade: Double)]
         var states: [String: CourtSunState]
         var diagram: CourtDiagram?
         var sunUp: Bool
+        var courtShade: [(ring: [GeoPoint], exposure: String)] = []
+        var partial = false   // only courts in view were recomputed (while scrubbing)
     }
 
     private func refresh() async {
@@ -208,13 +264,13 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         let id = requestID
         let date = model.date
         let courts = model.courts
-        let cache = model.sceneCache
         let courtScenes = model.courtScenes
-        let zoom = map.zoomLevel
         let vb = map.visibleCoordinateBounds
         let bounds = GeoBounds(minLon: vb.sw.longitude, minLat: vb.sw.latitude, maxLon: vb.ne.longitude, maxLat: vb.ne.latitude)
         let timeZone = model.timeZone
         let selected = model.selectedCourt
+        let scrubbing = model.isScrubbing
+        let previous = model.courtStates
         let signpostID = Self.signposter.makeSignpostID()
         let interval = Self.signposter.beginInterval("refresh", id: signpostID)
         let started = Date()
@@ -222,28 +278,45 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         let snapshot = await Task.detached(priority: .userInitiated) { () -> Snapshot in
             let centre = GeoPoint(lon: (bounds.minLon + bounds.maxLon) / 2, lat: (bounds.minLat + bounds.maxLat) / 2)
             let sun = sunPosition(at: date, lat: centre.lat, lon: centre.lon)
-            let cached: CachedScene? = zoom >= Self.shadowMinZoom ? try? cache.scene(for: bounds.expanded(byMetres: 150)) : nil
             let empty = ShadowScene(buildings: [], trees: [], origin: centre)
-            var shadows: [[GeoPoint]] = []
-            let shadowSet = cached?.scene.shadowSet(sun: sun)
-            if let cached, let shadowSet {
-                shadows = shadowSet.polygons.map { $0.map(cached.scene.projection.unproject) }
-            }
             let sunset = sunTimes(on: date, lat: centre.lat, lon: centre.lon, timeZone: timeZone).sunset
-            // every court is judged from its own 200 m scene, so its colour does not depend on the map zoom
-            var states: [String: CourtSunState] = [:]
+            // every court is judged from its own scene, so its colour does not depend on the map zoom
+            // while scrubbing only courts in view (and the selected club) are recomputed; the rest keep their state
+            var states: [String: CourtSunState] = scrubbing ? previous : [:]
+            let view = bounds.expanded(byMetres: 100)
             for court in courts {
+                if scrubbing, court.clubID != selected?.clubID || selected == nil,
+                   !(view.minLon <= court.center.lon && court.center.lon <= view.maxLon
+                     && view.minLat <= court.center.lat && court.center.lat <= view.maxLat) { continue }
                 let courtSun = sunPosition(at: date, lat: court.center.lat, lon: court.center.lon)
                 let scene = (try? courtScenes.scene(for: court))?.scene ?? empty
                 states[court.id] = courtSunState(court: court, scene: scene, sun: courtSun, at: date, sunset: sunset)
             }
+            // shadows only around the selected court, fading out towards the edge of its scene
+            var shadows: [(ring: [GeoPoint], fade: Double)] = []
+            var courtShade: [(ring: [GeoPoint], exposure: String)] = []
             var diagram: CourtDiagram?
             if let selected {
                 let selSun = sunPosition(at: date, lat: selected.center.lat, lon: selected.center.lon)
                 let scene = (try? courtScenes.scene(for: selected))?.scene ?? empty
-                diagram = courtDiagram(court: selected, scene: scene, shadowSet: scene.shadowSet(sun: selSun), sun: selSun)
+                let set = scene.shadowSet(sun: selSun)
+                // a building's pieces share one distance, so each building fades as a whole (no torn edges)
+                for (piece, d) in zip(set.polygons, pieceDistances(set, scene: scene)) {
+                    let fade = min(1, max(0, (d - Self.fadeStartM) / (Self.fadeEndM - Self.fadeStartM)))
+                    if fade < 1 { shadows.append((piece.map(scene.projection.unproject), fade)) }
+                }
+                diagram = courtDiagram(court: selected, scene: scene, shadowSet: set, sun: selSun)
+                for court in courts where court.id == selected.id || (selected.clubID != nil && court.clubID == selected.clubID) {
+                    let cs = (try? courtScenes.scene(for: court))?.scene ?? empty
+                    let cSun = sunPosition(at: date, lat: court.center.lat, lon: court.center.lon)
+                    let exposure = states[court.id]?.exposure.rawValue ?? Exposure.unknown.rawValue
+                    for ring in courtShadePolygons(court: court, scene: cs, shadowSet: cs.shadowSet(sun: cSun), sun: cSun) {
+                        courtShade.append((ring, exposure))
+                    }
+                }
             }
-            return Snapshot(shadows: shadows, states: states, diagram: diagram, sunUp: sun.isUp)
+            return Snapshot(shadows: shadows, states: states, diagram: diagram, sunUp: sun.isUp, courtShade: courtShade,
+                            partial: scrubbing)
         }.value
 
         let computed = Date()
@@ -255,7 +328,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     }
 
     private func apply(_ snapshot: Snapshot) {
-        shadowSource?.shape = MLNShapeCollectionFeature(shapes: snapshot.shadows.map { ShadowFeatures.polygon($0) })
+        shadowSource?.shape = MLNShapeCollectionFeature(shapes: snapshot.shadows.map { ShadowFeatures.polygon($0.ring, attributes: ["fade": $0.fade]) })
         let selected = model.selectedCourtID
         let courtFeatures = model.visibleCourts.map { court -> MLNPolygonFeature in
             let state = snapshot.states[court.id]
@@ -267,9 +340,18 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             ])
         }
         courtSource?.shape = MLNShapeCollectionFeature(shapes: courtFeatures)
+        updateClubMarkers(states: snapshot.states)
+        courtShadeSource?.shape = MLNShapeCollectionFeature(shapes: snapshot.courtShade.map {
+            ShadowFeatures.polygon($0.ring, attributes: ["exposure": $0.exposure])
+        })
         if let court = model.selectedCourt {
-            sunPathSource?.shape = MLNShapeCollectionFeature(
-                shapes: SunPathOverlay.features(court: court, date: model.date, timeZone: model.timeZone))
+            var shapes = SunPathOverlay.features(court: court, date: model.date, timeZone: model.timeZone)
+            if case .loaded(let day?)? = model.weatherStore.state(place: model.weatherPlace(for: court), day: model.date,
+                                                                  timeZone: model.timeZone),
+               let h = day.hour(at: model.date), h.windKmh >= calmWindKmh {
+                shapes += SunPathOverlay.windArrow(court: court, fromDeg: h.windFromDeg, kmh: h.windKmh)
+            }
+            sunPathSource?.shape = MLNShapeCollectionFeature(shapes: shapes)
         } else {
             sunPathSource?.shape = nil
         }
@@ -298,12 +380,97 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         }
     }
 
+    // MARK: - Club markers
+
+    private func zoomFade(_ value: Double) -> NSExpression {
+        NSExpression(forMLNInterpolating: .zoomLevelVariable, curveType: .linear, parameters: nil,
+                     stops: NSExpression(forConstantValue: [Self.clubMarkerFullZoom: value, Self.clubMarkerGoneZoom: 0]))
+    }
+
+    private func installClubMarkers(_ style: MLNStyle) {
+        let clubs = MLNShapeSource(identifier: "clubs", shape: nil, options: nil)
+        style.addSource(clubs)
+        clubSource = clubs
+        let colour = NSExpression(
+            forMLNMatchingKey: NSExpression(forKeyPath: "exposure"),
+            in: [NSExpression(forConstantValue: Exposure.sun.rawValue): NSExpression(forConstantValue: StyleE.courtSun),
+                 NSExpression(forConstantValue: Exposure.shade.rawValue): NSExpression(forConstantValue: StyleE.courtShade),
+                 NSExpression(forConstantValue: Exposure.underRoof.rawValue): NSExpression(forConstantValue: StyleE.courtRoof)],
+            default: NSExpression(forConstantValue: StyleE.courtNoSun))
+
+        let pulse = MLNCircleStyleLayer(identifier: "clubs-pulse", source: clubs)
+        pulse.circleColor = colour
+        pulse.circleRadius = NSExpression(forConstantValue: 8)
+        pulse.circleOpacity = zoomFade(0)
+        pulse.circleStrokeColor = colour
+        pulse.circleStrokeWidth = NSExpression(forConstantValue: 2.5)
+        pulse.circleStrokeOpacity = zoomFade(0)
+        pulse.circlePitchAlignment = NSExpression(forConstantValue: "map")
+        style.addLayer(pulse)
+        pulseLayer = pulse
+
+        let dot = MLNCircleStyleLayer(identifier: "clubs-dot", source: clubs)
+        dot.circleColor = colour
+        dot.circleRadius = NSExpression(forMLNInterpolating: .zoomLevelVariable, curveType: .linear, parameters: nil,
+                                        stops: NSExpression(forConstantValue: [11: 5.5, 14: 8]))
+        dot.circleStrokeColor = NSExpression(forConstantValue: StyleE.ink)
+        dot.circleStrokeWidth = NSExpression(forConstantValue: 1.5)
+        dot.circleOpacity = zoomFade(1)
+        dot.circleStrokeOpacity = zoomFade(1)
+        style.addLayer(dot)
+
+        pulseTimer?.invalidate()
+        pulseTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 30, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.tickPulse() }
+        }
+    }
+
+    /// One ring grows out of every club dot and fades, every 1.8 s. Idle when zoomed in or in the background.
+    private func tickPulse() {
+        guard let map = mapView, let pulse = pulseLayer, map.window != nil,
+              UIApplication.shared.applicationState == .active,
+              map.zoomLevel < Self.clubMarkerGoneZoom else { return }
+        let period = 1.8
+        let t = Date().timeIntervalSince(pulseStart).truncatingRemainder(dividingBy: period) / period
+        let eased = 1 - pow(1 - t, 2)
+        pulse.circleRadius = NSExpression(forConstantValue: 7 + 21 * eased)
+        pulse.circleOpacity = zoomFade(0.22 * (1 - t))
+        pulse.circleStrokeOpacity = zoomFade(0.9 * (1 - t))
+    }
+
+    /// One point per club with visible courts, coloured by its sunniest court.
+    private func updateClubMarkers(states: [String: CourtSunState]) {
+        var best: [String: Exposure] = [:]
+        func rank(_ e: Exposure) -> Int {
+            switch e { case .sun, .partly: 0; case .shade: 1; case .underRoof: 2; default: 3 }
+        }
+        for court in model.visibleCourts {
+            guard let clubID = court.clubID else { continue }
+            let e = states[court.id]?.exposure ?? .unknown
+            if let old = best[clubID], rank(old) <= rank(e) { continue }
+            best[clubID] = e
+        }
+        let points = model.clubs.compactMap { club -> MLNPointFeature? in
+            guard let e = best[club.id] else { return nil }
+            let f = MLNPointFeature()
+            f.coordinate = CLLocationCoordinate2D(latitude: club.center.lat, longitude: club.center.lon)
+            f.attributes = ["id": club.id, "exposure": (e == .partly ? .sun : e).rawValue]
+            return f
+        }
+        clubSource?.shape = MLNShapeCollectionFeature(shapes: points)
+    }
+
     // MARK: - Taps
 
     @objc func handleTap(_ gesture: UITapGestureRecognizer) {
         guard let map = mapView, gesture.state == .ended else { return }
         let p = gesture.location(in: map)
         let rect = CGRect(x: p.x - 14, y: p.y - 14, width: 28, height: 28)
+        if map.zoomLevel < Self.clubMarkerGoneZoom - 0.5,
+           let club = map.visibleFeatures(in: rect.insetBy(dx: -6, dy: -6), styleLayerIdentifiers: ["clubs-dot"]).first {
+            map.setCenter(club.coordinate, zoomLevel: 16.5, animated: true)
+            return
+        }
         let hit = map.visibleFeatures(in: rect, styleLayerIdentifiers: ["courts-fill"]).first
         model.selectedCourtID = hit?.attribute(forKey: "id") as? String
     }

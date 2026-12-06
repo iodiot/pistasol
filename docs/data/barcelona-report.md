@@ -1,23 +1,23 @@
 # City pack review
 
-- Courts: 298
+- Courts: 305
 - Plausible court shapes: 251
 - With orientation: 290
-- Indoor: 5, covered: 0, unknown: 292
+- Indoor: 7, covered: 0, unknown: 297
 - Verified courts: 0
-- Clubs: 67 (named 34, verified 0)
+- Clubs: 74 (named 44, verified 0)
 
 ## Unverified clubs
 
 | Club | Name | Courts | Indoor/covered | OSM | Imagery | Website |
 |---|---|---|---|---|---|---|
-| `cluster/node/11645379217` | — | 4 | ?,?,?,? | [osm](https://www.openstreetmap.org/node/11645379217) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.412871/2.193726) | — |
+| `cluster/node/11645379217` | Espronceda 281 | 4 | ?,?,?,? | [osm](https://www.openstreetmap.org/node/11645379217) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.412871/2.193726) | — |
 | `cluster/node/13720800118` | — | 1 | ? | [osm](https://www.openstreetmap.org/node/13720800118) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.416702/2.014910) | — |
 | `cluster/node/13982794861` | The Padel Box | 1 | in | [osm](https://www.openstreetmap.org/node/13982794861) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.380242/2.127306) | — |
 | `cluster/node/5108495831` | BDN Padel Indoor | 1 | in | [osm](https://www.openstreetmap.org/node/5108495831) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.434404/2.218002) | — |
 | `cluster/relation/7328222` | — | 1 | ? | [osm](https://www.openstreetmap.org/relation/7328222) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.405809/2.214629) | — |
 | `cluster/way/1151027451` | — | 1 | ? | [osm](https://www.openstreetmap.org/way/1151027451) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.388966/2.110093) | — |
-| `cluster/way/1210417152` | — | 6 | ?,?,?,?,?,? | [osm](https://www.openstreetmap.org/way/1210417152) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.438366/2.020605) | — |
+| `cluster/way/1210417152` | Papiol Padel Club | 6 | ?,?,?,?,?,? | [osm](https://www.openstreetmap.org/way/1210417152) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.438366/2.020605) | — |
 | `cluster/way/125667238` | — | 2 | ?,? | [osm](https://www.openstreetmap.org/way/125667238) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.461315/2.091067) | — |
 | `cluster/way/1265831651` | Fairplay Padel Club | 1 | ? | [osm](https://www.openstreetmap.org/way/1265831651) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.353171/2.134823) | — |
 | `cluster/way/1268347301` | — | 4 | ?,?,?,? | [osm](https://www.openstreetmap.org/way/1268347301) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.347671/2.105610) | — |
@@ -26,7 +26,7 @@
 | `cluster/way/1308630490` | — | 4 | ?,?,?,? | [osm](https://www.openstreetmap.org/way/1308630490) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.354670/2.118776) | — |
 | `cluster/way/1308630492` | — | 6 | ?,?,?,?,?,? | [osm](https://www.openstreetmap.org/way/1308630492) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.354375/2.119806) | — |
 | `cluster/way/1342575583` | — | 5 | ?,?,?,?,? | [osm](https://www.openstreetmap.org/way/1342575583) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.322913/2.136162) | — |
-| `cluster/way/1392309771` | — | 11 | ?,?,?,?,?,?,?,?,?,?,? | [osm](https://www.openstreetmap.org/way/1392309771) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.340727/2.126839) | — |
+| `cluster/way/1392309771` | Bela Padel Center | 11 | ?,?,?,?,?,?,?,?,?,?,? | [osm](https://www.openstreetmap.org/way/1392309771) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.340727/2.126839) | — |
 | `cluster/way/1442745319` | Padel Mirasol | 1 | ? | [osm](https://www.openstreetmap.org/way/1442745319) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.466927/2.060876) | — |
 | `cluster/way/1495400263` | — | 1 | ? | [osm](https://www.openstreetmap.org/way/1495400263) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.370047/2.077414) | — |
 | `cluster/way/1499577443` | — | 4 | ?,?,?,? | [osm](https://www.openstreetmap.org/way/1499577443) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.374402/2.063065) | — |
@@ -47,6 +47,10 @@
 | `cluster/way/693542586` | — | 2 | ?,? | [osm](https://www.openstreetmap.org/way/693542586) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.425836/2.197625) | — |
 | `cluster/way/778304795` | — | 4 | ?,?,?,? | [osm](https://www.openstreetmap.org/way/778304795) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.416765/2.171004) | — |
 | `cluster/way/779320916` | — | 1 | ? | [osm](https://www.openstreetmap.org/way/779320916) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.339123/2.112275) | — |
+| `node/10600119168` | Pàdel Indoor L'Hospitalet | 1 | in | [osm](https://www.openstreetmap.org/node/10600119168) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.358135/2.108701) | https://www.padelindoorhospitalet.com/ |
+| `node/12687207301` | GO! GO! Padel indoor | 1 | in | [osm](https://www.openstreetmap.org/node/12687207301) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.349316/2.101487) | — |
+| `node/14056971801` | Pàdel 7 Glòries | 1 | ? | [osm](https://www.openstreetmap.org/node/14056971801) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.399751/2.193471) | https://padel7santmarti.com/ |
+| `node/7171921059` | Star's Padel | 1 | ? | [osm](https://www.openstreetmap.org/node/7171921059) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.355813/2.081120) | https://www.starspadel.com/ |
 | `relation/22783354` | Centre Esportiu Municipal Can Caralleu | 6 | ?,?,?,?,?,? | [osm](https://www.openstreetmap.org/relation/22783354) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.401171/2.110451) | — |
 | `relation/22792335` | Pàdel Delfos | 17 | ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,? | [osm](https://www.openstreetmap.org/relation/22792335) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.349551/2.069301) | — |
 | `relation/22792337` | Centre Internacional de Tennis de Cornellà | 11 | ?,?,?,?,?,?,?,?,?,?,? | [osm](https://www.openstreetmap.org/relation/22792337) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.349168/2.068723) | — |
@@ -61,11 +65,13 @@
 | `way/112452003` | Poliesportiu Municipal Ripollet (PAME) | 1 | ? | [osm](https://www.openstreetmap.org/way/112452003) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.500708/2.149031) | — |
 | `way/120310737` | Club de Tenis La Salut | 5 | ?,?,?,?,? | [osm](https://www.openstreetmap.org/way/120310737) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.412940/2.157641) | — |
 | `way/1323691832` | Club Padel Artós | 11 | ?,?,?,?,?,?,?,?,?,?,? | [osm](https://www.openstreetmap.org/way/1323691832) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.396043/2.126585) | https://www.artossportsclub.com/ |
+| `way/1346389090` | Nick club padel Barcelona | 1 | ? | [osm](https://www.openstreetmap.org/way/1346389090) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.435544/2.154563) | — |
 | `way/1547746281` | Fundació Marcet | 1 | ? | [osm](https://www.openstreetmap.org/way/1547746281) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.436298/2.151595) | — |
 | `way/17217451` | Reial Societat de Tennis Pompeia | 4 | ?,?,?,? | [osm](https://www.openstreetmap.org/way/17217451) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.367892/2.145767) | https://www.rstpompeya.com/ |
 | `way/183489170` | Poliesportiu Francesc Calvet | 5 | ?,?,?,?,? | [osm](https://www.openstreetmap.org/way/183489170) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.368563/2.064335) | — |
 | `way/198347641` | Pàdel Nova Icària | 2 | ?,? | [osm](https://www.openstreetmap.org/way/198347641) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.393176/2.197642) | — |
 | `way/277050351` | Centre esportiu municipal de la Verneda | 1 | ? | [osm](https://www.openstreetmap.org/way/277050351) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.424956/2.204675) | https://www.asme.cat/ |
+| `way/346913329` | Club Padel Ripollet | 1 | ? | [osm](https://www.openstreetmap.org/way/346913329) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.493486/2.155216) | — |
 | `way/36942168` | Complex esportiu Torribera | 2 | ?,? | [osm](https://www.openstreetmap.org/way/36942168) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.465020/2.212880) | — |
 | `way/399738813` | Sant Just Padel Club | 16 | ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,? | [osm](https://www.openstreetmap.org/way/399738813) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.389137/2.060637) | https://www.santjustpadelclub.com/ |
 | `way/450577882` | Club Esportiu Bonasport | 8 | ?,?,?,?,?,?,?,? | [osm](https://www.openstreetmap.org/way/450577882) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.410695/2.128372) | https://bonasport.com/ca/ |
@@ -74,6 +80,7 @@
 | `way/556744932` | Real Club de Polo de Barcelona | 20 | ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,? | [osm](https://www.openstreetmap.org/way/556744932) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.380472/2.111381) | https://rcpolo.com |
 | `way/626224384` | Padel Barcelona - El Prat | 4 | ?,?,?,? | [osm](https://www.openstreetmap.org/way/626224384) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.327717/2.109362) | https://padelbarcelonaelprat.com/ |
 | `way/626224400` | Padel Barcelona - El Prat | 10 | ?,?,?,?,?,?,?,?,?,? | [osm](https://www.openstreetmap.org/way/626224400) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.328418/2.108157) | https://padelbarcelonaelprat.com/ |
+| `way/707305722` | Padel Top Club | 1 | ? | [osm](https://www.openstreetmap.org/way/707305722) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.357877/2.112864) | http://www.padeltopclub.com |
 | `way/71213725` | Centre Esportiu Municipal Can Toda | 2 | ?,? | [osm](https://www.openstreetmap.org/way/71213725) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.415383/2.157415) | https://guia.barcelona.cat/es/detall/centre-esportiu-municipal-can-toda_92086003375.html |
 | `way/740837884` | Camps Municipals de Rugbi i futbol La Teixonera - Olímpics | 11 | ?,?,?,?,?,?,?,?,?,?,? | [osm](https://www.openstreetmap.org/way/740837884) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.425608/2.145951) | — |
 | `way/751654963` | Instal·lacions Esportives Valldaura | 1 | ? | [osm](https://www.openstreetmap.org/way/751654963) | [imagery](https://www.openstreetmap.org/edit?editor=id#map=20/41.441535/2.161236) | — |

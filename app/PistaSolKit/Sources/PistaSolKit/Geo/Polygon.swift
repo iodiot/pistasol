@@ -56,3 +56,41 @@ public struct LocalBox: Sendable {
     }
     public func contains(_ p: LocalPoint) -> Bool { p.x >= minX && p.x <= maxX && p.y >= minY && p.y <= maxY }
 }
+
+/// Sutherland–Hodgman: the part of `subject` (any simple polygon) inside the convex `window`.
+public func clip(_ subject: [LocalPoint], to window: [LocalPoint]) -> [LocalPoint] {
+    guard subject.count >= 3, window.count >= 3 else { return [] }
+    // signed area tells the window's winding; "inside" is on the left for counter-clockwise windows
+    var signed = 0.0
+    for i in window.indices { let a = window[i], b = window[(i + 1) % window.count]; signed += a.x * b.y - b.x * a.y }
+    let ccw = signed > 0
+    func inside(_ p: LocalPoint, _ a: LocalPoint, _ b: LocalPoint) -> Bool {
+        let cross = (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)
+        return ccw ? cross >= 0 : cross <= 0
+    }
+    func intersect(_ p: LocalPoint, _ q: LocalPoint, _ a: LocalPoint, _ b: LocalPoint) -> LocalPoint {
+        let a1 = q.y - p.y, b1 = p.x - q.x, c1 = a1 * p.x + b1 * p.y
+        let a2 = b.y - a.y, b2 = a.x - b.x, c2 = a2 * a.x + b2 * a.y
+        let det = a1 * b2 - a2 * b1
+        guard abs(det) > 1e-12 else { return q }
+        return LocalPoint(x: (b2 * c1 - b1 * c2) / det, y: (a1 * c2 - a2 * c1) / det)
+    }
+    var output = subject
+    for i in window.indices {
+        let a = window[i], b = window[(i + 1) % window.count]
+        let input = output
+        output = []
+        guard let last = input.last else { break }
+        var prev = last
+        for cur in input {
+            if inside(cur, a, b) {
+                if !inside(prev, a, b) { output.append(intersect(prev, cur, a, b)) }
+                output.append(cur)
+            } else if inside(prev, a, b) {
+                output.append(intersect(prev, cur, a, b))
+            }
+            prev = cur
+        }
+    }
+    return output.count >= 3 ? output : []
+}

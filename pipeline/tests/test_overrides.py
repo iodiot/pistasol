@@ -68,5 +68,5 @@ def test_report(data, tmp_path):
     p = tmp_path / "r.md"
     write_report(courts, clubs, ["stale override: way/1"], p)
     text = p.read_text(encoding="utf-8")
-    assert "Courts: 3" in text and "https://www.openstreetmap.org/way/200" in text
+    assert "Courts: 4" in text and "https://www.openstreetmap.org/way/200" in text
     assert "stale override: way/1" in text

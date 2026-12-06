@@ -8,8 +8,14 @@ public struct SearchHit: Sendable, Equatable {
     public var center: GeoPoint
 }
 
+/// Case- and accent-insensitive, forgiving common spellings: "paddle"/"paddel" → "padel", doubled letters collapsed
+/// ("Bella" finds "Bela").
 private func fold(_ s: String) -> String {
-    s.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+    var t = s.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+    for variant in ["paddle", "paddel", "padle"] { t = t.replacingOccurrences(of: variant, with: "padel") }
+    var out = ""
+    for ch in t where out.last != ch || !ch.isLetter { out.append(ch) }
+    return out
 }
 
 /// Clubs (and lone courts) whose name or address matches; prefix matches before contains, then by name.
