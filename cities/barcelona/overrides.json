@@ -1,1 +1,207 @@
-{"courts": {}, "clubs": {}, "hide": [], "merge_clubs": []}
+{
+  "courts": {},
+  "clubs": {
+    "cluster/way/1392309771": {
+      "website": "https://belapadelcenter.com/bela-padel-center-barcelona/",
+      "phone": "+34 636 242 557",
+      "playtomic_url": "https://playtomic.com/clubs/bela-padel-center-barcelona",
+      "changing_rooms": true,
+      "cafe_on_site": true
+    },
+    "way/740837884": {
+      "website": "https://guia.barcelona.cat/ca/detall/complex-esportiu-municipal-teixonera-vall-d-hebron-camps-de-futbol-i-rugbi_93349144843.html",
+      "phone": "+34 661 595 736",
+      "opening_hours": "Mo-Fr 08:00-24:00; Sa-Su 08:00-22:00"
+    },
+    "relation/8908424": {
+      "website": "https://eurofitness.com/centres/eurofitness-can-drago-cem-can-drago/",
+      "phone": "+34 932 760 480",
+      "opening_hours": "Mo-Fr 07:00-22:45; Sa 09:00-20:45; Su,PH 09:00-13:45"
+    },
+    "relation/22783354": {
+      "website": "https://guia.barcelona.cat/en/detall/centre-esportiu-municipal-can-caralleu_92086010504.html",
+      "phone": "+34 932 037 874",
+      "opening_hours": "Mo-Fr 06:45-22:30; Sa 08:00-20:30; Su,PH 08:30-15:30"
+    },
+    "way/71213725": {
+      "website": "https://guia.barcelona.cat/es/detall/centre-esportiu-municipal-can-toda_92086003375.html",
+      "phone": "+34 932 134 344",
+      "opening_hours": "Mo-Fr 07:00-23:00; Sa 07:15-21:30; Su,PH 07:15-15:00"
+    },
+    "way/277050351": {
+      "website": "https://www.asme.cat/cemlaverneda/",
+      "phone": "+34 933 054 959",
+      "opening_hours": "Mo-Fr 07:00-22:30; Sa 07:00-19:30; Su,PH 08:00-15:30",
+      "playtomic_url": "https://playtomic.com/clubs/new-padel-viu",
+      "changing_rooms": true
+    },
+    "way/450577882": {
+      "website": "https://bonasport.com/ca/",
+      "phone": "+34 932 541 500",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "way/1080498639": {
+      "website": "https://www.cnab.cat/",
+      "phone": "+34 932 210 010",
+      "opening_hours": "Mo-Sa 07:30-21:00; Su,PH 08:30-16:30",
+      "lockers": true,
+      "cafe_on_site": true,
+      "racket_rental": true
+    },
+    "way/1064909060": {
+      "website": "https://www.cnb.cat/",
+      "phone": "+34 932 214 600",
+      "opening_hours": "Mo-Fr 06:30-23:00; Sa 07:00-20:00; Su,PH 07:00-18:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "way/1066729727": {
+      "website": "https://www.cnmontjuic.cat/",
+      "phone": "+34 933 318 288",
+      "opening_hours": "Mo-Fr 07:30-23:00; Sa,Su,PH 08:00-22:00",
+      "playtomic_url": "https://playtomic.io/cn-montjuc/9de25110-916f-458c-8993-5a3796547426?q=PADEL~2022-03-07~~~",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "way/1323691832": {
+      "website": "https://www.artossportsclub.com/",
+      "phone": "+34 931 162 118",
+      "opening_hours": "Mo-Fr 08:00-23:30; Sa,Su,PH 08:30-14:30,16:30-21:30",
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "way/120310737": {
+      "website": "https://ctlasalut.com/",
+      "phone": "+34 932 132 400",
+      "opening_hours": "Mo-Su 08:00-23:00; Dec 25 off",
+      "cafe_on_site": true
+    },
+    "relation/7705103": {
+      "website": "https://cemmaresme.com",
+      "phone": "+34 933 083 553",
+      "opening_hours": "Mo-Fr 07:00-23:00; Sa 09:00-20:00; Su,PH 09:00-15:00",
+      "playtomic_url": "https://playtomic.com/clubs/cet-10-cem-maresme?q=PADEL~2022-12-29~~~",
+      "changing_rooms": true
+    },
+    "relation/7339960": {
+      "website": "https://cemolimpia.com/",
+      "phone": "+34 932 662 395",
+      "opening_hours": "Mo-Fr 08:00-23:00; Sa 08:00-21:00; Su,PH 09:00-21:00",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "racket_rental": true
+    },
+    "way/36942168": {
+      "website": "https://torribera.com",
+      "phone": "+34 933 926 304",
+      "opening_hours": "Mo-Fr 08:00-23:00; Sa 08:00-22:00; Su 08:00-15:00",
+      "playtomic_url": "https://playtomic.io/tenant/a3db25ff-b074-4d39-bfb2-05dfd6244f3a?utm_source=app_ios&utm_campaign=share",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/way/1265831651": {
+      "website": "https://fairplaypadel.com/",
+      "phone": "+34 693 525 939",
+      "playtomic_url": "https://playtomic.io/fairplay/da7880e9-43b3-11e8-8674-52540049669c?q=PADEL~2024-09-03~~~",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "racket_rental": true
+    },
+    "way/1346389090": {
+      "website": "https://www.nickpadel.com/",
+      "phone": "+34 605 67 13 55",
+      "opening_hours": "Mo-Fr 09:00-22:30; Sa,Su,PH 09:00-21:00",
+      "playtomic_url": "https://playtomic.io/nick-club-padel-barcelona/1c7bab17-5899-4813-aadb-49b8c8e8aee0?q=PADEL"
+    },
+    "way/626224384": {
+      "website": "https://padelbarcelonaelprat.com/",
+      "phone": "+34 931 70 21 40",
+      "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su,PH 08:30-22:00",
+      "cafe_on_site": true,
+      "racket_rental": true
+    },
+    "way/626224400": {
+      "website": "https://padelbarcelonaelprat.com/",
+      "phone": "+34 931 70 21 40",
+      "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su,PH 08:30-22:00",
+      "cafe_on_site": true,
+      "racket_rental": true
+    },
+    "way/707305722": {
+      "website": "https://padeltopclub.es/",
+      "phone": "+34 625 67 97 76",
+      "opening_hours": "Mo-Fr 09:30-00:30; Sa,Su,PH 09:00-21:00",
+      "changing_rooms": true,
+      "cafe_on_site": true
+    },
+    "relation/8347627": {
+      "website": "https://picornell.forus.es/",
+      "phone": "+34 934 23 40 41",
+      "opening_hours": "Mo-Fr 06:45-24:00; Sa 07:00-21:00; Su,PH 07:30-16:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "way/183489170": {
+      "website": "http://despiesport.sjdespi.cat/es/esport-de-ciutat/deportes-francisco-calvet",
+      "phone": "+34 934 77 27 09",
+      "opening_hours": "Mo-Fr 06:30-22:30; Sa 08:00-21:00; Su 09:00-14:30",
+      "changing_rooms": true,
+      "cafe_on_site": true
+    },
+    "node/14056971801": {
+      "website": "https://padel7santmarti.com/",
+      "phone": "+34 627 94 45 48",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "racket_rental": true,
+      "parking_on_site": true
+    },
+    "node/10600119168": {
+      "website": "https://www.padelindoorhospitalet.com/",
+      "phone": "+34 635 721 728"
+    },
+    "way/198347641": {
+      "website": "https://novaicaria.com/",
+      "phone": "+34 932 212 580",
+      "opening_hours": "Mo-Fr 07:00-23:00; Sa 08:00-22:00; Su 08:00-15:00; PH 09:00-15:00"
+    },
+    "way/556744932": {
+      "website": "https://rcpolo.com",
+      "phone": "+34 93 448 0400",
+      "cafe_on_site": true
+    },
+    "way/17217451": {
+      "website": "https://rstpompeya.com/",
+      "phone": "+34 93 325 13 48",
+      "opening_hours": "Mo-Fr 08:00-22:30; Sa,Su,PH 08:00-22:00; Jan 01,Dec 25 off",
+      "cafe_on_site": true,
+      "racket_rental": true,
+      "parking_on_site": true
+    },
+    "way/399738813": {
+      "website": "https://bamvolea.com/sant-just-padel",
+      "phone": "+34 934 636 200",
+      "opening_hours": "Mo-Su 08:00-24:00",
+      "playtomic_url": "https://playtomic.com/es/clubs/sant-just-padel-club",
+      "cafe_on_site": true
+    },
+    "cluster/node/13982794861": {
+      "website": "https://thepadelbox.es",
+      "phone": "+34 652 830 200",
+      "opening_hours": "Mo-Fr 08:00-22:00; Sa,Su,PH 09:00-22:00",
+      "playtomic_url": "https://playtomic.io/wl/2e832c53-4893-4043-a024-a82067f97c5d?q=PADEL~2023-05-09~~~",
+      "changing_rooms": true
+    }
+  },
+  "hide": [],
+  "merge_clubs": []
+}
