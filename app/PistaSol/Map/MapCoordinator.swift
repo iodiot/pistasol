@@ -20,6 +20,13 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     private var sunPathSource: MLNShapeSource?
     private var courtShadeSource: MLNShapeSource?
     private var nightLayer: MLNBackgroundStyleLayer?
+    private var clubSource: MLNShapeSource?
+    private var pulseLayer: MLNCircleStyleLayer?
+    private var pulseTimer: Timer?
+    private let pulseStart = Date()
+    /// Club markers show when zoomed out and fade away as the courts themselves become readable.
+    nonisolated static let clubMarkerFullZoom = 14.0
+    nonisolated static let clubMarkerGoneZoom = 15.5
 
     private var requestID = 0
     private var running = false
@@ -165,6 +172,8 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             default: NSExpression(forConstantValue: UIColor.white))
         courtLine.lineWidth = NSExpression(forKeyPath: "strokeWidth")
         style.addLayer(courtLine)
+
+        installClubMarkers(style)
 
         let halo = MLNLineStyleLayer(identifier: "sunpath-halo", source: sunPath)
         halo.predicate = NSPredicate(format: "kind IN {'ring', 'arc', 'north', 'ray'}")
@@ -331,6 +340,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             ])
         }
         courtSource?.shape = MLNShapeCollectionFeature(shapes: courtFeatures)
+        updateClubMarkers(states: snapshot.states)
         courtShadeSource?.shape = MLNShapeCollectionFeature(shapes: snapshot.courtShade.map {
             ShadowFeatures.polygon($0.ring, attributes: ["exposure": $0.exposure])
         })
@@ -370,12 +380,97 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         }
     }
 
+    // MARK: - Club markers
+
+    private func zoomFade(_ value: Double) -> NSExpression {
+        NSExpression(forMLNInterpolating: .zoomLevelVariable, curveType: .linear, parameters: nil,
+                     stops: NSExpression(forConstantValue: [Self.clubMarkerFullZoom: value, Self.clubMarkerGoneZoom: 0]))
+    }
+
+    private func installClubMarkers(_ style: MLNStyle) {
+        let clubs = MLNShapeSource(identifier: "clubs", shape: nil, options: nil)
+        style.addSource(clubs)
+        clubSource = clubs
+        let colour = NSExpression(
+            forMLNMatchingKey: NSExpression(forKeyPath: "exposure"),
+            in: [NSExpression(forConstantValue: Exposure.sun.rawValue): NSExpression(forConstantValue: StyleE.courtSun),
+                 NSExpression(forConstantValue: Exposure.shade.rawValue): NSExpression(forConstantValue: StyleE.courtShade),
+                 NSExpression(forConstantValue: Exposure.underRoof.rawValue): NSExpression(forConstantValue: StyleE.courtRoof)],
+            default: NSExpression(forConstantValue: StyleE.courtNoSun))
+
+        let pulse = MLNCircleStyleLayer(identifier: "clubs-pulse", source: clubs)
+        pulse.circleColor = colour
+        pulse.circleRadius = NSExpression(forConstantValue: 8)
+        pulse.circleOpacity = zoomFade(0)
+        pulse.circleStrokeColor = colour
+        pulse.circleStrokeWidth = NSExpression(forConstantValue: 2.5)
+        pulse.circleStrokeOpacity = zoomFade(0)
+        pulse.circlePitchAlignment = NSExpression(forConstantValue: "map")
+        style.addLayer(pulse)
+        pulseLayer = pulse
+
+        let dot = MLNCircleStyleLayer(identifier: "clubs-dot", source: clubs)
+        dot.circleColor = colour
+        dot.circleRadius = NSExpression(forMLNInterpolating: .zoomLevelVariable, curveType: .linear, parameters: nil,
+                                        stops: NSExpression(forConstantValue: [11: 5.5, 14: 8]))
+        dot.circleStrokeColor = NSExpression(forConstantValue: StyleE.ink)
+        dot.circleStrokeWidth = NSExpression(forConstantValue: 1.5)
+        dot.circleOpacity = zoomFade(1)
+        dot.circleStrokeOpacity = zoomFade(1)
+        style.addLayer(dot)
+
+        pulseTimer?.invalidate()
+        pulseTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 30, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.tickPulse() }
+        }
+    }
+
+    /// One ring grows out of every club dot and fades, every 1.8 s. Idle when zoomed in or in the background.
+    private func tickPulse() {
+        guard let map = mapView, let pulse = pulseLayer, map.window != nil,
+              UIApplication.shared.applicationState == .active,
+              map.zoomLevel < Self.clubMarkerGoneZoom else { return }
+        let period = 1.8
+        let t = Date().timeIntervalSince(pulseStart).truncatingRemainder(dividingBy: period) / period
+        let eased = 1 - pow(1 - t, 2)
+        pulse.circleRadius = NSExpression(forConstantValue: 7 + 21 * eased)
+        pulse.circleOpacity = zoomFade(0.22 * (1 - t))
+        pulse.circleStrokeOpacity = zoomFade(0.9 * (1 - t))
+    }
+
+    /// One point per club with visible courts, coloured by its sunniest court.
+    private func updateClubMarkers(states: [String: CourtSunState]) {
+        var best: [String: Exposure] = [:]
+        func rank(_ e: Exposure) -> Int {
+            switch e { case .sun, .partly: 0; case .shade: 1; case .underRoof: 2; default: 3 }
+        }
+        for court in model.visibleCourts {
+            guard let clubID = court.clubID else { continue }
+            let e = states[court.id]?.exposure ?? .unknown
+            if let old = best[clubID], rank(old) <= rank(e) { continue }
+            best[clubID] = e
+        }
+        let points = model.clubs.compactMap { club -> MLNPointFeature? in
+            guard let e = best[club.id] else { return nil }
+            let f = MLNPointFeature()
+            f.coordinate = CLLocationCoordinate2D(latitude: club.center.lat, longitude: club.center.lon)
+            f.attributes = ["id": club.id, "exposure": (e == .partly ? .sun : e).rawValue]
+            return f
+        }
+        clubSource?.shape = MLNShapeCollectionFeature(shapes: points)
+    }
+
     // MARK: - Taps
 
     @objc func handleTap(_ gesture: UITapGestureRecognizer) {
         guard let map = mapView, gesture.state == .ended else { return }
         let p = gesture.location(in: map)
         let rect = CGRect(x: p.x - 14, y: p.y - 14, width: 28, height: 28)
+        if map.zoomLevel < Self.clubMarkerGoneZoom - 0.5,
+           let club = map.visibleFeatures(in: rect.insetBy(dx: -6, dy: -6), styleLayerIdentifiers: ["clubs-dot"]).first {
+            map.setCenter(club.coordinate, zoomLevel: 16.5, animated: true)
+            return
+        }
         let hit = map.visibleFeatures(in: rect, styleLayerIdentifiers: ["courts-fill"]).first
         model.selectedCourtID = hit?.attribute(forKey: "id") as? String
     }
