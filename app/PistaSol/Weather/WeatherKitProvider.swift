@@ -30,6 +30,21 @@ struct WeatherKitProvider: WeatherProvider {
     }
 }
 
+/// Hourly weather from Open-Meteo (free, no key, CC BY 4.0); used when WeatherKit is not available.
+struct OpenMeteoProvider: WeatherProvider {
+    static let horizonDays = 15.0
+
+    func day(for location: GeoPoint, day: Date, timeZone: TimeZone) async throws -> ForecastDay? {
+        let start = localDayRange(containing: day, timeZone: timeZone).start
+        let today = localDayRange(containing: .now, timeZone: timeZone).start
+        guard start >= today, start < today.addingTimeInterval(Self.horizonDays * 86_400) else { return nil }
+        let url = openMeteoForecastURL(lat: location.lat, lon: location.lon, day: day, timeZone: timeZone)
+        let (data, response) = try await URLSession.shared.data(from: url)
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
+        return try decodeOpenMeteoForecast(data, timeZone: timeZone)
+    }
+}
+
 /// Fixed weather for screenshots and offline testing (launch argument -PSFakeWeather calm|windy|rain).
 struct FakeWeatherProvider: WeatherProvider {
     let kind: String

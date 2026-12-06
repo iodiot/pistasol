@@ -46,21 +46,37 @@ struct AmenityIconsRow: View {
 
     var body: some View {
         let items = AmenityStyle.ordered(amenities)
+        let onSite = items.filter { AmenityStyle.all[$0.kind]!.group == .atClub }
+        let near = items.filter { AmenityStyle.all[$0.kind]!.group != .atClub }
         if !items.isEmpty {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
-                    ForEach(items, id: \.kind) { a in
-                        let style = AmenityStyle.all[a.kind]!
-                        Image(systemName: style.icon)
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(style.group == .atClub ? Color(StyleE.sheet) : Color(StyleE.sheetText))
-                            .frame(width: 32, height: 32)
-                            .background(Circle().fill(style.group == .atClub ? Color(StyleE.ink) : Color(StyleE.land)))
-                            .accessibilityLabel(Text(loc(style.name)))
+                    if !onSite.isEmpty {
+                        caption("At the club")
+                        ForEach(onSite, id: \.kind) { icon($0) }
+                    }
+                    if !near.isEmpty {
+                        caption("Nearby").padding(.leading, onSite.isEmpty ? 0 : 8)
+                        ForEach(near, id: \.kind) { icon($0) }
                     }
                 }
             }
         }
+    }
+
+    private func caption(_ text: LocalizedStringKey) -> some View {
+        Text(text).font(StyleE.serif(11, italic: true)).foregroundStyle(Color(StyleE.secondaryText))
+            .fixedSize()
+    }
+
+    private func icon(_ a: Amenity) -> some View {
+        let style = AmenityStyle.all[a.kind]!
+        return Image(systemName: style.icon)
+            .font(.system(size: 14, weight: .semibold))
+            .foregroundStyle(style.group == .atClub ? Color(StyleE.sheet) : Color(StyleE.sheetText))
+            .frame(width: 32, height: 32)
+            .background(Circle().fill(style.group == .atClub ? Color(StyleE.ink) : Color(StyleE.land)))
+            .accessibilityLabel(Text(loc(style.name)))
     }
 }
 

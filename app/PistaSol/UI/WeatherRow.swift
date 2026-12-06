@@ -8,6 +8,7 @@ struct WeatherRow: View {
     let state: WeatherStore.State?
     let date: Date
     let attribution: WeatherAttribution?
+    var openMeteo = false
 
     var body: some View {
         switch state {
@@ -62,7 +63,10 @@ struct WeatherRow: View {
     /// Apple Weather mark, required wherever WeatherKit data is shown; tapping it opens the legal page.
     @ViewBuilder
     private var attributionMark: some View {
-        if let attribution {
+        if openMeteo {
+            Link("Open-Meteo", destination: URL(string: "https://open-meteo.com/")!)
+                .font(.system(size: 10)).foregroundStyle(Color(StyleE.secondaryText)).fixedSize()
+        } else if let attribution {
             Link(destination: attribution.legalPageURL) {
                 AsyncImage(url: attribution.combinedMarkLightURL) { image in
                     image.resizable().scaledToFit()

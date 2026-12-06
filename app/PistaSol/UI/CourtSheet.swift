@@ -52,7 +52,8 @@ struct CourtSheet: View {
             }
             WeatherRow(court: court,
                        state: model.weatherStore.state(place: model.weatherPlace(for: court), day: model.date, timeZone: model.timeZone),
-                       date: model.date, attribution: model.weatherStore.attribution)
+                       date: model.date, attribution: model.weatherStore.attribution,
+                       openMeteo: model.weatherStore.isOpenMeteo(place: model.weatherPlace(for: court), day: model.date, timeZone: model.timeZone))
             AmenityIconsRow(amenities: model.amenities(for: court))
             HStack(spacing: 8) {
                 DirectionsMenu(lat: court.center.lat, lon: court.center.lon, name: model.club(for: court)?.name)

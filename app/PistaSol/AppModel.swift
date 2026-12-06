@@ -74,7 +74,8 @@ final class AppModel {
         let offline = defaults.bool(forKey: "PSNoNetwork")
         let provider: any WeatherProvider = offline ? FailingWeatherProvider()
             : defaults.string(forKey: "PSFakeWeather").map { FakeWeatherProvider(kind: $0) } ?? WeatherKitProvider()
-        weatherStore = WeatherStore(provider: provider, airClient: AirClient(offline: offline))
+        weatherStore = WeatherStore(provider: provider, fallback: offline ? nil : OpenMeteoProvider(),
+                                    airClient: AirClient(offline: offline))
         date = Self.launchDate(defaults.string(forKey: "PSDate"), timeZone: pack.timeZone) ?? .now
         let camera = defaults.string(forKey: "PSCamera")?.split(separator: ",").compactMap { Double($0) }
         initialCamera = camera?.count == 3 ? (camera![0], camera![1], camera![2]) : nil
