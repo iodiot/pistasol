@@ -56,6 +56,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             model.flyTo = nil
             map.setCenter(CLLocationCoordinate2D(latitude: target.lat, longitude: target.lon), zoomLevel: model.flyZoom, animated: true)
         }
+        keepSelectionVisible()
         let filterKey = "\(model.outdoorOnly)\(model.litOnly)\(model.publicOnly)"
         if lastScrubbing && !model.isScrubbing { lastScrubbing = false; scheduleRefresh() }
         lastScrubbing = model.isScrubbing
@@ -378,6 +379,30 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
                 self.model.selectedProfile = profile
             }
         }
+    }
+
+    // MARK: - Keeping the selected court in view
+
+    private var framedSelection: String?
+    private var framedPanelTop: CGFloat = 0
+
+    /// When a court is picked or the card changes height, slide the map so the court sits in the open part above the card.
+    private func keepSelectionVisible() {
+        guard let map = mapView, let court = model.selectedCourt else { framedSelection = nil; return }
+        let top = min(model.panelTop, map.bounds.height)
+        guard court.id != framedSelection || abs(top - framedPanelTop) > 20 else { return }
+        framedSelection = court.id
+        framedPanelTop = top
+        let coordinate = CLLocationCoordinate2D(latitude: court.center.lat, longitude: court.center.lon)
+        let p = map.convert(coordinate, toPointTo: map)
+        let upper: CGFloat = map.safeAreaInsets.top + 70          // below the top bar
+        let lower = top - 40
+        guard lower > upper else { return }
+        // already comfortably visible above the card: leave the map alone
+        if p.y > upper + 30, p.y < lower - 30, p.x > 30, p.x < map.bounds.width - 30 { return }
+        let target = CGPoint(x: map.bounds.midX, y: (upper + lower) / 2)
+        let centre = CGPoint(x: map.bounds.midX + (p.x - target.x), y: map.bounds.midY + (p.y - target.y))
+        map.setCenter(map.convert(centre, toCoordinateFrom: map), animated: true)
     }
 
     // MARK: - Club markers

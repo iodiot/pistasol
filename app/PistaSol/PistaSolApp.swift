@@ -113,6 +113,7 @@ struct BottomPanel: View {
         .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 8)
         .background(RoundedRectangle(cornerRadius: 22).fill(Color(StyleE.sheet)).shadow(color: .black.opacity(0.12), radius: 8, y: -2))
         .padding(.horizontal, 10)
+        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { model.panelTop = $0 }
         .padding(.bottom, 6)
         // The iPhone Duo reserves a trailing inset for its status column, which only sits at the top;
         // the bottom card keeps even side margins instead.
