@@ -51,20 +51,20 @@ struct CourtDetail: View {
     private func sunTimes(_ court: Court) -> String {
         let t = PistaSolKit.sunTimes(on: model.date, lat: court.center.lat, lon: court.center.lon, timeZone: model.timeZone)
         var parts: [String] = []
-        if let r = t.sunrise { let c = clockLabel(r, timeZone: model.timeZone); parts.append(String(localized: "Sunrise \(c)")) }
-        if let g = t.goldenHourStart { let c = clockLabel(g, timeZone: model.timeZone); parts.append(String(localized: "Golden hour \(c)")) }
-        if let s = t.sunset { let c = clockLabel(s, timeZone: model.timeZone); parts.append(String(localized: "Sunset \(c)")) }
+        if let r = t.sunrise { let c = clockLabel(r, timeZone: model.timeZone); parts.append(String(localized: "Sunrise \(c)", bundle: .app)) }
+        if let g = t.goldenHourStart { let c = clockLabel(g, timeZone: model.timeZone); parts.append(String(localized: "Golden hour \(c)", bundle: .app)) }
+        if let s = t.sunset { let c = clockLabel(s, timeZone: model.timeZone); parts.append(String(localized: "Sunset \(c)", bundle: .app)) }
         return parts.joined(separator: " · ")
     }
 
     private func bestText(_ b: BestTime) -> String {
-        var detail = [b.exposure == .shade ? String(localized: "shade") : b.exposure == .partly ? String(localized: "partly shaded")
-                      : b.exposure == .underRoof ? String(localized: "under a roof") : String(localized: "lit court")]
+        var detail = [b.exposure == .shade ? String(localized: "shade", bundle: .app) : b.exposure == .partly ? String(localized: "partly shaded", bundle: .app)
+                      : b.exposure == .underRoof ? String(localized: "under a roof", bundle: .app) : String(localized: "lit court", bundle: .app)]
         if let t = b.temperatureC { detail.append("\(Int(t.rounded()))°") }
         if let w = b.windWord { detail.append(loc("\(w) wind")) }
         let from = clockLabel(b.start, timeZone: model.timeZone), to = clockLabel(b.end, timeZone: model.timeZone)
         let details = detail.joined(separator: ", ")
-        return String(localized: "Best time: \(from)–\(to) — \(details)")
+        return String(localized: "Best time: \(from)–\(to) — \(details)", bundle: .app)
     }
 
     private func airLine(_ rows: [AirQuality]) -> String? {
@@ -72,6 +72,6 @@ struct CourtDetail: View {
         let word = loc(aqi < 20 ? "air good" : aqi < 40 ? "air fair" : aqi < 60 ? "air moderate" : aqi < 80 ? "air poor" : "air very poor")
         let pollen = [r.grassPollen, r.olivePollen, r.birchPollen].compactMap { $0 }.max() ?? 0
         let pWord = loc(pollen < 10 ? "pollen low" : pollen < 50 ? "pollen moderate" : "pollen high")
-        return String(localized: "Air: \(word) (EAQI \(aqi)) · pollen \(pWord)")
+        return String(localized: "Air: \(word) (EAQI \(aqi)) · pollen \(pWord)", bundle: .app)
     }
 }

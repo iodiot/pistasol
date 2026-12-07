@@ -33,7 +33,7 @@ struct SearchSheet: View {
                     ForEach(hits, id: \.courtID) { hit in
                         Button { if let c = model.courts.first(where: { $0.id == hit.courtID }) { open(c) } } label: {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(hit.clubID.flatMap { id in model.clubs.first { $0.id == id }?.name } ?? String(localized: "Padel court")).font(StyleE.serif(15, bold: true))
+                                Text(hit.clubID.flatMap { id in model.clubs.first { $0.id == id }?.name } ?? String(localized: "Padel court", bundle: .app)).font(StyleE.serif(15, bold: true))
                                 if !hit.subtitle.isEmpty {
                                     Text(hit.subtitle).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
                                 }
@@ -65,7 +65,7 @@ struct SearchSheet: View {
         return nearbyCourts(from: origin, courts: model.courts)
     }
 
-    private func title(_ c: Court) -> String { model.club(for: c)?.name ?? String(localized: "Padel court") }
+    private func title(_ c: Court) -> String { model.club(for: c)?.name ?? String(localized: "Padel court", bundle: .app) }
 
     private func distance(_ m: Double) -> String {
         m < 1000 ? "\(Int((m / 10).rounded() * 10)) m" : String(format: "%.1f km", m / 1000)

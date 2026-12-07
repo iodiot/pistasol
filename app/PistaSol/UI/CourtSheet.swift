@@ -12,7 +12,7 @@ struct CourtSheet: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(club?.name ?? String(localized: "Padel court")).font(StyleE.serif(18, bold: true)).lineLimit(1)
+                    Text(club?.name ?? String(localized: "Padel court", bundle: .app)).font(StyleE.serif(18, bold: true)).lineLimit(1)
                     Text(factsLine(court)).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
                 }
                 Spacer()

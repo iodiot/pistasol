@@ -29,10 +29,10 @@ func loc(_ key: String) -> String {
 
 /// Localised version of PistaSolKit's English courtFactsLine.
 func factsLine(_ court: Court) -> String {
-    if court.indoor == true { return String(localized: "Indoor") }
-    if court.covered == true { return String(localized: "Covered") }
-    guard court.hasReliableOrientation, let bearing = court.bearingDeg else { return String(localized: "Orientation unknown") }
+    if court.indoor == true { return String(localized: "Indoor", bundle: .app) }
+    if court.covered == true { return String(localized: "Covered", bundle: .app) }
+    guard court.hasReliableOrientation, let bearing = court.bearingDeg else { return String(localized: "Orientation unknown", bundle: .app) }
     let deg = Int(bearing.rounded())
     let compass = compassName(bearing)
-    return String(localized: "Outdoor · faces \(deg)° \(compass)")
+    return String(localized: "Outdoor · faces \(deg)° \(compass)", bundle: .app)
 }

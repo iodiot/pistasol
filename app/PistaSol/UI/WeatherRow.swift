@@ -45,20 +45,35 @@ struct WeatherRow: View {
                 if warnings.count > 1 { WarningChips(warnings: Array(warnings.dropFirst())) }
             }
         } else {
-            HStack(spacing: 14) {
-                Label { Text(tempText(h)) } icon: { Image(systemName: h.symbol).symbolRenderingMode(.multicolor) }
-                if h.rainChance >= 0.1 {
-                    Label("\(Int((h.rainChance * 100).rounded()))%", systemImage: "drop.fill")
+            // one line when it fits; in longer languages the warning moves under it instead of being cut off
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 14) {
+                    basics(h)
+                    if let w = warnings.first { WarningChips(warnings: [w]).fixedSize() }
+                    Spacer(minLength: 4)
+                    attributionMark
                 }
-                if let w = warnings.first {
-                    WarningChips(warnings: [w])
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 14) {
+                        basics(h)
+                        Spacer(minLength: 4)
+                        attributionMark
+                    }
+                    if let w = warnings.first { WarningChips(warnings: [w]) }
                 }
-                Spacer(minLength: 4)
-                attributionMark
             }
             .font(StyleE.serif(13))
             .lineLimit(1)
             .labelStyle(.titleAndIcon)
+        }
+    }
+
+    @ViewBuilder
+    private func basics(_ h: HourlyWeather) -> some View {
+        Label { Text(tempText(h)) } icon: { Image(systemName: h.symbol).symbolRenderingMode(.multicolor) }
+            .fixedSize()
+        if h.rainChance >= 0.1 {
+            Label("\(Int((h.rainChance * 100).rounded()))%", systemImage: "drop.fill").fixedSize()
         }
     }
 

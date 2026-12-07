@@ -4,24 +4,34 @@ import SwiftUI
 @main
 struct PistaSolApp: App {
     @State private var model = AppModel.load()
+    @State private var language: AppLanguage = {
+        let lang = AppLanguage.current
+        lang.apply()
+        return lang
+    }()
 
     var body: some Scene {
         WindowGroup {
             Group {
                 if let model {
-                    ContentView(model: model)
+                    ContentView(model: model, language: $language)
                 } else {
                     Text("City data is missing from the app.").font(StyleE.serif(17))
                 }
             }
             // The map style and every card are designed for light; dark mode made the lists unreadable.
             .preferredColorScheme(.light)
+            .environment(\.locale, language.locale)
+            // rebuild every view when the language changes so all text is looked up again
+            .id(language)
+            .onChange(of: language) { _, lang in lang.apply() }
         }
     }
 }
 
 struct ContentView: View {
     @Bindable var model: AppModel
+    @Binding var language: AppLanguage
 
     /// Changes only when the selected court or the local day changes, not while scrubbing within a day.
     private var weatherKey: String {
@@ -41,6 +51,7 @@ struct ContentView: View {
                 HStack(alignment: .bottom) {
                     Spacer()
                     VStack(spacing: 10) {
+                        SettingsButton(language: $language)
                         FiltersButton(model: model)
                         LocateButton(model: model)
                     }

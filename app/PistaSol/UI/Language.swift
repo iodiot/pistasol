@@ -1,0 +1,65 @@
+import Foundation
+import ObjectiveC
+
+/// The app's own language choice; "system" follows the iPhone's language list.
+enum AppLanguage: String, CaseIterable, Identifiable {
+    case system, en, es, ca, uk
+
+    var id: String { rawValue }
+
+    /// Each language is named in itself, as language pickers usually do.
+    var nativeName: String {
+        switch self {
+        case .system: String(localized: "Same as iPhone", bundle: .app)
+        case .en: "English"
+        case .es: "Español"
+        case .ca: "Català"
+        case .uk: "Українська"
+        }
+    }
+
+    static let storageKey = "PSLanguage"
+
+    static var current: AppLanguage {
+        AppLanguage(rawValue: UserDefaults.standard.string(forKey: storageKey) ?? "") ?? .system
+    }
+
+    /// Locale for formatting dates and numbers in the chosen language.
+    var locale: Locale { self == .system ? .autoupdatingCurrent : Locale(identifier: rawValue) }
+
+    /// Switches every localized string lookup in the app to this language right away, and keeps it for the next launch.
+    func apply() {
+        UserDefaults.standard.set(rawValue, forKey: Self.storageKey)
+        if self == .system {
+            UserDefaults.standard.removeObject(forKey: "AppleLanguages")
+        } else {
+            UserDefaults.standard.set([rawValue], forKey: "AppleLanguages")
+        }
+        LanguageBundle.install(self == .system ? nil : rawValue)
+    }
+}
+
+nonisolated(unsafe) private var overrideKey: UInt8 = 0
+
+extension Bundle {
+    /// Strings for the language chosen in Settings; pass to String(localized:bundle:), which ignores Bundle.main's override.
+    static var app: Bundle {
+        (objc_getAssociatedObject(Bundle.main, &overrideKey) as? Bundle) ?? .main
+    }
+}
+
+/// Bundle.main answers string lookups from the chosen .lproj, so SwiftUI Text and String(localized:) follow the in-app choice.
+private final class LanguageBundle: Bundle, @unchecked Sendable {
+    override func localizedString(forKey key: String, value: String?, table tableName: String?) -> String {
+        if let bundle = objc_getAssociatedObject(self, &overrideKey) as? Bundle {
+            return bundle.localizedString(forKey: key, value: value, table: tableName)
+        }
+        return super.localizedString(forKey: key, value: value, table: tableName)
+    }
+
+    static func install(_ code: String?) {
+        if !(Bundle.main is LanguageBundle) { object_setClass(Bundle.main, LanguageBundle.self) }
+        let target = code.flatMap { Bundle.main.path(forResource: $0, ofType: "lproj") }.flatMap(Bundle.init(path:))
+        objc_setAssociatedObject(Bundle.main, &overrideKey, target, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+    }
+}

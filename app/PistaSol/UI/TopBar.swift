@@ -66,6 +66,7 @@ struct TopBar: View {
         if cal.isDate(model.date, inSameDayAs: .now) { return "" }
         let f = DateFormatter()
         f.timeZone = model.timeZone
+        f.locale = AppLanguage.current.locale
         f.setLocalizedDateFormatFromTemplate("d MMM")
         return f.string(from: model.date) + " · "
     }
