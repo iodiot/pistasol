@@ -6,6 +6,7 @@ struct CourtDiagramView: View {
     let diagram: CourtDiagram?
     let exposure: Exposure?
     var windRelativeDeg: Double? = nil
+    var windKmh: Double? = nil
 
     var body: some View {
         Canvas { ctx, size in
@@ -61,6 +62,16 @@ struct CourtDiagramView: View {
                 arrow.move(to: tip); arrow.addLine(to: CGPoint(x: back.x + d.y * 6, y: back.y - d.x * 6))
                 ctx.stroke(arrow, with: .color(Color(StyleE.halo)), style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
                 ctx.stroke(arrow, with: .color(Color(StyleE.wind)), style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
+                if let kmh = windKmh {
+                    // speed in a small pill just behind the tail of the arrow
+                    let label = ctx.resolve(Text("\(Int(kmh.rounded())) km/h").font(StyleE.serif(11, bold: true))
+                        .foregroundStyle(Color(StyleE.wind)))
+                    let ts = label.measure(in: size)
+                    let at = CGPoint(x: tail.x - d.x * (ts.width / 2 + 8), y: tail.y - d.y * (ts.height / 2 + 8))
+                    let pill = CGRect(x: at.x - ts.width / 2 - 5, y: at.y - ts.height / 2 - 2, width: ts.width + 10, height: ts.height + 4)
+                    ctx.fill(Path(roundedRect: pill, cornerRadius: pill.height / 2), with: .color(Color(StyleE.halo)))
+                    ctx.draw(label, at: at)
+                }
             }
             if let diagram, diagram.sunAltitudeDeg > 0 {
                 // sun marker on an ellipse around the court, in the direction the light comes from

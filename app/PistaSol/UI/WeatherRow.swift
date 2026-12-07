@@ -9,13 +9,17 @@ struct WeatherRow: View {
     let date: Date
     let attribution: WeatherAttribution?
     var openMeteo = false
+    /// The expanded card shows feels-like, gusts, how the wind crosses the court and every warning.
+    var detailed = false
 
     var body: some View {
         switch state {
         case .loading?:
-            Text("Loading weather…").font(StyleE.serif(12, italic: true)).foregroundStyle(Color(StyleE.secondaryText))
+            if !detailed { Text("Loading weather…").font(StyleE.serif(12, italic: true)).foregroundStyle(Color(StyleE.secondaryText)) }
         case .failed?:
+            if detailed { EmptyView() } else {
             Text("Weather unavailable").font(StyleE.serif(12, italic: true)).foregroundStyle(Color(StyleE.secondaryText))
+            }
         case .loaded(let day?)?:
             if let h = day.hour(at: date) {
                 loaded(day: day, hour: h)
@@ -27,37 +31,41 @@ struct WeatherRow: View {
 
     @ViewBuilder
     private func loaded(day: ForecastDay, hour h: HourlyWeather) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 12) {
-                Label("\(Int(h.temperatureC.rounded()))° · feels \(Int(h.feelsLikeC.rounded()))°", systemImage: h.symbol)
-                HStack(spacing: 3) {
-                    Image(systemName: "location.north.fill").rotationEffect(.degrees(h.windFromDeg + 180))
-                        .foregroundStyle(Color(StyleE.wind))
-                    Text("\(Int(h.windKmh.rounded())) km/h · gusts \(Int(h.gustKmh.rounded()))")
-                }
-                Label("\(Int((h.rainChance * 100).rounded()))%", systemImage: "drop.fill")
-                if windLine(h) == nil {
-                    Spacer(minLength: 4)
-                    attributionMark
-                }
-            }
-            .font(StyleE.serif(12))
-            .lineLimit(1)
-            .labelStyle(.titleAndIcon)
-            if let text = windLine(h) {
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
+        let warnings = playWarnings(court: court, weather: day, at: date)
+        if detailed {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("\(Int(h.temperatureC.rounded()))° · feels \(Int(h.feelsLikeC.rounded()))° · wind \(Int(h.windKmh.rounded())) km/h, gusts \(Int(h.gustKmh.rounded()))")
+                    .font(StyleE.serif(12))
+                if let text = windLine(h) {
                     Label { Text(text).font(StyleE.serif(12, italic: true)) } icon: {
                         Image(systemName: "wind").foregroundStyle(Color(StyleE.wind))
                     }
-                    Spacer(minLength: 4)
-                    attributionMark
                 }
+                // the first warning is already on the card above
+                if warnings.count > 1 { WarningChips(warnings: Array(warnings.dropFirst())) }
             }
-            let warnings = playWarnings(court: court, weather: day, at: date)
-            if !warnings.isEmpty {
-                WarningChips(warnings: warnings)
+        } else {
+            HStack(spacing: 14) {
+                Label { Text(tempText(h)) } icon: { Image(systemName: h.symbol).symbolRenderingMode(.multicolor) }
+                if h.rainChance >= 0.1 {
+                    Label("\(Int((h.rainChance * 100).rounded()))%", systemImage: "drop.fill")
+                }
+                if let w = warnings.first {
+                    WarningChips(warnings: [w])
+                }
+                Spacer(minLength: 4)
+                attributionMark
             }
+            .font(StyleE.serif(13))
+            .lineLimit(1)
+            .labelStyle(.titleAndIcon)
         }
+    }
+
+    /// Temperature, with "feels" only when it differs noticeably.
+    private func tempText(_ h: HourlyWeather) -> LocalizedStringKey {
+        let t = Int(h.temperatureC.rounded()), f = Int(h.feelsLikeC.rounded())
+        return abs(t - f) >= 3 ? "\(t)°, feels \(f)°" : "\(t)°"
     }
 
     /// Apple Weather mark, required wherever WeatherKit data is shown; tapping it opens the legal page.
@@ -116,7 +124,7 @@ struct WarningChips: View {
 
     private func text(_ w: PlayWarning) -> LocalizedStringKey {
         switch w {
-        case .windy(let g): "Windy: gusts \(g) km/h, lobs drift"
+        case .windy(let g): "Gusts \(g) km/h"
         case .rainLikely(let p): "Rain likely (\(p)%)"
         case .wetCourt(let h): "Rained \(h) h ago — court may be wet"
         case .highUV(let uv): "UV \(uv): sunscreen"

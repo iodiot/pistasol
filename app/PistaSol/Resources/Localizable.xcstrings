@@ -1541,28 +1541,6 @@
         }
       }
     },
-    "Windy: gusts %lld km/h, lobs drift": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Viento: rachas de %lld km/h, los globos se desvían"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vent: ratxes de %lld km/h, els globus es desvien"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Вітряно: пориви %lld км/год, свічки зносить"
-          }
-        }
-      }
-    },
     "Within 150 m": {
       "localizations": {
         "es": {
@@ -2663,6 +2641,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "Поруч"
+          }
+        }
+      }
+    },
+    "Gusts %lld km/h": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rachas de %lld km/h"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ratxes de %lld km/h"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пориви %lld км/год"
+          }
+        }
+      }
+    },
+    "%lld°, feels %lld°": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld°, sensación %2$lld°"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld°, sensació %2$lld°"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld°, відчувається як %2$lld°"
+          }
+        }
+      }
+    },
+    "%lld km/h": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld km/h"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld km/h"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld км/год"
+          }
+        }
+      }
+    },
+    "%lld° · feels %lld° · wind %lld km/h, gusts %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld° · sensación %2$lld° · viento %3$lld km/h, rachas %4$lld"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld° · sensació %2$lld° · vent %3$lld km/h, ratxes %4$lld"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld° · відчувається як %2$lld° · вітер %3$lld км/год, пориви %4$lld"
           }
         }
       }

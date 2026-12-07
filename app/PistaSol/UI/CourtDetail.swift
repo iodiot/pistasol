@@ -19,6 +19,8 @@ struct CourtDetail: View {
                 Label(bestText(best), systemImage: "sparkles")
                     .font(StyleE.serif(13, bold: true)).foregroundStyle(Color(StyleE.ink))
             }
+            WeatherRow(court: court, state: model.weatherStore.state(place: place, day: model.date, timeZone: model.timeZone),
+                       date: model.date, attribution: nil, detailed: true)
             HourlyStrip(model: model, court: court, weather: weather)
             Text(sunTimes(court)).font(StyleE.serif(11)).foregroundStyle(Color(StyleE.secondaryText))
             if let air = airLine(model.weatherStore.airQuality(place: place, day: model.date, timeZone: model.timeZone)) {
