@@ -49,16 +49,15 @@ struct AmenityIconsRow: View {
         let onSite = items.filter { AmenityStyle.all[$0.kind]!.group == .atClub }
         let near = items.filter { AmenityStyle.all[$0.kind]!.group != .atClub }
         if !items.isEmpty {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 6) {
-                    if !onSite.isEmpty {
-                        caption("At the club")
-                        ForEach(onSite, id: \.kind) { icon($0) }
-                    }
-                    if !near.isEmpty {
-                        caption("Nearby").padding(.leading, onSite.isEmpty ? 0 : 8)
-                        ForEach(near, id: \.kind) { icon($0) }
-                    }
+            // wraps onto a second line instead of running off the card in longer languages
+            FlowLayout(spacing: 6, lineSpacing: 6) {
+                if !onSite.isEmpty {
+                    caption("At the club")
+                    ForEach(onSite, id: \.kind) { icon($0) }
+                }
+                if !near.isEmpty {
+                    caption("Nearby").padding(.leading, onSite.isEmpty ? 0 : 6)
+                    ForEach(near, id: \.kind) { icon($0) }
                 }
             }
         }
@@ -77,6 +76,48 @@ struct AmenityIconsRow: View {
             .frame(width: 32, height: 32)
             .background(Circle().fill(style.group == .atClub ? Color(StyleE.ink) : Color(StyleE.land)))
             .accessibilityLabel(Text(loc(style.name)))
+    }
+}
+
+/// Lays children out left to right and starts a new line when the next one does not fit; items in a line are centred vertically.
+struct FlowLayout: Layout {
+    var spacing: CGFloat = 6
+    var lineSpacing: CGFloat = 6
+
+    private func lines(_ subviews: Subviews, width: CGFloat) -> [[(Int, CGSize)]] {
+        var result: [[(Int, CGSize)]] = [[]]
+        var x: CGFloat = 0
+        for (i, view) in subviews.enumerated() {
+            let size = view.sizeThatFits(.unspecified)
+            if x > 0, x + size.width > width {
+                result.append([])
+                x = 0
+            }
+            result[result.count - 1].append((i, size))
+            x += size.width + spacing
+        }
+        return result
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? .infinity
+        let ls = lines(subviews, width: width)
+        let height = ls.reduce(0) { $0 + ($1.map(\.1.height).max() ?? 0) } + lineSpacing * CGFloat(max(ls.count - 1, 0))
+        let used = ls.map { line in line.reduce(0) { $0 + $1.1.width } + spacing * CGFloat(max(line.count - 1, 0)) }.max() ?? 0
+        return CGSize(width: proposal.width ?? used, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var y = bounds.minY
+        for line in lines(subviews, width: bounds.width) {
+            let h = line.map(\.1.height).max() ?? 0
+            var x = bounds.minX
+            for (i, size) in line {
+                subviews[i].place(at: CGPoint(x: x, y: y + (h - size.height) / 2), proposal: ProposedViewSize(size))
+                x += size.width + spacing
+            }
+            y += h + lineSpacing
+        }
     }
 }
 
