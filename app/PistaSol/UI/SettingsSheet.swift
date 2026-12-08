@@ -30,8 +30,7 @@ struct SettingsSheet: View {
                     }
                 }
                 Section("About") {
-                    LabeledContent("Version", value: version)
-                    LabeledContent("Build", value: build)
+                    LabeledContent("Version", value: "\(version) (\(build))")
                     Link(destination: Self.website) {
                         Label("Website", systemImage: "globe")
                     }
