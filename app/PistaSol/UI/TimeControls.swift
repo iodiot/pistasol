@@ -25,12 +25,19 @@ struct TimeControls: View {
                 .contentShape(Rectangle())
                 .gesture(DragGesture(minimumDistance: 0)
                     .onChanged { g in
-                        model.isScrubbing = true
+                        if !model.isScrubbing { model.isScrubbing = true }
                         let minutes = range.lowerBound + min(max(g.location.x / width, 0), 1) * (range.upperBound - range.lowerBound)
-                        let snapped = (minutes / 5).rounded() * 5
-                        model.date = dateForSlider(minutes: snapped, day: model.date, timeZone: model.timeZone)
+                        // whole minutes: fine enough for shadows to glide, coarse enough to skip no-op updates
+                        let snapped = minutes.rounded()
+                        let date = dateForSlider(minutes: snapped, day: model.date, timeZone: model.timeZone)
+                        if date != model.date { model.date = date }
                     }
-                    .onEnded { _ in model.isScrubbing = false })
+                    .onEnded { _ in
+                        // snap to five minutes when let go, so the label reads cleanly
+                        let m = sliderMinutes(for: model.date, timeZone: model.timeZone)
+                        model.date = dateForSlider(minutes: (m / 5).rounded() * 5, day: model.date, timeZone: model.timeZone)
+                        model.isScrubbing = false
+                    })
             }
             .frame(height: 28)
             HStack {

@@ -9,7 +9,9 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     /// Shadows around the selected court are full strength up to here and fade into the land by fadeEndM.
     nonisolated static let fadeStartM = 160.0
     nonisolated static let fadeEndM = 240.0
-    static let scrubInterval: TimeInterval = 0.033   // refresh takes ~15 ms in Release, so ~30 updates a second
+    /// Up to one refresh per screen frame while scrubbing; a refresh never starts before the last one is drawn,
+    /// so a slower phone simply gets fewer updates instead of a backlog.
+    static let scrubInterval: TimeInterval = 1.0 / 60
     private static let signposter = OSSignposter(subsystem: "io.github.iodiot.pistasol", category: "shadows")
 
     let model: AppModel
@@ -114,6 +116,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     // MARK: - Layers
 
     private func installLayers(_ style: MLNStyle) {
+        lastCourtKey = 0
         let shadows = MLNShapeSource(identifier: "shadows", shape: nil, options: nil)
         let courts = MLNShapeSource(identifier: "courts", shape: nil, options: nil)
         let sunPath = MLNShapeSource(identifier: "sunpath", shape: nil, options: nil)
@@ -124,10 +127,13 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
 
         let shadowFill = MLNFillStyleLayer(identifier: "shadows-fill", source: shadows)
         // opaque colour that blends into the land towards the edge of the selected court's scene
-        shadowFill.fillColor = NSExpression(forMLNInterpolating: NSExpression(forKeyPath: "fade"), curveType: .linear,
-                                            parameters: nil,
-                                            stops: NSExpression(forConstantValue: [0: StyleE.shadow, 1: StyleE.land]))
-        shadowFill.fillAntialiased = NSExpression(forConstantValue: false)
+        let shadowColour = NSExpression(forMLNInterpolating: NSExpression(forKeyPath: "fade"), curveType: .linear,
+                                        parameters: nil,
+                                        stops: NSExpression(forConstantValue: [0: StyleE.shadow, 1: StyleE.land]))
+        shadowFill.fillColor = shadowColour
+        // smooth edges; a 1 px outline in the same colour closes the hairline seams between a building's pieces
+        shadowFill.fillAntialiased = NSExpression(forConstantValue: true)
+        shadowFill.fillOutlineColor = shadowColour
         if let building = style.layer(withIdentifier: "building") {
             style.insertLayer(shadowFill, below: building)
         } else {
@@ -157,12 +163,14 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         style.addSource(courtShade)
         courtShadeSource = courtShade
         let shadeFill = MLNFillStyleLayer(identifier: "court-shade-fill", source: courtShade)
+        shadeFill.fillAntialiased = NSExpression(forConstantValue: true)
         shadeFill.fillColor = NSExpression(
             forMLNMatchingKey: NSExpression(forKeyPath: "exposure"),
             in: [NSExpression(forConstantValue: Exposure.sun.rawValue): NSExpression(forConstantValue: StyleE.shaded(StyleE.courtSun)),
                  NSExpression(forConstantValue: Exposure.partly.rawValue): NSExpression(forConstantValue: StyleE.shaded(StyleE.courtSun)),
                  NSExpression(forConstantValue: Exposure.shade.rawValue): NSExpression(forConstantValue: StyleE.shaded(StyleE.courtShade))],
             default: NSExpression(forConstantValue: StyleE.shaded(StyleE.courtNoSun)))
+        shadeFill.fillOutlineColor = shadeFill.fillColor
         style.addLayer(shadeFill)
 
         let courtLine = MLNLineStyleLayer(identifier: "courts-line", source: courts)
@@ -328,9 +336,23 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             "refresh compute \(Int(computed.timeIntervalSince(started) * 1000)) ms, apply \(Int(Date().timeIntervalSince(computed) * 1000)) ms, \(snapshot.shadows.count) shadows")
     }
 
+    private var lastCourtKey = 0
+
+    /// Changes only when a visible court changes colour, the selection or the filters change.
+    private func courtLayerKey(_ states: [String: CourtSunState], selected: String?) -> Int {
+        var h = Hasher()
+        h.combine(selected)
+        h.combine(model.outdoorOnly); h.combine(model.litOnly); h.combine(model.publicOnly)
+        for court in model.visibleCourts { h.combine(states[court.id]?.exposure.rawValue) }
+        return h.finalize()
+    }
+
     private func apply(_ snapshot: Snapshot) {
         shadowSource?.shape = MLNShapeCollectionFeature(shapes: snapshot.shadows.map { ShadowFeatures.polygon($0.ring, attributes: ["fade": $0.fade]) })
         let selected = model.selectedCourtID
+        let courtKey = courtLayerKey(snapshot.states, selected: selected)
+        if courtKey != lastCourtKey {
+        lastCourtKey = courtKey
         let courtFeatures = model.visibleCourts.map { court -> MLNPolygonFeature in
             let state = snapshot.states[court.id]
             let isSelected = court.id == selected
@@ -342,6 +364,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         }
         courtSource?.shape = MLNShapeCollectionFeature(shapes: courtFeatures)
         updateClubMarkers(states: snapshot.states)
+        }
         courtShadeSource?.shape = MLNShapeCollectionFeature(shapes: snapshot.courtShade.map {
             ShadowFeatures.polygon($0.ring, attributes: ["exposure": $0.exposure])
         })

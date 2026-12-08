@@ -53,7 +53,7 @@ final class AppModel {
     }
     var selectedCourt: Court? { courts.first { $0.id == selectedCourtID } }
     func club(for court: Court) -> Club? { clubs.first { $0.id == court.clubID } }
-    private var amenityCache: [String: [Amenity]] = [:]
+    @ObservationIgnored private var amenityCache: [String: [Amenity]] = [:]
     func amenities(for court: Court) -> [Amenity] {
         let key = court.clubID ?? ""
         if let hit = amenityCache[key] { return hit }

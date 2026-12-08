@@ -67,7 +67,12 @@ struct CourtDiagramView: View {
                     let label = ctx.resolve(Text("\(Int(kmh.rounded())) km/h").font(StyleE.serif(11, bold: true))
                         .foregroundStyle(Color(StyleE.wind)))
                     let ts = label.measure(in: size)
-                    let at = CGPoint(x: tail.x - d.x * (ts.width / 2 + 8), y: tail.y - d.y * (ts.height / 2 + 8))
+                    // beside the middle of the arrow, on the side away from the net line where possible
+                    var n = CGPoint(x: -d.y, y: d.x)
+                    if n.y < 0 || (abs(n.y) < 0.2 && n.x < 0) { n = CGPoint(x: -n.x, y: -n.y) }
+                    let off = abs(n.x) * (ts.width / 2) + abs(n.y) * (ts.height / 2) + 8
+                    let mid = CGPoint(x: court.midX + d.x * len * 0.25, y: court.midY + d.y * len * 0.25)
+                    let at = CGPoint(x: mid.x + n.x * off, y: mid.y + n.y * off)
                     let pill = CGRect(x: at.x - ts.width / 2 - 5, y: at.y - ts.height / 2 - 2, width: ts.width + 10, height: ts.height + 4)
                     ctx.fill(Path(roundedRect: pill, cornerRadius: pill.height / 2), with: .color(Color(StyleE.halo)))
                     ctx.draw(label, at: at)
