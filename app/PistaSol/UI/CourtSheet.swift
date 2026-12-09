@@ -26,7 +26,7 @@ struct CourtSheet: View {
             CourtDiagramView(diagram: model.selectedDiagram, exposure: state?.exposure, windRelativeDeg: windRelative,
                              windKmh: currentHour?.windKmh)
                 .aspectRatio(2.0, contentMode: .fit)
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, maxHeight: 170)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                     Text(clockLabel(model.date, timeZone: model.timeZone)).font(StyleE.serif(24, bold: true))

@@ -11,14 +11,40 @@ struct FiltersButton: View {
             Toggle("Lit only", isOn: $model.litOnly)
             Toggle("Public only", isOn: $model.publicOnly)
         } label: {
-            Image(systemName: model.filtersActive ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease")
-                .font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(Color(StyleE.sheet))
-                .frame(width: 46, height: 46)
-                .background(Circle().fill(Color(StyleE.ink)))
-                .shadow(color: .black.opacity(0.18), radius: 4, y: 2)
+            MapControlIcon(systemName: model.filtersActive ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease")
         }
         .accessibilityLabel("Filters")
+    }
+}
+
+/// One icon in the map controls group.
+struct MapControlIcon: View {
+    let systemName: String
+
+    var body: some View {
+        Image(systemName: systemName)
+            .font(.system(size: 17, weight: .semibold))
+            .foregroundStyle(Color(StyleE.ink))
+            .frame(width: 46, height: 44)
+            .contentShape(Rectangle())
+    }
+}
+
+/// Map controls stacked in one rounded group at the top trailing corner, as Apple Maps does.
+struct MapControls<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Group(subviews: content) { subviews in
+                ForEach(Array(subviews.enumerated()), id: \.offset) { i, view in
+                    if i > 0 { Divider().frame(width: 30) }
+                    view
+                }
+            }
+        }
+        .background(RoundedRectangle(cornerRadius: 14).fill(Color(StyleE.sheet).opacity(0.97)))
+        .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
     }
 }
 

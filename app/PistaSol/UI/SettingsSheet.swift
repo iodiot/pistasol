@@ -60,11 +60,7 @@ struct SettingsButton: View {
 
     var body: some View {
         Button { show = true } label: {
-            Image(systemName: "gearshape.fill").font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(Color(StyleE.sheetText))
-                .frame(width: 40, height: 40)
-                .background(Circle().fill(Color(StyleE.sheet).opacity(0.96)))
-                .shadow(color: .black.opacity(0.1), radius: 4, y: 1)
+            MapControlIcon(systemName: "gearshape")
         }
         .accessibilityLabel("Settings")
         .sheet(isPresented: $show) { SettingsSheet(language: $language).presentationDetents([.large]) }

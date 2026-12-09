@@ -40,6 +40,18 @@ struct ContentView: View {
         return WeatherStore.key(model.weatherPlace(for: court), model.date, model.timeZone)
     }
 
+    /// Settings, filters and my location: one group under the top bar on the trailing side.
+    private var controls: some View {
+        HStack {
+            MapControls {
+                LocateButton(model: model)
+                FiltersButton(model: model)
+                SettingsButton(language: $language)
+            }
+        }
+        .padding(.horizontal, 14)
+    }
+
     var body: some View {
         ZStack {
             MapView(model: model).ignoresSafeArea()
@@ -55,12 +67,6 @@ struct ContentView: View {
                             BottomPanel(model: model, side: true)
                                 .frame(width: min(440, geo.size.width / 2 - 14))
                             Spacer(minLength: 0)
-                            VStack(spacing: 10) {
-                                SettingsButton(language: $language)
-                                FiltersButton(model: model)
-                                LocateButton(model: model)
-                            }
-                            .padding(.trailing, 16).padding(.bottom, 16)
                         }
                     }
                 }
@@ -70,19 +76,18 @@ struct ContentView: View {
                     // devices whose safe area has no top inset (iPhone Duo) still need air under the rounded corner
                     .padding(.top, 10)
                 Spacer()
-                HStack(alignment: .bottom) {
-                    Spacer()
-                    VStack(spacing: 10) {
-                        SettingsButton(language: $language)
-                        FiltersButton(model: model)
-                        LocateButton(model: model)
-                    }
-                }
-                .padding(.horizontal, 16)
                 BottomPanel(model: model)
             }
             }
         }
+        // map controls float under the top bar on the trailing side, clear of the card
+        // on narrow screens they step aside while a court card is open, as in Apple Maps
+        .overlay(alignment: .topTrailing) {
+            if horizontalSizeClass == .regular || model.selectedCourt == nil {
+                controls.padding(.top, 60).transition(.opacity)
+            }
+        }
+        .animation(.easeInOut(duration: 0.2), value: model.selectedCourtID)
         .overlay(alignment: .top) {
             if let toast = model.toast {
                 Text(LocalizedStringKey(toast)).font(StyleE.serif(14, bold: true)).foregroundStyle(Color(StyleE.sheet))
@@ -183,12 +188,7 @@ struct LocateButton: View {
                 model.location.locate()
             }
         } label: {
-            Image(systemName: model.location.location == nil ? "location" : "location.fill")
-                .font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(Color(StyleE.sheet))
-                .frame(width: 46, height: 46)
-                .background(Circle().fill(Color(StyleE.ink)))
-                .shadow(color: .black.opacity(0.18), radius: 4, y: 2)
+            MapControlIcon(systemName: model.location.location == nil ? "location" : "location.fill")
         }
         .accessibilityLabel("Show my location")
     }
