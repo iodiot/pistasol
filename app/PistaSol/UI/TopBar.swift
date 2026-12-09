@@ -3,11 +3,44 @@ import SwiftUI
 
 struct TopBar: View {
     @Bindable var model: AppModel
+    @Binding var language: AppLanguage
     @State private var showCities = false
     @State private var showDate = false
     @State private var showSearch = false
 
     var body: some View {
+        // one row where it fits; on narrow screens the map buttons sit in a row under the date
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 10) {
+                leading
+                mapButtons
+                Spacer(minLength: 10)
+                dateButton
+            }
+            VStack(alignment: .trailing, spacing: 8) {
+                HStack(spacing: 10) {
+                    leading
+                    Spacer(minLength: 8)
+                    dateButton
+                }
+                mapButtons
+            }
+        }
+        .padding(.horizontal, 14)
+        .sheet(isPresented: $showCities) { CityPicker(model: model).presentationDetents([.height(260), .large]) }
+        .sheet(isPresented: $showSearch) { SearchSheet(model: model).presentationDetents([.medium, .large]) }
+        .sheet(isPresented: $showDate) { DateSheet(model: model).presentationDetents([.medium, .large]) }
+    }
+
+    private var mapButtons: some View {
+        HStack(spacing: 8) {
+            LocateButton(model: model)
+            FiltersButton(model: model)
+            SettingsButton(language: $language)
+        }
+    }
+
+    private var leading: some View {
         HStack(spacing: 10) {
             Button { showCities = true } label: {
                 ViewThatFits(in: .horizontal) {
@@ -23,7 +56,10 @@ struct TopBar: View {
                     .shadow(color: .black.opacity(0.08), radius: 4, y: 1)
             }
             .accessibilityLabel("Find a court")
-            Spacer()
+        }
+    }
+
+    private var dateButton: some View {
             Button { showDate = true } label: {
                 HStack(spacing: 5) {
                     Image(systemName: isSunUp ? "sun.max.fill" : "moon.fill")
@@ -35,11 +71,6 @@ struct TopBar: View {
                 .background(Capsule().fill(Color(StyleE.ink)))
             }
         }
-        .padding(.horizontal, 14)
-        .sheet(isPresented: $showCities) { CityPicker(model: model).presentationDetents([.height(260), .large]) }
-        .sheet(isPresented: $showSearch) { SearchSheet(model: model).presentationDetents([.medium, .large]) }
-        .sheet(isPresented: $showDate) { DateSheet(model: model).presentationDetents([.medium, .large]) }
-    }
 
     private func cityLabel(withCount: Bool) -> some View {
         HStack(spacing: 6) {

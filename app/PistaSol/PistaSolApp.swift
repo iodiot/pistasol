@@ -40,18 +40,6 @@ struct ContentView: View {
         return WeatherStore.key(model.weatherPlace(for: court), model.date, model.timeZone)
     }
 
-    /// Settings, filters and my location: one group under the top bar on the trailing side.
-    private var controls: some View {
-        HStack {
-            MapControls {
-                LocateButton(model: model)
-                FiltersButton(model: model)
-                SettingsButton(language: $language)
-            }
-        }
-        .padding(.horizontal, 14)
-    }
-
     var body: some View {
         ZStack {
             MapView(model: model).ignoresSafeArea()
@@ -61,7 +49,9 @@ struct ContentView: View {
                 // and the map keeps the other half
                 GeometryReader { geo in
                     VStack(spacing: 8) {
-                        TopBar(model: model).padding(.top, 10)
+                        // the unfolded screen has no top inset and a large rounded corner: keep the bar clear of it
+                        TopBar(model: model, language: $language)
+                            .padding(.top, 16).padding(.leading, 10)
                         Spacer(minLength: 0)
                         HStack(alignment: .bottom, spacing: 0) {
                             BottomPanel(model: model, side: true)
@@ -72,7 +62,7 @@ struct ContentView: View {
                 }
             } else {
             VStack {
-                TopBar(model: model)
+                TopBar(model: model, language: $language)
                     // devices whose safe area has no top inset (iPhone Duo) still need air under the rounded corner
                     .padding(.top, 10)
                 Spacer()
@@ -80,14 +70,6 @@ struct ContentView: View {
             }
             }
         }
-        // map controls float under the top bar on the trailing side, clear of the card
-        // on narrow screens they step aside while a court card is open, as in Apple Maps
-        .overlay(alignment: .topTrailing) {
-            if horizontalSizeClass == .regular || model.selectedCourt == nil {
-                controls.padding(.top, 60).transition(.opacity)
-            }
-        }
-        .animation(.easeInOut(duration: 0.2), value: model.selectedCourtID)
         .overlay(alignment: .top) {
             if let toast = model.toast {
                 Text(LocalizedStringKey(toast)).font(StyleE.serif(14, bold: true)).foregroundStyle(Color(StyleE.sheet))
