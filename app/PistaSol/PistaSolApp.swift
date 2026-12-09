@@ -32,6 +32,7 @@ struct PistaSolApp: App {
 struct ContentView: View {
     @Bindable var model: AppModel
     @Binding var language: AppLanguage
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     /// Changes only when the selected court or the local day changes, not while scrubbing within a day.
     private var weatherKey: String {
@@ -43,6 +44,27 @@ struct ContentView: View {
         ZStack {
             MapView(model: model).ignoresSafeArea()
             PlaceLabelsOverlay(labels: model.placeLabels).ignoresSafeArea().allowsHitTesting(false)
+            if horizontalSizeClass == .regular {
+                // wide screens (iPhone Duo open): the card is a panel on the leading half, clear of the fold,
+                // and the map keeps the other half
+                GeometryReader { geo in
+                    VStack(spacing: 8) {
+                        TopBar(model: model).padding(.top, 10)
+                        Spacer(minLength: 0)
+                        HStack(alignment: .bottom, spacing: 0) {
+                            BottomPanel(model: model, side: true)
+                                .frame(width: min(440, geo.size.width / 2 - 14))
+                            Spacer(minLength: 0)
+                            VStack(spacing: 10) {
+                                SettingsButton(language: $language)
+                                FiltersButton(model: model)
+                                LocateButton(model: model)
+                            }
+                            .padding(.trailing, 16).padding(.bottom, 16)
+                        }
+                    }
+                }
+            } else {
             VStack {
                 TopBar(model: model)
                     // devices whose safe area has no top inset (iPhone Duo) still need air under the rounded corner
@@ -58,6 +80,7 @@ struct ContentView: View {
                 }
                 .padding(.horizontal, 16)
                 BottomPanel(model: model)
+            }
             }
         }
         .overlay(alignment: .top) {
@@ -90,11 +113,18 @@ struct ContentView: View {
 /// Bottom card: the time slider (the court sheet joins it in the next step).
 struct BottomPanel: View {
     @Bindable var model: AppModel
+    /// A side panel on wide screens: always shows the whole card, scrolling only when it does not fit.
+    var side = false
     @State private var expanded = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            if let court = model.selectedCourt {
+            if side, let court = model.selectedCourt {
+                ViewThatFits(in: .vertical) {
+                    sideContent(court)
+                    ScrollView { sideContent(court) }
+                }
+            } else if let court = model.selectedCourt {
                 Capsule().fill(Color(StyleE.secondaryText).opacity(0.4)).frame(width: 40, height: 5)
                     .frame(maxWidth: .infinity)
                     .contentShape(Rectangle().inset(by: -12))
@@ -124,11 +154,20 @@ struct BottomPanel: View {
         .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 8)
         .background(RoundedRectangle(cornerRadius: 22).fill(Color(StyleE.sheet)).shadow(color: .black.opacity(0.12), radius: 8, y: -2))
         .padding(.horizontal, 10)
-        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { model.panelTop = $0 }
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { model.panelFrame = $0 }
         .padding(.bottom, 6)
         // The iPhone Duo reserves a trailing inset for its status column, which only sits at the top;
         // the bottom card keeps even side margins instead.
         .ignoresSafeArea(.container, edges: [.leading, .trailing])
+    }
+}
+
+extension BottomPanel {
+    fileprivate func sideContent(_ court: Court) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            CourtSheet(model: model, court: court)
+            CourtDetail(model: model, court: court)
+        }
     }
 }
 

@@ -19,8 +19,8 @@ final class AppModel {
     let weatherStore: WeatherStore
     var date: Date
     var selectedCourtID: String?
-    /// Top edge of the bottom card on screen; the map keeps the selected court above it.
-    var panelTop: CGFloat = .infinity
+    /// The card's frame on screen (a bottom card, or a side panel on wide screens); the map keeps the selected court clear of it.
+    var panelFrame: CGRect = .zero
     var placeLabels: [PlaceLabel] = []
     var isScrubbing = false
     let location = LocationController()

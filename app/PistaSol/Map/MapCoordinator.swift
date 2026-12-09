@@ -89,7 +89,15 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     }
 
     nonisolated func mapViewDidBecomeIdle(_ mapView: MLNMapView) {
-        MainActor.assumeIsolated { updatePlaceLabels() }
+        MainActor.assumeIsolated {
+            updatePlaceLabels()
+            // the map changed size (iPhone Duo folded or unfolded): frame the selected court again
+            if mapView.bounds.size != framedMapSize || framingPending {
+                framedMapSize = mapView.bounds.size
+                framedSelection = nil
+                keepSelectionVisible()
+            }
+        }
     }
 
     /// Keep the map centre over the city pack's area so the view never drifts into empty map.
@@ -407,23 +415,53 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     // MARK: - Keeping the selected court in view
 
     private var framedSelection: String?
-    private var framedPanelTop: CGFloat = 0
+    private var framedPanel: CGRect = .zero
+    private var framedMapSize: CGSize = .zero
+    /// The last try found no room (the card and the map were mid-change); try again when the map settles.
+    private var framingPending = false
 
     /// When a court is picked or the card changes height, slide the map so the court sits in the open part above the card.
     private func keepSelectionVisible() {
         guard let map = mapView, let court = model.selectedCourt else { framedSelection = nil; return }
-        let top = min(model.panelTop, map.bounds.height)
-        guard court.id != framedSelection || abs(top - framedPanelTop) > 20 else { return }
+        let panel = model.panelFrame
+        guard court.id != framedSelection || abs(panel.minY - framedPanel.minY) > 20 || abs(panel.maxX - framedPanel.maxX) > 20
+        else { return }
         framedSelection = court.id
-        framedPanelTop = top
+        framedPanel = panel
         let coordinate = CLLocationCoordinate2D(latitude: court.center.lat, longitude: court.center.lon)
         let p = map.convert(coordinate, toPointTo: map)
-        let upper: CGFloat = map.safeAreaInsets.top + 70          // below the top bar
-        let lower = top - 40
-        guard lower > upper else { return }
-        // already comfortably visible above the card: leave the map alone
-        if p.y > upper + 30, p.y < lower - 30, p.x > 30, p.x < map.bounds.width - 30 { return }
-        let target = CGPoint(x: map.bounds.midX, y: (upper + lower) / 2)
+        // the open part of the map: beside a side panel on wide screens, above a bottom card otherwise
+        var open = map.bounds
+        open.origin.y = map.safeAreaInsets.top + 70                    // below the top bar
+        open.size.height = map.bounds.height - open.origin.y
+        if panel.width > 0, panel.width < map.bounds.width * 0.7 {
+            let left = panel.maxX + 16
+            open.size.width = map.bounds.width - left - 70             // the round buttons sit on the right
+            open.origin.x = left
+        } else if panel.height > 0 {
+            open.size.height = min(panel.minY, map.bounds.height) - 40 - open.origin.y
+        }
+        guard open.width > 60, open.height > 40, open.maxX <= map.bounds.width + 1 else {
+            // the card and the map are mid-change (iPhone Duo folding): try again once they settle
+            if !framingPending {
+                framingPending = true
+                Task { @MainActor [weak self] in
+                    try? await Task.sleep(for: .milliseconds(450))
+                    guard let self, self.framingPending else { return }
+                    self.framingPending = false
+                    self.framedSelection = nil
+                    self.keepSelectionVisible()
+                }
+            }
+            framedSelection = nil
+            return
+        }
+        framingPending = false
+        // already comfortably visible: leave the map alone
+        // (with room for the sun ring around the court, about 100 pt across)
+        let margin = min(90, open.width / 4, open.height / 4)
+        if open.insetBy(dx: margin, dy: margin).contains(p) { return }
+        let target = CGPoint(x: open.midX, y: open.midY)
         let centre = CGPoint(x: map.bounds.midX + (p.x - target.x), y: map.bounds.midY + (p.y - target.y))
         map.setCenter(map.convert(centre, toCoordinateFrom: map), animated: true)
     }
@@ -476,7 +514,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     /// One ring grows out of every club dot and fades, every 1.8 s. Idle when zoomed in or in the background.
     private func tickPulse() {
         guard let map = mapView, let pulse = pulseLayer, map.window != nil,
-              UIApplication.shared.applicationState == .active,
+              map.window?.windowScene?.activationState == .foregroundActive,
               map.zoomLevel < Self.clubMarkerGoneZoom else { return }
         let period = 1.8
         let t = Date().timeIntervalSince(pulseStart).truncatingRemainder(dividingBy: period) / period
