@@ -54,8 +54,10 @@ struct ContentView: View {
                             .padding(.top, 16).padding(.leading, 10)
                         Spacer(minLength: 0)
                         HStack(alignment: .bottom, spacing: 0) {
+                            // leading edge in line with the top bar's (24 pt from the screen edge)
                             BottomPanel(model: model, side: true)
-                                .frame(width: min(440, geo.size.width / 2 - 14))
+                                .frame(width: min(440, geo.size.width / 2 - 28))
+                                .padding(.leading, 14)
                             Spacer(minLength: 0)
                         }
                     }
