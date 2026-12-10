@@ -1,1 +1,340 @@
-{"courts": {}, "add_courts": {}, "clubs": {}, "hide": [], "merge_clubs": []}
+{
+  "courts": {},
+  "add_courts": {},
+  "clubs": {
+    "cluster/node/11384240837": {
+      "opening_hours": "Mo-Th 09:00-22:30; Fr 09:00-22:00; Sa 09:00-23:30; Su,PH 09:00-22:30",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true
+    },
+    "way/24387499": {
+      "website": "https://www.clublasencinas.es",
+      "phone": "+34916331100",
+      "cafe_on_site": true
+    },
+    "way/28683909": {
+      "phone": "+34915063610"
+    },
+    "way/384429085": {
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true
+    },
+    "way/650097186": {
+      "phone": "+34916637663",
+      "opening_hours": "Mo-Fr 08:00-23:30; Sa,Su,PH 08:00-21:30",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true
+    },
+    "cluster/way/1052318256": {
+      "opening_hours": "Mo-Su,PH 09:00-23:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/way/594276580": {
+      "opening_hours": "Mo-Fr 07:00-24:00; Sa,Su,PH 08:00-24:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "node/12171428143": {
+      "website": "https://factoryfit.es",
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true
+    },
+    "way/131178767": {
+      "website": "https://www.ucm.es/complejo-deportivo-zona-norte",
+      "phone": "+34 913 946 095"
+    },
+    "way/27867028": {
+      "opening_hours": "Mo-Th 09:00-21:30; Fr 08:30-21:30; Sa,Su 09:30-15:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "way/29063926": {
+      "changing_rooms": true
+    },
+    "way/48238820": {
+      "website": "https://www.comunidad.madrid/node/6448",
+      "phone": "+34 915 339 642",
+      "opening_hours": "Mo-Su 08:00-22:00"
+    },
+    "way/576033832": {
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/node/12165254062": {
+      "opening_hours": "Mo-Fr 09:00-24:00; Sa,Su,PH 08:30-24:00",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "racket_rental": true
+    },
+    "cluster/way/254692733": {
+      "opening_hours": "Mo-Su,PH 09:00-22:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "node/4637528203": {
+      "changing_rooms": true,
+      "lockers": true,
+      "parking_on_site": true,
+      "racket_rental": true
+    },
+    "way/1015845668": {
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "way/24553094": {
+      "website": "https://www.davidlloyd.es/en/clubs/aravaca/",
+      "cafe_on_site": true
+    },
+    "way/291179972": {
+      "opening_hours": "Mo-Su,PH 09:00-22:00",
+      "showers": true,
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "racket_rental": false
+    },
+    "cluster/node/7798717713": {
+      "cafe_on_site": true
+    },
+    "node/9507615168": {
+      "phone": "+34626718628"
+    },
+    "way/318544590": {
+      "website": "https://www.leganes.org/web/guest/w/instalacion-deportiva-olimpia",
+      "phone": "+34912489652"
+    },
+    "way/538991025": {
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true
+    },
+    "cluster/way/1097516465": {
+      "phone": "+34918040212"
+    },
+    "cluster/way/361949690": {
+      "website": "https://liceo-europeo.es/en/liceosports/padel-courts/"
+    },
+    "cluster/way/678262404": {
+      "opening_hours": "Mo,Th 18:00-22:00; Tu,We 18:30-22:00; Fr 17:30-22:00; Sa,Su 09:00-14:00",
+      "changing_rooms": false,
+      "parking_on_site": true
+    },
+    "way/1046984010": {
+      "phone": "+34918624993",
+      "opening_hours": "Mo-Fr 09:00-22:30; Sa,Su 08:30-14:30"
+    },
+    "way/146373618": {
+      "opening_hours": "Mo-Fr 09:30-23:00; Sa,Su 09:00-22:00",
+      "changing_rooms": true
+    },
+    "way/23290499": {
+      "website": "https://www.club-brezo-osuna.com/",
+      "phone": "+34917470422",
+      "opening_hours": "Mo-Th 09:00-01:00; Fr 09:00-03:00; Sa 08:30-03:00; Su 08:30-01:00",
+      "cafe_on_site": true
+    },
+    "way/254195610": {
+      "website": "https://www.comunidad.madrid/node/6450",
+      "phone": "+34914697404",
+      "opening_hours": "Mo-Fr 08:30-21:30; Sa,Su,PH 08:30-14:30; Jan 01,Jan 06,Dec 24,Dec 25,Dec 31,May 01 off"
+    },
+    "way/538991026": {
+      "opening_hours": "Mo-Fr 07:00-24:00; Sa,Su,PH 08:30-23:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true
+    },
+    "relation/17283145": {
+      "website": "https://fapostolsantiago.org/",
+      "phone": "+34 917 264 059"
+    },
+    "way/150469128": {
+      "website": "https://ccvm.es",
+      "phone": "+34 915 502 010",
+      "cafe_on_site": true
+    },
+    "way/28307416": {
+      "phone": "+34 916 637 663"
+    },
+    "way/28812900": {
+      "phone": "+34 917 727 100"
+    },
+    "way/32024903": {
+      "website": "https://www.ctchamartin.es",
+      "phone": "+34 913 452 500",
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "way/448191320": {
+      "opening_hours": "Mo-Fr 07:00-24:00; Sa,Su,PH 08:30-23:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true
+    },
+    "way/538991027": {
+      "opening_hours": "Mo-Fr 07:00-24:00; Sa,Su,PH 08:30-23:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true
+    },
+    "way/23901600": {
+      "opening_hours": "Mo-Th 09:00-23:00; Fr-Su,PH 09:00-22:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true
+    },
+    "way/262634609": {
+      "website": "https://clubbuenavista.es"
+    },
+    "way/28344769": {
+      "website": "https://todoenrivas.rivasciudad.es/en/shops/polideportivo-municipal-cerro-del-telegrafo"
+    },
+    "way/301967418": {
+      "opening_hours": "Mo-Fr 10:00-23:00; Sa,Su,PH 09:00-23:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true
+    },
+    "way/538991028": {
+      "opening_hours": "Mo-Fr 07:00-24:00; Sa,Su,PH 08:30-23:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true
+    },
+    "cluster/way/1132173427": {
+      "phone": "+34 914 136 011"
+    },
+    "cluster/way/1229741227": {
+      "phone": "+34 913 315 897"
+    },
+    "cluster/way/202754873": {
+      "opening_hours": "Mo-Fr 08:30-21:30; Sa,Su,PH 08:00-21:00"
+    },
+    "cluster/way/365397242": {
+      "name": "Blue Padel Rivas",
+      "showers": true,
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/way/964013810": {
+      "opening_hours": "Mo-Su,PH 09:00-22:00",
+      "parking_on_site": true
+    },
+    "way/1087751638": {
+      "opening_hours": "Mo-Su 07:00-23:00",
+      "changing_rooms": true,
+      "parking_on_site": true
+    },
+    "way/28401225": {
+      "website": "https://sansedeporte.es/categoria/instalaciones",
+      "phone": "+34 916 592 923"
+    },
+    "way/28870918": {
+      "website": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Equipamientos-deportivos/Centros-deportivos-/Deportes/Tenis-de-mesa/Centro-Deportivo-Municipal-La-Fundi/?vgnextfmt=default&vgnextoid=9b26b0c40971c010VgnVCM1000000b205a0aRCRD&vgnextchannel=37ec50ccf45c6310VgnVCM1000000b205a0aRCRD",
+      "opening_hours": "Mo-Fr 08:30-21:00; Sa,Su 08:30-14:30; PH off; Dec 24 off; Jan 31 off"
+    },
+    "way/45421088": {
+      "website": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Equipamientos-deportivos/Centros-deportivos-/Deportes/Badminton/Centro-Deportivo-Municipal-Pradillo/?vgnextfmt=default&vgnextoid=2cae79262ef5d010VgnVCM1000000b205a0aRCRD&vgnextchannel=c37f5e409de46310VgnVCM2000000c205a0aRCRD",
+      "phone": "+34 914 137 105"
+    },
+    "way/538991029": {
+      "phone": "+34 625 688 323",
+      "opening_hours": "Mo-Fr 07:00-00:00; Sa,Su,PH 08:30-23:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true
+    },
+    "cluster/way/1374701824": {
+      "opening_hours": "Mo-Su,PH 08:30-24:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/way/320689048": {
+      "website": "https://www.rcphierro.com"
+    },
+    "way/558577018": {
+      "phone": "+34 911 190 202",
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/way/1151947508": {
+      "opening_hours": "Mo-Su 09:00-22:00"
+    },
+    "way/1183374642": {
+      "cafe_on_site": true
+    },
+    "way/242538505": {
+      "phone": "+34 913 205 028",
+      "opening_hours": "Mo-Su 09:00-22:00; PH off"
+    },
+    "way/27493603": {
+      "website": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Centro-Deportivo-Municipal-Blanca-Fernandez-Ochoa-La-Mina-/?vgnextfmt=default&vgnextoid=930942be9971c010VgnVCM1000000b205a0aRCRD&vgnextchannel=7911f073808fe410VgnVCM2000000c205a0aRCRD"
+    },
+    "way/28401540": {
+      "website": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Deportes/Equipamientos-deportivos/Centros-deportivos-/Principales-unidades-deportivas/Pistas-de-padel/Centro-Deportivo-Municipal-La-Chopera"
+    },
+    "way/29054554": {
+      "website": "https://www.lasrozas.es/deportes/instalaciones/navalcarbon",
+      "phone": "+34 917 579 811",
+      "opening_hours": "Mo-Fr 08:00-22:00; Sa,Su 09:00-22:00"
+    },
+    "way/30727913": {
+      "website": "https://www.comunidad.madrid/centros/parque-deportivo-puerta-hierro",
+      "phone": "+34 913 768 680",
+      "opening_hours": "Mo-Su 08:00-22:00; Jan 1,Jan 6,Dec 24,Dec 25,Dec 31,May 1 off"
+    },
+    "way/349876995": {
+      "website": "https://ctlamoraleja.es/",
+      "phone": "+34 916 507 161",
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "way/564090655": {
+      "website": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Equipamientos-deportivos/Centros-deportivos-/Principales-unidades-deportivas/Pistas-de-padel/Centro-Deportivo-Municipal-Pepu-Hernandez/?vgnextfmt=default&vgnextoid=f86186e9a3624110VgnVCM1000000b205a0aRCRD&vgnextchannel=2ba230dcd6500410VgnVCM1000000b205a0aRCRD"
+    }
+  },
+  "hide": [],
+  "merge_clubs": []
+}
