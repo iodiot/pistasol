@@ -82,3 +82,13 @@ func changingTheDayKeepsTheWallClockTime(from: String, toDay: String) {
     cal.timeZone = madrid
     #expect(cal.isDate(moved, inSameDayAs: utc(toDay)))
 }
+
+@Test func theMapDarkensGraduallyThroughDusk() {
+    #expect(nightDarkness(altitudeDeg: 20) == 0)
+    #expect(nightDarkness(altitudeDeg: 3) == 0)              // low sun: still day
+    let sunset = nightDarkness(altitudeDeg: 0), dusk = nightDarkness(altitudeDeg: -3)
+    #expect(sunset > 0 && sunset < 0.5)                      // at sunset it has only begun
+    #expect(dusk > sunset && dusk < 1)
+    #expect(nightDarkness(altitudeDeg: -6) == 1)             // the end of civil twilight: night
+    #expect(nightDarkness(altitudeDeg: -30) == 1)
+}

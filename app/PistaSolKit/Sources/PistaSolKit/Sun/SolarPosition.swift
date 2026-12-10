@@ -52,3 +52,11 @@ public func sunPosition(at date: Date, lat: Double, lon: Double) -> SunPosition 
     if azimuth < 0 { azimuth += 360 }
     return SunPosition(azimuthDeg: azimuth, altitudeDeg: altitude)
 }
+
+/// How dark the map is drawn, 0 (day) to 1 (night): it begins while the sun is a few degrees up and deepens through
+/// dusk to full night at the end of civil twilight, 6° below the horizon, easing in and out rather than switching.
+public func nightDarkness(altitudeDeg: Double) -> Double {
+    let start = 3.0, end = -6.0
+    let t = min(1, max(0, (start - altitudeDeg) / (start - end)))
+    return t * t * (3 - 2 * t)
+}

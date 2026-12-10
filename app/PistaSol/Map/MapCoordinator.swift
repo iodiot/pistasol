@@ -167,6 +167,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         let night = MLNBackgroundStyleLayer(identifier: "night")
         night.backgroundColor = NSExpression(forConstantValue: StyleE.night)
         night.backgroundOpacity = NSExpression(forConstantValue: 0)
+        night.backgroundOpacityTransition = MLNTransition(duration: 0.35, delay: 0)
         style.addLayer(night)
         nightLayer = night
 
@@ -270,7 +271,8 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         var shadows: [(ring: [GeoPoint], holes: [[GeoPoint]], fade: Double)]
         var states: [String: CourtSunState]
         var diagram: CourtDiagram?
-        var sunUp: Bool
+        /// The sun's altitude over the map's centre, for how dark the map is drawn.
+        var sunAltitudeDeg: Double
         var courtShade: [(ring: [GeoPoint], holes: [[GeoPoint]], exposure: String)] = []
         var crowns: [(ring: [GeoPoint], fade: Double)] = []
         var partial = false   // only courts in view were recomputed (while scrubbing)
@@ -357,7 +359,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
                     }
                 }
             }
-            return Snapshot(shadows: shadows, states: states, diagram: diagram, sunUp: sun.isUp, courtShade: courtShade,
+            return Snapshot(shadows: shadows, states: states, diagram: diagram, sunAltitudeDeg: sun.altitudeDeg, courtShade: courtShade,
                             crowns: crowns, partial: scrubbing)
         }.value
 
@@ -411,7 +413,8 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         }
         model.courtStates = snapshot.states
         model.selectedDiagram = snapshot.diagram
-        nightLayer?.backgroundOpacity = NSExpression(forConstantValue: snapshot.sunUp ? 0 : 0.35)
+        // dusk deepens gradually from a low sun to the end of civil twilight
+        nightLayer?.backgroundOpacity = NSExpression(forConstantValue: 0.35 * nightDarkness(altitudeDeg: snapshot.sunAltitudeDeg))
         updateSelectedProfile()
     }
 
