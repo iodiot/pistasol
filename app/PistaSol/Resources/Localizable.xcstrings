@@ -331,24 +331,24 @@
         }
       }
     },
-    "Building heights come from OpenStreetMap; where unknown, 12 m is assumed. Tree sizes are estimated from the city's tree categories. Shadows are estimates.": {
+    "Building heights come from OpenStreetMap and the Spanish Cadastre; where unknown, 12 m is assumed. Tree sizes are estimated from the city's tree categories. Shadows are estimates.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las alturas de los edificios vienen de OpenStreetMap; si no se conocen, se asumen 12 m. El tamaño de los árboles se estima por su categoría municipal. Las sombras son estimaciones."
+            "value": "Las alturas de los edificios vienen de OpenStreetMap y del Catastro; si no se conocen, se asumen 12 m. El tamaño de los árboles se estima por su categoría municipal. Las sombras son estimaciones."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les alçades dels edificis provenen d'OpenStreetMap; si no se saben, se suposen 12 m. La mida dels arbres s'estima per la seva categoria municipal. Les ombres són estimacions."
+            "value": "Les alçades dels edificis provenen d'OpenStreetMap i del Cadastre; si no se saben, se suposen 12 m. La mida dels arbres s'estima per la seva categoria municipal. Les ombres són estimacions."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Висоти будинків — з OpenStreetMap; якщо невідомі, береться 12 м. Розмір дерев оцінено за категоріями міського реєстру. Тіні — це оцінка."
+            "value": "Висоти будинків — з OpenStreetMap та іспанського кадастру; якщо невідомі, береться 12 м. Розмір дерев оцінено за категоріями міського реєстру. Тіні — це оцінка."
           }
         }
       }

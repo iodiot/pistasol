@@ -19,7 +19,7 @@ struct AttributionView: View {
                 Text("Map data © OpenStreetMap contributors, available under the Open Database License.").font(StyleE.serif(14))
             }
             Section("Estimates") {
-                Text("Building heights come from OpenStreetMap; where unknown, 12 m is assumed. Tree sizes are estimated from the city's tree categories. Shadows are estimates.")
+                Text("Building heights come from OpenStreetMap and the Spanish Cadastre; where unknown, 12 m is assumed. Tree sizes are estimated from the city's tree categories. Shadows are estimates.")
                     .font(StyleE.serif(13))
             }
         }

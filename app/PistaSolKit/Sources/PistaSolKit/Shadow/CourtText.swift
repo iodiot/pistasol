@@ -37,14 +37,12 @@ public func courtDiagram(court: Court, scene: ShadowScene, shadowSet: ShadowSet,
     }
     let reach = 40.0
     let near = LocalBox([centre - LocalPoint(x: reach, y: reach), centre + LocalPoint(x: reach, y: reach)])
+    let falls = shadowFallsOnCourt(court, scene: scene, shadowSet: shadowSet)
     var city: [[LocalPoint]] = []
     for i in shadowSet.polygons.indices {
         let b = shadowSet.boxes[i]
         guard b.maxX >= near.minX, b.minX <= near.maxX, b.maxY >= near.minY, b.minY <= near.maxY else { continue }
-        if let c = shadowSet.casterIndex[i] {
-            let caster = scene.casters[c]
-            if caster.box.contains(centre), contains(caster.footprint, centre) { continue }
-        }
+        guard falls(i) else { continue }
         city.append(shadowSet.polygons[i].map(toCourt))
     }
     let walls = courtWallSegments(court: court, projection: scene.projection)

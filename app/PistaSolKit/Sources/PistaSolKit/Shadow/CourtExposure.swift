@@ -152,6 +152,24 @@ public func courtSunState(court: Court, scene: ShadowScene, sun: SunPosition, at
                          sun: sun, at: date, sunset: sunset)
 }
 
+/// Whether shadow i of the set can fall on the court. The court stands on whatever building lies under its
+/// centre (a rooftop, or a podium that the data may cut into several parts): nothing that tall or lower
+/// rises above the court, so those buildings cast no shade on it. Trees always count.
+func shadowFallsOnCourt(_ court: Court, scene: ShadowScene, shadowSet: ShadowSet) -> (Int) -> Bool {
+    let centre = courtCentre(court, projection: scene.projection)
+    let standsOnM = scene.casters.lazy
+        .filter { $0.box.contains(centre) && contains($0.footprint, centre) }
+        .map(\.heightM).max()
+    guard let standsOnM else { return { _ in true } }
+    return { i in
+        guard let c = shadowSet.casterIndex[i] else { return true }
+        return scene.casters[c].heightM > standsOnM + courtLevelToleranceM
+    }
+}
+
+/// Buildings within this height of the one under the court count as level with it.
+let courtLevelToleranceM = 0.5
+
 /// Sun and shade on a court using shadows already computed for this sun.
 public func courtSunState(court: Court, scene: ShadowScene, shadowSet: ShadowSet, sun: SunPosition,
                           at date: Date, sunset: Date?) -> CourtSunState {
@@ -163,17 +181,12 @@ public func courtSunState(court: Court, scene: ShadowScene, shadowSet: ShadowSet
         return state
     }
 
-    let centre = courtCentre(court, projection: scene.projection)
     let courtBox = LocalBox(samples)
-    // shadows overlapping the court, minus the building the court stands on (rooftop courts)
+    let falls = shadowFallsOnCourt(court, scene: scene, shadowSet: shadowSet)
     let cityShadows = shadowSet.polygons.indices.filter { i in
         let b = shadowSet.boxes[i]
         guard b.maxX >= courtBox.minX, b.minX <= courtBox.maxX, b.maxY >= courtBox.minY, b.minY <= courtBox.maxY else { return false }
-        if let c = shadowSet.casterIndex[i] {
-            let caster = scene.casters[c]
-            if caster.box.contains(centre), contains(caster.footprint, centre) { return false }
-        }
-        return true
+        return falls(i)
     }.map { shadowSet.polygons[$0] }
     let wallShadows = courtWallSegments(court: court, projection: scene.projection).compactMap { wallShadowPolygon($0, sun: sun) }
     func shaded(by polygons: [[LocalPoint]]) -> [Bool] {
@@ -235,16 +248,12 @@ public func courtShadeCells(court: Court, scene: ShadowScene, shadowSet: ShadowS
         du = LocalPoint(x: max(0.5, (box.maxX - box.minX) / 19), y: 0)
         dv = LocalPoint(x: 0, y: max(0.5, (box.maxY - box.minY) / 9))
     }
-    let centre = courtCentre(court, projection: scene.projection)
     let courtBox = LocalBox(samples)
+    let falls = shadowFallsOnCourt(court, scene: scene, shadowSet: shadowSet)
     let polys = shadowSet.polygons.indices.filter { i in
         let b = shadowSet.boxes[i]
         guard b.maxX >= courtBox.minX, b.minX <= courtBox.maxX, b.maxY >= courtBox.minY, b.minY <= courtBox.maxY else { return false }
-        if let c = shadowSet.casterIndex[i] {
-            let caster = scene.casters[c]
-            if caster.box.contains(centre), contains(caster.footprint, centre) { return false }
-        }
-        return true
+        return falls(i)
     }
     let half = (du + dv) * 0.5
     return samples.compactMap { s in
@@ -272,16 +281,13 @@ func courtOutline(_ court: Court, projection: LocalProjection) -> [LocalPoint]? 
 /// Shade on the court itself, exact: every building/tree shadow piece clipped to the court outline.
 public func courtShadePolygons(court: Court, scene: ShadowScene, shadowSet: ShadowSet, sun: SunPosition) -> [[GeoPoint]] {
     guard sun.isUp, !court.isUnderRoof, let outline = courtOutline(court, projection: scene.projection) else { return [] }
-    let centre = courtCentre(court, projection: scene.projection)
     let box = LocalBox(outline)
+    let falls = shadowFallsOnCourt(court, scene: scene, shadowSet: shadowSet)
     var out: [[GeoPoint]] = []
     for i in shadowSet.polygons.indices {
         let b = shadowSet.boxes[i]
         guard b.maxX >= box.minX, b.minX <= box.maxX, b.maxY >= box.minY, b.minY <= box.maxY else { continue }
-        if let c = shadowSet.casterIndex[i] {
-            let caster = scene.casters[c]
-            if caster.box.contains(centre), contains(caster.footprint, centre) { continue }   // rooftop court
-        }
+        guard falls(i) else { continue }
         let piece = clip(shadowSet.polygons[i], to: outline)
         if !piece.isEmpty { out.append(piece.map(scene.projection.unproject)) }
     }

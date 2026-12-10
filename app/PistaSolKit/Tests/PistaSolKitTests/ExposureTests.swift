@@ -146,3 +146,25 @@ let emptyScene = ShadowScene(buildings: [], trees: [], origin: origin)
     #expect(local.contains { contains($0, LocalPoint(x: 0, y: -8)) })
     #expect(courtShadePolygons(court: openCourt(), scene: emptyScene, shadowSet: emptyScene.shadowSet(sun: sun), sun: sun).isEmpty)
 }
+
+/// A court on a 1-floor podium that the cadastre cuts into two parts: one under the centre, one under the south end.
+let podium = [building("podium-north", x0: -15, y0: -2, x1: 15, y1: 15, height: 3.2),
+              building("podium-south", x0: -15, y0: -15, x1: 15, y1: -2, height: 3.2)]
+
+@Test func podiumCourtNotShadedByTheOtherPartsOfItsPodium() throws {
+    let scene = ShadowScene(buildings: podium, trees: [], origin: origin)
+    let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 15)
+    let s = courtSunState(court: openCourt(), scene: scene, sun: sun, at: .now, sunset: nil)
+    #expect(s.exposure == .sun && s.shadedShare == 0)
+    let set = scene.shadowSet(sun: sun)
+    #expect(courtShadeCells(court: openCourt(), scene: scene, shadowSet: set, sun: sun).isEmpty)
+    #expect(courtShadePolygons(court: openCourt(), scene: scene, shadowSet: set, sun: sun).isEmpty)
+    #expect(try #require(courtDiagram(court: openCourt(), scene: scene, shadowSet: set, sun: sun)).cityShadows.isEmpty)
+}
+
+@Test func towerBesideAPodiumCourtStillShadesIt() {
+    let tower = building("tower", x0: -20, y0: -45, x1: 20, y1: -16, height: 45)
+    let scene = ShadowScene(buildings: podium + [tower], trees: [], origin: origin)
+    let s = courtSunState(court: openCourt(), scene: scene, sun: SunPosition(azimuthDeg: 180, altitudeDeg: 30), at: .now, sunset: nil)
+    #expect(s.exposure == .shade)
+}
