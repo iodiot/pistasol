@@ -2113,7 +2113,8 @@
       "playtomic_url": "https://playtomic.io/fairplay/da7880e9-43b3-11e8-8674-52540049669c?q=PADEL~2024-09-03~~~",
       "changing_rooms": true,
       "cafe_on_site": true,
-      "racket_rental": true
+      "racket_rental": true,
+      "parking_on_site": false
     },
     "way/1346389090": {
       "website": "https://www.nickpadel.com/",
@@ -2164,7 +2165,8 @@
     },
     "node/10600119168": {
       "website": "https://www.padelindoorhospitalet.com/",
-      "phone": "+34 635 721 728"
+      "phone": "+34 635 721 728",
+      "opening_hours": "Mo-Fr 09:00-23:30; Sa-Su 08:00-22:30"
     },
     "way/198347641": {
       "website": "https://novaicaria.com/",
@@ -2233,7 +2235,12 @@
         "CT Barcino",
         "Tennis Barcino"
       ],
-      "website": "https://tennisbarcino.cat/"
+      "website": "https://tennisbarcino.cat/",
+      "phone": "+34 934 170 805",
+      "opening_hours": "Mo-Su 07:00-23:00",
+      "cafe_on_site": true,
+      "courts_total": 6,
+      "courts_under_roof": 2
     },
     "cluster/way/296669044": {
       "name": "UP Pàdel Badalona",
@@ -2241,7 +2248,16 @@
         "UP Badalona"
       ],
       "website": "https://uppadelclub.com/",
-      "phone": "+34 932 245 961"
+      "phone": "+34 932 245 961",
+      "opening_hours": "Mo-Fr 09:00-23:00; Sa 09:00-21:30; Su 09:30-21:30",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true,
+      "playtomic_url": "https://playtomic.com/clubs/up-padel-badalona-nm",
+      "courts_total": 10,
+      "courts_under_roof": 6
     },
     "cluster/way/693542586": {
       "aliases": [
@@ -2256,7 +2272,11 @@
       "lockers": true,
       "cafe_on_site": true,
       "parking_on_site": true,
-      "racket_rental": true
+      "racket_rental": true,
+      "phone": "+34 931 575 872",
+      "playtomic_url": "https://playtomic.com/clubs/up-padel-tennis-cornella",
+      "courts_total": 14,
+      "courts_under_roof": 3
     },
     "cluster/way/1308630492": {
       "name": "Padel Gran Via",
@@ -2264,7 +2284,10 @@
         "Col·legi Xaloc",
         "Xaloc"
       ],
-      "parking_on_site": true
+      "parking_on_site": true,
+      "opening_hours": "Mo-Su 09:00-22:00",
+      "changing_rooms": true,
+      "racket_rental": true
     },
     "cluster/way/1342575583": {
       "name": "Wellness Point",
@@ -2284,7 +2307,8 @@
       "lockers": true,
       "cafe_on_site": true,
       "parking_on_site": true,
-      "racket_rental": true
+      "racket_rental": true,
+      "playtomic_url": "https://playtomic.com/clubs/club-padel-molins"
     },
     "way/1547746281": {
       "name": "Uno Padel Meiland",
@@ -2295,7 +2319,8 @@
       "changing_rooms": true,
       "lockers": true,
       "cafe_on_site": true,
-      "racket_rental": true
+      "racket_rental": true,
+      "playtomic_url": "https://playtomic.com/clubs/uno-padel-meiland"
     },
     "cluster/way/316645127": {
       "name": "Sarrià Pàdel Club",
@@ -2304,12 +2329,17 @@
       ]
     },
     "cluster/way/472390943": {
-      "name": "Club Ciudad Diagonal"
+      "name": "Club Ciudad Diagonal",
+      "website": "https://clubciudaddiagonal.com",
+      "phone": "+34 934 739 671",
+      "opening_hours": "Mo-Th 08:00-23:00; Fr 08:00-22:00; Sa,Su,PH 09:00-21:00",
+      "cafe_on_site": true
     },
     "cluster/node/11645379217": {
       "opening_hours": "Mo 16:00-21:30; Tu-Su 09:00-21:30",
       "changing_rooms": true,
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/espronceda-281-nm"
     },
     "cluster/way/1210417152": {
       "opening_hours": "Mo-Fr 09:00-23:30; Sa,Su,PH 08:00-22:00",
@@ -2317,7 +2347,8 @@
       "lockers": true,
       "cafe_on_site": true,
       "parking_on_site": true,
-      "racket_rental": true
+      "racket_rental": true,
+      "playtomic_url": "https://playtomic.com/clubs/papiol-padel-club"
     },
     "node/12687207301": {
       "opening_hours": "Mo-Fr 09:30-24:00; Sa,Su,PH 08:30-22:00",
@@ -2326,7 +2357,9 @@
       "cafe_on_site": true,
       "parking_on_site": true,
       "courts_total": 16,
-      "courts_under_roof": 16
+      "courts_under_roof": 16,
+      "racket_rental": true,
+      "playtomic_url": "https://playtomic.com/clubs/go-go-padel-indoor"
     },
     "way/112452003": {
       "website": "https://www.ripollet.cat/serveis/esports/instal-lacions-esportives/poliesportiu-municipal",
@@ -2339,7 +2372,8 @@
       "cafe_on_site": true,
       "parking_on_site": true,
       "courts_total": 6,
-      "courts_under_roof": 3
+      "courts_under_roof": 3,
+      "playtomic_url": "https://playtomic.com/clubs/bdn-padel-indoor-onboarding"
     },
     "cluster/way/1442745319": {
       "opening_hours": "Mo-Sa 09:00-23:00; Su,PH 09:00-21:00",
@@ -2347,7 +2381,8 @@
       "lockers": true,
       "cafe_on_site": true,
       "parking_on_site": true,
-      "racket_rental": true
+      "racket_rental": true,
+      "playtomic_url": "https://playtomic.com/clubs/padel-mirasol-sant-cugat-del-valles"
     },
     "way/453368409": {
       "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su 09:00-20:00",
@@ -2355,7 +2390,8 @@
       "lockers": true,
       "cafe_on_site": true,
       "parking_on_site": true,
-      "racket_rental": true
+      "racket_rental": true,
+      "playtomic_url": "https://playtomic.com/clubs/padel-cerdanyola"
     },
     "relation/22792335": {
       "opening_hours": "Mo-Fr 07:00-23:00; Sa,Su 07:00-20:00; PH 08:00-20:00",
@@ -2363,7 +2399,10 @@
       "lockers": true,
       "cafe_on_site": true,
       "parking_on_site": true,
-      "racket_rental": true
+      "racket_rental": true,
+      "playtomic_url": "https://playtomic.com/clubs/padel-delfos-nm",
+      "courts_total": 16,
+      "courts_under_roof": 0
     },
     "cluster/way/265313974": {
       "cafe_on_site": true
@@ -2382,6 +2421,106 @@
       "aliases": [
         "Aurial Padel"
       ]
+    },
+    "cluster/photo/2.11597,41.37964": {
+      "name": "Club Esportiu Laietà",
+      "website": "https://laieta.cat",
+      "phone": "+34 934 486 350",
+      "opening_hours": "Mo-Sa 07:00-24:00; Su,PH 07:00-22:30",
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "courts_total": 13
+    },
+    "way/448931463": {
+      "website": "https://www.davidlloyd.es/es-es/clubs/sant-just/",
+      "phone": "+34 938 292 450",
+      "opening_hours": "Mo-Fr 07:00-22:30; Sa,Su,PH 08:00-21:30",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/melich-sportsclub-sant-just-desvern"
+    },
+    "way/741261198": {
+      "phone": "+34 934 281 453",
+      "opening_hours": "Mo-Fr 08:00-22:00"
+    },
+    "cluster/photo/2.06749,41.37134": {
+      "website": "https://tennisdespi.com",
+      "phone": "+34 934 771 200",
+      "opening_hours": "Mo-Fr 08:00-23:00; Sa 08:00-21:00; Su 08:00-19:00; PH 08:00-19:00",
+      "cafe_on_site": true
+    },
+    "relation/1603929": {
+      "opening_hours": "Mo-Sa 08:00-22:30; Su,PH 08:00-20:30",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/cn-sant-andreu"
+    },
+    "way/1090710626": {
+      "phone": "+34 657 289 188",
+      "cafe_on_site": true,
+      "courts_total": 7,
+      "courts_under_roof": 3
+    },
+    "way/449189701": {
+      "website": "https://putxetsport.cat",
+      "phone": "+34 931 151 990"
+    },
+    "cluster/photo/2.13745,41.38886": {
+      "phone": "+34 934 396 700"
+    },
+    "relation/22787098": {
+      "phone": "+34 932 126 789",
+      "opening_hours": "Mo-Su,PH 06:00-24:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true,
+      "playtomic_url": "https://playtomic.com/clubs/vall-parc",
+      "courts_total": 19,
+      "courts_under_roof": 5
+    },
+    "way/163689481": {
+      "website": "https://eurofitness.com/centres/eurofitness-vall-hebron-cem-vall-hebron/",
+      "phone": "+34 934 276 500",
+      "opening_hours": "Mo-Fr 08:00-23:00; Sa,Su,PH 08:00-20:00",
+      "changing_rooms": true,
+      "playtomic_url": "https://playtomic.com/clubs/eurofitness-vall-dhebron"
+    },
+    "way/122814557": {
+      "website": "https://www.duinclub.com/en/servicio/padel-can-zam/?club=2793",
+      "phone": "+34 934 682 690",
+      "opening_hours": "Mo-Fr 07:00-22:30; Sa 08:00-20:00; Su,PH 09:00-14:00"
+    },
+    "way/326686790": {
+      "opening_hours": "Mo-Fr 09:00-22:30; Sa,Su,PH 08:00-19:30",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/cem-tennis-l-hospitalet"
+    },
+    "cluster/photo/2.05892,41.48029": {
+      "website": "https://www.dir.cat/en/gyms-barcelona/sant-cugat",
+      "opening_hours": "Mo-Fr 06:00-22:45; Sa 07:30-19:00; Su 08:00-19:30",
+      "showers": true,
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true
+    },
+    "way/1290247828": {
+      "website": "https://www.cevalldoreix.com",
+      "phone": "+34 936 754 055",
+      "opening_hours": "Mo-Fr 07:00-21:00; Sa 09:00-20:00; Su 09:00-15:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/complex-esportiu-emd-valldoreix-manager",
+      "courts_total": 5,
+      "courts_under_roof": 0
     }
   },
   "hide": [
@@ -2441,6 +2580,10 @@
     [
       "cluster/way/1308630490",
       "cluster/way/1308630492"
+    ],
+    [
+      "cluster/photo/2.13851,41.41015",
+      "way/1039560877"
     ]
   ]
 }
