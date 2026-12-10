@@ -42,6 +42,14 @@ func loc(_ key: String) -> String {
     Bundle.main.localizedString(forKey: key, value: key, table: nil)
 }
 
+/// The court sheet's line: the court's number at its club, when known, before its facts.
+func numberedFactsLine(_ court: Court) -> String {
+    guard let n = court.number else { return factsLine(court) }
+    let number = court.numberEstimated ? String(localized: "Court \(n) (approx.)", bundle: .app)
+                                       : String(localized: "Court \(n)", bundle: .app)
+    return number + " · " + factsLine(court)
+}
+
 /// Localised version of PistaSolKit's English courtFactsLine.
 func factsLine(_ court: Court) -> String {
     if court.indoor == true { return String(localized: "Indoor", bundle: .app) }

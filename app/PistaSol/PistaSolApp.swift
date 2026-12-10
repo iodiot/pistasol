@@ -62,6 +62,7 @@ struct ContentView: View {
             // the map stays as it is when the language changes: a new one would load its style and work out
             // every court's sun again
             MapView(model: model).ignoresSafeArea()
+            CourtNumbersOverlay(labels: model.courtNumberLabels).ignoresSafeArea().allowsHitTesting(false)
             PlaceLabelsOverlay(labels: model.placeLabels).ignoresSafeArea().allowsHitTesting(false)
             // the bar and the card are rebuilt when the language changes, so all their text is looked up again
             controls.id(language)

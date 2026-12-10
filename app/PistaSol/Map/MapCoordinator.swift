@@ -629,6 +629,44 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             labels.append(PlaceLabel(name: name, point: point))
         }
         if labels != model.placeLabels { model.placeLabels = labels }
+
+        // court numbers, once the courts are big enough on screen to carry one
+        var numbers: [CourtNumberLabel] = []
+        if map.zoomLevel >= Self.courtNumberZoom {
+            let b = map.visibleCoordinateBounds
+            for court in model.courts {
+                guard let number = court.number,
+                      court.center.lat >= b.sw.latitude, court.center.lat <= b.ne.latitude,
+                      court.center.lon >= b.sw.longitude, court.center.lon <= b.ne.longitude else { continue }
+                let point = map.convert(CLLocationCoordinate2D(latitude: court.center.lat, longitude: court.center.lon),
+                                        toPointTo: map)
+                numbers.append(CourtNumberLabel(id: court.id, number: number, point: point))
+            }
+        }
+        if numbers != model.courtNumberLabels { model.courtNumberLabels = numbers }
+    }
+
+    /// From here a court is about 16 points across, room for its number.
+    nonisolated static let courtNumberZoom = 16.5
+}
+
+/// Court numbers in small white discs over the courts, below the place names.
+struct CourtNumbersOverlay: View {
+    let labels: [CourtNumberLabel]
+
+    var body: some View {
+        GeometryReader { _ in
+            ForEach(labels) { label in
+                Text(label.number)
+                    .font(StyleE.serif(10, bold: true))
+                    .monospacedDigit()
+                    .foregroundStyle(Color(StyleE.ink))
+                    .frame(minWidth: 15, minHeight: 15)
+                    .padding(.horizontal, label.number.count > 1 ? 2 : 0)
+                    .background(Capsule().fill(.white.opacity(0.92)))
+                    .position(label.point)
+            }
+        }
     }
 }
 

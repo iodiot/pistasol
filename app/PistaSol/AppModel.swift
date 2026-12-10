@@ -2,6 +2,13 @@ import Foundation
 import Observation
 import PistaSolKit
 
+/// A court's number drawn over the court on the map.
+struct CourtNumberLabel: Identifiable, Equatable {
+    var id: String
+    var number: String
+    var point: CGPoint
+}
+
 struct PlaceLabel: Identifiable, Equatable {
     var id: String { name }
     var name: String
@@ -36,6 +43,7 @@ final class AppModel {
         return .inBar
     }
     var placeLabels: [PlaceLabel] = []
+    var courtNumberLabels: [CourtNumberLabel] = []
     /// The bottom card shows the full court detail; kept here so a language switch, which rebuilds the views, leaves it open.
     var cardExpanded = false
     var isScrubbing = false
