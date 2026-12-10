@@ -36,11 +36,23 @@ let origin = GeoPoint(lon: 2.1686, lat: 41.3874)
     #expect(!contains(shadow, LocalPoint(x: 5, y: -5)))
 }
 
-@Test func treeShadowIsShiftedCircle() throws {
+@Test func treeShadowIsTheCanopyEllipse() throws {
+    // 10 m tree, 3 m canopy radius: the canopy centre sits 7 m up; sun from the south at 45°.
+    // Its shadow is an ellipse centred 7 m north, 3 m across and 3 / sin 45° ≈ 4.2 m along the shadow.
     let s = try #require(treeShadowPolygon(center: LocalPoint(x: 0, y: 0), heightM: 10, radiusM: 3,
                                             sun: SunPosition(azimuthDeg: 180, altitudeDeg: 45)))
-    #expect(contains(s, LocalPoint(x: 0, y: 10)))
-    #expect(!contains(s, LocalPoint(x: 0, y: 14)))
+    #expect(contains(s, LocalPoint(x: 0, y: 7)) && contains(s, LocalPoint(x: 2.8, y: 7)))
+    #expect(contains(s, LocalPoint(x: 0, y: 11)) && !contains(s, LocalPoint(x: 0, y: 11.6)))
+    #expect(!contains(s, LocalPoint(x: 3.2, y: 7)))
+    #expect(!contains(s, LocalPoint(x: 0, y: 1)))   // no wedge down to the trunk
+}
+
+@Test func lowSunTreeShadowHasNoNeedle() throws {
+    let s = try #require(treeShadowPolygon(center: LocalPoint(x: 0, y: 0), heightM: 10, radiusM: 3,
+                                            sun: SunPosition(azimuthDeg: 180, altitudeDeg: 10)))
+    // the canopy shadow lies about 40 m out, stretched to about 17 m each way along the shadow
+    #expect(contains(s, LocalPoint(x: 0, y: 40)) && contains(s, LocalPoint(x: 0, y: 24)))
+    #expect(!contains(s, LocalPoint(x: 0, y: 10)))
 }
 
 func court(bearing: Double?, plausible: Bool = true, polygon: [GeoPoint]? = nil) -> Court {
