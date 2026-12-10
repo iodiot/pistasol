@@ -56,9 +56,17 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         }
         if let target = model.flyTo, let map = mapView {
             model.flyTo = nil
-            map.setCenter(CLLocationCoordinate2D(latitude: target.lat, longitude: target.lon), zoomLevel: model.flyZoom, animated: true)
+            // keepSelectionVisible's own pan would cut the zoom short, so it waits until the flight lands
+            flying = true
+            map.setCenter(CLLocationCoordinate2D(latitude: target.lat, longitude: target.lon), zoomLevel: model.flyZoom,
+                          direction: map.direction, animated: true) { [weak self] in
+                guard let self else { return }
+                self.flying = false
+                self.framedSelection = nil
+                self.keepSelectionVisible()
+            }
         }
-        keepSelectionVisible()
+        if !flying { keepSelectionVisible() }
         let filterKey = "\(model.outdoorOnly)\(model.litOnly)\(model.publicOnly)"
         if lastScrubbing && !model.isScrubbing { lastScrubbing = false; scheduleRefresh() }
         lastScrubbing = model.isScrubbing
@@ -418,6 +426,8 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
 
     private var framedSelection: String?
     private var framedLayout: [CGFloat] = []
+    /// A flight to a point (search, locate) is under way; framing the selected court waits for it.
+    private var flying = false
     private var reframeTask: Task<Void, Never>?
 
     /// A new court is framed at once. When the layout around it changes (the card grows, the top bar wraps,
