@@ -113,7 +113,12 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
         log.info("catastro: unavailable")
 
     overrides = json.loads((city_dir(city.id, root) / "overrides.json").read_text(encoding="utf-8"))
-    courts = infer_orientations(split_blocks(build_courts(raw))) + loose_added_courts(overrides)
+    # courts placed from the photo count where mapped ones do: inside the city's area
+    added = loose_added_courts(overrides)
+    added_inside = [c for c in added if raw.area.contains(c.centroid)]
+    if len(added_inside) < len(added):
+        log.info("added courts: %d outside the city's area, left out", len(added) - len(added_inside))
+    courts = infer_orientations(split_blocks(build_courts(raw))) + added_inside
     clubs = build_clubs(courts, raw.club_areas, raw.padel_places, raw.named_places)
     courts, clubs, warnings = apply_overrides(courts, clubs, overrides)
     number_courts(courts, clubs)

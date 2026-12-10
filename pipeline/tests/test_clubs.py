@@ -101,3 +101,9 @@ def test_a_cluster_keeps_its_id_when_its_first_court_is_cut_from_a_block():
     # overrides name clusters by their first court's OSM id; a block cut into courts must keep that id
     clubs = build_clubs([court("way/7#1", 2.15, 41.4), court("way/7#2", 2.15013, 41.4)], [])
     assert clubs[0].id == "cluster/way/7"
+
+
+def test_a_cluster_is_named_after_its_mapped_court_not_an_added_one():
+    # courts added from the photo must not change the id overrides know a cluster by
+    clubs = build_clubs([court("photo/2.15000,41.40000", 2.15, 41.4), court("way/9", 2.15013, 41.4)], [])
+    assert clubs[0].id == "cluster/way/9"

@@ -43,6 +43,10 @@ SEARCH_BUFFER_M = 40
 
 
 def search_area(city: str, bbox) -> shapely.Geometry:
+    """Sports places inside the city's area (its boundary and area_buffer_m around it, as the build keeps)."""
+    from padelpack.city import load_city
+    from padelpack.osm import extract
+    area = to_metric(extract(ROOT / "data" / city / "city.osm.pbf", load_city(city, ROOT)).area)
     fab = osmium.geom.WKBFactory()
     geoms = []
 
@@ -58,7 +62,7 @@ def search_area(city: str, bbox) -> shapely.Geometry:
                     pass
 
     H().apply_file(str(ROOT / "data" / city / "city.osm.pbf"), locations=True)
-    return unary_union([g.buffer(SEARCH_BUFFER_M) for g in geoms]).intersection(to_metric(box(*bbox)))
+    return unary_union([g.buffer(SEARCH_BUFFER_M) for g in geoms]).intersection(area)
 
 
 def fetch(city: str, i: int, j: int) -> Path:

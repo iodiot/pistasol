@@ -171,7 +171,8 @@ def build_clubs(courts: list[Court], club_areas: list[RawFeature], padel_places:
                           address=_address(t), phone=t.get("phone") or t.get("contact:phone"),
                           website=t.get("website") or t.get("contact:website"), opening_hours=t.get("opening_hours")))
     for group in _clusters(loose):
-        group.sort(key=lambda c: c.id)
+        # mapped courts first: the cluster keeps its id when courts placed by hand join it
+        group.sort(key=lambda c: (c.id.startswith(("photo/", "manual/")), c.id))
         centroid = MultiPoint([c.centroid for c in group]).centroid
         clubs.append(Club(id=f"cluster/{group[0].id.split('#')[0]}", name=_court_name(group),
                           court_ids=[c.id for c in group], centroid=centroid))

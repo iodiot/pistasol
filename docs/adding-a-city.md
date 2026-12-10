@@ -148,11 +148,27 @@ the city knows first-hand (they play there) is fine.
    - courts with no orientation: draw them in OSM as areas if you can see them on imagery;
    - stale overrides at the end.
    Rebuild until the report reads right.
-6. **Tests**: `uv run pytest` in `pipeline/`. If the pack format changed, rebuild the app's test pack with
+6. **What the map lacks** (a few hours with agents; Barcelona went from 368 courts to 573 this way):
+   - **Club facts.** Split the clubs into batches of about 12 and give each batch to an agent with
+     `tools/prompts/club-facts.md`: hours, phone, website and what is on site, from each club's own website (the
+     club's Playtomic page only where it has no site). Merge into `overrides.json`, filling only empty fields and
+     leaving out anything from a directory, an aggregator or a search snippet. The court counts the sites give show
+     which clubs miss courts on the map.
+   - **Courts on the aerial photo.** `cd pipeline && uv run --with pillow python ../tools/photo_scan.py <id>`
+     downloads the PNOA photo over every sports place, pitch and school in the city's area (the boundary and
+     `area_buffer_m`, as the build keeps; Barcelona: about 2000 tiles, half an hour) and makes review sheets with the known courts outlined in red. Give the sheets to about eight
+     agents with `tools/prompts/photo-review.md`; they place each missing court with `tools/court_photo.py` and
+     list outlines that are not padel. Look at every find yourself on `court_photo.py` before it goes into
+     `add_courts` (ids `photo/<lon>,<lat>`; a court with no `club` joins the clubs like a mapped one) or `hide`.
+     Colour and shape detection on the photo was tried and missed most courts (many stand under pale translucent
+     roofs); finding them by eye works.
+   - **Numbers.** Only clubs' own court plans, and people who play there, give real numbers: set them with the
+     court field `number`. The rest are counted to agree with them.
+7. **Tests**: `uv run pytest` in `pipeline/`. If the pack format changed, rebuild the app's test pack with
    `sh tests/make_app_fixture.sh` and run `swift test` in `app/PistaSolKit/`. Then check that every club can be
    found the ways people type it (full name, single words, initials such as "CN Montjuïc", every alias):
    `PS_REAL_PACK=$PWD/../../build/<id> swift test --filter everyClubIsFound` in `app/PistaSolKit/`.
-7. **Publish**: `tools/publish-packs.sh` writes `build/cities.json` (`padelpack index`: every built city with the
+8. **Publish**: `tools/publish-packs.sh` writes `build/cities.json` (`padelpack index`: every built city with the
    size and SHA-256 of each file) and uploads it with the packs to the GitHub release `city-packs`, replacing what
    was there. The app reads that list at launch, so a new city needs no new app version.
 
