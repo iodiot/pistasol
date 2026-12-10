@@ -10,3 +10,4 @@ app/PistaSol/Resources/Pack/
 DerivedData/
 *.xcuserstate
 xcuserdata/
+build-store/
