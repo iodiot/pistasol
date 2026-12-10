@@ -138,6 +138,9 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
     if catastro:
         sources.append({"name": "Dirección General del Catastro", "licence": "CC BY 4.0", "date": today})
 
+    if overrides.get("add_courts"):
+        # courts placed by hand from the aerial photo
+        sources.append({"name": "Instituto Geográfico Nacional — PNOA", "licence": "CC BY 4.0", "date": today})
     write_pack(out, city, courts, clubs, buildings, trees, transit_points(raw), sources,
                amenities=build_amenities(clubs, raw))
     if tiles:

@@ -6,6 +6,7 @@ struct SettingsSheet: View {
     let language: AppLanguage
     let pick: (AppLanguage) -> Void
     @Environment(\.dismiss) private var dismiss
+    @Environment(CityStore.self) private var cities
 
     private static let website = URL(string: "https://iodiot.github.io/pistasol/")!
 
@@ -31,6 +32,13 @@ struct SettingsSheet: View {
                                         .foregroundStyle(Color(StyleE.ink))
                                 }
                             }
+                        }
+                    }
+                }
+                if let sources = cities.model?.pack.manifest.sources, !sources.isEmpty {
+                    Section("Data sources") {
+                        ForEach(sources, id: \.self) { source in
+                            LabeledContent(source.name, value: source.licence)
                         }
                     }
                 }
