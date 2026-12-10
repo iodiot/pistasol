@@ -1,6 +1,7 @@
 """Court records: orientation, tags and indoor/roof detection."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, replace
 
 from shapely.geometry import Point, Polygon
@@ -39,6 +40,24 @@ class Court:
     fee: bool | None
     name: str | None
     verified: bool = False
+    # the court's number at its club; estimated when worked out from its place rather than mapped
+    number: str | None = None
+    number_estimated: bool = False
+
+
+NUMBER_TAGS = ("ref", "local_ref", "court:number")
+# "3", "P3", "Pista 3", "Pàdel 4", "Court 1", "Cancha 2": a court's own number, not a year or a street number
+_NUMBER = re.compile(r"^(?:(?:pista|pist|p|court|cancha|pàdel|padel|pádel)\s*)?(\d{1,2})$", re.IGNORECASE)
+
+
+def court_number(tags: dict[str, str]) -> str | None:
+    for key in NUMBER_TAGS + ("name",):
+        value = tags.get(key)
+        if value:
+            m = _NUMBER.match(value.strip())
+            if m:
+                return str(int(m.group(1)))
+    return None
 
 
 def _yes_no(value: str | None) -> bool | None:
@@ -120,7 +139,7 @@ def build_courts(raw: RawFeatures) -> list[Court]:
             bearing_deg=bearing, length_m=length, width_m=width, plausible=plausible,
             surface=tags.get("surface"), lit=_yes_no(tags.get("lit")),
             indoor=indoor, covered=covered, access=tags.get("access"),
-            fee=_yes_no(tags.get("fee")), name=tags.get("name")))
+            fee=_yes_no(tags.get("fee")), name=tags.get("name"), number=court_number(tags)))
     return courts + place_courts(raw, courts)
 
 

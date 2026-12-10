@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from shapely.geometry import MultiPoint, Point
 from shapely.strtree import STRtree
 
-from .courts import Court
+from .courts import Court, court_number
 from .geo import to_metric
 from .osm import RawFeature
 
@@ -33,6 +33,11 @@ class Club:
 ALIAS_TAGS = ("alt_name", "short_name", "official_name", "old_name", "brand", "name:ca", "name:es", "name:en")
 
 
+def _court_name(courts: list[Court]) -> str | None:
+    """A name one of the courts carries that can stand for the club: not a court number like "Pista 1"."""
+    return next((c.name for c in courts if c.name and court_number({"name": c.name}) is None), None)
+
+
 def _aliases(tags: dict[str, str]) -> list[str]:
     """The club's other names in its tags (alt_name may hold several, split by ';'), without repeats."""
     out: list[str] = []
@@ -55,7 +60,7 @@ def _club_from_area(area: RawFeature, courts: list[Court]) -> Club:
     t = area.tags
     return Club(
         id=area.osm_id,
-        name=t.get("name") or next((c.name for c in courts if c.name), None),
+        name=t.get("name") or _court_name(courts),
         court_ids=[c.id for c in courts],
         centroid=area.geom.centroid,
         address=_address(t),
@@ -168,7 +173,7 @@ def build_clubs(courts: list[Court], club_areas: list[RawFeature], padel_places:
     for group in _clusters(loose):
         group.sort(key=lambda c: c.id)
         centroid = MultiPoint([c.centroid for c in group]).centroid
-        clubs.append(Club(id=f"cluster/{group[0].id}", name=next((c.name for c in group if c.name), None),
+        clubs.append(Club(id=f"cluster/{group[0].id}", name=_court_name(group),
                           court_ids=[c.id for c in group], centroid=centroid))
     _name_from_places(clubs, list(padel_places))
     _name_from_surroundings(clubs, list(named_places))

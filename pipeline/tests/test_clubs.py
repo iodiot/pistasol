@@ -89,3 +89,9 @@ def test_named_places():
     assert is_named_place({"name": "Tenis Z", "leisure": "pitch", "sport": "tennis"})
     assert not is_named_place({"leisure": "park"})
     assert not is_named_place({"name": "Bar Pepe", "amenity": "bar"})
+
+
+def test_a_court_number_is_not_a_club_name():
+    # "Pista 1" names the court, not the club
+    clubs = build_clubs([court("way/1", 2.15, 41.4, name="Pista 1"), court("way/2", 2.15048, 41.4)], [])
+    assert clubs[0].name is None

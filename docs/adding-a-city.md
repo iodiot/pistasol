@@ -41,13 +41,19 @@ metres (EPSG:25831); everything is stored as WGS84 longitude/latitude.
    200 m (courts of one club are almost always parallel). Such courts are treated as standard 20 × 10 m courts at
    their mapped centre. Barcelona: 282 of 305 courts have an orientation.
 6. **Clubs** (`clubs.py`): courts inside a club area form that club. The rest are clustered (courts within 60 m).
-   Names come from, in order: the club area's `name`, a court's `name`, the nearest named padel place within 150 m,
+   Names come from, in order: the club area's `name`, a court's `name` (not one that is only a court number), the nearest named padel place within 150 m,
    and the named sports place or school the courts stand in (within 40 m). Other names people use become **aliases**
    for search: `alt_name`, `short_name`, `official_name`, `old_name`, `brand`, `name:ca|es|en`, and the park the
    courts are in. The app's search matches every word of a query against the start of a word or the initials of
    words in a row, so "CN Montjuïc" finds Club Natació Montjuïc and "CEM Maresme" the Complex Esportiu Municipal.
 7. **Overrides** (`overrides.py`): hand-checked corrections from `cities/<city>/overrides.json` win over the data
    (see below). An override naming an id that is no longer in OSM is reported as stale, the build goes on.
+   Then **court numbers** (`court_numbers.py`): a court's number comes from its `ref`, `local_ref` or
+   `court:number`, or a `name` like "Pista 3", or an override. The other courts of a club are numbered the way a club
+   counts: rows of courts side by side, one row after another. Of the eight ways to run that count, the one that puts
+   the most mapped numbers in their place wins (then a count from 1); a club with none is counted west to east, or
+   north to south. These numbers are marked estimated, and a club's only court gets none. Barcelona: 274 of 305
+   courts numbered, 8 from the map. A number a club uses can be set by hand with the court field `number`.
 8. **Shade area** (`shade.py`): only the ground within 300 m of a court matters, so buildings and trees are kept only
    there (Barcelona: 26 251 of 338 949 buildings). This keeps the pack small (11 MB, 4.5 MB compressed).
 9. **Building heights** (`heights.py`): OSM `height` → OSM `building:levels` × 3.2 m → Catastro building parts →
@@ -80,7 +86,7 @@ metres (EPSG:25831); everything is stored as WGS84 longitude/latitude.
 }
 ```
 
-- Court fields: `indoor`, `covered`, `lit`, `bearing_deg`, `surface`, `access`, `fee`, `name`, `verified`.
+- Court fields: `indoor`, `covered`, `lit`, `bearing_deg`, `surface`, `access`, `fee`, `name`, `number`, `verified`.
 - Club fields: `name`, `aliases` (added to the ones from OSM), `website`, `phone`, `address`, `opening_hours`,
   `playtomic_url`, `note` (English required), `verified`, and what is on site: `showers`, `lockers`,
   `changing_rooms`, `racket_rental`, `cafe_on_site`, `parking_on_site`.

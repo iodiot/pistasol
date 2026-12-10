@@ -22,7 +22,7 @@ from .trees import Tree
 SCHEMA = """
 CREATE TABLE courts(id TEXT PRIMARY KEY, club_id TEXT, polygon_geojson TEXT, lon REAL, lat REAL,
   bearing_deg REAL, length_m REAL, width_m REAL, plausible INT, surface TEXT, lit INT, indoor INT,
-  covered INT, access TEXT, fee INT, verified INT);
+  covered INT, access TEXT, fee INT, verified INT, number TEXT, number_estimated INT);
 CREATE TABLE clubs(id TEXT PRIMARY KEY, name TEXT, lon REAL, lat REAL, address TEXT, phone TEXT,
   website TEXT, opening_hours TEXT, playtomic_url TEXT, note_json TEXT, verified INT, aliases_json TEXT);
 CREATE TABLE buildings(rowid INTEGER PRIMARY KEY, id TEXT, footprint_wkb BLOB, height_m REAL,
@@ -73,11 +73,12 @@ def write_pack(out_dir: Path, city: CityConfig, courts: list[Court], clubs: list
     db.executescript(SCHEMA)
 
     club_of = {cid: club.id for club in clubs for cid in club.court_ids}
-    db.executemany("INSERT INTO courts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", [
+    db.executemany("INSERT INTO courts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", [
         (c.id, club_of.get(c.id),
          json.dumps(mapping(shapely.set_precision(c.polygon, 1e-7))) if c.polygon is not None else None,
          _r(c.centroid.x), _r(c.centroid.y), c.bearing_deg, c.length_m, c.width_m, int(c.plausible), c.surface,
-         _b(c.lit), _b(c.indoor), _b(c.covered), c.access, _b(c.fee), int(c.verified)) for c in courts])
+         _b(c.lit), _b(c.indoor), _b(c.covered), c.access, _b(c.fee), int(c.verified), c.number,
+         int(c.number_estimated)) for c in courts])
     db.executemany("INSERT INTO clubs VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", [
         (c.id, c.name, _r(c.centroid.x), _r(c.centroid.y), c.address, c.phone, c.website, c.opening_hours,
          c.playtomic_url, json.dumps(c.note, ensure_ascii=False) if c.note else None, int(c.verified),

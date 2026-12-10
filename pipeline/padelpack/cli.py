@@ -17,6 +17,7 @@ from .basemap import export_layers
 from .catastro import PARTS_SUFFIX, fetch_catastro
 from .city import CityConfig, city_dir, load_city
 from .clubs import build_clubs
+from .court_numbers import number_courts
 from .courts import build_courts, infer_orientations
 from .heights import load_catastro, resolve_buildings
 from .index import write_index
@@ -115,6 +116,7 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
     clubs = build_clubs(courts, raw.club_areas, raw.padel_places, raw.named_places)
     overrides = json.loads((city_dir(city.id, root) / "overrides.json").read_text(encoding="utf-8"))
     courts, clubs, warnings = apply_overrides(courts, clubs, overrides)
+    number_courts(courts, clubs)
     # Buildings and trees are kept only where their shadows can reach a court.
     shade_area = court_shade_area(courts)
     shapely.prepare(shade_area)

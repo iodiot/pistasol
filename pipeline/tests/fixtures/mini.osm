@@ -63,7 +63,7 @@
 <node id="1051" version="1" lat="41.4102000" lon="2.1632000"></node>
 <node id="1052" version="1" lat="41.4102000" lon="2.1630000"></node>
 <way id="10" version="1"><nd ref="1000"/><nd ref="1001"/><nd ref="1002"/><nd ref="1003"/><nd ref="1000"/></way>
-<way id="101" version="1"><nd ref="1008"/><nd ref="1009"/><nd ref="1010"/><nd ref="1011"/><nd ref="1008"/><tag k="leisure" v="pitch"/><tag k="sport" v="padel"/><tag k="lit" v="yes"/></way>
+<way id="101" version="1"><nd ref="1008"/><nd ref="1009"/><nd ref="1010"/><nd ref="1011"/><nd ref="1008"/><tag k="leisure" v="pitch"/><tag k="sport" v="padel"/><tag k="lit" v="yes"/><tag k="ref" v="Pista 2"/></way>
 <way id="102" version="1"><nd ref="1012"/><nd ref="1013"/><nd ref="1014"/><nd ref="1015"/><nd ref="1012"/><tag k="leisure" v="pitch"/><tag k="sport" v="padel;tennis"/><tag k="lit" v="no"/></way>
 <way id="104" version="1"><nd ref="1021"/><nd ref="1022"/><nd ref="1023"/><nd ref="1024"/><nd ref="1021"/><tag k="leisure" v="pitch"/><tag k="sport" v="padel"/></way>
 <way id="105" version="1"><nd ref="1025"/><nd ref="1026"/><nd ref="1027"/><nd ref="1028"/><nd ref="1025"/><tag k="leisure" v="pitch"/><tag k="sport" v="tennis"/></way>

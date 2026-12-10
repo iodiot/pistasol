@@ -7,6 +7,7 @@ from shapely.geometry import LineString, box
 
 from padelpack.basemap import sea_polygons
 from padelpack.clubs import build_clubs
+from padelpack.court_numbers import number_courts
 from padelpack.courts import build_courts
 from padelpack.heights import resolve_buildings
 from padelpack.pack import write_pack
@@ -17,6 +18,7 @@ from padelpack.transit import transit_points
 def pack_dir(raw, test_city, tmp_path):
     courts = build_courts(raw)
     clubs = build_clubs(courts, raw.club_areas)
+    number_courts(courts, clubs)
     write_pack(tmp_path, test_city, courts, clubs, resolve_buildings(raw.buildings, None), [], transit_points(raw),
                sources=[{"name": "OpenStreetMap", "licence": "ODbL", "date": "2026-12-10"}])
     return tmp_path
@@ -29,6 +31,14 @@ def test_courts_table(pack_dir):
     poly = db.execute("SELECT polygon_geojson, club_id, covered, bearing_deg FROM courts WHERE id='way/101'").fetchone()
     assert json.loads(poly[0])["type"] == "Polygon" and poly[1] == "way/200" and poly[2] == 1
     assert poly[3] == pytest.approx(90, abs=1)
+
+
+def test_court_numbers(pack_dir):
+    db = sqlite3.connect(pack_dir / "pack.sqlite")
+    rows = dict((r[0], (r[1], r[2])) for r in db.execute("SELECT id, number, number_estimated FROM courts"))
+    assert rows["way/101"] == ("2", 0)          # mapped as "Pista 2"
+    assert rows["way/102"] == ("1", 1)          # its neighbour at the club, counted to agree
+    assert rows["node/103"] == (None, 0)        # mapped as a point: no place to count from
 
 
 def test_buildings_rtree_finds_roof(pack_dir):
