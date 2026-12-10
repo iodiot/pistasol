@@ -3,7 +3,7 @@ name = "padelpack"
 version = "0.1.0"
 description = "Builds offline city packs for the padel sun map app"
 requires-python = ">=3.12"
-dependencies = ["osmium>=4.0", "shapely>=2.0", "pyproj>=3.6", "requests>=2.31"]
+dependencies = ["osmium>=4.0", "shapely>=2.0", "pyproj>=3.6", "requests>=2.31", "certifi"]
 
 [project.scripts]
 padelpack = "padelpack.cli:main"

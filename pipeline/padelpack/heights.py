@@ -1,4 +1,7 @@
-"""Building heights: OSM height → OSM levels → Catastro floors → default."""
+"""Building heights: OSM height → OSM levels → Catastro building parts → default.
+
+An OSM outline with no height is replaced by the Catastro building parts inside it, each with its own
+floor count: a block mapped as one outline often hides a low courtyard between tall wings."""
 from __future__ import annotations
 
 import xml.etree.ElementTree as ET
@@ -10,14 +13,14 @@ from shapely.geometry import Polygon
 from shapely.geometry.base import BaseGeometry
 from shapely.strtree import STRtree
 
-from .geo import to_metric
+from .geo import to_metric, to_wgs84
 from .numbers import parse_levels, parse_metres
 from .osm import RawFeature
 
 LEVEL_HEIGHT_M = 3.2
 DEFAULT_HEIGHT_M = 12.0
 ROOF_DEFAULT_HEIGHT_M = 4.0
-CATASTRO_OVERLAP_SHARE = 0.6
+CATASTRO_INSIDE_SHARE = 0.5  # a part belongs to an outline when at least this share of it lies inside
 
 HeightSource = Literal["osm_height", "osm_levels", "catastro_floors", "default"]
 
@@ -44,7 +47,7 @@ def _local(tag: str) -> str:
 def load_catastro(path: Path) -> list[CatastroBuilding]:
     result = []
     for _, elem in ET.iterparse(path, events=("end",)):
-        if _local(elem.tag) != "Building":
+        if _local(elem.tag) not in ("Building", "BuildingPart"):
             continue
         floors = pos = None
         for child in elem.iter():
@@ -80,12 +83,24 @@ def resolve_buildings(buildings: list[RawFeature], catastro: list[CatastroBuildi
         if found is None and is_roof:
             found = (ROOF_DEFAULT_HEIGHT_M, "default")
         if found is None and cat_tree is not None:
-            metric = to_metric(f.geom)
-            for i in cat_tree.query(metric):
-                cat = catastro[int(i)]
-                if cat.footprint.intersection(metric).area >= CATASTRO_OVERLAP_SHARE * metric.area:
-                    found = (cat.floors_above_ground * LEVEL_HEIGHT_M, "catastro_floors")
-                    break
+            parts = _catastro_parts(to_metric(f.geom), catastro, cat_tree)
+            if parts:
+                for n, part in enumerate(parts, start=1):
+                    result.append(Building(f"{f.osm_id}#{n}", to_wgs84(part.footprint),
+                                           part.floors_above_ground * LEVEL_HEIGHT_M, "catastro_floors", False))
+                continue
         height, source = found or (DEFAULT_HEIGHT_M, "default")
         result.append(Building(f.osm_id, f.geom, height, source, is_roof))
     return result
+
+
+def _catastro_parts(outline: BaseGeometry, catastro: list[CatastroBuilding], tree: STRtree) -> list[CatastroBuilding]:
+    if not outline.is_valid:
+        outline = outline.buffer(0)
+    parts = []
+    for i in sorted(int(i) for i in tree.query(outline)):
+        part = catastro[i]
+        if part.footprint.is_valid and part.footprint.area > 0 \
+                and part.footprint.intersection(outline).area >= CATASTRO_INSIDE_SHARE * part.footprint.area:
+            parts.append(part)
+    return parts

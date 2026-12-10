@@ -2,6 +2,7 @@ import pytest
 from shapely.geometry import box
 
 from conftest import FIXTURES
+from padelpack.geo import to_metric, to_wgs84
 from padelpack.heights import load_catastro, resolve_buildings
 from padelpack.osm import RawFeature
 
@@ -55,3 +56,34 @@ def test_catastro_no_match_far_away():
     catastro = load_catastro(FIXTURES / "catastro_sample.gml")
     r = one(b("way/1", {"building": "yes"}, box(2.17, 41.42, 2.1702, 41.4202)), catastro)
     assert r.height_source == "default"
+
+
+PARTS_ORIGIN = (430000.0, 4584600.0)
+
+
+def metric_box(x0, y0, x1, y1):
+    ox, oy = PARTS_ORIGIN
+    return box(ox + x0, oy + y0, ox + x1, oy + y1)
+
+
+def test_load_catastro_parts_skips_parts_with_no_floors_above_ground():
+    parts = load_catastro(FIXTURES / "catastro_parts_sample.gml")
+    assert sorted(p.floors_above_ground for p in parts) == [1, 5, 12, 12]
+
+
+def test_catastro_parts_replace_a_block_with_no_height():
+    # A residential block mapped in OSM as one outline: two 12-floor wings around a 1-floor podium courtyard.
+    parts = load_catastro(FIXTURES / "catastro_parts_sample.gml")
+    block = to_wgs84(metric_box(0, 0, 50, 40))
+    result = resolve_buildings([b("way/9", {"building": "residential"}, block)], parts)
+    assert sorted(r.height_m for r in result) == pytest.approx([3.2, 38.4, 38.4])
+    assert {r.height_source for r in result} == {"catastro_floors"}
+    assert len({r.id for r in result}) == 3 and all(r.id.startswith("way/9#") for r in result)
+    assert sorted(round(to_metric(r.footprint).area) for r in result) == [400, 400, 1200]
+
+
+def test_osm_height_keeps_the_osm_outline_over_catastro_parts():
+    parts = load_catastro(FIXTURES / "catastro_parts_sample.gml")
+    block = to_wgs84(metric_box(0, 0, 50, 40))
+    result = resolve_buildings([b("way/9", {"building": "yes", "building:levels": "5"}, block)], parts)
+    assert [(r.id, r.height_source) for r in result] == [("way/9", "osm_levels")]

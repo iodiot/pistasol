@@ -12,6 +12,7 @@ from pathlib import Path
 import requests
 
 from .amenities import build_amenities
+from .catastro import PARTS_SUFFIX, fetch_catastro
 from .basemap import export_layers
 from .city import CityConfig, city_dir, load_city
 from .clubs import build_clubs
@@ -50,6 +51,10 @@ def fetch(city: CityConfig, data: Path) -> None:
     if trees_url and not (data / "trees.csv").exists():
         log.info("downloading trees")
         _download(trees_url, data / "trees.csv")
+    catastro_atom = city.sources.get("catastro_buildings_atom")
+    if catastro_atom:
+        log.info("downloading catastro building parts")
+        fetch_catastro(catastro_atom, city.bbox, data / "catastro")
 
 
 def clip(city: CityConfig, data: Path) -> Path:
@@ -71,9 +76,10 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
     log.info("raw: %d courts, %d buildings", len(raw.courts), len(raw.buildings))
 
     catastro = None
-    gml = sorted((data / "catastro").glob("*.gml")) if (data / "catastro").exists() else []
+    gml = sorted((data / "catastro").glob(f"*{PARTS_SUFFIX}")) if (data / "catastro").exists() else []
     if gml:
         catastro = [b for path in gml for b in load_catastro(path)]
+        log.info("catastro: %d building parts from %d files", len(catastro), len(gml))
     else:
         log.info("catastro: unavailable")
 

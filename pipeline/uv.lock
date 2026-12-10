@@ -303,6 +303,7 @@ name = "padelpack"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "certifi" },
     { name = "osmium" },
     { name = "pyproj" },
     { name = "requests" },
@@ -316,6 +317,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "certifi" },
     { name = "osmium", specifier = ">=4.0" },
     { name = "pyproj", specifier = ">=3.6" },
     { name = "requests", specifier = ">=2.31" },

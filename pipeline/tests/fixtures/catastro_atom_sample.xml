@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:georss="http://www.georss.org/georss">
+  <title>Buildings of province 08</title>
+  <entry>
+    <title> 08001-ABRERA buildings</title>
+    <link rel="enclosure" href="https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/08/08001-ABRERA/A.ES.SDGC.BU.08001.zip" type="application/atom+xml" hreflang="en" />
+    <georss:polygon>41.49491 1.86269 41.49491 1.94840 41.53681 1.94840 41.53681 1.86269 41.49491 1.86269</georss:polygon>
+  </entry>
+  <entry>
+    <title> 08900-BARCELONA buildings</title>
+    <link rel="enclosure" href="https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/08/08900-BARCELONA/A.ES.SDGC.BU.08900.zip" type="application/atom+xml" hreflang="en" />
+    <georss:polygon>41.31700 2.05200 41.31700 2.22800 41.46800 2.22800 41.46800 2.05200 41.31700 2.05200</georss:polygon>
+  </entry>
+</feed>
