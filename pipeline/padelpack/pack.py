@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import statistics
 import sqlite3
 from pathlib import Path
 
 import shapely
-from shapely.geometry import box, mapping
+from shapely.geometry import Point, box, mapping
 
 from .city import CityConfig
 from .amenities import Amenity
@@ -23,7 +24,7 @@ CREATE TABLE courts(id TEXT PRIMARY KEY, club_id TEXT, polygon_geojson TEXT, lon
   bearing_deg REAL, length_m REAL, width_m REAL, plausible INT, surface TEXT, lit INT, indoor INT,
   covered INT, access TEXT, fee INT, verified INT);
 CREATE TABLE clubs(id TEXT PRIMARY KEY, name TEXT, lon REAL, lat REAL, address TEXT, phone TEXT,
-  website TEXT, opening_hours TEXT, playtomic_url TEXT, note_json TEXT, verified INT);
+  website TEXT, opening_hours TEXT, playtomic_url TEXT, note_json TEXT, verified INT, aliases_json TEXT);
 CREATE TABLE buildings(rowid INTEGER PRIMARY KEY, id TEXT, footprint_wkb BLOB, height_m REAL,
   height_source TEXT, is_roof INT);
 CREATE VIRTUAL TABLE buildings_rtree USING rtree(rowid, min_lon, max_lon, min_lat, max_lat);
@@ -77,9 +78,10 @@ def write_pack(out_dir: Path, city: CityConfig, courts: list[Court], clubs: list
          json.dumps(mapping(shapely.set_precision(c.polygon, 1e-7))) if c.polygon is not None else None,
          _r(c.centroid.x), _r(c.centroid.y), c.bearing_deg, c.length_m, c.width_m, int(c.plausible), c.surface,
          _b(c.lit), _b(c.indoor), _b(c.covered), c.access, _b(c.fee), int(c.verified)) for c in courts])
-    db.executemany("INSERT INTO clubs VALUES (?,?,?,?,?,?,?,?,?,?,?)", [
+    db.executemany("INSERT INTO clubs VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", [
         (c.id, c.name, _r(c.centroid.x), _r(c.centroid.y), c.address, c.phone, c.website, c.opening_hours,
-         c.playtomic_url, json.dumps(c.note, ensure_ascii=False) if c.note else None, int(c.verified)) for c in clubs])
+         c.playtomic_url, json.dumps(c.note, ensure_ascii=False) if c.note else None, int(c.verified),
+         json.dumps(c.aliases, ensure_ascii=False) if c.aliases else None) for c in clubs])
     for i, b in enumerate(buildings, start=1):
         geom = shapely.set_precision(_simplify(b.footprint), 1e-7)
         db.execute("INSERT INTO buildings VALUES (?,?,?,?,?,?)",
@@ -99,7 +101,11 @@ def write_pack(out_dir: Path, city: CityConfig, courts: list[Court], clubs: list
     db.execute("VACUUM")
     db.close()
 
-    centre = box(*city.bbox).centroid
+    # the map opens on the median court: the middle of the bbox can be fields (València's area runs far south)
+    if courts:
+        centre = Point(statistics.median(c.centroid.x for c in courts), statistics.median(c.centroid.y for c in courts))
+    else:
+        centre = box(*city.bbox).centroid
     counts = {"courts": len(courts), "clubs": len(clubs), "buildings": len(buildings), "trees": len(trees),
               "transit": len(transit),
               "buildings_default_height": sum(b.height_source == "default" for b in buildings)}

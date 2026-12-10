@@ -42,6 +42,7 @@ def test_buildings_rtree_finds_roof(pack_dir):
 def test_clubs_and_transit(pack_dir):
     db = sqlite3.connect(pack_dir / "pack.sqlite")
     assert db.execute("SELECT name FROM clubs WHERE id='way/200'").fetchone()[0] == "Club Test"
+    assert db.execute("SELECT aliases_json FROM clubs WHERE id='way/200'").fetchone()[0] is None
     assert db.execute("SELECT count(*) FROM transit").fetchone()[0] == 4
 
 
@@ -78,3 +79,12 @@ def test_sea_with_a_bay_and_harbour_pier():
     assert sea.contains(shapely.Point(8, 2)) and sea.contains(shapely.Point(8, 9))
     assert not sea.contains(shapely.Point(7, 6.5))      # the pier is land
     assert not sea.contains(shapely.Point(2, 5))
+
+
+def test_the_map_opens_where_the_courts_are(pack_dir, raw):
+    # the median court, not the middle of the bbox: a city's area can hold far more fields than streets
+    import statistics
+    m = json.loads((pack_dir / "manifest.json").read_text())
+    courts = build_courts(raw)
+    assert m["center"] == [round(statistics.median(c.centroid.x for c in courts), 7),
+                           round(statistics.median(c.centroid.y for c in courts), 7)]

@@ -16,6 +16,10 @@ from .geo import to_metric, to_wgs84
 from .numbers import parse_levels, parse_metres
 
 CLUB_LEISURE = {"sports_centre", "club", "sports_hall"}
+# Named places courts often sit in, whose name tells people where the courts are.
+NAMED_PLACE_LEISURE = {"sports_centre", "club", "sports_hall", "pitch", "stadium", "park", "golf_course",
+                       "fitness_centre", "recreation_ground"}
+NAMED_PLACE_AMENITY = {"school", "college", "university", "community_centre"}
 STOP_RAILWAY = {"station", "subway_entrance", "tram_stop", "halt"}
 PARKING = {"parking", "bicycle_parking"}
 PADEL_NAME = re.compile(r"p[aà]d+el(?!l)", re.IGNORECASE)
@@ -45,6 +49,7 @@ class RawFeatures:
     parking: list[RawFeature] = field(default_factory=list)
     amenities: list[RawFeature] = field(default_factory=list)
     padel_places: list[RawFeature] = field(default_factory=list)  # named padel clubs (often without mapped courts)
+    named_places: list[RawFeature] = field(default_factory=list)  # named sports places, schools and parks
 
 
 def _sports(tags: dict[str, str]) -> set[str]:
@@ -92,6 +97,14 @@ def is_padel_place(tags: dict[str, str]) -> bool:
     return bool(PADEL_NAME.search(name)) or "padel" in _sports(tags)
 
 
+def is_named_place(tags: dict[str, str]) -> bool:
+    """A named sports place, school or park that courts can stand in."""
+    if not tags.get("name"):
+        return False
+    return (tags.get("leisure") in NAMED_PLACE_LEISURE or tags.get("amenity") in NAMED_PLACE_AMENITY
+            or tags.get("club") == "sport")
+
+
 def is_amenity(tags: dict[str, str]) -> bool:
     return (tags.get("amenity") in AMENITY_TAGS or tags.get("leisure") == "fitness_centre"
             or tags.get("shop") == "sports")
@@ -104,7 +117,8 @@ class _Handler(osmium.SimpleHandler):
         self.bbox = box(*city.bbox)
         self.wkb = osmium.geom.WKBFactory()
         self.boundary: BaseGeometry | None = None
-        self.out: dict[str, list[RawFeature]] = {k: [] for k in ("courts", "club_areas", "buildings", "stops", "parking", "amenities", "padel_places")}
+        self.out: dict[str, list[RawFeature]] = {k: [] for k in ("courts", "club_areas", "buildings", "stops", "parking", "amenities", "padel_places",
+                                                        "named_places")}
 
     def _classify(self, tags: dict[str, str]) -> list[str]:
         kinds = []
@@ -122,6 +136,8 @@ class _Handler(osmium.SimpleHandler):
             kinds.append("amenities")
         if is_padel_place(tags):
             kinds.append("padel_places")
+        if is_named_place(tags) and not is_court(tags):
+            kinds.append("named_places")
         return kinds
 
     def _add(self, kinds: list[str], osm_id: str, geom: BaseGeometry, tags: dict[str, str]) -> None:

@@ -1,7 +1,10 @@
-"""Street trees from Barcelona's open inventory, with canopy size estimated by category."""
+"""Street trees from a city's open inventory: Barcelona's sizes are estimated from its tree categories, València's
+come from the height and crown classes it records."""
 from __future__ import annotations
 
 import csv
+import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
@@ -28,7 +31,7 @@ class Tree:
     point: Point  # WGS84
     height_m: float
     canopy_radius_m: float
-    canopy_source: Literal["bcn_category_estimate"] = "bcn_category_estimate"
+    canopy_source: Literal["bcn_category_estimate", "inventory_classes"] = "bcn_category_estimate"
 
 
 def _size(row: dict[str, str]) -> tuple[float, float]:
@@ -50,4 +53,46 @@ def load_trees(csv_path: Path, boundary: BaseGeometry) -> list[Tree]:
                 continue
             height, radius = _size(row)
             trees.append(Tree(row["codi"], point, height, radius))
+    return trees
+
+
+_RANGE = re.compile(r"(\d+(?:[.,]\d+)?)\s*[/-]\s*(\d+(?:[.,]\d+)?)")
+_ABOVE = re.compile(r">\s*(\d+(?:[.,]\d+)?)")
+
+
+def _class_metres(text: str | None) -> float | None:
+    """The middle of a size class: "4/8" and "4 - 8m" are 6 m, ">12" is 14 m; nil for "SD" (no data) or nothing."""
+    if not text:
+        return None
+    if m := _RANGE.search(text):
+        return (float(m.group(1).replace(",", ".")) + float(m.group(2).replace(",", "."))) / 2
+    if m := _ABOVE.search(text):
+        return float(m.group(1).replace(",", ".")) + 2
+    return None
+
+
+def load_trees_geojson(path: Path, boundary: BaseGeometry) -> list[Tree]:
+    """Trees from GeoJSON features, one per line, with height (`altura`) and crown diameter (`copa`) classes in
+    metres, as València's inventory gives them; a missing class falls back to a middling tree."""
+    shapely.prepare(boundary)
+    trees = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            f = json.loads(line)
+            try:
+                lon, lat = f["geometry"]["coordinates"][:2]
+            except (KeyError, TypeError, ValueError):
+                continue
+            point = Point(lon, lat)
+            if not boundary.contains(point):
+                continue
+            p = f.get("properties") or {}
+            height, crown = _class_metres(p.get("altura")), _class_metres(p.get("copa"))
+            trees.append(Tree(str(p.get("objectid")), point,
+                              height if height is not None else UNKNOWN_SIZE[0],
+                              max(1.0, crown / 2) if crown is not None else UNKNOWN_SIZE[1],
+                              canopy_source="inventory_classes"))
     return trees

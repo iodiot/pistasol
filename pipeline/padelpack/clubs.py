@@ -27,6 +27,21 @@ class Club:
     note: dict[str, str] | None = None
     verified: bool = False
     on_site: dict[str, bool] = field(default_factory=dict)  # showers, lockers… from overrides
+    aliases: list[str] = field(default_factory=list)  # other names people know the club by, for search
+
+
+ALIAS_TAGS = ("alt_name", "short_name", "official_name", "old_name", "brand", "name:ca", "name:es", "name:en")
+
+
+def _aliases(tags: dict[str, str]) -> list[str]:
+    """The club's other names in its tags (alt_name may hold several, split by ';'), without repeats."""
+    out: list[str] = []
+    for key in ALIAS_TAGS:
+        for name in (tags.get(key) or "").split(";"):
+            name = name.strip()
+            if name and name != tags.get("name") and name not in out:
+                out.append(name)
+    return out
 
 
 def _address(tags: dict[str, str]) -> str | None:
@@ -47,6 +62,7 @@ def _club_from_area(area: RawFeature, courts: list[Court]) -> Club:
         phone=t.get("phone") or t.get("contact:phone"),
         website=t.get("website") or t.get("contact:website"),
         opening_hours=t.get("opening_hours"),
+        aliases=_aliases(t),
     )
 
 
@@ -94,7 +110,40 @@ def _name_from_places(clubs: list[Club], places: list[RawFeature]) -> None:
         club.address = club.address or _address(t)
 
 
-def build_clubs(courts: list[Court], club_areas: list[RawFeature], padel_places: list[RawFeature] = ()) -> list[Club]:
+# Courts this close to a named place (0 when inside it) are taken to belong to it.
+SURROUNDING_RADIUS_M = 40.0
+
+
+def _name_from_surroundings(clubs: list[Club], places: list[RawFeature]) -> None:
+    """Unnamed clubs inside (or right by) a named sports place or school take its name; in a park, the park's name
+    becomes an alias only, as the courts are not the park's club but people find them by it."""
+    if not places:
+        return
+    geoms = [to_metric(p.geom) for p in places]
+    tree = STRtree(geoms)
+    for club in clubs:
+        if club.name:
+            continue
+        c = to_metric(club.centroid)
+        near = [int(i) for i in tree.query(c.buffer(SURROUNDING_RADIUS_M))]
+        near = [i for i in near if geoms[i].distance(c) <= SURROUNDING_RADIUS_M]
+        # the place right around the courts first, and of those the smallest
+        near.sort(key=lambda i: (geoms[i].distance(c), geoms[i].area))
+        for i in near:
+            t = places[i].tags
+            if t.get("leisure") in ("park", "recreation_ground"):
+                if t["name"] not in club.aliases:
+                    club.aliases.append(t["name"])
+                continue
+            club.name = t["name"]
+            club.website = club.website or t.get("website") or t.get("contact:website")
+            club.phone = club.phone or t.get("phone") or t.get("contact:phone")
+            club.address = club.address or _address(t)
+            break
+
+
+def build_clubs(courts: list[Court], club_areas: list[RawFeature], padel_places: list[RawFeature] = (),
+                named_places: list[RawFeature] = ()) -> list[Club]:
     areas = sorted(club_areas, key=lambda a: a.geom.area)  # smallest enclosing area wins
     by_area: dict[str, list[Court]] = {}
     loose: list[Court] = []
@@ -122,4 +171,5 @@ def build_clubs(courts: list[Court], club_areas: list[RawFeature], padel_places:
         clubs.append(Club(id=f"cluster/{group[0].id}", name=next((c.name for c in group if c.name), None),
                           court_ids=[c.id for c in group], centroid=centroid))
     _name_from_places(clubs, list(padel_places))
+    _name_from_surroundings(clubs, list(named_places))
     return sorted(clubs, key=lambda c: c.id)

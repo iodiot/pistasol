@@ -1,7 +1,7 @@
 """Court records: orientation, tags and indoor/roof detection."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from shapely.geometry import Point, Polygon
 from shapely.strtree import STRtree
@@ -122,3 +122,55 @@ def build_courts(raw: RawFeatures) -> list[Court]:
             indoor=indoor, covered=covered, access=tags.get("access"),
             fee=_yes_no(tags.get("fee")), name=tags.get("name")))
     return courts + place_courts(raw, courts)
+
+
+# A mapped shape this close to square says nothing about which way the court runs.
+SQUARE_ASPECT = 1.25
+# A shape at least this long holds several courts; this deep, they stand side by side across it.
+BLOCK_MIN_LENGTH_M = 25.0
+BLOCK_MIN_DEPTH_M = 15.0
+# Courts of one club are almost always laid out parallel; a neighbour this close lends its orientation.
+NEIGHBOUR_RADIUS_M = 200.0
+NOMINAL_LENGTH_M, NOMINAL_WIDTH_M = 20.0, 10.0
+
+
+def _shape_bearing(c: Court) -> float | None:
+    """Orientation read from a mapped shape that is not a single court, or None when the shape cannot tell."""
+    if c.polygon is None or c.bearing_deg is None or not c.length_m or not c.width_m:
+        return None
+    if c.length_m / c.width_m < SQUARE_ASPECT:
+        return None
+    if c.length_m >= BLOCK_MIN_LENGTH_M and c.width_m >= BLOCK_MIN_DEPTH_M:
+        return (c.bearing_deg + 90.0) % 180.0
+    return c.bearing_deg
+
+
+def infer_orientations(courts: list[Court]) -> list[Court]:
+    """Give every court the map draws an orientation where its shape or its neighbours tell it.
+
+    A court's own shape may be a block of several courts, half a court or a narrow outline: the orientation
+    comes from that shape. A square outline, or a court mapped as a point, takes the orientation of the
+    nearest court within reach whose orientation is known. Such a court is then treated as a standard
+    20 x 10 m court at its mapped centre (`plausible` set); a court nothing tells about stays unknown.
+    """
+    out = list(courts)
+    for i, c in enumerate(out):
+        if not c.plausible and (b := _shape_bearing(c)) is not None:
+            out[i] = replace(c, bearing_deg=b, length_m=NOMINAL_LENGTH_M, width_m=NOMINAL_WIDTH_M, plausible=True)
+    known = [c for c in out if c.plausible]
+    if not known:
+        return out
+    points = [to_metric(c.centroid) for c in known]
+    tree = STRtree(points)
+    for i, c in enumerate(out):
+        if c.plausible:
+            continue
+        here = to_metric(c.centroid)
+        near = [int(j) for j in tree.query(here.buffer(NEIGHBOUR_RADIUS_M))]
+        near = [j for j in near if points[j].distance(here) <= NEIGHBOUR_RADIUS_M]
+        if not near:
+            continue
+        j = min(near, key=lambda k: points[k].distance(here))
+        out[i] = replace(c, bearing_deg=known[j].bearing_deg, length_m=NOMINAL_LENGTH_M, width_m=NOMINAL_WIDTH_M,
+                         plausible=True)
+    return out

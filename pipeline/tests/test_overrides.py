@@ -48,6 +48,12 @@ def test_club_override_fields(data):
     assert club.note == {"en": "Rooftop courts", "uk": "Корти на даху"}
 
 
+def test_club_aliases_override_adds_names(data):
+    _, clubs, _ = apply(data, {"clubs": {"way/200": {"aliases": ["Let's Pàdel", "LP"]}}})
+    club = next(c for c in clubs if c.id == "way/200")
+    assert club.aliases[-2:] == ["Let's Pàdel", "LP"]
+
+
 def test_stale_override_warns(data):
     _, _, warnings = apply(data, {"courts": {"way/999999": {"verified": True}}, "hide": ["way/888"]})
     assert "stale override: way/999999" in warnings and "stale override: way/888" in warnings

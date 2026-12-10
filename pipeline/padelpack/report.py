@@ -36,7 +36,8 @@ def write_report(courts: list[Court], clubs: list[Club], warnings: list[str], pa
             continue
         flags = ",".join(
             "in" if by_id[cid].indoor else "roof" if by_id[cid].covered else "?" for cid in club.court_ids if cid in by_id)
-        lines.append(f"| `{club.id}` | {club.name or '—'} | {len(club.court_ids)} | {flags} | "
+        aka = f" (also {', '.join(club.aliases)})" if club.aliases else ""
+        lines.append(f"| `{club.id}` | {club.name or '—'}{aka} | {len(club.court_ids)} | {flags} | "
                      f"[osm]({_osm_link(club.id)}) | [imagery]({_imagery_link(club)}) | {club.website or '—'} |")
     lines += ["", "## Warnings", ""] + ([f"- {w}" for w in warnings] or ["- none"])
     path.parent.mkdir(parents=True, exist_ok=True)

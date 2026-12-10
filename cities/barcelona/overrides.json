@@ -9,6 +9,11 @@
       "cafe_on_site": true
     },
     "way/740837884": {
+      "name": "Uno Padel Teixonera",
+      "aliases": [
+        "Camps Municipals de Rugbi i futbol La Teixonera - Olímpics",
+        "La Teixonera"
+      ],
       "website": "https://guia.barcelona.cat/ca/detall/complex-esportiu-municipal-teixonera-vall-d-hebron-camps-de-futbol-i-rugbi_93349144843.html",
       "phone": "+34 661 595 736",
       "opening_hours": "Mo-Fr 08:00-24:00; Sa-Su 08:00-22:00"
@@ -61,6 +66,10 @@
       "parking_on_site": true
     },
     "way/1066729727": {
+      "aliases": [
+        "Let's Pàdel",
+        "Let's Padel Montjuïc"
+      ],
       "website": "https://www.cnmontjuic.cat/",
       "phone": "+34 933 318 288",
       "opening_hours": "Mo-Fr 07:30-23:00; Sa,Su,PH 08:00-22:00",
@@ -70,6 +79,9 @@
       "parking_on_site": true
     },
     "way/1323691832": {
+      "aliases": [
+        "Artós Sports Club"
+      ],
       "website": "https://www.artossportsclub.com/",
       "phone": "+34 931 162 118",
       "opening_hours": "Mo-Fr 08:00-23:30; Sa,Su,PH 08:30-14:30,16:30-21:30",
@@ -200,6 +212,94 @@
       "opening_hours": "Mo-Fr 08:00-22:00; Sa,Su,PH 09:00-22:00",
       "playtomic_url": "https://playtomic.io/wl/2e832c53-4893-4043-a024-a82067f97c5d?q=PADEL~2023-05-09~~~",
       "changing_rooms": true
+    },
+    "cluster/way/1499577443": {
+      "name": "Club Tennis El Molí",
+      "aliases": [
+        "Club de Tenis El Molí",
+        "Tenis El Molí"
+      ],
+      "website": "https://www.elmoli.com/"
+    },
+    "cluster/way/1546924090": {
+      "name": "Can Cuyàs",
+      "aliases": [
+        "Can Cuyas Golf & Padel"
+      ],
+      "website": "https://www.cancuyasclub.com/"
+    },
+    "cluster/way/500898935": {
+      "name": "Eurofitness Cerdanyola",
+      "aliases": [
+        "CEM Riu Sec"
+      ],
+      "website": "https://eurofitness.com/centres/eurofitness-cerdanyola-cem-riu-sec/"
+    },
+    "way/1039560877": {
+      "name": "Club Tennis Barcino",
+      "aliases": [
+        "CT Barcino",
+        "Tennis Barcino"
+      ],
+      "website": "https://tennisbarcino.cat/"
+    },
+    "cluster/way/296669044": {
+      "name": "UP Pàdel Badalona",
+      "aliases": [
+        "UP Badalona"
+      ],
+      "website": "https://uppadelclub.com/"
+    },
+    "cluster/way/693542586": {
+      "aliases": [
+        "Pàdel 7 Sant Andreu"
+      ]
+    },
+    "relation/22792337": {
+      "aliases": [
+        "UP Pàdel Club Cornellà"
+      ]
+    },
+    "cluster/way/1308630490": {
+      "name": "Padel Gran Via",
+      "aliases": [
+        "Col·legi Xaloc",
+        "Xaloc"
+      ]
+    },
+    "cluster/way/1308630492": {
+      "name": "Padel Gran Via",
+      "aliases": [
+        "Col·legi Xaloc",
+        "Xaloc"
+      ]
+    },
+    "cluster/way/1342575583": {
+      "name": "Wellness Point",
+      "aliases": [
+        "ZAL Port"
+      ]
+    },
+    "cluster/node/13720800118": {
+      "name": "Club Padel Molins",
+      "aliases": [
+        "Pádel Molins"
+      ]
+    },
+    "way/1547746281": {
+      "name": "Uno Padel Meiland",
+      "aliases": [
+        "Fundació Marcet"
+      ]
+    },
+    "cluster/way/316645127": {
+      "name": "Sarrià Pàdel Club",
+      "aliases": [
+        "Escola Pia de Sarrià-Calassanç"
+      ]
+    },
+    "cluster/way/472390943": {
+      "name": "Club Ciudad Diagonal"
     }
   },
   "hide": [],

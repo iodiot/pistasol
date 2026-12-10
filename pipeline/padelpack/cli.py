@@ -17,8 +17,9 @@ from .basemap import export_layers
 from .catastro import PARTS_SUFFIX, fetch_catastro
 from .city import CityConfig, city_dir, load_city
 from .clubs import build_clubs
-from .courts import build_courts
+from .courts import build_courts, infer_orientations
 from .heights import load_catastro, resolve_buildings
+from .index import write_index
 from .osm import extract
 from .overrides import apply_overrides
 from .pack import write_pack
@@ -26,7 +27,7 @@ from .report import write_report
 from .shade import court_shade_area
 from .tiles import build_tiles
 from .transit import transit_points
-from .trees import load_trees
+from .trees import load_trees, load_trees_geojson
 
 log = logging.getLogger("padelpack")
 DEFAULT_ROOT = Path(__file__).resolve().parents[2]
@@ -44,6 +45,27 @@ def _download(url: str, dest: Path) -> Path:
     return dest
 
 
+def _fetch_arcgis_points(layer_url: str, dest: Path, fields: str = "objectid,altura,copa", page: int = 2000) -> Path:
+    """Every point of an ArcGIS map-service layer, one GeoJSON feature per line (the service hands out pages)."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    offset = 0
+    with open(tmp, "w", encoding="utf-8") as out:
+        while True:
+            r = requests.get(f"{layer_url}/query", timeout=120, headers={"User-Agent": "padelpack/0.1"}, params={
+                "where": "1=1", "outFields": fields, "orderByFields": "objectid", "f": "geojson",
+                "resultOffset": offset, "resultRecordCount": page})
+            r.raise_for_status()
+            features = r.json().get("features", [])
+            for f in features:
+                out.write(json.dumps(f, ensure_ascii=False) + "\n")
+            if len(features) < page:
+                break
+            offset += page
+    tmp.rename(dest)
+    return dest
+
+
 def fetch(city: CityConfig, data: Path) -> None:
     extract_path = data / "extract.osm.pbf"
     if not extract_path.exists():
@@ -53,6 +75,10 @@ def fetch(city: CityConfig, data: Path) -> None:
     if trees_url and not (data / "trees.csv").exists():
         log.info("downloading trees")
         _download(trees_url, data / "trees.csv")
+    trees_layer = city.sources.get("trees_arcgis")
+    if trees_layer and not (data / "trees.geojsonl").exists():
+        log.info("downloading trees")
+        _fetch_arcgis_points(trees_layer, data / "trees.geojsonl")
     catastro_atom = city.sources.get("catastro_buildings_atom")
     if catastro_atom:
         log.info("downloading catastro building parts")
@@ -85,8 +111,8 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
     else:
         log.info("catastro: unavailable")
 
-    courts = build_courts(raw)
-    clubs = build_clubs(courts, raw.club_areas, raw.padel_places)
+    courts = infer_orientations(build_courts(raw))
+    clubs = build_clubs(courts, raw.club_areas, raw.padel_places, raw.named_places)
     overrides = json.loads((city_dir(city.id, root) / "overrides.json").read_text(encoding="utf-8"))
     courts, clubs, warnings = apply_overrides(courts, clubs, overrides)
     # Buildings and trees are kept only where their shadows can reach a court.
@@ -95,12 +121,18 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
     near = [b for b in raw.buildings if shade_area.intersects(b.geom)]
     log.info("buildings near courts: %d of %d", len(near), len(raw.buildings))
     buildings = resolve_buildings(near, catastro)
-    trees = load_trees(data / "trees.csv", shade_area) if (data / "trees.csv").exists() else []
+    if (data / "trees.csv").exists():
+        trees = load_trees(data / "trees.csv", shade_area)
+    elif (data / "trees.geojsonl").exists():
+        trees = load_trees_geojson(data / "trees.geojsonl", shade_area)
+    else:
+        trees = []
 
     today = dt.date.today().isoformat()
     sources = [{"name": "OpenStreetMap contributors", "licence": "ODbL", "date": today}]
     if trees:
-        sources.append({"name": "Ajuntament de Barcelona — Open Data BCN", "licence": "CC BY 4.0", "date": today})
+        sources.append({"name": city.sources.get("trees_name", "City open data (trees)"),
+                        "licence": city.sources.get("trees_licence", "CC BY 4.0"), "date": today})
     if catastro:
         sources.append({"name": "Dirección General del Catastro", "licence": "CC BY 4.0", "date": today})
 
@@ -118,13 +150,20 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="padelpack")
-    parser.add_argument("command", choices=["fetch", "build", "report"])
-    parser.add_argument("city")
+    parser.add_argument("command", choices=["fetch", "build", "report", "index"])
+    parser.add_argument("city", nargs="?", help="the city (not needed for index)")
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     parser.add_argument("--osm", type=Path, help="use this OSM file instead of fetching and clipping")
     parser.add_argument("--no-tiles", action="store_true")
+    parser.add_argument("--base-url", help="index: where the pack files are served (default: the GitHub release)")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    if args.command == "index":
+        out = write_index(args.root, args.base_url) if args.base_url else write_index(args.root)
+        log.info("index written to %s", out)
+        return 0
+    if not args.city:
+        parser.error("a city is needed")
     city = load_city(args.city, args.root)
     if args.command == "fetch":
         fetch(city, args.root / "data" / city.id)

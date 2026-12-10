@@ -4,17 +4,19 @@ An OSM outline with no height is replaced by the Catastro building parts inside 
 a block mapped as one outline often hides a low courtyard between tall wings."""
 from __future__ import annotations
 
+import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
+from pyproj import Transformer
 from shapely.geometry import Polygon
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
-from .geo import to_metric, to_wgs84
+from .geo import METRIC_CRS, to_metric, to_wgs84
 from .numbers import parse_levels, parse_metres
 from .osm import RawFeature
 
@@ -45,8 +47,14 @@ def _local(tag: str) -> str:
     return tag.rsplit("}", 1)[-1]
 
 
+_SRS = re.compile(r"EPSG::?(\d+)")
+
+
 def load_catastro(path: Path) -> list[CatastroBuilding]:
+    """Building parts with their floor count, in the pipeline's metric CRS. Each province's cadastre is in its own
+    UTM zone (Barcelona 31N, València 30N): coordinates in another zone are moved into ours."""
     result = []
+    transform = None
     for _, elem in ET.iterparse(path, events=("end",)):
         if _local(elem.tag) not in ("Building", "BuildingPart"):
             continue
@@ -57,9 +65,14 @@ def load_catastro(path: Path) -> list[CatastroBuilding]:
                 floors = int(child.text.strip())
             elif name == "posList" and pos is None and child.text:
                 pos = [float(v) for v in child.text.split()]
+            if transform is None and (srs := child.get("srsName")) and (m := _SRS.search(srs)):
+                epsg = f"EPSG:{m.group(1)}"
+                transform = False if epsg == METRIC_CRS else Transformer.from_crs(epsg, METRIC_CRS, always_xy=True)
         if floors and pos and len(pos) >= 6:
-            coords = list(zip(pos[0::2], pos[1::2]))
-            result.append(CatastroBuilding(Polygon(coords), floors))
+            xs, ys = pos[0::2], pos[1::2]
+            if transform:
+                xs, ys = transform.transform(xs, ys)
+            result.append(CatastroBuilding(Polygon(list(zip(xs, ys))), floors))
         elem.clear()
     return result
 

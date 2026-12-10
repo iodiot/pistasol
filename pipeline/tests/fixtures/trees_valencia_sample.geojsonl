@@ -1,0 +1,5 @@
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.3576,39.4845]},"properties":{"objectid":1,"altura":"4/8","copa":"4/8"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.3458,39.4790]},"properties":{"objectid":2,"altura":"8 - 12m","copa":"0 - 4m"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.3948,39.4880]},"properties":{"objectid":3,"altura":">12","copa":">12"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.3900,39.4800]},"properties":{"objectid":4,"altura":"SD","copa":null}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[2.1700,41.3800]},"properties":{"objectid":5,"altura":"4/8","copa":"4/8"}}

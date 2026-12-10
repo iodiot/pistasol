@@ -6,7 +6,8 @@ from .courts import Court
 
 COURT_FIELDS = {"indoor", "covered", "lit", "bearing_deg", "surface", "access", "fee", "name", "verified"}
 ON_SITE_FIELDS = {"showers", "lockers", "changing_rooms", "racket_rental", "cafe_on_site", "parking_on_site"}
-CLUB_FIELDS = {"name", "website", "phone", "address", "opening_hours", "playtomic_url", "note", "verified"} | ON_SITE_FIELDS
+CLUB_FIELDS = ({"name", "aliases", "website", "phone", "address", "opening_hours", "playtomic_url", "note", "verified"}
+               | ON_SITE_FIELDS)
 LANGUAGES = {"en", "es", "ca", "uk"}
 
 
@@ -54,6 +55,9 @@ def apply_overrides(courts: list[Court], clubs: list[Club], overrides: dict) -> 
         for key, value in fields.items():
             if key in ON_SITE_FIELDS:
                 club.on_site[key] = bool(value)
+            elif key == "aliases":
+                # names people know the club by, added to the ones the map already has
+                club.aliases += [a for a in value if a not in club.aliases and a != club.name]
             else:
                 setattr(club, key, value)
 

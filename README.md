@@ -1,6 +1,6 @@
 # Pista Sol
 
-A free iPhone app that shows padel courts on a warm, hand-styled map and tells you whether a court will be in the sun or in the shade at the hour you want to play. Barcelona and five kilometres around it come first; more cities will follow.
+A free iPhone app that shows padel courts on a warm, hand-styled map and tells you whether a court will be in the sun or in the shade at the hour you want to play. Barcelona and five kilometres around it ship with the app; València downloads in the app (or comes up by itself when you are there), and more cities will follow.
 
 ![Pista Sol on iPhone and iPhone Duo](release/app-store/creative-assets-1.0/product-page-header-3840x1646.png)
 
@@ -31,7 +31,7 @@ cd app/PistaSolKit && swift test
 cd app && xcodegen && open PistaSol.xcodeproj
 ```
 
-The app copies the city pack from `build/barcelona/` before each build. WeatherKit needs the capability on your own App ID; without it the app falls back to Open-Meteo.
+The app copies the city pack from `build/barcelona/` before each build. How the pack is made, and how to add a city: [docs/adding-a-city.md](docs/adding-a-city.md). WeatherKit needs the capability on your own App ID; without it the app falls back to Open-Meteo.
 
 ## Data
 

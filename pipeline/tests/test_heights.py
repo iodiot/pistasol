@@ -106,3 +106,28 @@ def test_merged_parts_never_fill_a_courtyard():
             assert not poly.interiors
             assert not poly.contains(courtyard)
     assert sum(to_metric(r.footprint).area for r in result) == pytest.approx(1400)
+
+
+def test_catastro_in_another_utm_zone_is_moved_into_ours(tmp_path):
+    # València's cadastre is in UTM 30N (EPSG:25830); the pipeline measures in EPSG:25831
+    from pyproj import Transformer
+    from padelpack.geo import to_wgs84
+    from padelpack.heights import load_catastro
+    x, y = Transformer.from_crs("EPSG:4326", "EPSG:25830", always_xy=True).transform(-0.3763, 39.4699)
+    ring = f"{x} {y} {x + 20} {y} {x + 20} {y + 20} {x} {y + 20} {x} {y}"
+    gml = tmp_path / "part.gml"
+    gml.write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
+<gml:FeatureCollection xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:bu-ext2d="http://inspire.jrc.ec.europa.eu/schemas/bu-ext2d/2.0"
+  xmlns:bu-core2d="http://inspire.jrc.ec.europa.eu/schemas/bu-core2d/2.0">
+ <gml:featureMember><bu-ext2d:BuildingPart gml:id="p1">
+  <bu-ext2d:geometry><gml:Surface srsName="urn:ogc:def:crs:EPSG::25830"><gml:patches><gml:PolygonPatch><gml:exterior>
+   <gml:LinearRing><gml:posList srsDimension="2">{ring}</gml:posList></gml:LinearRing>
+  </gml:exterior></gml:PolygonPatch></gml:patches></gml:Surface></bu-ext2d:geometry>
+  <bu-ext2d:numberOfFloorsAboveGround>5</bu-ext2d:numberOfFloorsAboveGround>
+ </bu-ext2d:BuildingPart></gml:featureMember>
+</gml:FeatureCollection>""")
+    parts = load_catastro(gml)
+    assert len(parts) == 1 and parts[0].floors_above_ground == 5
+    c = to_wgs84(parts[0].footprint).centroid
+    assert abs(c.x - -0.3762) < 0.001 and abs(c.y - 39.4700) < 0.001
+    assert abs(parts[0].footprint.area - 400) < 5
