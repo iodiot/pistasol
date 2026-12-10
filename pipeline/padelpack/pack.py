@@ -24,7 +24,8 @@ CREATE TABLE courts(id TEXT PRIMARY KEY, club_id TEXT, polygon_geojson TEXT, lon
   bearing_deg REAL, length_m REAL, width_m REAL, plausible INT, surface TEXT, lit INT, indoor INT,
   covered INT, access TEXT, fee INT, verified INT, number TEXT, number_estimated INT);
 CREATE TABLE clubs(id TEXT PRIMARY KEY, name TEXT, lon REAL, lat REAL, address TEXT, phone TEXT,
-  website TEXT, opening_hours TEXT, playtomic_url TEXT, note_json TEXT, verified INT, aliases_json TEXT);
+  website TEXT, opening_hours TEXT, playtomic_url TEXT, note_json TEXT, verified INT, aliases_json TEXT,
+  courts_total INT, courts_under_roof INT);
 CREATE TABLE buildings(rowid INTEGER PRIMARY KEY, id TEXT, footprint_wkb BLOB, height_m REAL,
   height_source TEXT, is_roof INT);
 CREATE VIRTUAL TABLE buildings_rtree USING rtree(rowid, min_lon, max_lon, min_lat, max_lat);
@@ -79,10 +80,11 @@ def write_pack(out_dir: Path, city: CityConfig, courts: list[Court], clubs: list
          _r(c.centroid.x), _r(c.centroid.y), c.bearing_deg, c.length_m, c.width_m, int(c.plausible), c.surface,
          _b(c.lit), _b(c.indoor), _b(c.covered), c.access, _b(c.fee), int(c.verified), c.number,
          int(c.number_estimated)) for c in courts])
-    db.executemany("INSERT INTO clubs VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", [
+    db.executemany("INSERT INTO clubs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", [
         (c.id, c.name, _r(c.centroid.x), _r(c.centroid.y), c.address, c.phone, c.website, c.opening_hours,
          c.playtomic_url, json.dumps(c.note, ensure_ascii=False) if c.note else None, int(c.verified),
-         json.dumps(c.aliases, ensure_ascii=False) if c.aliases else None) for c in clubs])
+         json.dumps(c.aliases, ensure_ascii=False) if c.aliases else None, c.courts_total, c.courts_under_roof)
+        for c in clubs])
     for i, b in enumerate(buildings, start=1):
         geom = shapely.set_precision(_simplify(b.footprint), 1e-7)
         db.execute("INSERT INTO buildings VALUES (?,?,?,?,?,?)",

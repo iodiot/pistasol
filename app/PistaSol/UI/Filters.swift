@@ -50,6 +50,15 @@ func numberedFactsLine(_ court: Court) -> String {
     return number + " · " + factsLine(court)
 }
 
+/// The club's own count of its courts, when the map shows fewer (courts inside a hall do not show on the photo).
+func clubCourtsLine(_ club: Club?, onMap: Int) -> String? {
+    guard let total = club?.courtsTotal, total > onMap else { return nil }
+    if let roof = club?.courtsUnderRoof, roof > 0 {
+        return String(localized: "Courts at the club: \(total) (\(roof) under a roof)", bundle: .app)
+    }
+    return String(localized: "Courts at the club: \(total)", bundle: .app)
+}
+
 /// Localised version of PistaSolKit's English courtFactsLine.
 func factsLine(_ court: Court) -> String {
     if court.indoor == true { return String(localized: "Indoor", bundle: .app) }

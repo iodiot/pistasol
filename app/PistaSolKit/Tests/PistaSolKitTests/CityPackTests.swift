@@ -68,3 +68,28 @@ let fixturePack = Bundle.module.url(forResource: "test-pack", withExtension: nil
     #expect(courts.count == 4)
     #expect(courts.allSatisfy { $0.number == nil })
 }
+
+@Test func readsAClubsOwnCourtCount() throws {
+    let dir = FileManager.default.temporaryDirectory.appending(path: "count-pack-\(UUID().uuidString)")
+    try FileManager.default.copyItem(at: fixturePack, to: dir)
+    defer { try? FileManager.default.removeItem(at: dir) }
+    var db: OpaquePointer?
+    #expect(sqlite3_open(dir.appending(path: "pack.sqlite").path, &db) == SQLITE_OK)
+    #expect(sqlite3_exec(db, "UPDATE clubs SET courts_total = 16, courts_under_roof = 16 WHERE id = 'way/200'", nil, nil, nil) == SQLITE_OK)
+    sqlite3_close(db)
+    let club = try #require(try CityPack(directory: dir).clubs().first { $0.id == "way/200" })
+    #expect(club.courtsTotal == 16 && club.courtsUnderRoof == 16)
+    #expect(try CityPack(directory: fixturePack).clubs().allSatisfy { $0.courtsTotal == nil })
+}
+
+@Test func readsAPackFromBeforeClubCourtCounts() throws {
+    let dir = FileManager.default.temporaryDirectory.appending(path: "old-club-pack-\(UUID().uuidString)")
+    try FileManager.default.copyItem(at: fixturePack, to: dir)
+    defer { try? FileManager.default.removeItem(at: dir) }
+    var db: OpaquePointer?
+    #expect(sqlite3_open(dir.appending(path: "pack.sqlite").path, &db) == SQLITE_OK)
+    #expect(sqlite3_exec(db, "ALTER TABLE clubs DROP COLUMN courts_total; ALTER TABLE clubs DROP COLUMN courts_under_roof",
+                         nil, nil, nil) == SQLITE_OK)
+    sqlite3_close(db)
+    #expect(try CityPack(directory: dir).clubs().count == CityPack(directory: fixturePack).clubs().count)
+}

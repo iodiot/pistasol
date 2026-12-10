@@ -112,3 +112,10 @@ def test_an_added_court_without_a_club_forms_one_with_its_neighbours(raw):
     courts, clubs, warnings = apply_overrides(courts, clubs, ov)
     assert sum(c.id == "manual/a" for c in courts) == 1          # not added twice
     assert warnings == []
+
+
+def test_a_club_can_say_how_many_courts_it_has(data):
+    # the club's own count (its site's), for courts the map cannot show, like those inside a hall
+    _, clubs, warnings = apply(data, {"clubs": {"way/200": {"courts_total": 16, "courts_under_roof": 16}}})
+    club = next(c for c in clubs if c.id == "way/200")
+    assert (club.courts_total, club.courts_under_roof) == (16, 16) and warnings == []

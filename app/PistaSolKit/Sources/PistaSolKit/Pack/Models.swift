@@ -63,6 +63,10 @@ public struct Club: Identifiable, Sendable {
     public var verified: Bool
     /// Other names people know the club by (the padel operator's, a short name, the park or school it is in).
     public var aliases: [String] = []
+    /// How many courts the club has, and how many under a roof, by its own count: the map may show fewer (courts
+    /// inside a hall do not show on the aerial photo).
+    public var courtsTotal: Int? = nil
+    public var courtsUnderRoof: Int? = nil
 }
 
 public struct BuildingFootprint: Sendable {

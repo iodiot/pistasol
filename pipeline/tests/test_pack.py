@@ -33,6 +33,15 @@ def test_courts_table(pack_dir):
     assert poly[3] == pytest.approx(90, abs=1)
 
 
+def test_club_court_counts(raw, test_city, tmp_path):
+    courts = build_courts(raw)
+    clubs = build_clubs(courts, raw.club_areas)
+    next(c for c in clubs if c.id == "way/200").courts_total = 12
+    write_pack(tmp_path, test_city, courts, clubs, [], [], [], sources=[])
+    db = sqlite3.connect(tmp_path / "pack.sqlite")
+    assert db.execute("SELECT courts_total, courts_under_roof FROM clubs WHERE id='way/200'").fetchone() == (12, None)
+
+
 def test_court_numbers(pack_dir):
     db = sqlite3.connect(pack_dir / "pack.sqlite")
     rows = dict((r[0], (r[1], r[2])) for r in db.execute("SELECT id, number, number_estimated FROM courts"))

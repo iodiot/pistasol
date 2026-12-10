@@ -3572,6 +3572,62 @@
           }
         }
       }
+    },
+    "Courts at the club: %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Courts at the club: %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pistas en el club: %lld"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pistes al club: %lld"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кортів у клубі: %lld"
+          }
+        }
+      }
+    },
+    "Courts at the club: %lld (%lld under a roof)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Courts at the club: %lld (%lld under a roof)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pistas en el club: %lld (%lld cubiertas)"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pistes al club: %lld (%lld cobertes)"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кортів у клубі: %lld (під дахом: %lld)"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

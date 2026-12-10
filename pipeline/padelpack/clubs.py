@@ -28,6 +28,9 @@ class Club:
     verified: bool = False
     on_site: dict[str, bool] = field(default_factory=dict)  # showers, lockers… from overrides
     aliases: list[str] = field(default_factory=list)  # other names people know the club by, for search
+    # how many courts the club has and how many under a roof, by its own count (overrides): the map may show fewer
+    courts_total: int | None = None
+    courts_under_roof: int | None = None
 
 
 ALIAS_TAGS = ("alt_name", "short_name", "official_name", "old_name", "brand", "name:ca", "name:es", "name:en")

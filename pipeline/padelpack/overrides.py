@@ -10,7 +10,8 @@ from .geo import to_metric, to_wgs84
 
 COURT_FIELDS = {"indoor", "covered", "lit", "bearing_deg", "surface", "access", "fee", "name", "verified", "number"}
 ON_SITE_FIELDS = {"showers", "lockers", "changing_rooms", "racket_rental", "cafe_on_site", "parking_on_site"}
-CLUB_FIELDS = ({"name", "aliases", "website", "phone", "address", "opening_hours", "playtomic_url", "note", "verified"}
+CLUB_FIELDS = ({"name", "aliases", "website", "phone", "address", "opening_hours", "playtomic_url", "note", "verified",
+                "courts_total", "courts_under_roof"}
                | ON_SITE_FIELDS)
 ADD_FIELDS = {"club", "lon", "lat", "bearing_deg"} | (COURT_FIELDS - {"bearing_deg"})
 LANGUAGES = {"en", "es", "ca", "uk"}
