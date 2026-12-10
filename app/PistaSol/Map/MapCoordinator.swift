@@ -143,6 +143,16 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         } else {
             style.addLayer(shadowFill)
         }
+        // a round-joined outline in the same colour, about 2.5 m wide on the ground, rounds the sharp corners
+        // and tree-shadow tips into a softer line (drawing only: sun and shade on courts use the exact shapes)
+        let shadowRound = MLNLineStyleLayer(identifier: "shadows-round", source: shadows)
+        shadowRound.lineColor = shadowColour
+        shadowRound.lineJoin = NSExpression(forConstantValue: "round")
+        shadowRound.lineCap = NSExpression(forConstantValue: "round")
+        shadowRound.lineWidth = NSExpression(forMLNInterpolating: .zoomLevelVariable, curveType: .exponential,
+                                             parameters: NSExpression(forConstantValue: 2),
+                                             stops: NSExpression(forConstantValue: [15: 1.4, 19: 22]))
+        style.insertLayer(shadowRound, below: shadowFill)
 
         let night = MLNBackgroundStyleLayer(identifier: "night")
         night.backgroundColor = NSExpression(forConstantValue: StyleE.night)
