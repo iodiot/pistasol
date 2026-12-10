@@ -167,6 +167,25 @@ struct BottomPanel: View {
         get { model.cardExpanded }
         nonmutating set { model.cardExpanded = newValue }
     }
+    /// How far the card follows a finger dragging it down.
+    @State private var dragDown: CGFloat = 0
+
+    /// Pulled down by its top edge, an open card folds and a folded one closes; pulled up, it opens.
+    private var pull: some Gesture {
+        DragGesture(minimumDistance: 6, coordinateSpace: .global)
+            .onChanged { g in dragDown = max(0, g.translation.height) }
+            .onEnded { g in
+                let down = max(g.translation.height, g.predictedEndTranslation.height * 0.5)
+                withAnimation(.snappy) {
+                    dragDown = 0
+                    if g.translation.height < -30 {
+                        expanded = true
+                    } else if down > 70 {
+                        if expanded { expanded = false } else { model.selectedCourtID = nil }
+                    }
+                }
+            }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -176,13 +195,13 @@ struct BottomPanel: View {
                     ScrollView { sideContent(court) }
                 }
             } else if let court = model.selectedCourt {
+                // the whole top edge is the handle, not just the small bar
                 Capsule().fill(Color(StyleE.secondaryText).opacity(0.4)).frame(width: 40, height: 5)
-                    .frame(maxWidth: .infinity)
-                    .contentShape(Rectangle().inset(by: -12))
+                    .frame(maxWidth: .infinity, minHeight: 22)
+                    .padding(.top, -14)
+                    .contentShape(Rectangle())
                     .onTapGesture { withAnimation(.snappy) { expanded.toggle() } }
-                    .gesture(DragGesture(minimumDistance: 8).onEnded { g in
-                        withAnimation(.snappy) { expanded = g.translation.height < 0 }
-                    })
+                    .gesture(pull)
                     .accessibilityLabel(expanded ? Text("Collapse") : Text("Expand"))
                 if expanded {
                     ScrollView {
@@ -195,9 +214,7 @@ struct BottomPanel: View {
                     .containerRelativeFrame(.vertical) { height, _ in height * 0.6 }
                 } else {
                     CourtSheet(model: model, court: court)
-                        .gesture(DragGesture(minimumDistance: 20).onEnded { g in
-                            if g.translation.height < -30 { withAnimation(.snappy) { expanded = true } }
-                        })
+                        .gesture(pull)
                 }
             }
             TimeControls(model: model)
@@ -209,6 +226,7 @@ struct BottomPanel: View {
         .padding(.horizontal, side ? 10 : 0)
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { model.panelFrame = $0 }
         .padding(.bottom, side ? 6 : 0)
+        .offset(y: side ? 0 : dragDown)
     }
 
     /// A side panel floats with all its corners round; the bottom card spans the screen and runs down under the
