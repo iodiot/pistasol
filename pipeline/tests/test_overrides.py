@@ -95,3 +95,20 @@ def test_add_court_to_a_missing_club_warns(data):
                                                                       "bearing_deg": 0}}})
     assert not any(c.id == "manual/x" for c in courts)
     assert warnings == ["stale override: add manual/x to way/999"]
+
+
+def test_an_added_court_without_a_club_forms_one_with_its_neighbours(raw):
+    # courts found on the photo where the map has no club: they join the clustering like mapped courts
+    from padelpack.overrides import loose_added_courts
+    ov = {"add_courts": {"manual/a": {"lon": 2.2000, "lat": 41.4000, "bearing_deg": 0},
+                         "manual/b": {"lon": 2.20013, "lat": 41.4000, "bearing_deg": 0},
+                         "manual/c": {"club": "way/200", "lon": 2.15, "lat": 41.38, "bearing_deg": 0}}}
+    loose = loose_added_courts(ov)
+    assert [c.id for c in loose] == ["manual/a", "manual/b"]
+    courts = build_courts(raw) + loose
+    clubs = build_clubs(courts, raw.club_areas)
+    club = next(cl for cl in clubs if "manual/a" in cl.court_ids)
+    assert sorted(club.court_ids) == ["manual/a", "manual/b"]
+    courts, clubs, warnings = apply_overrides(courts, clubs, ov)
+    assert sum(c.id == "manual/a" for c in courts) == 1          # not added twice
+    assert warnings == []

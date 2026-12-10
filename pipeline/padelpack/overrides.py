@@ -44,12 +44,25 @@ def _check(kind: str, item_id: str, fields: dict, allowed: set[str]) -> None:
             raise ValueError(f"{kind} {item_id}: unsupported note languages {sorted(extra)}")
 
 
+def loose_added_courts(overrides: dict) -> list[Court]:
+    """Added courts that name no club: found on the photo where the map has none, they are clustered into clubs
+    with the mapped courts."""
+    out = []
+    for cid, fields in overrides.get("add_courts", {}).items():
+        _check("added court", cid, fields, ADD_FIELDS)
+        if "club" not in fields:
+            out.append(_added_court(cid, fields))
+    return out
+
+
 def apply_overrides(courts: list[Court], clubs: list[Club], overrides: dict) -> tuple[list[Court], list[Club], list[str]]:
     warnings: list[str] = []
     club_by_id = {c.id: c for c in clubs}
     courts = list(courts)
     for cid, fields in overrides.get("add_courts", {}).items():
         _check("added court", cid, fields, ADD_FIELDS)
+        if "club" not in fields:
+            continue            # added before the clubs were built (loose_added_courts)
         club = club_by_id.get(fields["club"])
         if club is None:
             warnings.append(f"stale override: add {cid} to {fields['club']}")

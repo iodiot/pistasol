@@ -22,7 +22,7 @@ from .courts import build_courts, infer_orientations, split_blocks
 from .heights import load_catastro, resolve_buildings
 from .index import write_index
 from .osm import extract
-from .overrides import apply_overrides
+from .overrides import apply_overrides, loose_added_courts
 from .pack import write_pack
 from .report import write_report
 from .shade import court_shade_area
@@ -112,9 +112,9 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
     else:
         log.info("catastro: unavailable")
 
-    courts = infer_orientations(split_blocks(build_courts(raw)))
-    clubs = build_clubs(courts, raw.club_areas, raw.padel_places, raw.named_places)
     overrides = json.loads((city_dir(city.id, root) / "overrides.json").read_text(encoding="utf-8"))
+    courts = infer_orientations(split_blocks(build_courts(raw))) + loose_added_courts(overrides)
+    clubs = build_clubs(courts, raw.club_areas, raw.padel_places, raw.named_places)
     courts, clubs, warnings = apply_overrides(courts, clubs, overrides)
     number_courts(courts, clubs)
     # Buildings and trees are kept only where their shadows can reach a court.
