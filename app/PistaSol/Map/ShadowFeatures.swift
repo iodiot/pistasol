@@ -7,12 +7,20 @@ enum ShadowFeatures {
         ring.map { CLLocationCoordinate2D(latitude: $0.lat, longitude: $0.lon) }
     }
 
-    static func polygon(_ ring: [GeoPoint], attributes: [String: Any] = [:]) -> MLNPolygonFeature {
-        var coords = coordinates(ring)
-        if let first = coords.first, let last = coords.last, first.latitude != last.latitude || first.longitude != last.longitude {
-            coords.append(first)
+    static func polygon(_ ring: [GeoPoint], holes: [[GeoPoint]] = [], attributes: [String: Any] = [:]) -> MLNPolygonFeature {
+        func closed(_ ring: [GeoPoint]) -> [CLLocationCoordinate2D] {
+            var coords = coordinates(ring)
+            if let first = coords.first, let last = coords.last, first.latitude != last.latitude || first.longitude != last.longitude {
+                coords.append(first)
+            }
+            return coords
         }
-        let feature = MLNPolygonFeature(coordinates: coords, count: UInt(coords.count))
+        let coords = closed(ring)
+        let interiors = holes.map { hole -> MLNPolygon in
+            let h = closed(hole)
+            return MLNPolygon(coordinates: h, count: UInt(h.count))
+        }
+        let feature = MLNPolygonFeature(coordinates: coords, count: UInt(coords.count), interiorPolygons: interiors)
         feature.attributes = attributes
         return feature
     }

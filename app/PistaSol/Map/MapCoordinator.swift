@@ -276,7 +276,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     }
 
     private struct Snapshot: Sendable {
-        var shadows: [(ring: [GeoPoint], fade: Double)]
+        var shadows: [(ring: [GeoPoint], holes: [[GeoPoint]], fade: Double)]
         var states: [String: CourtSunState]
         var diagram: CourtDiagram?
         var sunUp: Bool
@@ -320,17 +320,26 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
                 states[court.id] = courtSunState(court: court, scene: scene, sun: courtSun, at: date, sunset: sunset)
             }
             // shadows only around the selected court, fading out towards the edge of its scene
-            var shadows: [(ring: [GeoPoint], fade: Double)] = []
+            var shadows: [(ring: [GeoPoint], holes: [[GeoPoint]], fade: Double)] = []
             var courtShade: [(ring: [GeoPoint], exposure: String)] = []
             var diagram: CourtDiagram?
             if let selected {
                 let selSun = sunPosition(at: date, lat: selected.center.lat, lon: selected.center.lon)
                 let scene = (try? courtScenes.scene(for: selected))?.scene ?? empty
                 let set = scene.shadowSet(sun: selSun)
-                // a building's pieces share one distance, so each building fades as a whole (no torn edges)
-                for (piece, d) in zip(set.polygons, pieceDistances(set, scene: scene)) {
-                    let fade = min(1, max(0, (d - Self.fadeStartM) / (Self.fadeEndM - Self.fadeStartM)))
-                    if fade < 1 { shadows.append((piece.map(scene.projection.unproject), fade)) }
+                // the pieces of buildings and trees near the court (each building judged by its centre) become a
+                // few smooth shapes: overlapping ovals and pieces merge into one outline with soft corners
+                var near: [[LocalPoint]] = []
+                for (piece, d) in zip(set.polygons, pieceDistances(set, scene: scene)) where d < Self.fadeEndM {
+                    near.append(piece)
+                }
+                for shape in softShade(near, halfExtentM: Self.fadeEndM + 180) {
+                    // a shape fades by where its outline's middle lies
+                    let c = shape.outer.reduce(LocalPoint(x: 0, y: 0), +) * (1 / Double(shape.outer.count))
+                    let fade = min(1, max(0, (hypot(c.x, c.y) - Self.fadeStartM) / (Self.fadeEndM - Self.fadeStartM)))
+                    guard fade < 1 else { continue }
+                    shadows.append((shape.outer.map(scene.projection.unproject),
+                                    shape.holes.map { $0.map(scene.projection.unproject) }, fade))
                 }
                 diagram = courtDiagram(court: selected, scene: scene, shadowSet: set, sun: selSun)
                 for court in courts where court.id == selected.id || (selected.clubID != nil && court.clubID == selected.clubID) {
@@ -366,7 +375,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     }
 
     private func apply(_ snapshot: Snapshot) {
-        shadowSource?.shape = MLNShapeCollectionFeature(shapes: snapshot.shadows.map { ShadowFeatures.polygon($0.ring, attributes: ["fade": $0.fade]) })
+        shadowSource?.shape = MLNShapeCollectionFeature(shapes: snapshot.shadows.map { ShadowFeatures.polygon($0.ring, holes: $0.holes, attributes: ["fade": $0.fade]) })
         let selected = model.selectedCourtID
         let courtKey = courtLayerKey(snapshot.states, selected: selected)
         if courtKey != lastCourtKey {
