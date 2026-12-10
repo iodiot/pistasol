@@ -29,8 +29,15 @@ struct CourtDiagramView: View {
             if let diagram {
                 var clipped = ctx
                 clipped.clip(to: rounded)
-                for ring in diagram.wallShadows { clipped.fill(path(ring), with: .color(Color(red: 0.12, green: 0.16, blue: 0.35).opacity(0.18))) }
-                for ring in diagram.cityShadows { clipped.fill(path(ring), with: .color(Color(red: 0.12, green: 0.16, blue: 0.35).opacity(0.42))) }
+                // shade is shade: every shadow (buildings, trees, the court's own walls) is drawn solid into one
+                // layer, which is then laid over the court at one opacity, so overlaps don't get darker
+                var shade = clipped
+                shade.opacity = 0.42
+                shade.drawLayer { layer in
+                    for ring in diagram.wallShadows + diagram.cityShadows {
+                        layer.fill(path(ring), with: .color(Color(red: 0.12, green: 0.16, blue: 0.35)))
+                    }
+                }
             }
             ctx.stroke(rounded, with: .color(.white), lineWidth: 1.5)
             var lines = Path()
