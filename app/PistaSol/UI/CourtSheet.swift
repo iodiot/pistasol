@@ -1,30 +1,45 @@
 import PistaSolKit
 import SwiftUI
 
+/// The card's top: the club, the court's facts and the close button. An open card keeps it in place while the
+/// rest scrolls under it.
+struct CourtHeader: View {
+    @Bindable var model: AppModel
+    let court: Court
+
+    var body: some View {
+        let club = model.club(for: court)
+        HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(club?.name ?? String(localized: "Padel court", bundle: .app)).font(StyleE.serif(18, bold: true)).lineLimit(1)
+                Text(numberedFactsLine(court)).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
+                if let line = clubCourtsLine(club, onMap: model.courts.lazy.filter { $0.clubID == court.clubID }.count) {
+                    Text(line).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
+                }
+            }
+            Spacer()
+            Button { model.selectedCourtID = nil } label: {
+                Image(systemName: "xmark").font(.system(size: 13, weight: .bold))
+                    .padding(8).background(Circle().fill(Color(StyleE.land)))
+            }
+            .accessibilityLabel("Close")
+        }
+        .foregroundStyle(Color(StyleE.sheetText))
+    }
+}
+
 struct CourtSheet: View {
     @Bindable var model: AppModel
     let court: Court
+    /// The header sits outside, pinned, when the card scrolls.
+    var showHeader = true
 
     var body: some View {
         let state = model.courtStates[court.id]
         let club = model.club(for: court)
         let sun = sunPosition(at: model.date, lat: court.center.lat, lon: court.center.lon)
         VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(club?.name ?? String(localized: "Padel court", bundle: .app)).font(StyleE.serif(18, bold: true)).lineLimit(1)
-                    Text(numberedFactsLine(court)).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
-                    if let line = clubCourtsLine(club, onMap: model.courts.lazy.filter { $0.clubID == court.clubID }.count) {
-                        Text(line).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
-                    }
-                }
-                Spacer()
-                Button { model.selectedCourtID = nil } label: {
-                    Image(systemName: "xmark").font(.system(size: 13, weight: .bold))
-                        .padding(8).background(Circle().fill(Color(StyleE.land)))
-                }
-                .accessibilityLabel("Close")
-            }
+            if showHeader { CourtHeader(model: model, court: court) }
             // the court diagram is the main thing: full width, the sun circling around it
             CourtDiagramView(diagram: model.selectedDiagram, exposure: state?.exposure, windRelativeDeg: windRelative,
                              windKmh: currentHour?.windKmh, calmKmh: calmWind)

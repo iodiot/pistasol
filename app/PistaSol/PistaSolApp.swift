@@ -190,6 +190,7 @@ struct BottomPanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             if side, let court = model.selectedCourt {
+                CourtHeader(model: model, court: court)
                 ViewThatFits(in: .vertical) {
                     sideContent(court)
                     ScrollView { sideContent(court) }
@@ -204,9 +205,11 @@ struct BottomPanel: View {
                     .gesture(pull)
                     .accessibilityLabel(expanded ? Text("Collapse") : Text("Expand"))
                 if expanded {
+                    // the club and the close button stay at the top; the rest scrolls under them
+                    CourtHeader(model: model, court: court)
                     ScrollView {
                         VStack(alignment: .leading, spacing: 10) {
-                            CourtSheet(model: model, court: court)
+                            CourtSheet(model: model, court: court, showHeader: false)
                             CourtDetail(model: model, court: court)
                         }
                     }
@@ -245,7 +248,7 @@ struct BottomPanel: View {
 extension BottomPanel {
     fileprivate func sideContent(_ court: Court) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            CourtSheet(model: model, court: court)
+            CourtSheet(model: model, court: court, showHeader: false)
             CourtDetail(model: model, court: court)
         }
     }
