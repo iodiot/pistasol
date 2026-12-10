@@ -234,25 +234,6 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         arc.lineCap = NSExpression(forConstantValue: "round")
         style.addLayer(arc)
 
-        let windHalo = MLNLineStyleLayer(identifier: "wind-halo", source: sunPath)
-        windHalo.predicate = NSPredicate(format: "kind == 'wind'")
-        windHalo.lineColor = NSExpression(forConstantValue: StyleE.halo)
-        windHalo.lineWidth = NSExpression(forConstantValue: 5)
-        windHalo.lineCap = NSExpression(forConstantValue: "round")
-        windHalo.lineJoin = NSExpression(forConstantValue: "round")
-        style.addLayer(windHalo)
-        let windLine = MLNLineStyleLayer(identifier: "wind-line", source: sunPath)
-        windLine.predicate = NSPredicate(format: "kind == 'wind'")
-        windLine.lineColor = NSExpression(
-            forMLNMatchingKey: NSExpression(forKeyPath: "strength"),
-            in: [NSExpression(forConstantValue: WindStrength.moderate.rawValue): NSExpression(forConstantValue: StyleE.windModerate),
-                 NSExpression(forConstantValue: WindStrength.strong.rawValue): NSExpression(forConstantValue: StyleE.windStrong)],
-            default: NSExpression(forConstantValue: StyleE.wind))
-        windLine.lineWidth = NSExpression(forConstantValue: 2.5)
-        windLine.lineCap = NSExpression(forConstantValue: "round")
-        windLine.lineJoin = NSExpression(forConstantValue: "round")
-        style.addLayer(windLine)
-
         let dots = MLNCircleStyleLayer(identifier: "sunpath-dots", source: sunPath)
         dots.predicate = NSPredicate(format: "kind IN {'tick', 'sun'}")
         dots.circleColor = NSExpression(forMLNMatchingKey: NSExpression(forKeyPath: "kind"),
@@ -422,13 +403,9 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             ShadowFeatures.polygon($0.ring, holes: $0.holes, attributes: ["exposure": $0.exposure])
         })
         if let court = model.selectedCourt {
-            var shapes = SunPathOverlay.features(court: court, date: model.date, timeZone: model.timeZone)
-            if case .loaded(let day?)? = model.weatherStore.state(place: model.weatherPlace(for: court), day: model.date,
-                                                                  timeZone: model.timeZone),
-               let h = day.hour(at: model.date), h.windKmh >= calmWindKmh {
-                shapes += SunPathOverlay.windArrow(court: court, fromDeg: h.windFromDeg, kmh: h.windKmh)
-            }
-            sunPathSource?.shape = MLNShapeCollectionFeature(shapes: shapes)
+            // the wind is shown on the court diagram in the card, not again on the map
+            sunPathSource?.shape = MLNShapeCollectionFeature(shapes: SunPathOverlay.features(court: court, date: model.date,
+                                                                                            timeZone: model.timeZone))
         } else {
             sunPathSource?.shape = nil
         }
