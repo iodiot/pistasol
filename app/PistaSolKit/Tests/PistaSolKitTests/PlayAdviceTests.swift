@@ -96,9 +96,78 @@ func calmDay() -> ForecastDay {
     #expect(clockLabel(best.start, timeZone: madrid) == "21:00" && clockLabel(best.end, timeZone: madrid) == "21:45")
 }
 
-@Test func tooShortWindowGivesNothing() {
-    #expect(bestTime(court: openCourt(), profile: profile(shadeFrom: "20:00", to: "20:15"), weather: calmDay(),
-                     openingHours: nil, from: AppLike.local("2026-06-15T12:00"), timeZone: madrid) == nil)
+@Test func tooShortShadeStillGivesABestTime() throws {
+    // 15 minutes of shade is too short to play in; the best time is then the best of the rest, and it says
+    // when that means the sun
+    let best = try #require(bestTime(court: openCourt(), profile: profile(shadeFrom: "20:00", to: "20:15"),
+                                     weather: calmDay(), openingHours: nil, from: AppLike.local("2026-06-15T12:00"),
+                                     timeZone: madrid))
+    #expect(best.end.timeIntervalSince(best.start) >= 1800 && best.end.timeIntervalSince(best.start) <= 5400)
+    #expect(best.rainChance == nil && !best.gusty)
+}
+
+func weather(_ base: ForecastDay = calmDay(), _ change: (inout HourlyWeather) -> Void) -> ForecastDay {
+    var day = base
+    day.hours = day.hours.map { h in var h = h; change(&h); return h }
+    return day
+}
+
+@Test func noShadeAllDayGivesAWindowInTheSun() throws {
+    let best = try #require(bestTime(court: openCourt(), profile: profile(shadeFrom: "23:00", to: "23:30"),
+                                     weather: calmDay(), openingHours: nil, from: AppLike.local("2026-06-15T12:00"),
+                                     timeZone: madrid))
+    #expect(best.exposure == .sun)
+    #expect(best.end.timeIntervalSince(best.start) <= 5400)
+}
+
+@Test func theShadeWinsOverTheSunEvenWhenShort() throws {
+    // half an hour of shade beats hours of sun
+    let best = try #require(bestTime(court: openCourt(), profile: profile(shadeFrom: "20:00", to: "20:30"),
+                                     weather: calmDay(), openingHours: nil, from: AppLike.local("2026-06-15T12:00"),
+                                     timeZone: madrid))
+    #expect(clockLabel(best.start, timeZone: madrid) == "20:00" && best.exposure == .shade)
+}
+
+@Test func gustsAllDayStillGiveTheShadyWindowMarkedGusty() throws {
+    let gusty = weather { $0.gustKmh = 38; $0.windKmh = 26 }
+    let best = try #require(bestTime(court: openCourt(), profile: profile(shadeFrom: "20:00", to: "21:30"),
+                                     weather: gusty, openingHours: nil, from: AppLike.local("2026-06-15T12:00"),
+                                     timeZone: madrid))
+    #expect(clockLabel(best.start, timeZone: madrid) == "20:00" && best.exposure == .shade)
+    #expect(best.gusty && best.rainChance == nil)
+}
+
+@Test func rainAllDayGivesTheDriestHourWithItsChance() throws {
+    let wet = weather { h in
+        h.rainChance = clockLabel(h.date, timeZone: madrid) == "17:00" ? 0.45 : 0.85
+        h.rainMm = 1
+    }
+    let best = try #require(bestTime(court: openCourt(), profile: profile(shadeFrom: "20:00", to: "21:30"),
+                                     weather: wet, openingHours: nil, from: AppLike.local("2026-06-15T12:00"),
+                                     timeZone: madrid))
+    #expect(clockLabel(best.start, timeZone: madrid) == "17:00" && clockLabel(best.end, timeZone: madrid) == "18:00")
+    #expect(best.rainChance == 0.45)
+}
+
+@Test func rainDoesNotMatterUnderARoof() throws {
+    let wet = weather { $0.rainChance = 0.9; $0.rainMm = 3 }
+    let best = try #require(bestTime(court: openCourt(covered: true), profile: profile(shadeFrom: "20:00", to: "21:30"),
+                                     weather: wet, openingHours: nil, from: AppLike.local("2026-06-15T12:00"),
+                                     timeZone: madrid))
+    #expect(best.rainChance == nil)
+}
+
+@Test func nothingLeftOfTheDayGivesNothing() {
+    // after 22:00 there is no time left to play today: the app then looks at tomorrow
+    #expect(bestTime(court: openCourt(), profile: profile(shadeFrom: "20:00", to: "21:30"), weather: calmDay(),
+                     openingHours: nil, from: AppLike.local("2026-06-15T22:10"), timeZone: madrid) == nil)
+}
+
+@Test func anUnknownOrientationStillGetsABestTime() throws {
+    let unknown = profile(shadeFrom: "23:00", to: "23:30").map { ($0.0, $0.1 == .noSun ? Exposure.noSun : .unknown) }
+    let best = try #require(bestTime(court: court(bearing: nil), profile: unknown, weather: calmDay(), openingHours: nil,
+                                     from: AppLike.local("2026-06-15T12:00"), timeZone: madrid))
+    #expect(best.exposure == .unknown)
 }
 
 @Test func withoutWeatherUsesSunOnly() throws {

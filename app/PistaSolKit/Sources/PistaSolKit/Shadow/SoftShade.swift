@@ -12,8 +12,8 @@ public struct SoftShadeShape: Sendable {
 /// `softnessM`, and outlined where the blur reaches half strength. Overlapping and nearly touching shadows
 /// merge, sharp tips and notches round off, and straight edges stay where they were. Drawing only: sun and
 /// shade on courts are judged from the exact pieces.
-public func softShade(_ pieces: [[LocalPoint]], halfExtentM: Double, cellM: Double = 1, softnessM: Double = 1.6)
-    -> [SoftShadeShape] {
+public func softShade(_ pieces: [[LocalPoint]], halfExtentM: Double, cellM: Double = 1, softnessM: Double = 1.6,
+                      roofs: [[LocalPoint]] = []) -> [SoftShadeShape] {
     guard !pieces.isEmpty, cellM > 0 else { return [] }
     let blurCells = max(1, Int((softnessM / cellM).rounded()))
     let pad = Double(blurCells * 4 + 2) * cellM
@@ -23,13 +23,15 @@ public func softShade(_ pieces: [[LocalPoint]], halfExtentM: Double, cellM: Doub
     func cx(_ i: Int) -> Double { minX + Double(i) * cellM }
     func cy(_ j: Int) -> Double { minY + Double(j) * cellM }
 
-    // 1. fill every piece (even-odd scanlines through the cell centres)
+    // 1. fill every piece (even-odd scanlines through the cell centres), then clear the roofs: a roof is in the sun,
+    // and the shade on the ground starts at the building's walls, so it is seen to come from that building
     var xs: [Double] = []
-    for piece in pieces where piece.count >= 3 {
+    func fill(_ piece: [LocalPoint], _ value: Float) {
+        guard piece.count >= 3 else { return }
         var lo = piece[0], hi = piece[0]
         for p in piece { lo.x = min(lo.x, p.x); lo.y = min(lo.y, p.y); hi.x = max(hi.x, p.x); hi.y = max(hi.y, p.y) }
         let j0 = max(0, Int(((lo.y - minY) / cellM).rounded(.up))), j1 = min(n - 1, Int(((hi.y - minY) / cellM).rounded(.down)))
-        guard j0 <= j1 else { continue }
+        guard j0 <= j1 else { return }
         for j in j0...j1 {
             let y = cy(j)
             xs.removeAll(keepingCapacity: true)
@@ -42,11 +44,13 @@ public func softShade(_ pieces: [[LocalPoint]], halfExtentM: Double, cellM: Doub
             while k + 1 < xs.count {
                 let i0 = max(0, Int(((xs[k] - minX) / cellM).rounded(.up)))
                 let i1 = min(n - 1, Int(((xs[k + 1] - minX) / cellM).rounded(.down)))
-                if i0 <= i1 { for i in i0...i1 { grid[j * n + i] = 1 } }
+                if i0 <= i1 { for i in i0...i1 { grid[j * n + i] = value } }
                 k += 2
             }
         }
     }
+    for piece in pieces { fill(piece, 1) }
+    for roof in roofs { fill(roof, 0) }
 
     // 2. blur: three box blurs each way come close to a Gaussian
     var tmp = [Float](repeating: 0, count: n * n)

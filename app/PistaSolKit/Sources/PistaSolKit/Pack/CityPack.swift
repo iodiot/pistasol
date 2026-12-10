@@ -56,13 +56,14 @@ public final class CityPack: @unchecked Sendable {
 
     public func clubs() throws -> [Club] {
         try query("""
-            SELECT id, name, lon, lat, address, phone, website, opening_hours, playtomic_url, note_json, verified
+            SELECT id, name, lon, lat, address, phone, website, opening_hours, playtomic_url, note_json, verified, aliases_json
             FROM clubs ORDER BY id
             """) { row in
             let note = row.text(9).flatMap { try? JSONDecoder().decode([String: String].self, from: Data($0.utf8)) }
+            let aliases = row.text(11).flatMap { try? JSONDecoder().decode([String].self, from: Data($0.utf8)) } ?? []
             return Club(id: row.text(0)!, name: row.text(1), center: GeoPoint(lon: row.double(2)!, lat: row.double(3)!),
                         address: row.text(4), phone: row.text(5), website: row.text(6), openingHours: row.text(7),
-                        playtomicURL: row.text(8), note: note, verified: row.bool(10) ?? false)
+                        playtomicURL: row.text(8), note: note, verified: row.bool(10) ?? false, aliases: aliases)
         }
     }
 

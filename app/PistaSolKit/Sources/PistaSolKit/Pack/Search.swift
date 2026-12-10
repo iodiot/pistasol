@@ -9,32 +9,69 @@ public struct SearchHit: Sendable, Equatable {
 }
 
 /// Case- and accent-insensitive, forgiving common spellings: "paddle"/"paddel" → "padel", doubled letters collapsed
-/// ("Bella" finds "Bela").
+/// ("Bella" finds "Bela"), apostrophes and the Catalan middle dot dropped ("lets" finds "Let's", "colegi" "Col·legi").
 private func fold(_ s: String) -> String {
     var t = s.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+    t.removeAll { "'’`·.".contains($0) }
     for variant in ["paddle", "paddel", "padle"] { t = t.replacingOccurrences(of: variant, with: "padel") }
     var out = ""
     for ch in t where out.last != ch || !ch.isLetter { out.append(ch) }
     return out
 }
 
-/// Clubs (and lone courts) whose name or address matches; prefix matches before contains, then by name.
+/// Little words names skip when people shorten them ("Reial Societat de Tennis" is RST).
+private let fillerWords: Set<String> = ["de", "del", "la", "el", "les", "els", "los", "las", "i", "y", "d", "l", "a"]
+
+private func words(_ folded: String) -> [String] {
+    folded.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).map(String.init)
+}
+
+/// Every word of the query matches the text: as the start of one of its words ("montj" → "Montjuïc"), or as the
+/// initials of words in a row, little words skipped ("cn" → "Club Natació", "cem" → "Complex Esportiu Municipal").
+private func wordsMatch(_ query: [String], _ folded: String) -> Bool {
+    let all = words(folded)
+    guard !all.isEmpty else { return false }
+    let content = all.filter { !fillerWords.contains($0) && $0.first?.isLetter == true }
+    let initials = content.compactMap(\.first)
+    return query.allSatisfy { q in
+        if all.contains(where: { $0.hasPrefix(q) }) { return true }
+        guard q.count >= 2, q.count <= initials.count, q.allSatisfy(\.isLetter) else { return false }
+        let letters = Array(q)
+        return (0...(initials.count - letters.count)).contains { start in
+            Array(initials[start..<(start + letters.count)]) == letters
+        }
+    }
+}
+
+/// Clubs (and lone courts) whose name, another name people know them by, or address matches. The whole query at the
+/// start of the name comes first; then names whose every query word matches (a word's start, or initials such as CN
+/// or CEM); then other names; then addresses. A hit found by another name is titled with it, the club's own name
+/// beneath.
 public func searchClubsAndCourts(_ query: String, clubs: [Club], courts: [Court]) -> [SearchHit] {
     let q = fold(query.trimmingCharacters(in: .whitespacesAndNewlines))
     guard !q.isEmpty else { return [] }
+    let qWords = words(q)
+    guard !qWords.isEmpty else { return [] }
+    func matches(_ folded: String) -> Bool { folded.contains(q) || wordsMatch(qWords, folded) }
     let firstCourt = Dictionary(courts.compactMap { c in c.clubID.map { ($0, c) } }, uniquingKeysWith: { a, _ in a })
     var scored: [(Int, SearchHit)] = []
     for club in clubs {
         guard let court = firstCourt[club.id] else { continue }
         let name = club.name.map(fold) ?? ""
         let address = club.address.map(fold) ?? ""
+        let title = club.name ?? "Padel court"
+        var hit = SearchHit(clubID: club.id, courtID: court.id, title: title, subtitle: club.address ?? "", center: club.center)
         let rank: Int
         if name.hasPrefix(q) { rank = 0 }
-        else if name.contains(q) { rank = 1 }
-        else if address.contains(q) { rank = 2 }
+        else if matches(name) { rank = 1 }
+        else if let alias = club.aliases.first(where: { fold($0).hasPrefix(q) }) ?? club.aliases.first(where: { matches(fold($0)) }) {
+            rank = fold(alias).hasPrefix(q) ? 0 : 1
+            // a named club shows the name that was searched for, its own beneath; an unnamed one the place it is in
+            if club.name != nil { hit.title = alias; hit.subtitle = title } else { hit.subtitle = alias }
+        }
+        else if matches(address) { rank = 2 }
         else { continue }
-        scored.append((rank, SearchHit(clubID: club.id, courtID: court.id, title: club.name ?? "Padel court",
-                                       subtitle: club.address ?? "", center: club.center)))
+        scored.append((rank, hit))
     }
     return scored.sorted { $0.0 != $1.0 ? $0.0 < $1.0 : $0.1.title < $1.1.title }.map(\.1)
 }

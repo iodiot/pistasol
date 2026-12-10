@@ -46,3 +46,29 @@ private func ellipse(_ cx: Double, _ cy: Double, _ rx: Double, _ ry: Double) -> 
 @Test func noShadowsNoShapes() {
     #expect(softShade([], halfExtentM: 40).isEmpty)
 }
+
+@Test func roofsStayLitSoTheShadowStartsAtTheWall() throws {
+    // a 10 m block casting a shadow 20 m to the north: the block itself plus the ground it shades
+    let block = square(0, 0, 10, 10)
+    let shapes = softShade([block, square(0, 10, 10, 30)], halfExtentM: 50, roofs: [block])
+    let s = try #require(shapes.first)
+    #expect(shapes.count == 1)
+    #expect(!contains(s.outer, LocalPoint(x: 5, y: 5)))      // the roof is in the sun
+    #expect(!contains(s.outer, LocalPoint(x: 5, y: 8.5)))
+    #expect(contains(s.outer, LocalPoint(x: 5, y: 11.5)))    // the shadow begins right at the wall
+    #expect(contains(s.outer, LocalPoint(x: 5, y: 25)))
+}
+
+@Test func aSceneHandsOutItsRoofsAndCrownsNearAPoint() {
+    let origin = GeoPoint(lon: 2.15, lat: 41.4)
+    let p = LocalProjection(origin: origin)
+    let near = BuildingFootprint(id: "b", rings: [square(0, 0, 10, 10).map(p.unproject)], heightM: 20,
+                                 heightSource: "osm", isRoof: false)
+    let far = BuildingFootprint(id: "f", rings: [square(500, 500, 510, 510).map(p.unproject)], heightM: 20,
+                                heightSource: "osm", isRoof: false)
+    let tree = TreeCanopy(id: "t", center: p.unproject(LocalPoint(x: 30, y: 0)), heightM: 8, canopyRadiusM: 3)
+    let scene = ShadowScene(buildings: [near, far], trees: [tree], origin: origin)
+    #expect(scene.footprints(within: 100).count == 1)
+    let crowns = scene.crowns(within: 100)
+    #expect(crowns.count == 1 && abs(crowns[0].center.x - 30) < 0.01 && crowns[0].radiusM == 3)
+}

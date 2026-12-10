@@ -26,8 +26,17 @@ public struct Recentre: Sendable {
 
     public init() {}
 
-    /// The point to show now, if any. A fresh fix is asked for either way.
-    public mutating func pressed(lastFix: Fix?, at now: Date) -> GeoPoint? {
+    /// The point to show now, if any. A fresh fix is asked for unless `tracking` already shows it.
+    ///
+    /// `tracking`: location updates are running, and they report only movement, so the last fix is where the
+    /// phone is however old it is: it shows at once and nothing waits for another.
+    public mutating func pressed(lastFix: Fix?, at now: Date, tracking: Bool = false) -> GeoPoint? {
+        if tracking, let lastFix {
+            waiting = false
+            shown = nil
+            fallback = nil
+            return lastFix.point
+        }
         waiting = true
         fallback = lastFix?.point
         if let lastFix, now.timeIntervalSince(lastFix.time) <= Self.recentFixS {

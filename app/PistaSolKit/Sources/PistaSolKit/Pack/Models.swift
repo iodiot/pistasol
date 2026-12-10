@@ -58,6 +58,8 @@ public struct Club: Identifiable, Sendable {
     public var playtomicURL: String?
     public var note: [String: String]?
     public var verified: Bool
+    /// Other names people know the club by (the padel operator's, a short name, the park or school it is in).
+    public var aliases: [String] = []
 }
 
 public struct BuildingFootprint: Sendable {

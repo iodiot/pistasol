@@ -75,3 +75,68 @@ let courts = [courtAt("k1", club: "c1", lon: 2.13, lat: 41.39), courtAt("k2", cl
     #expect(searchClubsAndCourts("pádel center", clubs: bela, courts: k).first?.clubID == "b1")
     #expect(searchClubsAndCourts("tennis", clubs: bela, courts: k).isEmpty)
 }
+
+// MARK: other names people know a club by
+
+let knownAs: [Club] = {
+    var montjuic = club("m", "Club Natació Montjuïc", lon: 2.145, lat: 41.362)
+    montjuic.aliases = ["Let's Pàdel"]
+    var park = club("p", nil, lon: 2.215, lat: 41.406, address: "Carrer de Llull 1")
+    park.aliases = ["Parc de Diagonal Mar"]
+    return [montjuic, park]
+}()
+let knownAsCourts = [courtAt("km", club: "m", lon: 2.145, lat: 41.362), courtAt("kp", club: "p", lon: 2.215, lat: 41.406)]
+
+@Test func anAliasFindsTheClubAndLeadsTheHit() throws {
+    let hit = try #require(searchClubsAndCourts("lets padel", clubs: knownAs, courts: knownAsCourts).first)
+    #expect(hit.clubID == "m" && hit.title == "Let's Pàdel" && hit.subtitle == "Club Natació Montjuïc")
+}
+
+@Test func theClubsOwnNameStillLeadsWhenItMatches() throws {
+    let hit = try #require(searchClubsAndCourts("natacio", clubs: knownAs, courts: knownAsCourts).first)
+    #expect(hit.title == "Club Natació Montjuïc" && hit.subtitle == "")
+}
+
+@Test func anUnnamedClubIsFoundByThePlaceItIsIn() throws {
+    let hit = try #require(searchClubsAndCourts("diagonal mar", clubs: knownAs, courts: knownAsCourts).first)
+    #expect(hit.clubID == "p" && hit.title == "Padel court" && hit.subtitle == "Parc de Diagonal Mar")
+}
+
+@Test func punctuationInNamesDoesNotGetInTheWay() {
+    var school = club("s", "Col·legi Xaloc", lon: 2.119, lat: 41.355)
+    school.aliases = []
+    #expect(searchClubsAndCourts("colegi xaloc", clubs: [school], courts: [courtAt("ks", club: "s", lon: 2.119, lat: 41.355)])
+        .first?.clubID == "s")
+}
+
+// MARK: words and abbreviations
+
+let catalanClubs: [Club] = [
+    club("cn", "Club Natació Montjuïc", lon: 2.145, lat: 41.362),
+    club("cem", "Complex Esportiu Muncipal Maresme", lon: 2.213, lat: 41.412),
+    club("rst", "Reial Societat de Tennis Pompeia", lon: 2.146, lat: 41.368),
+    club("ct", "Club Tennis Barcino", lon: 2.139, lat: 41.410),
+]
+let catalanCourts = catalanClubs.map { courtAt("k-\($0.id)", club: $0.id, lon: $0.center.lon, lat: $0.center.lat) }
+
+func firstHit(_ q: String) -> String? { searchClubsAndCourts(q, clubs: catalanClubs, courts: catalanCourts).first?.clubID }
+
+@Test func abbreviationsFindTheClub() {
+    #expect(firstHit("CN Montjuic") == "cn")
+    #expect(firstHit("cn montjuïc") == "cn")
+    #expect(firstHit("CEM Maresme") == "cem")
+    #expect(firstHit("RST Pompeia") == "rst")        // "de" is skipped when spelling out the initials
+    #expect(firstHit("ct barcino") == "ct")
+}
+
+@Test func wordsMatchInAnyOrderAndByTheirStart() {
+    #expect(firstHit("montjuic natacio") == "cn")
+    #expect(firstHit("natac montj") == "cn")
+    #expect(firstHit("tenis pompeia") == "rst")       // one n or two
+    #expect(firstHit("pompeia") == "rst")
+}
+
+@Test func aWordThatMatchesNothingKeepsTheClubOut() {
+    #expect(firstHit("montjuic barcino") == nil)
+    #expect(firstHit("cx montjuic") == nil)
+}

@@ -26,8 +26,15 @@ func building(_ id: String, x0: Double, y0: Double, x1: Double, y1: Double, heig
 let emptyScene = ShadowScene(buildings: [], trees: [], origin: origin)
 
 @Test func openCourtInSun() {
+    // a high sun: the walls' own shade is a thin strip
+    let s = courtSunState(court: openCourt(), scene: emptyScene, sun: SunPosition(azimuthDeg: 200, altitudeDeg: 70), at: .now, sunset: nil)
+    #expect(s.exposure == .sun && s.shadedShareWithWalls < 0.2)
+}
+
+@Test func theCourtsOwnWallsCountAsShade() {
+    // sun at 40° nearly along the court: the 4 m back wall shades almost 5 m of it
     let s = courtSunState(court: openCourt(), scene: emptyScene, sun: SunPosition(azimuthDeg: 200, altitudeDeg: 40), at: .now, sunset: nil)
-    #expect(s.exposure == .sun && s.shadedShare < 0.2)
+    #expect(s.shadedShare == 0 && s.exposure == .partly)
 }
 
 @Test func tallBuildingSouthShadesCourt() {
@@ -40,7 +47,7 @@ let emptyScene = ShadowScene(buildings: [], trees: [], origin: origin)
 @Test func rooftopCourtNotShadedByItsOwnBuilding() {
     let scene = ShadowScene(buildings: [building("roof", x0: -15, y0: -15, x1: 15, y1: 15, height: 20)], trees: [], origin: origin)
     let s = courtSunState(court: openCourt(), scene: scene, sun: SunPosition(azimuthDeg: 200, altitudeDeg: 40), at: .now, sunset: nil)
-    #expect(s.exposure == .sun)
+    #expect(s.shadedShare == 0 && s.exposure != .shade)   // only its own walls' shade
 }
 
 @Test func sunDownMeansNoSun() {
@@ -93,10 +100,10 @@ let emptyScene = ShadowScene(buildings: [], trees: [], origin: origin)
 }
 
 
-@Test func wallShadeIsReportedSeparately() {
+@Test func wallShadeIsReportedSeparatelyAndCounts() {
     let s = courtSunState(court: openCourt(), scene: emptyScene, sun: SunPosition(azimuthDeg: 180, altitudeDeg: 10), at: .now, sunset: nil)
-    #expect(s.exposure == .sun)
-    #expect(s.shadedShareWithWalls > 0.5)
+    #expect(s.shadedShare == 0)
+    #expect(s.shadedShareWithWalls > 0.5 && s.exposure != .sun)
 }
 
 @Test func precomputedShadowSetGivesTheSameState() {
@@ -155,7 +162,7 @@ let podium = [building("podium-north", x0: -15, y0: -2, x1: 15, y1: 15, height: 
     let scene = ShadowScene(buildings: podium, trees: [], origin: origin)
     let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 15)
     let s = courtSunState(court: openCourt(), scene: scene, sun: sun, at: .now, sunset: nil)
-    #expect(s.exposure == .sun && s.shadedShare == 0)
+    #expect(s.shadedShare == 0)   // the podium's other parts cast nothing on it; only its walls do
     let set = scene.shadowSet(sun: sun)
     #expect(courtShadeCells(court: openCourt(), scene: scene, shadowSet: set, sun: sun).isEmpty)
     #expect(courtShadePolygons(court: openCourt(), scene: scene, shadowSet: set, sun: sun).isEmpty)
@@ -167,4 +174,34 @@ let podium = [building("podium-north", x0: -15, y0: -2, x1: 15, y1: 15, height: 
     let scene = ShadowScene(buildings: podium + [tower], trees: [], origin: origin)
     let s = courtSunState(court: openCourt(), scene: scene, sun: SunPosition(azimuthDeg: 180, altitudeDeg: 30), at: .now, sunset: nil)
     #expect(s.exposure == .shade)
+}
+
+@Test func theCourtsOwnWallsShadeItOnTheMapToo() {
+    // sun from the south at 30°: the 4 m back wall at end A (south) shades about 6.9 m of the court
+    let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 30)
+    let pieces = courtWallShadePolygons(court: openCourt(), projection: emptyScene.projection, sun: sun)
+        .map { $0.map(emptyScene.projection.project) }
+    #expect(!pieces.isEmpty)
+    #expect(pieces.allSatisfy { $0.allSatisfy { abs($0.x) <= 5.001 && abs($0.y) <= 10.001 } })
+    #expect(pieces.contains { contains($0, LocalPoint(x: 0, y: -8)) })
+    #expect(!pieces.contains { contains($0, LocalPoint(x: 0, y: 0)) })
+    #expect(courtWallShadePolygons(court: openCourt(covered: true), projection: emptyScene.projection, sun: sun).isEmpty)
+    #expect(courtWallShadePolygons(court: openCourt(), projection: emptyScene.projection,
+                                   sun: SunPosition(azimuthDeg: 180, altitudeDeg: -3)).isEmpty)
+}
+
+@Test func theMapDrawsTheSameCourtTheShadeIsWorkedOutFor() throws {
+    // a court whose mapped shape was half a court: it is drawn as the 20 x 10 court the shade is worked out for
+    var c = openCourt(bearing: 55)
+    c.lengthM = 20; c.widthM = 10
+    let ring = try #require(courtFootprint(court: c))
+    let p = LocalProjection(origin: c.center)
+    let local = ring.map(p.project)
+    #expect(local.count == 4)
+    let side = { (a: LocalPoint, b: LocalPoint) in hypot(a.x - b.x, a.y - b.y) }
+    #expect(abs(side(local[0], local[1]) - 20) < 0.01 && abs(side(local[1], local[2]) - 10) < 0.01)
+    // the long side runs at the court's bearing (55°, from north towards east)
+    let along = local[1] - local[0]
+    #expect(abs(atan2(along.x, along.y) * 180 / .pi - 55) < 0.5)
+    #expect(courtFootprint(court: court(bearing: nil)) == nil)
 }

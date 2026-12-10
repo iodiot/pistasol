@@ -50,6 +50,16 @@ public struct ShadowScene: Sendable {
     let casters: [Caster]
     let trees: [Tree]
 
+    /// Building footprints whose box comes within `m` of the scene's origin, for drawing.
+    public func footprints(within m: Double) -> [[LocalPoint]] {
+        casters.filter { $0.box.maxX >= -m && $0.box.minX <= m && $0.box.maxY >= -m && $0.box.minY <= m }.map(\.footprint)
+    }
+
+    /// Tree crowns within `m` of the scene's origin, for drawing where tree shadows come from.
+    public func crowns(within m: Double) -> [(center: LocalPoint, radiusM: Double)] {
+        trees.filter { hypot($0.center.x, $0.center.y) <= m }.map { ($0.center, $0.radiusM) }
+    }
+
     public init(buildings: [BuildingFootprint], trees: [TreeCanopy], origin: GeoPoint) {
         let projection = LocalProjection(origin: origin)
         self.projection = projection
@@ -197,7 +207,9 @@ public func courtSunState(court: Court, scene: ShadowScene, shadowSet: ShadowSet
     let n = Double(samples.count)
     state.shadedShare = Double(byCity.filter { $0 }.count) / n
     state.shadedShareWithWalls = Double(zip(byCity, byWalls).filter { $0 || $1 }.count) / n
-    state.exposure = state.shadedShare > shadeShareThreshold ? .shade : state.shadedShare < sunShareThreshold ? .sun : .partly
+    // the court's own walls shade it too: a player standing in that shade is in the shade
+    let share = state.shadedShareWithWalls
+    state.exposure = share > shadeShareThreshold ? .shade : share < sunShareThreshold ? .sun : .partly
 
     if let end = sunInEyes(court: court, sun: sun) {
         state.sunInEyes = end
@@ -308,4 +320,23 @@ public func pieceDistances(_ set: ShadowSet, scene: ShadowScene) -> [Double] {
         }
         return hypot(c.x, c.y)
     }
+}
+
+/// Shade the court's own walls cast on it (the back walls and the side glass), clipped to the court: what the
+/// court diagram shows, for drawing on the map.
+public func courtWallShadePolygons(court: Court, projection: LocalProjection, sun: SunPosition) -> [[GeoPoint]] {
+    guard sun.isUp, !court.isUnderRoof, let outline = courtOutline(court, projection: projection) else { return [] }
+    return courtWallSegments(court: court, projection: projection).compactMap { wall -> [GeoPoint]? in
+        guard let shadow = wallShadowPolygon(wall, sun: sun) else { return nil }
+        let piece = clip(shadow, to: outline)
+        return piece.count >= 3 ? piece.map(projection.unproject) : nil
+    }
+}
+
+/// The court as the map draws it: the same rectangle its sun, shade and diagram are worked out for, so the map and
+/// the diagram show one court. Nil when the orientation is unknown (the map then draws the mapped shape).
+public func courtFootprint(court: Court) -> [GeoPoint]? {
+    guard court.hasReliableOrientation else { return nil }
+    let projection = LocalProjection(origin: court.center)
+    return courtOutline(court, projection: projection)?.map(projection.unproject)
 }

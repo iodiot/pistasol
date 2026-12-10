@@ -1,0 +1,47 @@
+import Foundation
+import Testing
+@testable import PistaSolKit
+
+let indexJSON = """
+{
+  "format": 1,
+  "cities": [
+    {"id": "barcelona", "name": "Barcelona", "version": "20261210.16", "pack_format": 2,
+     "center": [2.1405, 41.3925], "bbox": [1.989, 41.269, 2.292, 41.516],
+     "files": [{"name": "pack.sqlite", "url": "https://example.test/barcelona-pack.sqlite", "bytes": 11063296, "sha256": "aa"},
+               {"name": "manifest.json", "url": "https://example.test/barcelona-manifest.json", "bytes": 746, "sha256": "bb"},
+               {"name": "basemap.pmtiles", "url": "https://example.test/barcelona-basemap.pmtiles", "bytes": 42276833, "sha256": "cc"}]},
+    {"id": "valencia", "name": "València", "version": "20261210.18", "pack_format": 2,
+     "center": [-0.376, 39.47], "bbox": [-0.49, 39.23, -0.21, 39.61],
+     "files": [{"name": "pack.sqlite", "url": "https://example.test/valencia-pack.sqlite", "bytes": 9000000, "sha256": "dd"}]}
+  ]
+}
+"""
+
+@Test func theIndexReadsItsCitiesAndTheirFiles() throws {
+    let index = try JSONDecoder().decode(CityIndex.self, from: Data(indexJSON.utf8))
+    #expect(index.cities.map(\.id) == ["barcelona", "valencia"])
+    let bcn = index.cities[0]
+    #expect(bcn.totalBytes == 11063296 + 746 + 42276833)
+    #expect(bcn.files.first?.url.absoluteString == "https://example.test/barcelona-pack.sqlite")
+}
+
+@Test func aPlaceIsInTheCityWhoseAreaHoldsIt() throws {
+    let index = try JSONDecoder().decode(CityIndex.self, from: Data(indexJSON.utf8))
+    #expect(index.city(at: GeoPoint(lon: -0.376, lat: 39.47))?.id == "valencia")
+    #expect(index.city(at: GeoPoint(lon: 2.17, lat: 41.39))?.id == "barcelona")
+    #expect(index.city(at: GeoPoint(lon: -3.70, lat: 40.42)) == nil)           // Madrid: no pack yet
+}
+
+@Test func anIndexForANewerPackFormatIsLeftOut() throws {
+    var index = try JSONDecoder().decode(CityIndex.self, from: Data(indexJSON.utf8))
+    index.cities[1].packFormat = CityIndex.supportedPackFormat + 1
+    #expect(index.usable.map(\.id) == ["barcelona"])
+}
+
+@Test func packVersionsCompareAsNumbers() {
+    #expect(packVersion("20261210.2", isOlderThan: "20261210.19"))
+    #expect(!packVersion("20261210.19", isOlderThan: "20261210.2"))
+    #expect(packVersion("20261209.23", isOlderThan: "20261210.1"))
+    #expect(!packVersion("20261210.19", isOlderThan: "20261210.19"))
+}

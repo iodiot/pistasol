@@ -16,10 +16,10 @@
   "counts": {
     "courts": 4,
     "clubs": 3,
-    "buildings": 5,
+    "buildings": 1,
     "trees": 0,
     "transit": 4,
-    "buildings_default_height": 3
+    "buildings_default_height": 1
   },
   "sources": [
     {

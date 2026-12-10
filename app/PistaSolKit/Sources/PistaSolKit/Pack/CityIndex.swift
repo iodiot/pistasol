@@ -1,0 +1,64 @@
+import Foundation
+
+/// The cities the app can show, with where to download each city's pack. One copy ships with the app; a newer one
+/// is fetched from the project's GitHub release, so a new city needs no new app version.
+public struct CityIndex: Codable, Sendable {
+    /// The highest pack format this app reads (2 added club aliases).
+    public static let supportedPackFormat = 2
+
+    public var format: Int
+    public var cities: [CityEntry]
+
+    public init(format: Int, cities: [CityEntry]) {
+        self.format = format
+        self.cities = cities
+    }
+
+    /// Cities whose pack this app can read.
+    public var usable: [CityEntry] { cities.filter { $0.packFormat <= Self.supportedPackFormat } }
+
+    /// The city whose area holds a place, among those this app can read.
+    public func city(at point: GeoPoint) -> CityEntry? {
+        usable.first { $0.contains(point) }
+    }
+}
+
+public struct CityEntry: Codable, Sendable, Identifiable, Equatable {
+    public var id: String
+    public var name: String
+    /// The pack's version (its manifest's): a downloaded pack older than this is replaced.
+    public var version: String
+    public var packFormat: Int
+    public var center: [Double]
+    public var bbox: [Double]
+    public var files: [PackFile]
+
+    enum CodingKeys: String, CodingKey {
+        case id, name, version, center, bbox, files
+        case packFormat = "pack_format"
+    }
+
+    public var totalBytes: Int { files.reduce(0) { $0 + $1.bytes } }
+
+    public func contains(_ p: GeoPoint) -> Bool {
+        bbox.count == 4 && p.lon >= bbox[0] && p.lon <= bbox[2] && p.lat >= bbox[1] && p.lat <= bbox[3]
+    }
+}
+
+public struct PackFile: Codable, Sendable, Equatable {
+    /// The name the file has in the pack's folder: pack.sqlite, manifest.json or basemap.pmtiles.
+    public var name: String
+    public var url: URL
+    public var bytes: Int
+    public var sha256: String
+}
+
+/// Pack versions are "<yyyymmdd>.<hour>" with the hour not padded: compared part by part as numbers.
+public func packVersion(_ a: String, isOlderThan b: String) -> Bool {
+    let x = a.split(separator: ".").map { Int($0) ?? 0 }, y = b.split(separator: ".").map { Int($0) ?? 0 }
+    for i in 0..<max(x.count, y.count) {
+        let p = i < x.count ? x[i] : 0, q = i < y.count ? y[i] : 0
+        if p != q { return p < q }
+    }
+    return false
+}

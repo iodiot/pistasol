@@ -42,3 +42,10 @@ private let t0 = Date(timeIntervalSince1970: 1_800_000_000)
     _ = shown.pressed(lastFix: Fix(point: home, time: t0), at: t0)
     #expect(shown.failed() == .nothing)
 }
+
+@Test func whileTrackingTheLastFixShowsAtOnceHoweverOldAndLaterFixesLeaveTheMapAlone() {
+    // continuous updates only report movement, so a still phone's last fix is old yet still where it is
+    var r = Recentre()
+    #expect(r.pressed(lastFix: Fix(point: home, time: t0), at: t0.addingTimeInterval(3600), tracking: true) == home)
+    #expect(r.fixArrived(club) == nil)   // walking on later does not pull the map along
+}
