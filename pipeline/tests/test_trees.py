@@ -48,3 +48,22 @@ def test_valencia_inventory_gives_height_and_crown_from_its_classes():
     assert (trees["3"].height_m, trees["3"].canopy_radius_m) == (14.0, 7.0)
     assert (trees["4"].height_m, trees["4"].canopy_radius_m) == (8.0, 2.5)   # no data: a middling tree
     assert trees["1"].canopy_source == "inventory_classes"
+
+
+def test_trees_from_a_projected_csv(tmp_path):
+    # Madrid's inventory: UTF-8 with a BOM, ";" between fields, UTM 30N metres, heights with a decimal comma
+    path = tmp_path / "trees.csv"
+    path.write_text("﻿ASSETNUM;X;Y;ALTURA_TOTAL\r\n"
+                    "1;440300.0;4474600.0;12\r\n"
+                    "2;440310.0;4474600.0;0,5\r\n"        # a sapling: no shade worth drawing
+                    "3;440320.0;4474600.0;\r\n"           # no height recorded
+                    "4;999999.0;4474600.0;10\r\n", encoding="utf-8")   # outside the area
+    from padelpack.trees import load_trees_projected_csv
+    area = box(-3.72, 40.40, -3.68, 40.43)
+    columns = {"id": "ASSETNUM", "x": "X", "y": "Y", "height": "ALTURA_TOTAL", "crs": "EPSG:25830", "delimiter": ";"}
+    trees = load_trees_projected_csv(path, area, columns)
+    assert [t.id for t in trees] == ["1", "3"]
+    t = trees[0]
+    assert t.point.x == pytest.approx(-3.7037, abs=0.0002) and t.point.y == pytest.approx(40.4199, abs=0.0002)
+    assert t.height_m == 12 and 2.5 <= t.canopy_radius_m <= 4.5
+    assert trees[1].height_m == 8.0              # unknown height: a middling tree

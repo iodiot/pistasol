@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 
 @dataclass(frozen=True)
@@ -14,7 +15,7 @@ class CityConfig:
     boundary_relation_id: int
     bbox: tuple[float, float, float, float]  # min_lon, min_lat, max_lon, max_lat
     timezone: str
-    sources: dict[str, str] = field(default_factory=dict)
+    sources: dict[str, Any] = field(default_factory=dict)
     basemap_margin_deg: float = 0.12
     # Courts, clubs and shade are kept this far around the city boundary (neighbouring towns count too).
     area_buffer_m: float = 0.0

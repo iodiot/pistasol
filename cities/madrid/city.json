@@ -1,0 +1,22 @@
+{
+  "id": "madrid",
+  "name": "Madrid",
+  "osm_extract_url": "https://download.geofabrik.de/europe/spain/madrid-latest.osm.pbf",
+  "boundary_relation_id": 5326784,
+  "bbox": [
+    -3.95,
+    40.26,
+    -3.46,
+    40.69
+  ],
+  "timezone": "Europe/Madrid",
+  "sources": {
+    "trees_csv": "https://datos.madrid.es/dataset/300761-0-arbolado-especies/resource/300761-8-arbolado-especies/download/300761-6-arbolado-especies.csv",
+    "trees_csv_columns": {"id": "ASSETNUM", "x": "X", "y": "Y", "height": "ALTURA_TOTAL", "crs": "EPSG:25830", "delimiter": ";"},
+    "trees_name": "Ayuntamiento de Madrid — Datos Abiertos",
+    "trees_licence": "CC BY 4.0",
+    "catastro_buildings_atom": "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/28/ES.SDGC.BU.atom_28.xml"
+  },
+  "area_buffer_m": 5000,
+  "basemap_margin_deg": 0.05
+}

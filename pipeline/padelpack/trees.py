@@ -1,5 +1,5 @@
 """Street trees from a city's open inventory: Barcelona's sizes are estimated from its tree categories, València's
-come from the height and crown classes it records."""
+come from the height and crown classes it records, Madrid's from the height it records."""
 from __future__ import annotations
 
 import csv
@@ -31,7 +31,7 @@ class Tree:
     point: Point  # WGS84
     height_m: float
     canopy_radius_m: float
-    canopy_source: Literal["bcn_category_estimate", "inventory_classes"] = "bcn_category_estimate"
+    canopy_source: Literal["bcn_category_estimate", "inventory_classes", "height_estimate"] = "bcn_category_estimate"
 
 
 def _size(row: dict[str, str]) -> tuple[float, float]:
@@ -95,4 +95,42 @@ def load_trees_geojson(path: Path, boundary: BaseGeometry) -> list[Tree]:
                               height if height is not None else UNKNOWN_SIZE[0],
                               max(1.0, crown / 2) if crown is not None else UNKNOWN_SIZE[1],
                               canopy_source="inventory_classes"))
+    return trees
+
+
+# A tree this low casts no shade worth drawing on a court.
+MIN_TREE_HEIGHT_M = 2.0
+
+
+def _crown_radius_from_height(height_m: float) -> float:
+    """Crown radius when only the height is known: about a quarter of the height, within what street trees reach."""
+    return min(6.0, max(1.0, 0.25 * height_m + 0.5))
+
+
+def load_trees_projected_csv(path: Path, boundary: BaseGeometry, columns: dict[str, str]) -> list[Tree]:
+    """Trees from a CSV in a projected system with a recorded height (Madrid's inventory). `columns` names the id,
+    x, y and height columns, the coordinates' `crs` and the `delimiter`; a missing height is a middling tree."""
+    from pyproj import Transformer
+    to_wgs84 = Transformer.from_crs(columns["crs"], "EPSG:4326", always_xy=True)
+    shapely.prepare(boundary)
+    trees = []
+    with open(path, encoding="utf-8-sig", newline="") as fh:
+        for row in csv.DictReader(fh, delimiter=columns.get("delimiter", ",")):
+            try:
+                x, y = float(row[columns["x"]].replace(",", ".")), float(row[columns["y"]].replace(",", "."))
+            except (KeyError, ValueError, AttributeError):
+                continue
+            point = Point(*to_wgs84.transform(x, y))
+            if not boundary.contains(point):
+                continue
+            raw = (row.get(columns["height"]) or "").strip().replace(",", ".")
+            try:
+                height = float(raw) if raw else None
+            except ValueError:
+                height = None
+            if height is not None and height < MIN_TREE_HEIGHT_M:
+                continue
+            h = height if height is not None else UNKNOWN_SIZE[0]
+            trees.append(Tree(str(row[columns["id"]]), point, h, _crown_radius_from_height(h),
+                              canopy_source="height_estimate"))
     return trees
