@@ -1,63 +1,81 @@
 import PistaSolKit
 import SwiftUI
 
+/// Height of the top bar's capsules.
+private let topBarHeight: CGFloat = 40
+
 struct TopBar: View {
     @Bindable var model: AppModel
     @Binding var language: AppLanguage
+    /// Where the map tools go; regular width keeps the locate button over the map's corner.
+    var tools: ToolsPlacement = .hangingLocateFloats
     @State private var showCities = false
     @State private var showDate = false
     @State private var showSearch = false
 
     var body: some View {
-        // one row where it fits; on narrow screens the map buttons sit in a row under the date
+        // one row: the place (search and city) on the leading side, the time on the trailing side
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: 10) {
-                leading
-                mapButtons
-                Spacer(minLength: 10)
-                dateButton
-            }
+            row(withCount: true)
+            row(withCount: false)
             VStack(alignment: .trailing, spacing: 8) {
-                HStack(spacing: 10) {
-                    leading
-                    Spacer(minLength: 8)
-                    dateButton
-                }
-                mapButtons
+                HStack { place(withCount: false); Spacer(minLength: 0) }
+                HStack(spacing: 10) { if tools == .inBar { toolsGroup(.horizontal) }; dateButton }
             }
         }
-        .padding(.horizontal, 14)
         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { model.topBarBottom = $0 }
+        // otherwise the map tools hang 10 pt under the row's trailing end, over the map, taking no room from the card
+        .overlay(alignment: .bottomTrailing) {
+            // the guide sits on a container: SwiftUI drops it from a view inside an `if`
+            VStack { if tools != .inBar { toolsGroup(.vertical) } }
+                .alignmentGuide(.bottom) { $0[.top] - 10 }
+        }
+        .padding(.horizontal, 14)
         .sheet(isPresented: $showCities) { CityPicker(model: model).presentationDetents([.height(260), .large]) }
         .sheet(isPresented: $showSearch) { SearchSheet(model: model).presentationDetents([.medium, .large]) }
         .sheet(isPresented: $showDate) { DateSheet(model: model).presentationDetents([.medium, .large]) }
     }
 
-    private var mapButtons: some View {
-        HStack(spacing: 8) {
-            LocateButton(model: model)
-            FiltersButton(model: model)
-            SettingsButton(language: $language)
+    private func row(withCount: Bool) -> some View {
+        HStack(spacing: 10) {
+            place(withCount: withCount)
+            Spacer(minLength: 10)
+            if tools == .inBar { toolsGroup(.horizontal) }
+            dateButton
         }
     }
 
-    private var leading: some View {
-        HStack(spacing: 10) {
-            Button { showCities = true } label: {
-                ViewThatFits(in: .horizontal) {
-                    cityLabel(withCount: true)
-                    cityLabel(withCount: false)
-                }
-            }
+    private func toolsGroup(_ axis: Axis) -> some View {
+        MapToolsGroup(model: model, language: $language, withLocate: tools != .hangingLocateFloats, axis: axis)
+    }
+
+    /// Search and the city in one capsule: the magnifier finds a court, the name opens the city.
+    private func place(withCount: Bool) -> some View {
+        HStack(spacing: 0) {
             Button { showSearch = true } label: {
                 Image(systemName: "magnifyingglass").font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(Color(StyleE.sheetText))
-                    .frame(width: 38, height: 38)
-                    .background(Circle().fill(Color(StyleE.sheet).opacity(0.96)))
-                    .shadow(color: .black.opacity(0.08), radius: 4, y: 1)
+                    .frame(width: 42, height: topBarHeight)
+                    .contentShape(Rectangle())
             }
             .accessibilityLabel("Find a court")
+            Rectangle().fill(Color(StyleE.secondaryText).opacity(0.3)).frame(width: 1, height: 20)
+            Button { showCities = true } label: {
+                HStack(spacing: 6) {
+                    Text(model.pack.manifest.name).font(StyleE.serif(15, bold: true)).lineLimit(1).fixedSize()
+                    Image(systemName: "chevron.down").font(.system(size: 10, weight: .bold))
+                    if withCount {
+                        Text("\(model.visibleCourts.count) courts").font(StyleE.serif(12))
+                            .foregroundStyle(Color(StyleE.secondaryText)).lineLimit(1).fixedSize()
+                    }
+                }
+                .padding(.leading, 10).padding(.trailing, 14)
+                .frame(height: topBarHeight)
+                .contentShape(Rectangle())
+            }
         }
+        .foregroundStyle(Color(StyleE.sheetText))
+        .background(Capsule().fill(Color(StyleE.sheet).opacity(0.96)))
+        .shadow(color: .black.opacity(0.08), radius: 4, y: 1)
     }
 
     private var dateButton: some View {
@@ -68,7 +86,8 @@ struct TopBar: View {
                 }
                 .font(StyleE.serif(14, bold: true))
                 .foregroundStyle(Color(StyleE.sheet))
-                .padding(.horizontal, 14).padding(.vertical, 9)
+                .padding(.horizontal, 14)
+                .frame(height: topBarHeight)
                 .background(Capsule().fill(Color(StyleE.ink)))
             }
         }
@@ -101,6 +120,35 @@ struct TopBar: View {
         f.locale = AppLanguage.current.locale
         f.setLocalizedDateFormatFromTemplate("d MMM")
         return f.string(from: model.date) + " · "
+    }
+}
+
+/// Filters and settings (and locate, when it has no room over the card) in one light capsule: stacked under
+/// the time, or in a row inside the top bar when the card leaves no room under it.
+struct MapToolsGroup: View {
+    @Bindable var model: AppModel
+    @Binding var language: AppLanguage
+    var withLocate = false
+    var axis: Axis = .vertical
+
+    var body: some View {
+        let layout = axis == .vertical ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(spacing: 0))
+        layout {
+            if withLocate {
+                LocateButton(model: model, plain: true)
+                divider
+            }
+            FiltersButton(model: model, plain: true)
+            divider
+            SettingsButton(language: $language, plain: true)
+        }
+        .background(Capsule().fill(Color(StyleE.sheet).opacity(0.96)))
+        .shadow(color: .black.opacity(0.08), radius: 4, y: 1)
+    }
+
+    private var divider: some View {
+        Rectangle().fill(Color(StyleE.secondaryText).opacity(0.3))
+            .frame(width: axis == .vertical ? 20 : 1, height: axis == .vertical ? 1 : 20)
     }
 }
 

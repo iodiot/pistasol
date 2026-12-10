@@ -59,16 +59,26 @@ struct ContentView: View {
                                 .frame(width: min(440, geo.size.width / 2 - 28))
                                 .padding(.leading, 14)
                             Spacer(minLength: 0)
+                            LocateButton(model: model).padding(.trailing, 24).padding(.bottom, 16)
                         }
                     }
                 }
             } else {
             VStack {
-                TopBar(model: model, language: $language)
+                TopBar(model: model, language: $language, tools: model.toolsPlacement)
                     // devices whose safe area has no top inset (iPhone Duo) still need air under the rounded corner
                     .padding(.top, 10)
                 Spacer()
                 BottomPanel(model: model)
+                    // the locate button floats just above the card's trailing corner, moving with it
+                    .overlay(alignment: .topTrailing) {
+                        if model.toolsPlacement == .hangingLocateFloats {
+                            // 44 pt button, 10 pt clear of the card's top edge
+                            LocateButton(model: model)
+                                .padding(.trailing, 14)
+                                .offset(y: -54)
+                        }
+                    }
             }
             }
         }
@@ -158,9 +168,11 @@ extension BottomPanel {
     }
 }
 
-/// Round ink button above the bottom card that recentres the map on the user.
+/// Round button over the bottom card's trailing corner, in reach of the thumb, that recentres the map on the user.
 struct LocateButton: View {
     @Bindable var model: AppModel
+    /// Inside a group that draws the background.
+    var plain = false
 
     var body: some View {
         Button {
@@ -170,7 +182,8 @@ struct LocateButton: View {
                 model.location.locate()
             }
         } label: {
-            MapControlIcon(systemName: model.location.location == nil ? "location" : "location.fill")
+            MapControlIcon(systemName: model.location.location == nil ? "location" : "location.fill",
+                           size: plain ? 40 : 44, plain: plain)
         }
         .accessibilityLabel("Show my location")
     }

@@ -56,11 +56,13 @@ struct SettingsSheet: View {
 /// Small round button in the right-hand column that opens Settings.
 struct SettingsButton: View {
     @Binding var language: AppLanguage
+    /// Inside a group that draws the background.
+    var plain = false
     @State private var show = false
 
     var body: some View {
         Button { show = true } label: {
-            MapControlIcon(systemName: "gearshape")
+            MapControlIcon(systemName: "gearshape", size: 40, plain: plain)
         }
         .accessibilityLabel("Settings")
         .sheet(isPresented: $show) { SettingsSheet(language: $language).presentationDetents([.large]) }

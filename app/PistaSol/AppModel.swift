@@ -23,6 +23,16 @@ final class AppModel {
     var panelFrame: CGRect = .zero
     /// Bottom edge of the top bar on screen (it wraps to two rows on narrow screens).
     var topBarBottom: CGFloat = 0
+    /// Where the map tools go, by the room between the top bar and the card. The tools (filters and settings,
+    /// 81 pt) hang 10 pt under the bar, and the locate button floats 10 pt over the card (44 + 2 × 10 pt);
+    /// with less room the locate button joins the hanging tools (122 pt), and with less still they all sit in the bar.
+    var toolsPlacement: ToolsPlacement {
+        guard panelFrame != .zero else { return .hangingLocateFloats }
+        let room = panelFrame.minY - topBarBottom
+        if room >= 10 + 81 + 64 + 10 { return .hangingLocateFloats }
+        if room >= 10 + 122 + 10 { return .hangingWithLocate }
+        return .inBar
+    }
     var placeLabels: [PlaceLabel] = []
     var isScrubbing = false
     let location = LocationController()
@@ -102,3 +112,5 @@ final class AppModel {
         return try? AppModel(pack: pack, directory: dir)
     }
 }
+
+enum ToolsPlacement { case hangingLocateFloats, hangingWithLocate, inBar }

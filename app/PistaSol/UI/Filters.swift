@@ -4,6 +4,8 @@ import SwiftUI
 /// Map filters menu (ink button above the locate button).
 struct FiltersButton: View {
     @Bindable var model: AppModel
+    /// Inside a group that draws the background.
+    var plain = false
 
     var body: some View {
         Menu {
@@ -11,23 +13,27 @@ struct FiltersButton: View {
             Toggle("Lit only", isOn: $model.litOnly)
             Toggle("Public only", isOn: $model.publicOnly)
         } label: {
-            MapControlIcon(systemName: model.filtersActive ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease")
+            MapControlIcon(systemName: model.filtersActive ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease",
+                           size: 40, plain: plain)
         }
         .accessibilityLabel("Filters")
     }
 }
 
-/// A light round button in the top bar, like search.
+/// A light round map button; plain inside a group that draws its own background.
 struct MapControlIcon: View {
     let systemName: String
+    var size: CGFloat = 38
+    var plain = false
 
     var body: some View {
         Image(systemName: systemName)
-            .font(.system(size: 15, weight: .semibold))
+            .font(.system(size: size > 40 ? 17 : 15, weight: .semibold))
             .foregroundStyle(Color(StyleE.sheetText))
-            .frame(width: 38, height: 38)
-            .background(Circle().fill(Color(StyleE.sheet).opacity(0.96)))
-            .shadow(color: .black.opacity(0.08), radius: 4, y: 1)
+            .frame(width: size, height: size)
+            .contentShape(Rectangle())
+            .background(Circle().fill(Color(StyleE.sheet).opacity(plain ? 0 : 0.96)))
+            .shadow(color: .black.opacity(plain ? 0 : 0.1), radius: 4, y: 1)
     }
 }
 
