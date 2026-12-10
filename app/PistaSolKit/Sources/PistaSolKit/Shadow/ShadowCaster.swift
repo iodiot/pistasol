@@ -20,7 +20,8 @@ public func shadowPolygon(footprint: [LocalPoint], heightM: Double, sun: SunPosi
 
 /// Shadow of a tree: the shadow of its canopy, taken as a ball of `radiusM` whose centre sits `radiusM` below
 /// the top. A ball casts an ellipse, as wide as the ball and stretched along the shadow by 1 / sin(altitude);
-/// the trunk's thin line is left out, so a low sun gives a long oval rather than a wedge back to the trunk.
+/// the trunk's shadow joins it to the tree as a narrow neck, so a shadow always grows from its tree and never
+/// floats away from it, however low the sun.
 public func treeShadowPolygon(center: LocalPoint, heightM: Double, radiusM: Double, sun: SunPosition) -> [LocalPoint]? {
     let canopyCentreM = max(heightM - radiusM, heightM / 2)
     guard radiusM > 0, let v = shadowVector(heightM: canopyCentreM, sun: sun) else { return nil }
@@ -29,10 +30,17 @@ public func treeShadowPolygon(center: LocalPoint, heightM: Double, radiusM: Doub
     let along = LocalPoint(x: v.x / length, y: v.y / length), across = LocalPoint(x: along.y, y: -along.x)
     let stretch = min(radiusM / max(sin(sun.altitudeDeg * .pi / 180), 0.01), maxShadowLengthM / 4)
     let middle = center + v
-    return (0..<24).map { i in
+    let canopy = (0..<24).map { i in
         let a = Double(i) / 24 * 2 * .pi
         return middle + along * (cos(a) * stretch) + across * (sin(a) * radiusM)
     }
+    // the trunk and the lowest branches, as a small disc at the foot of the tree
+    let foot = min(0.3 * radiusM, 0.8)
+    let base = (0..<8).map { i in
+        let a = Double(i) / 8 * 2 * .pi
+        return center + along * (cos(a) * foot) + across * (sin(a) * foot)
+    }
+    return convexHull(canopy + base)
 }
 
 /// Exact shadow of a prism, as pieces to be drawn opaque: the footprint plus, for every wall, the quad swept by

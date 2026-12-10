@@ -44,15 +44,18 @@ let origin = GeoPoint(lon: 2.1686, lat: 41.3874)
     #expect(contains(s, LocalPoint(x: 0, y: 7)) && contains(s, LocalPoint(x: 2.8, y: 7)))
     #expect(contains(s, LocalPoint(x: 0, y: 11)) && !contains(s, LocalPoint(x: 0, y: 11.6)))
     #expect(!contains(s, LocalPoint(x: 3.2, y: 7)))
-    #expect(!contains(s, LocalPoint(x: 0, y: 1)))   // no wedge down to the trunk
+    #expect(contains(s, LocalPoint(x: 0, y: 0.5)))   // the shadow grows from the trunk
+    #expect(!contains(s, LocalPoint(x: 1.5, y: 0.5)))  // narrow at the trunk
 }
 
-@Test func lowSunTreeShadowHasNoNeedle() throws {
+@Test func lowSunTreeShadowGrowsFromTheTrunk() throws {
     let s = try #require(treeShadowPolygon(center: LocalPoint(x: 0, y: 0), heightM: 10, radiusM: 3,
                                             sun: SunPosition(azimuthDeg: 180, altitudeDeg: 10)))
     // the canopy shadow lies about 40 m out, stretched to about 17 m each way along the shadow
     #expect(contains(s, LocalPoint(x: 0, y: 40)) && contains(s, LocalPoint(x: 0, y: 24)))
-    #expect(!contains(s, LocalPoint(x: 0, y: 10)))
+    // and the trunk's shadow joins it to the tree: a narrow neck, never a shadow floating away from its tree
+    #expect(contains(s, LocalPoint(x: 0, y: 0.5)) && contains(s, LocalPoint(x: 0, y: 10)))
+    #expect(!contains(s, LocalPoint(x: 2, y: 10)))
 }
 
 func court(bearing: Double?, plausible: Bool = true, polygon: [GeoPoint]? = nil) -> Court {
