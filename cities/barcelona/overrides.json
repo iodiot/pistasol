@@ -1974,6 +1974,67 @@
       "lon": 2.0609492,
       "lat": 41.4669951,
       "bearing_deg": 166.0
+    },
+    "manual/nick-1": {
+      "club": "way/1346389090",
+      "lon": 2.1543332,
+      "lat": 41.435311,
+      "bearing_deg": 128.0
+    },
+    "manual/nick-2": {
+      "club": "way/1346389090",
+      "lon": 2.1544175,
+      "lat": 41.4353924,
+      "bearing_deg": 128.0
+    },
+    "manual/nick-3": {
+      "club": "way/1346389090",
+      "lon": 2.1545018,
+      "lat": 41.4354739,
+      "bearing_deg": 128.0
+    },
+    "manual/nick-4": {
+      "club": "way/1346389090",
+      "lon": 2.1545861,
+      "lat": 41.4355553,
+      "bearing_deg": 128.0
+    },
+    "manual/nick-5": {
+      "club": "way/1346389090",
+      "lon": 2.1546703,
+      "lat": 41.4356367,
+      "bearing_deg": 128.0
+    },
+    "manual/nick-6": {
+      "club": "way/1346389090",
+      "lon": 2.1547546,
+      "lat": 41.4357181,
+      "bearing_deg": 128.0
+    },
+    "manual/nick-7": {
+      "club": "way/1346389090",
+      "lon": 2.1542607,
+      "lat": 41.4355185,
+      "bearing_deg": 128.0
+    },
+    "manual/nick-8": {
+      "club": "way/1346389090",
+      "lon": 2.1543413,
+      "lat": 41.4355963,
+      "bearing_deg": 128.0
+    },
+    "manual/up-badalona-4": {
+      "club": "cluster/way/296669044",
+      "lon": 2.2301303,
+      "lat": 41.4430077,
+      "bearing_deg": 36.0,
+      "covered": true
+    },
+    "manual/la-salut-10": {
+      "club": "way/120310737",
+      "lon": 2.1567744,
+      "lat": 41.4126967,
+      "bearing_deg": 150.0
     }
   },
   "clubs": {
@@ -2570,7 +2631,8 @@
     "way/1442745319#13",
     "way/1442745319#14",
     "way/1442745319#15",
-    "node/7171921059#court"
+    "node/7171921059#court",
+    "way/1346389090#court"
   ],
   "merge_clubs": [
     [
