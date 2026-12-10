@@ -31,10 +31,18 @@ struct CourtDiagramView: View {
                 clipped.clip(to: rounded)
                 // shade is shade: every shadow (buildings, trees, the court's own walls) is drawn solid into one
                 // layer, which is then laid over the court at one opacity, so overlaps don't get darker
+                // Soft corners: the shadows are drawn into a layer that is blurred by half a metre and cut back at
+                // half strength, which rounds tips and notches while straight edges stay put. It works on pixels,
+                // so it changes smoothly from one moment to the next (path booleans glitched on shared edges).
                 var shade = clipped
                 shade.opacity = 0.42
-                let soft = Self.softened((diagram.wallShadows + diagram.cityShadows).map(path), radius: 0.5 * sx)
-                shade.fill(soft, with: .color(Color(red: 0.12, green: 0.16, blue: 0.35)))
+                shade.addFilter(.alphaThreshold(min: 0.5, color: Color(red: 0.12, green: 0.16, blue: 0.35)))
+                shade.addFilter(.blur(radius: 0.5 * sx))
+                shade.drawLayer { layer in
+                    for ring in diagram.wallShadows + diagram.cityShadows {
+                        layer.fill(path(ring), with: .color(.black))
+                    }
+                }
             }
             ctx.stroke(rounded, with: .color(.white), lineWidth: 1.5)
             var lines = Path()
@@ -98,17 +106,5 @@ struct CourtDiagramView: View {
             }
         }
         .accessibilityLabel("Court diagram")
-    }
-
-    /// All shadows as one shape with soft corners: the union, opened (sharp tips round off) and then closed
-    /// (sharp notches fill in) by `radius`. Bits of shade narrower than twice the radius drop out.
-    static func softened(_ shapes: [Path], radius r: CGFloat) -> Path {
-        var union = Path()
-        for shape in shapes { union = union.union(shape) }
-        guard r > 0, !union.isEmpty else { return union }
-        let edge = StrokeStyle(lineWidth: 2 * r, lineCap: .round, lineJoin: .round)
-        func grow(_ p: Path) -> Path { p.union(p.strokedPath(edge)) }
-        func shrink(_ p: Path) -> Path { p.subtracting(p.strokedPath(edge)) }
-        return shrink(grow(grow(shrink(union))))
     }
 }
