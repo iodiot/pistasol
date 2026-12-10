@@ -32,12 +32,12 @@ WEATHER FOR THE HOUR
 Temperature, rain chance, gusts, UV and heat for the chosen hour, the best time of the day to play, and a note when the court may still be wet.
 
 WHAT THE CLUB HAS
-Café, changing rooms, lockers, racket rental and parking from the club's own website, plus metro, buses, Bicing and cafés nearby.
+Café, changing rooms, lockers, racket rental and parking at the club, plus metro, buses, bike share and cafés nearby.
 
 GET THERE
 Directions in Apple Maps or Google Maps, and the club's website or phone in one tap.
 
-Covers Barcelona and the towns around it for now. Made for iPhone and iPhone Duo. In English, Spanish, Catalan and Ukrainian. Free, with no account, no ads and no tracking.
+Covers Barcelona and the towns around it, Madrid and València. Made for iPhone and iPhone Duo. In English, Spanish, Catalan and Ukrainian. Free, with no account, no ads and no tracking.
 
 Map data © OpenStreetMap contributors.
 
@@ -68,12 +68,12 @@ EL TIEMPO DE ESA HORA
 Temperatura, probabilidad de lluvia, rachas, UV y calor para la hora elegida, la mejor hora del día para jugar y un aviso si la pista puede seguir mojada.
 
 QUÉ TIENE EL CLUB
-Cafetería, vestuarios, taquillas, alquiler de palas y parking según la web del propio club, además de metro, autobús, Bicing y cafés cercanos.
+Cafetería, vestuarios, taquillas, alquiler de palas y parking del club, además de metro, autobús, bicis públicas y cafés cercanos.
 
 CÓMO LLEGAR
 Ruta en Apple Maps o Google Maps, y la web o el teléfono del club con un toque.
 
-Por ahora cubre Barcelona y los municipios de alrededor. Para iPhone y iPhone Duo. En inglés, español, catalán y ucraniano. Gratis, sin cuenta, sin anuncios y sin rastreo.
+Cubre Barcelona y los municipios de alrededor, Madrid y València. Para iPhone y iPhone Duo. En inglés, español, catalán y ucraniano. Gratis, sin cuenta, sin anuncios y sin rastreo.
 
 Datos del mapa © colaboradores de OpenStreetMap.
 
@@ -102,12 +102,12 @@ EL TEMPS D'AQUELLA HORA
 Temperatura, probabilitat de pluja, ratxes, UV i calor per a l'hora triada, la millor hora del dia per jugar i un avís si la pista encara pot estar mullada.
 
 QUÈ TÉ EL CLUB
-Cafeteria, vestidors, taquilles, lloguer de pales i pàrquing segons el web del mateix club, a més de metro, bus, Bicing i cafès propers.
+Cafeteria, vestidors, taquilles, lloguer de pales i pàrquing del club, a més de metro, bus, bicis públiques i cafès propers.
 
 COM ARRIBAR-HI
 Ruta a Apple Maps o Google Maps, i el web o el telèfon del club amb un toc.
 
-De moment cobreix Barcelona i els municipis del voltant. Per a iPhone i iPhone Duo. En anglès, castellà, català i ucraïnès. Gratuïta, sense compte, sense anuncis i sense seguiment.
+Cobreix Barcelona i els municipis del voltant, Madrid i València. Per a iPhone i iPhone Duo. En anglès, castellà, català i ucraïnès. Gratuïta, sense compte, sense anuncis i sense seguiment.
 
 Dades del mapa © col·laboradors d'OpenStreetMap.
 
@@ -136,12 +136,12 @@ Pista Sol показує падел-корти на теплій, ретельн
 Температура, ймовірність дощу, пориви, УФ і спека на обрану годину, найкращий час для гри та попередження, якщо корт може бути ще мокрим.
 
 ЩО Є В КЛУБІ
-Кав'ярня, роздягальні, шафки, прокат ракеток і паркінг — з сайту самого клубу, а також метро, автобуси, Bicing і кав'ярні поруч.
+Кав'ярня, роздягальні, шафки, прокат ракеток і паркінг у клубі, а також метро, автобуси, прокат велосипедів і кав'ярні поруч.
 
 ЯК ДІСТАТИСЯ
 Маршрут в Apple Maps або Google Maps, сайт чи телефон клубу одним дотиком.
 
-Поки що охоплює Барселону та сусідні міста. Для iPhone та iPhone Duo. Англійською, іспанською, каталонською та українською. Безкоштовно, без акаунта, без реклами й без стеження.
+Охоплює Барселону та сусідні міста, Мадрид і Валенсію. Для iPhone та iPhone Duo. Англійською, іспанською, каталонською та українською. Безкоштовно, без акаунта, без реклами й без стеження.
 
 Дані мапи © учасники OpenStreetMap.
 
@@ -149,4 +149,6 @@ Pista Sol показує падел-корти на теплій, ретельн
 
 ## App Review notes
 
-Pista Sol needs no account. Open the app, tap any yellow or blue court on the map (or a club dot when zoomed out) to see its card; drag the time slider at the bottom to watch the shade move. The map and courts are built into the app (OpenStreetMap data; the first city is Barcelona and 5 km around it). Weather comes from WeatherKit, with Open-Meteo as a fallback. Location is optional and only used on the device to centre the map.
+Pista Sol needs no account and has no sign-in, no user-generated content and no purchases. On first launch, pick a city
+(Barcelona, Madrid or València): its courts and map download once and then keep themselves up to date. The full notes are
+in App Store Connect.
