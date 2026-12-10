@@ -8,6 +8,18 @@ public let highUVIndex = 8
 public let heatC = 32.0
 public let calmWindKmh = 8.0
 
+/// How hard the wind blows, for the colour of the wind arrow: light under 20 km/h, moderate up to 30, strong from 30.
+public enum WindStrength: String, Sendable, Equatable {
+    case light, moderate, strong
+}
+
+public let moderateWindKmh = 20.0
+public let strongWindKmh = 30.0
+
+public func windStrength(kmh: Double) -> WindStrength {
+    kmh >= strongWindKmh ? .strong : kmh >= moderateWindKmh ? .moderate : .light
+}
+
 public enum PlayWarning: Sendable, Equatable {
     case windy(gustKmh: Int), rainLikely(percent: Int), wetCourt(hoursAgo: Int), highUV(Int), heat(Int)
 }

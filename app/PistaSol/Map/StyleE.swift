@@ -1,3 +1,4 @@
+import PistaSolKit
 import SwiftUI
 import UIKit
 
@@ -25,6 +26,19 @@ enum StyleE {
     static let halo = UIColor(hex: 0xFFF8EC)
     /// Wind: a deep sea blue, distinct from the ink sun path and the court colours.
     static let wind = UIColor(hex: 0x1F7A99)
+    /// Wind of 20–30 km/h: ochre, still readable over the blue court and the warm map.
+    static let windModerate = UIColor(hex: 0xC98A12)
+    /// Wind from 30 km/h: terracotta red.
+    static let windStrong = UIColor(hex: 0xC8402F)
+
+    /// The wind arrow's colour, from calm blue to red as the wind gets stronger.
+    static func wind(kmh: Double) -> UIColor {
+        switch windStrength(kmh: kmh) {
+        case .light: wind
+        case .moderate: windModerate
+        case .strong: windStrong
+        }
+    }
 
     /// Shade drawn on a court: ink at 38 % over the court's own colour, precomputed so it can be drawn opaque.
     static func shaded(_ base: UIColor) -> UIColor { base.mixed(with: ink, amount: 0.38) }

@@ -171,3 +171,8 @@ func labels(_ iv: [(start: Date, end: Date)]?) -> [String]? {
                                      openingHours: "Sa-Su 09:00-14:30, 16:30-21:30", from: start, timeZone: madrid))
     #expect(clockLabel(best.start, timeZone: madrid) == "13:00" && clockLabel(best.end, timeZone: madrid) == "14:30")
 }
+
+@Test(arguments: [(8.0, WindStrength.light), (19.9, .light), (20.0, .moderate), (29.9, .moderate), (30.0, .strong), (55.0, .strong)])
+func windStrengthBands(kmh: Double, expected: WindStrength) {
+    #expect(windStrength(kmh: kmh) == expected)
+}

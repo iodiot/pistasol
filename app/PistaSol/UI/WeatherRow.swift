@@ -38,7 +38,7 @@ struct WeatherRow: View {
                     .font(StyleE.serif(12))
                 if let text = windLine(h) {
                     Label { Text(text).font(StyleE.serif(12, italic: true)) } icon: {
-                        Image(systemName: "wind").foregroundStyle(Color(StyleE.wind))
+                        Image(systemName: "wind").foregroundStyle(Color(StyleE.wind(kmh: h.windKmh)))
                     }
                 }
                 // the first warning is already on the card above

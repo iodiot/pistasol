@@ -223,7 +223,11 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         style.addLayer(windHalo)
         let windLine = MLNLineStyleLayer(identifier: "wind-line", source: sunPath)
         windLine.predicate = NSPredicate(format: "kind == 'wind'")
-        windLine.lineColor = NSExpression(forConstantValue: StyleE.wind)
+        windLine.lineColor = NSExpression(
+            forMLNMatchingKey: NSExpression(forKeyPath: "strength"),
+            in: [NSExpression(forConstantValue: WindStrength.moderate.rawValue): NSExpression(forConstantValue: StyleE.windModerate),
+                 NSExpression(forConstantValue: WindStrength.strong.rawValue): NSExpression(forConstantValue: StyleE.windStrong)],
+            default: NSExpression(forConstantValue: StyleE.wind))
         windLine.lineWidth = NSExpression(forConstantValue: 3.5)
         windLine.lineCap = NSExpression(forConstantValue: "round")
         windLine.lineJoin = NSExpression(forConstantValue: "round")

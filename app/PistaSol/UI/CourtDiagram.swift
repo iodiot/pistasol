@@ -68,11 +68,12 @@ struct CourtDiagramView: View {
                 arrow.move(to: tip); arrow.addLine(to: CGPoint(x: back.x - d.y * 6, y: back.y + d.x * 6))
                 arrow.move(to: tip); arrow.addLine(to: CGPoint(x: back.x + d.y * 6, y: back.y - d.x * 6))
                 ctx.stroke(arrow, with: .color(Color(StyleE.halo)), style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
-                ctx.stroke(arrow, with: .color(Color(StyleE.wind)), style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
+                let windColour = Color(windKmh.map { StyleE.wind(kmh: $0) } ?? StyleE.wind)
+                ctx.stroke(arrow, with: .color(windColour), style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
                 if let kmh = windKmh {
                     // speed in a small pill just behind the tail of the arrow
                     let label = ctx.resolve(Text("\(Int(kmh.rounded())) km/h").font(StyleE.serif(11, bold: true))
-                        .foregroundStyle(Color(StyleE.wind)))
+                        .foregroundStyle(windColour))
                     let ts = label.measure(in: size)
                     // beside the middle of the arrow, on the side away from the net line where possible
                     var n = CGPoint(x: -d.y, y: d.x)
