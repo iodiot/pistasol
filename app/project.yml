@@ -20,8 +20,8 @@ targets:
       - package: MapLibre
       - package: PistaSolKit
     preBuildScripts:
-      - name: Copy city pack
-        script: "\"${SRCROOT}/scripts/copy-pack.sh\""
+      - name: Copy the list of cities
+        script: "\"${SRCROOT}/scripts/copy-city-index.sh\""
         basedOnDependencyAnalysis: false
     settings:
       base:

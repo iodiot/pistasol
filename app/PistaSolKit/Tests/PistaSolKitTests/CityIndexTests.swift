@@ -45,3 +45,25 @@ let indexJSON = """
     #expect(packVersion("20261209.23", isOlderThan: "20261210.1"))
     #expect(!packVersion("20261210.19", isOlderThan: "20261210.19"))
 }
+
+@Test func installedCitiesWithANewerPackAreTheUpdates() throws {
+    let index = try JSONDecoder().decode(CityIndex.self, from: Data(indexJSON.utf8))
+    // barcelona's download is older than the list's, valencia's is current, madrid is not on the list
+    let updates = index.updates(installed: ["barcelona": "20261210.9", "valencia": "20261210.18", "madrid": "1"])
+    #expect(updates.map(\.id) == ["barcelona"])
+    #expect(index.updates(installed: [:]).isEmpty)
+}
+
+@Test func theFirstCityIsTheOneThePersonIsIn() throws {
+    let index = try JSONDecoder().decode(CityIndex.self, from: Data(indexJSON.utf8))
+    #expect(index.firstCity(near: GeoPoint(lon: -0.37, lat: 39.47))?.id == "valencia")
+    #expect(index.firstCity(near: GeoPoint(lon: -3.70, lat: 40.42))?.id == "barcelona")   // elsewhere: the list's first
+    #expect(index.firstCity(near: nil)?.id == "barcelona")
+}
+
+@Test func anUpdateFetchesOnlyTheFilesThatChanged() throws {
+    let index = try JSONDecoder().decode(CityIndex.self, from: Data(indexJSON.utf8))
+    // the map on the phone is the list's (same hash): only the pack and the manifest come again
+    let fetch = index.cities[0].filesToFetch(have: ["basemap.pmtiles": "CC", "pack.sqlite": "old"])
+    #expect(fetch.map(\.name) == ["pack.sqlite", "manifest.json"])
+}

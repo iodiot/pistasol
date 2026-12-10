@@ -15,7 +15,8 @@ Barcelona, and the steps to add another city.
 | `manifest.json` | City id and name, version, bbox, centre, time zone, counts, and the data sources with their licences (shown in the app under Data sources). |
 | `report.md` | A review list for people, not the app: counts, every club not yet checked by hand with links to OSM and aerial imagery, and warnings (stale overrides). |
 
-The app bundles the pack at build time (`app/scripts/copy-pack.sh`) and reads it with `PistaSolKit/Pack/CityPack.swift`.
+The app downloads the pack from the GitHub release (see "How the app gets a city") and reads it with
+`PistaSolKit/Pack/CityPack.swift`.
 Sun positions, shadows, sun in the eyes and the best time to play are worked out on the phone from the pack.
 
 ## The pipeline, step by step
@@ -174,11 +175,14 @@ the city knows first-hand (they play there) is fine.
 
 ## How the app gets a city
 
-- Barcelona ships inside the app (`app/scripts/copy-pack.sh` copies `build/barcelona/` and `build/cities.json`).
-- Every other city is downloaded from the release into Application Support when the person picks it in the city
-  menu, or when they are in it: a downloaded city comes up by itself, and one not downloaded yet is offered
-  ("You're in València — download the courts and the map?"). Each file is checked against its SHA-256 from the list
-  before the pack is used. A pack newer than the one on the phone shows an "Update" button, Barcelona included.
+- No city ships inside the app; only the list (`build/cities.json`) is copied in at build time
+  (`app/scripts/copy-city-index.sh`), so the first launch can show the cities while it fetches the newest list.
+- The first launch asks for a city and downloads it. Other cities download from the city menu, or when the person
+  is in one: a downloaded city comes up by itself, and one not downloaded yet is offered ("You're in València —
+  download the courts and the map?"). Each file is checked against its SHA-256 from the list before the pack is used.
+- At launch, and when the app comes back after six hours or more, the list is fetched again and every city on the
+  phone with a newer pack updates itself; only the files that changed are downloaded (the map tiles rarely do), and
+  the city on screen switches to the new data at the same day and hour. Publishing packs is all a data change needs.
 - The list says which pack format each city has (`pack_format`); an app too old for a pack does not list it.
 - To try a pack before publishing it, serve it from the Mac and point the app at that list:
 

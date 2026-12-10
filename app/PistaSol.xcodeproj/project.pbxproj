@@ -19,6 +19,7 @@
 		59872AAD596D789A83AE23ED /* PistaSolApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA55D78EDDD8E2EE816049C1 /* PistaSolApp.swift */; };
 		6972D63DA06A935B83AF3846 /* TimeControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D64A19B979879B5EE632FDE /* TimeControls.swift */; };
 		6BD591B60F5E5233F72D420E /* PistaSolKit in Frameworks */ = {isa = PBXBuildFile; productRef = 3110B7A1185685C59406A52F /* PistaSolKit */; };
+		784332AA48D6C02AEDCEEF0C /* FirstCityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A1E06C201B70490C46B339 /* FirstCityView.swift */; };
 		79D66CFACC9369B2CA4F1011 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A357AFA8A6725648AB71A846 /* Localizable.xcstrings */; };
 		7CD653FCB64F01BC790327D7 /* HourlyStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5D4B1D7A66A91585A66AD05 /* HourlyStrip.swift */; };
 		83554839480531FC6374A77A /* SearchSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B26240D6F507295EF3123F47 /* SearchSheet.swift */; };
@@ -46,6 +47,7 @@
 		0B62E55D961201F91102E245 /* PistaSol.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PistaSol.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		10A50D506897BA1D3D168971 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		115F82B05C421EB005C59012 /* WeatherStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherStore.swift; sourceTree = "<group>"; };
+		22A1E06C201B70490C46B339 /* FirstCityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstCityView.swift; sourceTree = "<group>"; };
 		2985584A0EEB7413E9FCD4F4 /* CityStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityStore.swift; sourceTree = "<group>"; };
 		2D7750E78559CB3B5CFCCF78 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		34EFE49C172BF75948A0AC8D /* style-e.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "style-e.json"; sourceTree = "<group>"; };
@@ -99,6 +101,7 @@
 				7DFA0910ADE3690D8A42EAFE /* CourtDiagram.swift */,
 				F749CD9BD8407B88D0DFF4E1 /* CourtSheet.swift */,
 				B3CAF6C0DC2D037B91073229 /* Filters.swift */,
+				22A1E06C201B70490C46B339 /* FirstCityView.swift */,
 				B5D4B1D7A66A91585A66AD05 /* HourlyStrip.swift */,
 				60FD738ECA6F44B260BD3A40 /* Language.swift */,
 				B26240D6F507295EF3123F47 /* SearchSheet.swift */,
@@ -200,7 +203,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 4E44CC62F08B1219DBCC72B8 /* Build configuration list for PBXNativeTarget "PistaSol" */;
 			buildPhases = (
-				3C04DBC11AC89A1D6D07ED82 /* Copy city pack */,
+				7FB2492F148BE7C6B6304B30 /* Copy the list of cities */,
 				9240A88D451CBACAC45E32A4 /* Sources */,
 				1A04AA257590949829BDBDEF /* Resources */,
 				9C29005C821A6E045E1DE8EA /* Frameworks */,
@@ -274,7 +277,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		3C04DBC11AC89A1D6D07ED82 /* Copy city pack */ = {
+		7FB2492F148BE7C6B6304B30 /* Copy the list of cities */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
@@ -284,14 +287,14 @@
 			);
 			inputPaths = (
 			);
-			name = "Copy city pack";
+			name = "Copy the list of cities";
 			outputFileListPaths = (
 			);
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${SRCROOT}/scripts/copy-pack.sh\"";
+			shellScript = "\"${SRCROOT}/scripts/copy-city-index.sh\"";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -309,6 +312,7 @@
 				C19B0E8462E7590D652B53F9 /* CourtDiagram.swift in Sources */,
 				B88A039F0D7664E1DF2DBB84 /* CourtSheet.swift in Sources */,
 				F15F95D149612D8C77678674 /* Filters.swift in Sources */,
+				784332AA48D6C02AEDCEEF0C /* FirstCityView.swift in Sources */,
 				7CD653FCB64F01BC790327D7 /* HourlyStrip.swift in Sources */,
 				EB3855B1543D6C0BEA858480 /* Language.swift in Sources */,
 				D354FFB947862E5635547D6F /* LocationController.swift in Sources */,

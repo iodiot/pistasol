@@ -1,7 +1,7 @@
 import Foundation
 
 /// The cities the app can show, with where to download each city's pack. One copy ships with the app; a newer one
-/// is fetched from the project's GitHub release, so a new city needs no new app version.
+/// is fetched from the project's GitHub release, so a new city, or new data for one, needs no new app version.
 public struct CityIndex: Codable, Sendable {
     /// The highest pack format this app reads (2 added club aliases).
     public static let supportedPackFormat = 2
@@ -21,6 +21,16 @@ public struct CityIndex: Codable, Sendable {
     public func city(at point: GeoPoint) -> CityEntry? {
         usable.first { $0.contains(point) }
     }
+
+    /// Installed cities (id → the version on the phone) that have a newer pack on the list.
+    public func updates(installed: [String: String]) -> [CityEntry] {
+        usable.filter { entry in installed[entry.id].map { packVersion($0, isOlderThan: entry.version) } ?? false }
+    }
+
+    /// The city to download first: the one the person is in, else the list's first.
+    public func firstCity(near point: GeoPoint?) -> CityEntry? {
+        point.flatMap(city(at:)) ?? usable.first
+    }
 }
 
 public struct CityEntry: Codable, Sendable, Identifiable, Equatable {
@@ -39,6 +49,11 @@ public struct CityEntry: Codable, Sendable, Identifiable, Equatable {
     }
 
     public var totalBytes: Int { files.reduce(0) { $0 + $1.bytes } }
+
+    /// The files to download when the phone already has some (file name → its SHA-256): those that changed.
+    public func filesToFetch(have: [String: String]) -> [PackFile] {
+        files.filter { have[$0.name]?.lowercased() != $0.sha256.lowercased() }
+    }
 
     public func contains(_ p: GeoPoint) -> Bool {
         bbox.count == 4 && p.lon >= bbox[0] && p.lon <= bbox[2] && p.lat >= bbox[1] && p.lat <= bbox[3]

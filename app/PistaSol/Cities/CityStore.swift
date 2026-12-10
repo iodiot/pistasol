@@ -5,9 +5,10 @@ import PistaSolKit
 
 /// The cities the app knows, the one it shows, and the packs it downloads.
 ///
-/// Barcelona ships inside the app; other cities' packs are downloaded from the project's GitHub release into
-/// Application Support and checked against the list's SHA-256 before they are used. A newer download of a city
-/// that ships in the app takes its place.
+/// No city ships inside the app: every city's pack is downloaded from the project's GitHub release into
+/// Application Support and checked against the list's SHA-256 before it is used, so the data can change without a
+/// new app version. At launch the list is fetched again and installed cities with a newer pack update themselves,
+/// downloading only the files that changed.
 @Observable @MainActor
 final class CityStore {
     static let remoteIndexURL = URL(string: "https://github.com/iodiot/pistasol/releases/download/city-packs/cities.json")!
@@ -22,9 +23,12 @@ final class CityStore {
     /// A city the person is in, not downloaded yet: the app offers it.
     var offer: CityEntry?
 
-    private let bundledDirectory = Bundle.main.url(forResource: "Pack", withExtension: nil)
-    private let bundledCity: String?
     private let packsRoot: URL
+    /// The list was fetched from the release at this launch (until then downloads wait: an old list's hashes fail).
+    private(set) var indexIsFresh = false
+    /// Fetching the list failed (no connection): the first launch says so and offers to try again.
+    private(set) var indexFailed = false
+    private var lastCheck: Date?
     private var locationHandled = false
     /// Where the person was when their city came up or was offered: the map opens there.
     private var here: GeoPoint?
@@ -36,11 +40,11 @@ final class CityStore {
                                                      appropriateFor: nil, create: true)) ?? FileManager.default.temporaryDirectory
         packsRoot = support.appending(path: "Packs", directoryHint: .isDirectory)
         try? FileManager.default.createDirectory(at: packsRoot, withIntermediateDirectories: true)
-        bundledCity = bundledDirectory.flatMap { try? CityPack(directory: $0) }?.manifest.city
         index = Self.cachedIndex(packsRoot) ?? Self.bundledIndex() ?? CityIndex(format: 1, cities: [])
 
+        // the city shown last time, else any city on the phone; with none, the first launch asks for one
         let saved = UserDefaults.standard.string(forKey: "PSCity")
-        let first = saved.flatMap { directory(for: $0) } ?? bundledDirectory
+        let first = saved.flatMap { directory(for: $0) } ?? index.cities.lazy.compactMap { self.directory(for: $0.id) }.first
         if let first { model = AppModel.load(directory: first, launchArguments: true) }
     }
 
@@ -53,13 +57,12 @@ final class CityStore {
         index.usable.sorted { ($0.id == currentCity ? 0 : 1, $0.name) < ($1.id == currentCity ? 0 : 1, $1.name) }
     }
 
-    /// The pack folder for a city: a download, else the copy inside the app.
+    /// The pack folder of a downloaded city.
     func directory(for id: String) -> URL? {
         let downloaded = packsRoot.appending(path: id, directoryHint: .isDirectory)
-        if FileManager.default.fileExists(atPath: downloaded.appending(path: "manifest.json").path(percentEncoded: false)) {
-            return downloaded
-        }
-        return id == bundledCity ? bundledDirectory : nil
+        guard FileManager.default.fileExists(atPath: downloaded.appending(path: "manifest.json").path(percentEncoded: false))
+        else { return nil }
+        return downloaded
     }
 
     func isInstalled(_ id: String) -> Bool { directory(for: id) != nil }
@@ -109,13 +112,20 @@ final class CityStore {
         progress[entry.id] = 0
         failed = nil
         let staging = packsRoot.appending(path: ".staging-\(entry.id)", directoryHint: .isDirectory)
+        let final = packsRoot.appending(path: entry.id, directoryHint: .isDirectory)
         let fm = FileManager.default
         do {
             try? fm.removeItem(at: staging)
             try fm.createDirectory(at: staging, withIntermediateDirectories: true)
-            let total = Double(max(1, entry.totalBytes))
+            // files the phone already has, unchanged (the map tiles, most often), are copied rather than downloaded
+            let have = await Self.hashes(of: entry.files.map(\.name), in: final)
+            let fetch = entry.filesToFetch(have: have)
+            for file in entry.files where !fetch.contains(file) {
+                try fm.copyItem(at: final.appending(path: file.name), to: staging.appending(path: file.name))
+            }
+            let total = Double(max(1, fetch.reduce(0) { $0 + $1.bytes }))
             var done = 0
-            for file in entry.files {
+            for file in fetch {
                 let base = done
                 try await Self.fetch(file, to: staging.appending(path: file.name)) { [weak self] written in
                     await MainActor.run { self?.progress[entry.id] = Double(base + written) / total }
@@ -123,14 +133,16 @@ final class CityStore {
                 done += file.bytes
             }
             _ = try CityPack(directory: staging)   // it opens: the pack is whole
-            let final = packsRoot.appending(path: entry.id, directoryHint: .isDirectory)
             try? fm.removeItem(at: final)
             try fm.moveItem(at: staging, to: final)
             progress[entry.id] = nil
             if entry.id == currentCity {
-                // a newer pack of the city on screen: show it
-                model = AppModel.load(directory: final, launchArguments: false) ?? model
-            } else if thenShow {
+                // a newer pack of the city on screen: show it, on the same day and hour
+                if let next = AppModel.load(directory: final, launchArguments: false) {
+                    if let old = model { next.date = old.date }
+                    model = next
+                }
+            } else if thenShow || model == nil {
                 show(entry.id)
             }
         } catch {
@@ -140,7 +152,7 @@ final class CityStore {
         }
     }
 
-    /// Removes a downloaded city (not the one on screen); a city inside the app goes back to that copy.
+    /// Removes a downloaded city (not the one on screen).
     func deleteDownload(_ id: String) {
         guard id != currentCity else { return }
         try? FileManager.default.removeItem(at: packsRoot.appending(path: id, directoryHint: .isDirectory))
@@ -148,6 +160,20 @@ final class CityStore {
 
     func isDownloaded(_ id: String) -> Bool {
         FileManager.default.fileExists(atPath: packsRoot.appending(path: "\(id)/manifest.json").path(percentEncoded: false))
+    }
+
+    /// SHA-256 of the files a city's folder already holds, by name.
+    nonisolated private static func hashes(of names: [String], in dir: URL) async -> [String: String] {
+        var out: [String: String] = [:]
+        for name in names {
+            let url = dir.appending(path: name)
+            guard let handle = try? FileHandle(forReadingFrom: url) else { continue }
+            defer { try? handle.close() }
+            var hasher = SHA256()
+            while let chunk = try? handle.read(upToCount: 1 << 20), !chunk.isEmpty { hasher.update(data: chunk) }
+            out[name] = hasher.finalize().map { String(format: "%02x", $0) }.joined()
+        }
+        return out
     }
 
     /// Streams a file to disk, hashing it on the way, and fails when the hash is not the list's.
@@ -187,15 +213,41 @@ final class CityStore {
 
     // MARK: - The list of cities
 
+    /// At launch and when the app comes back after a while: the newest list, then installed cities that have a
+    /// newer pack update themselves.
+    func start(force: Bool = false) async {
+        if !force, let last = lastCheck, Date().timeIntervalSince(last) < 6 * 3600 { return }
+        lastCheck = Date()
+        await refreshIndex()
+        guard indexIsFresh else { return }
+        var installed: [String: String] = [:]
+        for entry in index.usable {
+            if let dir = directory(for: entry.id), let pack = try? CityPack(directory: dir) {
+                installed[entry.id] = pack.manifest.version
+            }
+        }
+        for entry in index.updates(installed: installed) where progress[entry.id] == nil {
+            await download(entry, thenShow: false)
+        }
+    }
+
     /// Fetches the newest list from the release and keeps it for the next launch.
     func refreshIndex() async {
         let defaults = UserDefaults.standard
-        if defaults.bool(forKey: "PSNoNetwork") { return }
+        if defaults.bool(forKey: "PSNoNetwork") {
+            indexFailed = true
+            return
+        }
         let url = defaults.string(forKey: "PSCityIndexURL").flatMap(URL.init(string:)) ?? Self.remoteIndexURL
         guard let (data, response) = try? await URLSession.shared.data(from: url),
               (response as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? true,
-              let fresh = try? JSONDecoder().decode(CityIndex.self, from: data) else { return }
+              let fresh = try? JSONDecoder().decode(CityIndex.self, from: data) else {
+            indexFailed = true
+            return
+        }
+        indexFailed = false
         index = fresh
+        indexIsFresh = true
         try? data.write(to: packsRoot.appending(path: "cities.json"))
     }
 

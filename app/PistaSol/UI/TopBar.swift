@@ -169,7 +169,7 @@ struct CityPicker: View {
             Text("City").font(StyleE.serif(20, bold: true))
             VStack(spacing: 0) {
                 if cities.cities.isEmpty {
-                    // no list of cities yet (first launch offline): the one inside the app
+                    // no list of cities yet (offline): the city on screen
                     HStack {
                         Text(model.pack.manifest.name).font(StyleE.serif(17))
                         Spacer()

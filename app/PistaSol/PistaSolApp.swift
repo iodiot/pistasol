@@ -4,6 +4,7 @@ import SwiftUI
 @main
 struct PistaSolApp: App {
     @State private var cities = CityStore()
+    @Environment(\.scenePhase) private var scenePhase
     @State private var language: AppLanguage = {
         let lang = AppLanguage.current
         lang.apply()
@@ -19,14 +20,18 @@ struct PistaSolApp: App {
                     NavigationStack { ContentView(model: model, language: $language) }
                         .id(ObjectIdentifier(model))
                 } else {
-                    Text("City data is missing from the app.").font(StyleE.serif(17))
+                    FirstCityView()
                 }
             }
             // The map style and every card are designed for light; dark mode made the lists unreadable.
             .preferredColorScheme(.light)
             .environment(\.locale, language.locale)
             .environment(cities)
-            .task { await cities.refreshIndex() }
+            // the newest list of cities, and newer data for the ones on the phone (again after a few hours away)
+            .task { await cities.start() }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { Task { await cities.start() } }
+            }
             // where the person is decides the city: a downloaded one comes up, another is offered
             .alert(cities.offer.map { String(localized: "You're in \($0.name)", bundle: .app) } ?? "",
                    isPresented: Binding(get: { cities.offer != nil }, set: { if !$0 { cities.offer = nil } }),
