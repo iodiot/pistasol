@@ -71,29 +71,17 @@ def test_load_catastro_parts_skips_parts_with_no_floors_above_ground():
     assert sorted(p.floors_above_ground for p in parts) == [1, 5, 12, 12]
 
 
-def test_near_courts_catastro_parts_replace_a_block_with_no_height():
+def test_catastro_parts_replace_a_block_with_no_height():
     # A residential block mapped in OSM as one outline: two 12-floor wings around a 1-floor podium courtyard.
     # Parts of the same height are merged, so the two wings come back as one (multi)polygon.
     parts = load_catastro(FIXTURES / "catastro_parts_sample.gml")
     block = to_wgs84(metric_box(0, 0, 50, 40))
-    near = metric_box(20, 20, 21, 21).buffer(300)
-    result = resolve_buildings([b("way/9", {"building": "residential"}, block)], parts, detail_area=near)
+    result = resolve_buildings([b("way/9", {"building": "residential"}, block)], parts)
     assert sorted(r.height_m for r in result) == pytest.approx([3.2, 38.4])
     assert {r.height_source for r in result} == {"catastro_floors"}
     assert len({r.id for r in result}) == 2 and all(r.id.startswith("way/9#") for r in result)
     by_height = {round(r.height_m, 1): round(to_metric(r.footprint).area) for r in result}
     assert by_height == {3.2: 1200, 38.4: 800}
-
-
-def test_far_from_courts_a_block_keeps_its_outline_with_the_parts_mean_height():
-    parts = load_catastro(FIXTURES / "catastro_parts_sample.gml")
-    block = to_wgs84(metric_box(0, 0, 50, 40))
-    far = metric_box(5000, 5000, 5001, 5001).buffer(300)
-    result = resolve_buildings([b("way/9", {"building": "residential"}, block)], parts, detail_area=far)
-    assert [(r.id, r.height_source) for r in result] == [("way/9", "catastro_floors")]
-    # area-weighted: (400 * 38.4 + 1200 * 3.2 + 400 * 38.4) / 2000
-    assert result[0].height_m == pytest.approx(17.28)
-    assert result[0].footprint.equals(block)
 
 
 def test_osm_height_keeps_the_osm_outline_over_catastro_parts():

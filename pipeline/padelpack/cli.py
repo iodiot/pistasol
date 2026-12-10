@@ -10,7 +10,7 @@ import subprocess
 from pathlib import Path
 
 import requests
-from shapely.ops import unary_union
+import shapely
 
 from .amenities import build_amenities
 from .basemap import export_layers
@@ -18,19 +18,17 @@ from .catastro import PARTS_SUFFIX, fetch_catastro
 from .city import CityConfig, city_dir, load_city
 from .clubs import build_clubs
 from .courts import build_courts
-from .geo import to_metric
 from .heights import load_catastro, resolve_buildings
 from .osm import extract
 from .overrides import apply_overrides
 from .pack import write_pack
 from .report import write_report
+from .shade import court_shade_area
 from .tiles import build_tiles
 from .transit import transit_points
 from .trees import load_trees
 
 log = logging.getLogger("padelpack")
-# Buildings this close to a court keep their detailed Catastro parts; the app cuts shadows at the same length.
-COURT_DETAIL_RADIUS_M = 300.0
 DEFAULT_ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -91,11 +89,13 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
     clubs = build_clubs(courts, raw.club_areas, raw.padel_places)
     overrides = json.loads((city_dir(city.id, root) / "overrides.json").read_text(encoding="utf-8"))
     courts, clubs, warnings = apply_overrides(courts, clubs, overrides)
-    detail_area = None
-    if catastro and courts:
-        detail_area = unary_union([to_metric(c.centroid).buffer(COURT_DETAIL_RADIUS_M) for c in courts])
-    buildings = resolve_buildings(raw.buildings, catastro, detail_area)
-    trees = load_trees(data / "trees.csv", raw.shade_area if raw.shade_area is not None else raw.boundary) if (data / "trees.csv").exists() else []
+    # Buildings and trees are kept only where their shadows can reach a court.
+    shade_area = court_shade_area(courts)
+    shapely.prepare(shade_area)
+    near = [b for b in raw.buildings if shade_area.intersects(b.geom)]
+    log.info("buildings near courts: %d of %d", len(near), len(raw.buildings))
+    buildings = resolve_buildings(near, catastro)
+    trees = load_trees(data / "trees.csv", shade_area) if (data / "trees.csv").exists() else []
 
     today = dt.date.today().isoformat()
     sources = [{"name": "OpenStreetMap contributors", "licence": "ODbL", "date": today}]

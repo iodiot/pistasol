@@ -1,8 +1,7 @@
 """Building heights: OSM height → OSM levels → Catastro building parts → default.
 
-Near courts, an OSM outline with no height is replaced by the Catastro building parts inside it, merged
-by floor count: a block mapped as one outline often hides a low courtyard between tall wings. Elsewhere
-the outline stays and takes the parts' area-weighted height, which is enough for the map's shadows."""
+An OSM outline with no height is replaced by the Catastro building parts inside it, merged by floor count:
+a block mapped as one outline often hides a low courtyard between tall wings."""
 from __future__ import annotations
 
 import xml.etree.ElementTree as ET
@@ -13,7 +12,6 @@ from typing import Literal
 from shapely.geometry import Polygon
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
-import shapely
 from shapely.strtree import STRtree
 
 from .geo import to_metric, to_wgs84
@@ -77,12 +75,8 @@ def _osm_height(tags: dict[str, str]) -> tuple[float, HeightSource] | None:
     return None
 
 
-def resolve_buildings(buildings: list[RawFeature], catastro: list[CatastroBuilding] | None,
-                      detail_area: BaseGeometry | None = None) -> list[Building]:
-    """detail_area (EPSG:25831): where outlines are split into Catastro parts; None means everywhere."""
+def resolve_buildings(buildings: list[RawFeature], catastro: list[CatastroBuilding] | None) -> list[Building]:
     cat_tree = STRtree([c.footprint for c in catastro]) if catastro else None
-    if detail_area is not None:
-        shapely.prepare(detail_area)
     result = []
     for f in buildings:
         is_roof = f.tags.get("building") == "roof"
@@ -90,9 +84,8 @@ def resolve_buildings(buildings: list[RawFeature], catastro: list[CatastroBuildi
         if found is None and is_roof:
             found = (ROOF_DEFAULT_HEIGHT_M, "default")
         if found is None and cat_tree is not None:
-            outline = to_metric(f.geom)
-            parts = _catastro_parts(outline, catastro, cat_tree)
-            if parts and (detail_area is None or detail_area.intersects(outline)):
+            parts = _catastro_parts(to_metric(f.geom), catastro, cat_tree)
+            if parts:
                 by_floors: dict[int, list[BaseGeometry]] = {}
                 for part in parts:
                     by_floors.setdefault(part.floors_above_ground, []).append(part.footprint)
@@ -103,10 +96,6 @@ def resolve_buildings(buildings: list[RawFeature], catastro: list[CatastroBuildi
                         result.append(Building(f"{f.osm_id}#{n}", to_wgs84(shape), floors * LEVEL_HEIGHT_M,
                                                "catastro_floors", False))
                 continue
-            if parts:
-                area = sum(p.footprint.area for p in parts)
-                found = (sum(p.floors_above_ground * p.footprint.area for p in parts) / area * LEVEL_HEIGHT_M,
-                         "catastro_floors")
         height, source = found or (DEFAULT_HEIGHT_M, "default")
         result.append(Building(f.osm_id, f.geom, height, source, is_roof))
     return result
