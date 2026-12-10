@@ -24,7 +24,7 @@ struct CourtSheet: View {
             }
             // the court diagram is the main thing: full width, the sun circling around it
             CourtDiagramView(diagram: model.selectedDiagram, exposure: state?.exposure, windRelativeDeg: windRelative,
-                             windKmh: currentHour?.windKmh)
+                             windKmh: currentHour?.windKmh, calmKmh: calmWind)
                 .aspectRatio(2.0, contentMode: .fit)
                 .frame(maxWidth: .infinity, maxHeight: 170)
             VStack(alignment: .leading, spacing: 2) {
@@ -79,6 +79,12 @@ struct CourtSheet: View {
               let h = day.hour(at: model.date), h.windKmh >= calmWindKmh, let bearing = court.bearingDeg,
               court.hasReliableOrientation, !court.isUnderRoof else { return nil }
         return h.windFromDeg + 180 - bearing
+    }
+
+    /// The wind when it is too light for an arrow, on an open court whose orientation is known.
+    private var calmWind: Double? {
+        guard let h = currentHour, h.windKmh < calmWindKmh, court.hasReliableOrientation, !court.isUnderRoof else { return nil }
+        return h.windKmh
     }
 
     private func exposureText(_ e: Exposure?) -> LocalizedStringKey {

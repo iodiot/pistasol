@@ -45,7 +45,7 @@ struct OpenMeteoProvider: WeatherProvider {
     }
 }
 
-/// Fixed weather for screenshots and offline testing (launch argument -PSFakeWeather calm|windy|gale|rain).
+/// Fixed weather for screenshots and offline testing (launch argument -PSFakeWeather calm|still|windy|gale|rain).
 struct FakeWeatherProvider: WeatherProvider {
     let kind: String
 
@@ -58,6 +58,9 @@ struct FakeWeatherProvider: WeatherProvider {
             case "windy":
                 return HourlyWeather(date: t, temperatureC: warm, feelsLikeC: warm - 3, windKmh: 26, gustKmh: 41, windFromDeg: 315,
                                      rainChance: 0.05, rainMm: 0, uvIndex: h > 10 && h < 16 ? 7 : 2, symbol: "wind")
+            case "still":
+                return HourlyWeather(date: t, temperatureC: warm, feelsLikeC: warm, windKmh: 5, gustKmh: 9, windFromDeg: 90,
+                                     rainChance: 0.05, rainMm: 0, uvIndex: h > 10 && h < 16 ? 6 : 1, symbol: "sun.max")
             case "gale":
                 return HourlyWeather(date: t, temperatureC: warm - 2, feelsLikeC: warm - 6, windKmh: 36, gustKmh: 55, windFromDeg: 0,
                                      rainChance: 0.1, rainMm: 0, uvIndex: h > 10 && h < 16 ? 5 : 1, symbol: "wind")

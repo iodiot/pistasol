@@ -375,6 +375,28 @@
         }
       }
     },
+    "Calm · %lld km/h": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calma · %lld km/h"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calma · %lld km/h"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Штиль · %lld км/год"
+          }
+        }
+      }
+    },
     "City": {
       "localizations": {
         "es": {

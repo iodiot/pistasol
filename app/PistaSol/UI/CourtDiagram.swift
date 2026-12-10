@@ -7,6 +7,8 @@ struct CourtDiagramView: View {
     let exposure: Exposure?
     var windRelativeDeg: Double? = nil
     var windKmh: Double? = nil
+    /// Wind too light for an arrow (under `calmWindKmh`): the diagram says so instead of showing nothing.
+    var calmKmh: Double? = nil
 
     var body: some View {
         Canvas { ctx, size in
@@ -61,10 +63,14 @@ struct CourtDiagramView: View {
             ctx.draw(Text("A").font(StyleE.serif(letter, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.minX + 2.2 * sx, y: court.midY))
             ctx.draw(Text("B").font(StyleE.serif(letter, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.maxX - 2.2 * sx, y: court.midY))
             if let w = windRelativeDeg {
-                // arrow across the court centre in the direction the wind blows
+                // arrow across the court centre in the direction the wind blows, kept inside the court at any angle
+                // (the margin leaves room for the arrowhead and its halo)
                 let a = w * .pi / 180
                 let d = CGPoint(x: cos(a), y: sin(a))
-                let len = min(court.width, court.height * 2) * 0.28
+                let margin: CGFloat = 12
+                var len = min(court.width, court.height * 2) * 0.28
+                if abs(d.x) > 0.001 { len = min(len, (court.width / 2 - margin) / abs(d.x)) }
+                if abs(d.y) > 0.001 { len = min(len, (court.height / 2 - margin) / abs(d.y)) }
                 let tip = CGPoint(x: court.midX + d.x * len, y: court.midY + d.y * len)
                 let tail = CGPoint(x: court.midX - d.x * len, y: court.midY - d.y * len)
                 var arrow = Path()
@@ -85,11 +91,25 @@ struct CourtDiagramView: View {
                     if n.y < 0 || (abs(n.y) < 0.2 && n.x < 0) { n = CGPoint(x: -n.x, y: -n.y) }
                     let off = abs(n.x) * (ts.width / 2) + abs(n.y) * (ts.height / 2) + 8
                     let mid = CGPoint(x: court.midX + d.x * len * 0.25, y: court.midY + d.y * len * 0.25)
-                    let at = CGPoint(x: mid.x + n.x * off, y: mid.y + n.y * off)
+                    var at = CGPoint(x: mid.x + n.x * off, y: mid.y + n.y * off)
+                    // the pill stays on the court too
+                    let half = CGSize(width: ts.width / 2 + 8, height: ts.height / 2 + 5)
+                    at.x = min(max(at.x, court.minX + half.width), court.maxX - half.width)
+                    at.y = min(max(at.y, court.minY + half.height), court.maxY - half.height)
                     let pill = CGRect(x: at.x - ts.width / 2 - 5, y: at.y - ts.height / 2 - 2, width: ts.width + 10, height: ts.height + 4)
                     ctx.fill(Path(roundedRect: pill, cornerRadius: pill.height / 2), with: .color(Color(StyleE.halo)))
                     ctx.draw(label, at: at)
                 }
+            }
+            if windRelativeDeg == nil, let kmh = calmKmh {
+                // light wind: no arrow, just say so in a small pill below the centre line
+                let label = ctx.resolve(Text("Calm · \(Int(kmh.rounded())) km/h").font(StyleE.serif(11, bold: true))
+                    .foregroundStyle(Color(StyleE.wind)))
+                let ts = label.measure(in: size)
+                let at = CGPoint(x: court.midX, y: court.midY + court.height * 0.25)
+                let pill = CGRect(x: at.x - ts.width / 2 - 6, y: at.y - ts.height / 2 - 2, width: ts.width + 12, height: ts.height + 4)
+                ctx.fill(Path(roundedRect: pill, cornerRadius: pill.height / 2), with: .color(Color(StyleE.halo)))
+                ctx.draw(label, at: at)
             }
             if let diagram, diagram.sunAltitudeDeg > 0 {
                 // sun marker on an ellipse around the court, in the direction the light comes from
