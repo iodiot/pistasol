@@ -27,6 +27,7 @@ struct TopBar: View {
             }
         }
         .padding(.horizontal, 14)
+        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { model.topBarBottom = $0 }
         .sheet(isPresented: $showCities) { CityPicker(model: model).presentationDetents([.height(260), .large]) }
         .sheet(isPresented: $showSearch) { SearchSheet(model: model).presentationDetents([.medium, .large]) }
         .sheet(isPresented: $showDate) { DateSheet(model: model).presentationDetents([.medium, .large]) }

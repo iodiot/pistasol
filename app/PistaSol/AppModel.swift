@@ -21,6 +21,8 @@ final class AppModel {
     var selectedCourtID: String?
     /// The card's frame on screen (a bottom card, or a side panel on wide screens); the map keeps the selected court clear of it.
     var panelFrame: CGRect = .zero
+    /// Bottom edge of the top bar on screen (it wraps to two rows on narrow screens).
+    var topBarBottom: CGFloat = 0
     var placeLabels: [PlaceLabel] = []
     var isScrubbing = false
     let location = LocationController()

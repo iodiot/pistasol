@@ -92,11 +92,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         MainActor.assumeIsolated {
             updatePlaceLabels()
             // the map changed size (iPhone Duo folded or unfolded): frame the selected court again
-            if mapView.bounds.size != framedMapSize || framingPending {
-                framedMapSize = mapView.bounds.size
-                framedSelection = nil
-                keepSelectionVisible()
-            }
+            keepSelectionVisible()
         }
     }
 
@@ -415,52 +411,59 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     // MARK: - Keeping the selected court in view
 
     private var framedSelection: String?
-    private var framedPanel: CGRect = .zero
-    private var framedMapSize: CGSize = .zero
-    /// The last try found no room (the card and the map were mid-change); try again when the map settles.
-    private var framingPending = false
+    private var framedLayout: [CGFloat] = []
+    private var reframeTask: Task<Void, Never>?
 
-    /// When a court is picked or the card changes height, slide the map so the court sits in the open part above the card.
+    /// A new court is framed at once. When the layout around it changes (the card grows, the top bar wraps,
+    /// the iPhone Duo folds or unfolds), the map waits until things settle and frames the court again.
     private func keepSelectionVisible() {
         guard let map = mapView, let court = model.selectedCourt else { framedSelection = nil; return }
         let panel = model.panelFrame
-        guard court.id != framedSelection || abs(panel.minY - framedPanel.minY) > 20 || abs(panel.maxX - framedPanel.maxX) > 20
-        else { return }
-        framedSelection = court.id
-        framedPanel = panel
+        let layout = [panel.minX, panel.minY, panel.maxX, panel.maxY, model.topBarBottom, map.bounds.width, map.bounds.height]
+        if court.id != framedSelection {
+            framedSelection = court.id
+            framedLayout = layout
+            reframeTask?.cancel()
+            frameSelectedCourt()
+        } else if zip(layout, framedLayout).contains(where: { abs($0 - $1) > 8 }) || layout.count != framedLayout.count {
+            framedLayout = layout
+            reframeTask?.cancel()
+            reframeTask = Task { @MainActor [weak self] in
+                try? await Task.sleep(for: .milliseconds(500))
+                guard !Task.isCancelled else { return }
+                self?.frameSelectedCourt()
+            }
+        }
+    }
+
+    private func frameSelectedCourt() {
+        guard let map = mapView, let court = model.selectedCourt else { return }
+        let panel = model.panelFrame
         let coordinate = CLLocationCoordinate2D(latitude: court.center.lat, longitude: court.center.lon)
         let p = map.convert(coordinate, toPointTo: map)
-        // the open part of the map: beside a side panel on wide screens, above a bottom card otherwise
+        // the open part of the map: under the top bar (one or two rows), and beside a side panel on wide screens
+        // or above a bottom card otherwise
         var open = map.bounds
-        open.origin.y = map.safeAreaInsets.top + 70                    // below the top bar
+        open.origin.y = max(model.topBarBottom, map.safeAreaInsets.top + 50) + 12
         open.size.height = map.bounds.height - open.origin.y
         if panel.width > 0, panel.width < map.bounds.width * 0.7 {
             let left = panel.maxX + 16
-            open.size.width = map.bounds.width - left - 70             // the round buttons sit on the right
             open.origin.x = left
+            open.size.width = map.bounds.width - left - 16
         } else if panel.height > 0 {
-            open.size.height = min(panel.minY, map.bounds.height) - 40 - open.origin.y
+            open.size.height = min(panel.minY, map.bounds.height) - 24 - open.origin.y
         }
-        guard open.width > 60, open.height > 40, open.maxX <= map.bounds.width + 1 else {
-            // the card and the map are mid-change (iPhone Duo folding): try again once they settle
-            if !framingPending {
-                framingPending = true
-                Task { @MainActor [weak self] in
-                    try? await Task.sleep(for: .milliseconds(450))
-                    guard let self, self.framingPending else { return }
-                    self.framingPending = false
-                    self.framedSelection = nil
-                    self.keepSelectionVisible()
-                }
-            }
-            framedSelection = nil
-            return
+        guard open.width > 20 else { return }
+        if open.height < 60 {
+            // a short screen (the closed iPhone Duo) leaves only a strip between the top bar and the card:
+            // put the court in it rather than leave it under the card
+            open.size.height = max(open.height, 1)
+        } else {
+            // already comfortably visible: leave the map alone
+            // (with room for the sun ring around the court, about 100 pt across)
+            let margin = min(90, open.width / 4, open.height / 4)
+            if open.insetBy(dx: margin, dy: margin).contains(p) { return }
         }
-        framingPending = false
-        // already comfortably visible: leave the map alone
-        // (with room for the sun ring around the court, about 100 pt across)
-        let margin = min(90, open.width / 4, open.height / 4)
-        if open.insetBy(dx: margin, dy: margin).contains(p) { return }
         let target = CGPoint(x: open.midX, y: open.midY)
         let centre = CGPoint(x: map.bounds.midX + (p.x - target.x), y: map.bounds.midY + (p.y - target.y))
         map.setCenter(map.convert(centre, toCoordinateFrom: map), animated: true)
