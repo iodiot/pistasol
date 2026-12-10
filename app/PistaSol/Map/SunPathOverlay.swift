@@ -6,14 +6,14 @@ import PistaSolKit
 enum SunPathOverlay {
     static let radiusM = 45.0
 
-    /// Wind arrow across the court, pointing where the wind blows; longer and redder for stronger wind.
+    /// Wind arrow across the court, pointing where the wind blows; a little longer and redder for stronger wind.
     static func windArrow(court: Court, fromDeg: Double, kmh: Double) -> [MLNShape & MLNFeature] {
         let proj = LocalProjection(origin: court.center)
         let to = (fromDeg + 180) * .pi / 180
         let d = LocalPoint(x: sin(to), y: cos(to)), n = LocalPoint(x: d.y, y: -d.x)
-        let length = 18 + min(kmh, 40) * 0.8              // 18 m calm-ish … 50 m at 40 km/h
+        let length = 12 + min(kmh, 40) * 0.25             // about a court long: 14 m light … 22 m at 40 km/h
         let tail = d * (-length / 2), tip = d * (length / 2)
-        let head = 6 + length * 0.12
+        let head = 3.5 + length * 0.1
         let back = tip - d * head
         let attributes = ["kind": "wind", "strength": windStrength(kmh: kmh).rawValue]
         return [ShadowFeatures.line([tail, tip].map(proj.unproject), attributes: attributes),
