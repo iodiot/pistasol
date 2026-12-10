@@ -14,7 +14,8 @@ struct PistaSolApp: App {
         WindowGroup {
             Group {
                 if let model {
-                    ContentView(model: model, language: $language)
+                    // the navigation stack hosts the toolbar that the iPhone Duo shows in its vertical bar
+                    NavigationStack { ContentView(model: model, language: $language) }
                 } else {
                     Text("City data is missing from the app.").font(StyleE.serif(17))
                 }
@@ -33,6 +34,8 @@ struct ContentView: View {
     @Bindable var model: AppModel
     @Binding var language: AppLanguage
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @State private var showSearch = false
+    @State private var showSettings = false
 
     /// Changes only when the selected court or the local day changes, not while scrubbing within a day.
     private var weatherKey: String {
@@ -50,7 +53,7 @@ struct ContentView: View {
                 GeometryReader { geo in
                     VStack(spacing: 8) {
                         // the unfolded screen has no top inset and a large rounded corner: keep the bar clear of it
-                        TopBar(model: model, language: $language)
+                        TopBar(model: model, language: $language, systemBar: model.hasVerticalBar)
                             .padding(.top, 16).padding(.leading, 10)
                         Spacer(minLength: 0)
                         HStack(alignment: .bottom, spacing: 0) {
@@ -59,20 +62,22 @@ struct ContentView: View {
                                 .frame(width: min(440, geo.size.width / 2 - 28))
                                 .padding(.leading, 14)
                             Spacer(minLength: 0)
-                            LocateButton(model: model).padding(.trailing, 24).padding(.bottom, 16)
+                            if !model.hasVerticalBar {
+                                LocateButton(model: model).padding(.trailing, 24).padding(.bottom, 16)
+                            }
                         }
                     }
                 }
             } else {
             VStack {
-                TopBar(model: model, language: $language, tools: model.toolsPlacement)
+                TopBar(model: model, language: $language, tools: model.toolsPlacement, systemBar: model.hasVerticalBar)
                     // devices whose safe area has no top inset (iPhone Duo) still need air under the rounded corner
                     .padding(.top, 10)
                 Spacer()
                 BottomPanel(model: model)
                     // the locate button floats just above the card's trailing corner, moving with it
                     .overlay(alignment: .topTrailing) {
-                        if model.toolsPlacement == .hangingLocateFloats {
+                        if !model.hasVerticalBar, model.toolsPlacement == .hangingLocateFloats {
                             // 44 pt button, 10 pt clear of the card's top edge
                             LocateButton(model: model)
                                 .padding(.trailing, 14)
@@ -82,6 +87,19 @@ struct ContentView: View {
             }
             }
         }
+        // with a vertical bar the toolbar's horizontal bar stays empty (its items and the status sit in the
+        // vertical bar), so the content keeps the top room it would otherwise give up to it
+        .ignoresSafeArea(.container, edges: model.hasVerticalBar ? .top : [])
+        .background { VerticalBarReader { model.hasVerticalBar = $0 } }
+        .toolbar {
+            if model.hasVerticalBar {
+                VerticalBarTools(model: model, showSearch: $showSearch, showSettings: $showSettings)
+            }
+        }
+        .toolbar(model.hasVerticalBar ? .visible : .hidden, for: .navigationBar)
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showSearch) { SearchSheet(model: model).presentationDetents([.medium, .large]) }
+        .sheet(isPresented: $showSettings) { SettingsSheet(language: $language).presentationDetents([.large]) }
         .overlay(alignment: .top) {
             if let toast = model.toast {
                 Text(LocalizedStringKey(toast)).font(StyleE.serif(14, bold: true)).foregroundStyle(Color(StyleE.sheet))
@@ -153,9 +171,6 @@ struct BottomPanel: View {
         .padding(.horizontal, 10)
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { model.panelFrame = $0 }
         .padding(.bottom, 6)
-        // The iPhone Duo reserves a trailing inset for its status column, which only sits at the top;
-        // the bottom card keeps even side margins instead.
-        .ignoresSafeArea(.container, edges: [.leading, .trailing])
     }
 }
 

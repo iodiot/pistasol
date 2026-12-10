@@ -9,6 +9,8 @@ struct TopBar: View {
     @Binding var language: AppLanguage
     /// Where the map tools go; regular width keeps the locate button over the map's corner.
     var tools: ToolsPlacement = .hangingLocateFloats
+    /// The tools (search included) live in the system's vertical bar, so the bar shows only the city and the time.
+    var systemBar = false
     @State private var showCities = false
     @State private var showDate = false
     @State private var showSearch = false
@@ -20,14 +22,14 @@ struct TopBar: View {
             row(withCount: false)
             VStack(alignment: .trailing, spacing: 8) {
                 HStack { place(withCount: false); Spacer(minLength: 0) }
-                HStack(spacing: 10) { if tools == .inBar { toolsGroup(.horizontal) }; dateButton }
+                HStack(spacing: 10) { if toolsInBar { toolsGroup(.horizontal) }; dateButton }
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { model.topBarBottom = $0 }
         // otherwise the map tools hang 10 pt under the row's trailing end, over the map, taking no room from the card
         .overlay(alignment: .bottomTrailing) {
             // the guide sits on a container: SwiftUI drops it from a view inside an `if`
-            VStack { if tools != .inBar { toolsGroup(.vertical) } }
+            VStack { if !systemBar, tools != .inBar { toolsGroup(.vertical) } }
                 .alignmentGuide(.bottom) { $0[.top] - 10 }
         }
         .padding(.horizontal, 14)
@@ -40,10 +42,12 @@ struct TopBar: View {
         HStack(spacing: 10) {
             place(withCount: withCount)
             Spacer(minLength: 10)
-            if tools == .inBar { toolsGroup(.horizontal) }
+            if toolsInBar { toolsGroup(.horizontal) }
             dateButton
         }
     }
+
+    private var toolsInBar: Bool { !systemBar && tools == .inBar }
 
     private func toolsGroup(_ axis: Axis) -> some View {
         MapToolsGroup(model: model, language: $language, withLocate: tools != .hangingLocateFloats, axis: axis)
@@ -52,13 +56,15 @@ struct TopBar: View {
     /// Search and the city in one capsule: the magnifier finds a court, the name opens the city.
     private func place(withCount: Bool) -> some View {
         HStack(spacing: 0) {
-            Button { showSearch = true } label: {
-                Image(systemName: "magnifyingglass").font(.system(size: 15, weight: .semibold))
-                    .frame(width: 42, height: topBarHeight)
-                    .contentShape(Rectangle())
+            if !systemBar {
+                Button { showSearch = true } label: {
+                    Image(systemName: "magnifyingglass").font(.system(size: 15, weight: .semibold))
+                        .frame(width: 42, height: topBarHeight)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityLabel("Find a court")
+                Rectangle().fill(Color(StyleE.secondaryText).opacity(0.3)).frame(width: 1, height: 20)
             }
-            .accessibilityLabel("Find a court")
-            Rectangle().fill(Color(StyleE.secondaryText).opacity(0.3)).frame(width: 1, height: 20)
             Button { showCities = true } label: {
                 HStack(spacing: 6) {
                     Text(model.pack.manifest.name).font(StyleE.serif(15, bold: true)).lineLimit(1).fixedSize()
@@ -68,7 +74,7 @@ struct TopBar: View {
                             .foregroundStyle(Color(StyleE.secondaryText)).lineLimit(1).fixedSize()
                     }
                 }
-                .padding(.leading, 10).padding(.trailing, 14)
+                .padding(.leading, systemBar ? 14 : 10).padding(.trailing, 14)
                 .frame(height: topBarHeight)
                 .contentShape(Rectangle())
             }

@@ -23,6 +23,8 @@ final class AppModel {
     var panelFrame: CGRect = .zero
     /// Bottom edge of the top bar on screen (it wraps to two rows on narrow screens).
     var topBarBottom: CGFloat = 0
+    /// The system places a vertical bar on this scene (iPhone Duo): the map tools live in it as toolbar items.
+    var hasVerticalBar = false
     /// Where the map tools go, by the room between the top bar and the card. The tools (filters and settings,
     /// 81 pt) hang 10 pt under the bar, and the locate button floats 10 pt over the card (44 + 2 × 10 pt);
     /// with less room the locate button joins the hanging tools (122 pt), and with less still they all sit in the bar.
