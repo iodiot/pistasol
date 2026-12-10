@@ -1,7 +1,8 @@
 """Building heights: OSM height → OSM levels → Catastro building parts → default.
 
-An OSM outline with no height is replaced by the Catastro building parts inside it, each with its own
-floor count: a block mapped as one outline often hides a low courtyard between tall wings."""
+Near courts, an OSM outline with no height is replaced by the Catastro building parts inside it, merged
+by floor count: a block mapped as one outline often hides a low courtyard between tall wings. Elsewhere
+the outline stays and takes the parts' area-weighted height, which is enough for the map's shadows."""
 from __future__ import annotations
 
 import xml.etree.ElementTree as ET
@@ -11,6 +12,8 @@ from typing import Literal
 
 from shapely.geometry import Polygon
 from shapely.geometry.base import BaseGeometry
+from shapely.ops import unary_union
+import shapely
 from shapely.strtree import STRtree
 
 from .geo import to_metric, to_wgs84
@@ -74,8 +77,12 @@ def _osm_height(tags: dict[str, str]) -> tuple[float, HeightSource] | None:
     return None
 
 
-def resolve_buildings(buildings: list[RawFeature], catastro: list[CatastroBuilding] | None) -> list[Building]:
+def resolve_buildings(buildings: list[RawFeature], catastro: list[CatastroBuilding] | None,
+                      detail_area: BaseGeometry | None = None) -> list[Building]:
+    """detail_area (EPSG:25831): where outlines are split into Catastro parts; None means everywhere."""
     cat_tree = STRtree([c.footprint for c in catastro]) if catastro else None
+    if detail_area is not None:
+        shapely.prepare(detail_area)
     result = []
     for f in buildings:
         is_roof = f.tags.get("building") == "roof"
@@ -83,15 +90,41 @@ def resolve_buildings(buildings: list[RawFeature], catastro: list[CatastroBuildi
         if found is None and is_roof:
             found = (ROOF_DEFAULT_HEIGHT_M, "default")
         if found is None and cat_tree is not None:
-            parts = _catastro_parts(to_metric(f.geom), catastro, cat_tree)
-            if parts:
-                for n, part in enumerate(parts, start=1):
-                    result.append(Building(f"{f.osm_id}#{n}", to_wgs84(part.footprint),
-                                           part.floors_above_ground * LEVEL_HEIGHT_M, "catastro_floors", False))
+            outline = to_metric(f.geom)
+            parts = _catastro_parts(outline, catastro, cat_tree)
+            if parts and (detail_area is None or detail_area.intersects(outline)):
+                by_floors: dict[int, list[BaseGeometry]] = {}
+                for part in parts:
+                    by_floors.setdefault(part.floors_above_ground, []).append(part.footprint)
+                n = 0
+                for floors in sorted(by_floors):
+                    for shape in _merge_without_holes(by_floors[floors]):
+                        n += 1
+                        result.append(Building(f"{f.osm_id}#{n}", to_wgs84(shape), floors * LEVEL_HEIGHT_M,
+                                               "catastro_floors", False))
                 continue
+            if parts:
+                area = sum(p.footprint.area for p in parts)
+                found = (sum(p.floors_above_ground * p.footprint.area for p in parts) / area * LEVEL_HEIGHT_M,
+                         "catastro_floors")
         height, source = found or (DEFAULT_HEIGHT_M, "default")
         result.append(Building(f.osm_id, f.geom, height, source, is_roof))
     return result
+
+
+def _merge_without_holes(footprints: list[BaseGeometry]) -> list[BaseGeometry]:
+    """Union of parts of one height. A merged polygon that would enclose a hole (wings around a courtyard)
+    is given back as its separate parts instead: the app reads outer rings only and would fill the hole."""
+    merged = unary_union(footprints)
+    solid, parts = [], []
+    for poly in getattr(merged, "geoms", [merged]):
+        if poly.is_empty:
+            continue
+        if poly.interiors:
+            parts.extend(p for p in footprints if p.intersects(poly) and p.intersection(poly).area > 0)
+        else:
+            solid.append(poly)
+    return ([unary_union(solid)] if solid else []) + parts
 
 
 def _catastro_parts(outline: BaseGeometry, catastro: list[CatastroBuilding], tree: STRtree) -> list[CatastroBuilding]:
