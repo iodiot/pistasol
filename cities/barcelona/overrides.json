@@ -2,6 +2,92 @@
   "courts": {
     "way/653722831": {
       "number": "1"
+    },
+    "way/626224377": {
+      "covered": true
+    },
+    "way/626224378": {
+      "covered": true
+    },
+    "way/626224379": {
+      "covered": true
+    },
+    "way/626224380": {
+      "covered": true
+    },
+    "way/653722832#6": {
+      "number": "2"
+    },
+    "way/653722832#5": {
+      "number": "3"
+    },
+    "way/653722832#4": {
+      "number": "4"
+    },
+    "way/653722832#3": {
+      "number": "5"
+    },
+    "way/653722832#2": {
+      "number": "6"
+    },
+    "way/653722832#1": {
+      "number": "7"
+    }
+  },
+  "add_courts": {
+    "manual/way/1066729727-1": {
+      "club": "way/1066729727",
+      "lon": 2.1448221,
+      "lat": 41.3613351,
+      "bearing_deg": 17.0
+    },
+    "manual/way/1066729727-2": {
+      "club": "way/1066729727",
+      "lon": 2.1449588,
+      "lat": 41.3613073,
+      "bearing_deg": 17.0
+    },
+    "manual/way/1066729727-3": {
+      "club": "way/1066729727",
+      "lon": 2.1451051,
+      "lat": 41.3612732,
+      "bearing_deg": 17.0
+    },
+    "manual/way/1066729727-4": {
+      "club": "way/1066729727",
+      "lon": 2.1449333,
+      "lat": 41.3615197,
+      "bearing_deg": 17.0
+    },
+    "manual/way/1066729727-5": {
+      "club": "way/1066729727",
+      "lon": 2.1450651,
+      "lat": 41.3614918,
+      "bearing_deg": 17.0
+    },
+    "manual/way/1066729727-6": {
+      "club": "way/1066729727",
+      "lon": 2.1452019,
+      "lat": 41.3614577,
+      "bearing_deg": 17.0
+    },
+    "manual/way/1066729727-7": {
+      "club": "way/1066729727",
+      "lon": 2.145137,
+      "lat": 41.3616626,
+      "bearing_deg": 17.0
+    },
+    "manual/way/1066729727-8": {
+      "club": "way/1066729727",
+      "lon": 2.145288,
+      "lat": 41.3616349,
+      "bearing_deg": 17.0
+    },
+    "manual/way/1066729727-9": {
+      "club": "way/1066729727",
+      "lon": 2.1452956,
+      "lat": 41.3617872,
+      "bearing_deg": 107.0
     }
   },
   "clubs": {
@@ -136,13 +222,6 @@
       "opening_hours": "Mo-Fr 09:00-22:30; Sa,Su,PH 09:00-21:00",
       "playtomic_url": "https://playtomic.io/nick-club-padel-barcelona/1c7bab17-5899-4813-aadb-49b8c8e8aee0?q=PADEL"
     },
-    "way/626224384": {
-      "website": "https://padelbarcelonaelprat.com/",
-      "phone": "+34 931 70 21 40",
-      "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su,PH 08:30-22:00",
-      "cafe_on_site": true,
-      "racket_rental": true
-    },
     "way/626224400": {
       "website": "https://padelbarcelonaelprat.com/",
       "phone": "+34 931 70 21 40",
@@ -264,13 +343,6 @@
         "UP Pàdel Club Cornellà"
       ]
     },
-    "cluster/way/1308630490": {
-      "name": "Padel Gran Via",
-      "aliases": [
-        "Col·legi Xaloc",
-        "Xaloc"
-      ]
-    },
     "cluster/way/1308630492": {
       "name": "Padel Gran Via",
       "aliases": [
@@ -306,6 +378,24 @@
       "name": "Club Ciudad Diagonal"
     }
   },
-  "hide": [],
-  "merge_clubs": []
+  "hide": [
+    "way/475169869#1",
+    "way/475169869#2",
+    "way/1162907525",
+    "way/1215273453",
+    "way/1215273454",
+    "way/1215273455",
+    "way/1215273456",
+    "way/1215273457"
+  ],
+  "merge_clubs": [
+    [
+      "way/626224384",
+      "way/626224400"
+    ],
+    [
+      "cluster/way/1308630490",
+      "cluster/way/1308630492"
+    ]
+  ]
 }
