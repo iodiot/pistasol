@@ -13,6 +13,8 @@ enum StyleE {
     /// Cool grey-mauve: land blended with 25 % ink, opaque so overlapping shadows never darken.
     /// (The earlier warm tan read as more terracotta, not as shade.)
     static let shadow = UIColor(hex: 0xC1B6AF)
+    /// Map shadows are ink at this opacity: the same colour as `shadow` over land, and see-through elsewhere.
+    static let shadowOpacity = 0.25
     static let courtSun = UIColor(hex: 0xFFC53D)
     static let courtShade = UIColor(hex: 0x5B7CFA)
     static let courtNoSun = UIColor(hex: 0xC9B9A6)

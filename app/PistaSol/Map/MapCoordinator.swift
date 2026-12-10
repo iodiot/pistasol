@@ -129,30 +129,22 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         courtSource = courts
         sunPathSource = sunPath
 
-        let shadowFill = MLNFillStyleLayer(identifier: "shadows-fill", source: shadows)
-        // opaque colour that blends into the land towards the edge of the selected court's scene
-        let shadowColour = NSExpression(forMLNInterpolating: NSExpression(forKeyPath: "fade"), curveType: .linear,
-                                        parameters: nil,
-                                        stops: NSExpression(forConstantValue: [0: StyleE.shadow, 1: StyleE.land]))
-        shadowFill.fillColor = shadowColour
-        // smooth edges; a 1 px outline in the same colour closes the hairline seams between a building's pieces
-        shadowFill.fillAntialiased = NSExpression(forConstantValue: true)
-        shadowFill.fillOutlineColor = shadowColour
+        // Shadows are see-through, so roads and parks show under them. A fill layer's opacity applies to each
+        // polygon, and the overlapping pieces of a building's or a tree row's shadow would darken; a flat
+        // fill-extrusion layer's opacity applies to the layer as a whole, so the shade stays even.
+        let shadowFill = MLNFillExtrusionStyleLayer(identifier: "shadows-fill", source: shadows)
+        // ink fading to land towards the edge of the selected court's scene
+        shadowFill.fillExtrusionColor = NSExpression(forMLNInterpolating: NSExpression(forKeyPath: "fade"),
+                                                     curveType: .linear, parameters: nil,
+                                                     stops: NSExpression(forConstantValue: [0: StyleE.ink, 1: StyleE.land]))
+        shadowFill.fillExtrusionHeight = NSExpression(forConstantValue: 0.05)
+        shadowFill.fillExtrusionBase = NSExpression(forConstantValue: 0)
+        shadowFill.fillExtrusionOpacity = NSExpression(forConstantValue: StyleE.shadowOpacity)
         if let building = style.layer(withIdentifier: "building") {
             style.insertLayer(shadowFill, below: building)
         } else {
             style.addLayer(shadowFill)
         }
-        // a round-joined outline in the same colour, about 2.5 m wide on the ground, rounds the sharp corners
-        // and tree-shadow tips into a softer line (drawing only: sun and shade on courts use the exact shapes)
-        let shadowRound = MLNLineStyleLayer(identifier: "shadows-round", source: shadows)
-        shadowRound.lineColor = shadowColour
-        shadowRound.lineJoin = NSExpression(forConstantValue: "round")
-        shadowRound.lineCap = NSExpression(forConstantValue: "round")
-        shadowRound.lineWidth = NSExpression(forMLNInterpolating: .zoomLevelVariable, curveType: .exponential,
-                                             parameters: NSExpression(forConstantValue: 2),
-                                             stops: NSExpression(forConstantValue: [15: 1.4, 19: 22]))
-        style.insertLayer(shadowRound, below: shadowFill)
 
         let night = MLNBackgroundStyleLayer(identifier: "night")
         night.backgroundColor = NSExpression(forConstantValue: StyleE.night)
