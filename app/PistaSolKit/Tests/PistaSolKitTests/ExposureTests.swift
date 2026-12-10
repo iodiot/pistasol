@@ -205,3 +205,60 @@ let podium = [building("podium-north", x0: -15, y0: -2, x1: 15, y1: 15, height: 
     #expect(abs(atan2(along.x, along.y) * 180 / .pi - 55) < 0.5)
     #expect(courtFootprint(court: court(bearing: nil)) == nil)
 }
+
+// MARK: one smoothed shade for the map and the diagram
+
+@Test func theCourtShadeIsOneSmoothShapeOnTheCourt() throws {
+    // a 30 m block south of the court, sun from the south at 30°: the south part of the court is in its shade
+    let scene = ShadowScene(buildings: [building("b", x0: -20, y0: -40, x1: 20, y1: -12, height: 30)], trees: [], origin: origin)
+    let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 30)
+    let shapes = courtShade(court: openCourt(), scene: scene, shadowSet: scene.shadowSet(sun: sun), sun: sun)
+    #expect(!shapes.isEmpty)
+    // on the 20 x 10 court only (x ±5, y ±10), with a soft outline rather than a few sharp corners
+    #expect(shapes.allSatisfy { $0.outer.allSatisfy { abs($0.x) <= 5.01 && abs($0.y) <= 10.01 } })
+    #expect(shapes.contains { contains($0.outer, LocalPoint(x: 0, y: -8)) })
+}
+
+@Test func aThinWallShadeSurvivesTheSmoothing() {
+    // sun high from the south: the 4 m back wall at end A shades a strip of about 2.3 m
+    let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 60)
+    let shapes = courtShade(court: openCourt(), scene: emptyScene, shadowSet: emptyScene.shadowSet(sun: sun), sun: sun)
+    #expect(shapes.contains { contains($0.outer, LocalPoint(x: 0, y: -9.2)) })
+    #expect(!shapes.contains { contains($0.outer, LocalPoint(x: 0, y: -5)) })
+}
+
+@Test func theDiagramDrawsTheSameShade() throws {
+    let scene = ShadowScene(buildings: [building("b", x0: -20, y0: -40, x1: 20, y1: -12, height: 30)], trees: [], origin: origin)
+    let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 30)
+    let set = scene.shadowSet(sun: sun)
+    let onMap = courtShade(court: openCourt(), scene: scene, shadowSet: set, sun: sun)
+    let diagram = try #require(courtDiagram(court: openCourt(), scene: scene, shadowSet: set, sun: sun))
+    // bearing 0: the court frame's x (A→B) is the scene's y, its y (to the right) is the scene's x
+    #expect(diagram.shade.count == onMap.count)
+    #expect(zip(diagram.shade, onMap).allSatisfy { d, m in
+        zip(d.outer, m.outer).allSatisfy { abs($0.x - $1.y) < 1e-6 && abs($0.y - $1.x) < 1e-6 }
+    })
+}
+
+@Test func wallShadeReachesTheWallItself() {
+    // the shade of the back wall at end A starts at that wall: the smoothing does not lift it off the court's edge
+    let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 30)
+    let shapes = courtShade(court: openCourt(), scene: emptyScene, shadowSet: emptyScene.shadowSet(sun: sun), sun: sun)
+    #expect(shapes.contains { contains($0.outer, LocalPoint(x: 0, y: -9.9)) })
+    #expect(shapes.contains { contains($0.outer, LocalPoint(x: -4.9, y: -9.9)) })   // right into the corner
+}
+
+@Test func sideGlassShadeStaysWhereTheGlassIs() {
+    // sun from the east, low: the side glass (2 m from each corner) shades the court's west side next to the ends,
+    // but not beside the net
+    let sun = SunPosition(azimuthDeg: 90, altitudeDeg: 20)
+    let shapes = courtShade(court: openCourt(), scene: emptyScene, shadowSet: emptyScene.shadowSet(sun: sun), sun: sun)
+    #expect(!shapes.contains { contains($0.outer, LocalPoint(x: 4.5, y: 0)) })
+}
+
+@Test func aWallWhoseShadeFallsOutsideAddsNoneInside() {
+    // sun from the south: the wall at end B (north) throws its shade off the court, so none lies along it
+    let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 30)
+    let shapes = courtShade(court: openCourt(), scene: emptyScene, shadowSet: emptyScene.shadowSet(sun: sun), sun: sun)
+    #expect(!shapes.contains { contains($0.outer, LocalPoint(x: 0, y: 9.5)) })
+}

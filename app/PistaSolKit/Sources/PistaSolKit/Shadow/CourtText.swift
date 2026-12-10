@@ -22,6 +22,8 @@ public func courtFactsLine(court: Court) -> String {
 public struct CourtDiagram: Sendable {
     public var cityShadows: [[LocalPoint]]
     public var wallShadows: [[LocalPoint]]
+    /// The shade on the court as one set of smooth shapes, in this frame: the same shapes the map draws.
+    public var shade: [SoftShadeShape] = []
     /// Sun azimuth relative to the court axis A→B, 0…360 (0 = sun beyond end B).
     public var sunRelativeDeg: Double
     public var sunAltitudeDeg: Double
@@ -49,5 +51,8 @@ public func courtDiagram(court: Court, scene: ShadowScene, shadowSet: ShadowSet,
         .compactMap { wallShadowPolygon($0, sun: sun) }.map { $0.map(toCourt) }
     var rel = (sun.azimuthDeg - bearing).truncatingRemainder(dividingBy: 360)
     if rel < 0 { rel += 360 }
-    return CourtDiagram(cityShadows: city, wallShadows: walls, sunRelativeDeg: rel, sunAltitudeDeg: sun.altitudeDeg)
+    let shade = courtShade(court: court, scene: scene, shadowSet: shadowSet, sun: sun).map { shape in
+        SoftShadeShape(outer: shape.outer.map(toCourt), holes: shape.holes.map { $0.map(toCourt) })
+    }
+    return CourtDiagram(cityShadows: city, wallShadows: walls, shade: shade, sunRelativeDeg: rel, sunAltitudeDeg: sun.altitudeDeg)
 }

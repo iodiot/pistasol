@@ -290,7 +290,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         var states: [String: CourtSunState]
         var diagram: CourtDiagram?
         var sunUp: Bool
-        var courtShade: [(ring: [GeoPoint], exposure: String)] = []
+        var courtShade: [(ring: [GeoPoint], holes: [[GeoPoint]], exposure: String)] = []
         var crowns: [(ring: [GeoPoint], fade: Double)] = []
         var partial = false   // only courts in view were recomputed (while scrubbing)
     }
@@ -332,7 +332,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             }
             // shadows only around the selected court, fading out towards the edge of its scene
             var shadows: [(ring: [GeoPoint], holes: [[GeoPoint]], fade: Double)] = []
-            var courtShade: [(ring: [GeoPoint], exposure: String)] = []
+            var courtShade: [(ring: [GeoPoint], holes: [[GeoPoint]], exposure: String)] = []
             var crowns: [(ring: [GeoPoint], fade: Double)] = []
             var diagram: CourtDiagram?
             if let selected {
@@ -369,12 +369,10 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
                     let cs = (try? courtScenes.scene(for: court))?.scene ?? empty
                     let cSun = sunPosition(at: date, lat: court.center.lat, lon: court.center.lon)
                     let exposure = states[court.id]?.exposure.rawValue ?? Exposure.unknown.rawValue
-                    for ring in courtShadePolygons(court: court, scene: cs, shadowSet: cs.shadowSet(sun: cSun), sun: cSun) {
-                        courtShade.append((ring, exposure))
-                    }
-                    // and the shade of the court's own walls, as the court diagram shows it
-                    for ring in courtWallShadePolygons(court: court, projection: cs.projection, sun: cSun) {
-                        courtShade.append((ring, exposure))
+                    // the same smooth shapes the court diagram draws: buildings, trees and the court's own walls
+                    for shape in PistaSolKit.courtShade(court: court, scene: cs, shadowSet: cs.shadowSet(sun: cSun), sun: cSun) {
+                        courtShade.append((shape.outer.map(cs.projection.unproject),
+                                           shape.holes.map { $0.map(cs.projection.unproject) }, exposure))
                     }
                 }
             }
@@ -421,7 +419,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         updateClubMarkers(states: snapshot.states)
         }
         courtShadeSource?.shape = MLNShapeCollectionFeature(shapes: snapshot.courtShade.map {
-            ShadowFeatures.polygon($0.ring, attributes: ["exposure": $0.exposure])
+            ShadowFeatures.polygon($0.ring, holes: $0.holes, attributes: ["exposure": $0.exposure])
         })
         if let court = model.selectedCourt {
             var shapes = SunPathOverlay.features(court: court, date: model.date, timeZone: model.timeZone)

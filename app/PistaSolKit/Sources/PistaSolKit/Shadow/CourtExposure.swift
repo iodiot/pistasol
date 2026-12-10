@@ -340,3 +340,51 @@ public func courtFootprint(court: Court) -> [GeoPoint]? {
     let projection = LocalProjection(origin: court.center)
     return courtOutline(court, projection: projection)?.map(projection.unproject)
 }
+
+/// Fine grid and soft edge for the shade on a court: half a metre of softness rounds corners and notches while a
+/// strip of wall shade a metre or two wide keeps its width.
+public let courtShadeCellM = 0.25
+public let courtShadeSoftnessM = 0.5
+
+/// The shade on a court, on the scene's plane: the shadows that fall on it (buildings and trees, and its own walls)
+/// merged into smooth shapes and cut to the court. The map and the court diagram both draw these, so they match.
+public func courtShade(court: Court, scene: ShadowScene, shadowSet: ShadowSet, sun: SunPosition) -> [SoftShadeShape] {
+    guard sun.isUp, !court.isUnderRoof, let outline = courtOutline(court, projection: scene.projection) else { return [] }
+    let box = LocalBox(outline)
+    let falls = shadowFallsOnCourt(court, scene: scene, shadowSet: shadowSet)
+    var pieces: [[LocalPoint]] = []
+    for i in shadowSet.polygons.indices {
+        let b = shadowSet.boxes[i]
+        guard b.maxX >= box.minX, b.minX <= box.maxX, b.maxY >= box.minY, b.minY <= box.maxY, falls(i) else { continue }
+        pieces.append(shadowSet.polygons[i])
+    }
+    // a wall's shade starts at the wall, on the court's edge: drawn a little past the wall and its ends before
+    // smoothing (and cut back to the court after), so the smoothing rounds the shade's inner edge but not the court's
+    let margin = 3 * courtShadeSoftnessM
+    let middle = LocalPoint(x: (box.minX + box.maxX) / 2, y: (box.minY + box.maxY) / 2)
+    pieces += courtWallSegments(court: court, projection: scene.projection).compactMap { wall -> [LocalPoint]? in
+        guard let s = shadowVector(heightM: wall.heightM, sun: sun) else { return nil }
+        let wl = hypot(wall.b.x - wall.a.x, wall.b.y - wall.a.y)
+        guard wl > 0 else { return nil }
+        let along = (wall.b - wall.a) * (1 / wl)
+        // out of the court, square to the wall
+        var out = LocalPoint(x: along.y, y: -along.x)
+        let mid = (wall.a + wall.b) * 0.5 - middle
+        if out.x * mid.x + out.y * mid.y < 0 { out = out * -1 }
+        // a back wall runs corner to corner; side glass starts at a corner (a) and ends on the court (b)
+        let a = wall.a - along * margin, b = wall.heightM >= backWallHeightM ? wall.b + along * margin : wall.b
+        return convexHull([a + out * margin, b + out * margin, a + s, b + s])
+    }
+    guard !pieces.isEmpty else { return [] }
+    // softShade works around the origin: move the court there and back
+    let c = LocalPoint(x: (box.minX + box.maxX) / 2, y: (box.minY + box.maxY) / 2)
+    let half = max(box.maxX - box.minX, box.maxY - box.minY) / 2 + 2
+    let window = outline.map { $0 - c }
+    return softShade(pieces.map { $0.map { $0 - c } }, halfExtentM: half, cellM: courtShadeCellM,
+                     softnessM: courtShadeSoftnessM).compactMap { shape in
+        let outer = clip(shape.outer, to: window)
+        guard outer.count >= 3 else { return nil }
+        let holes = shape.holes.map { clip($0, to: window) }.filter { $0.count >= 3 }
+        return SoftShadeShape(outer: outer.map { $0 + c }, holes: holes.map { $0.map { $0 + c } })
+    }
+}

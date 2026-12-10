@@ -77,20 +77,14 @@ struct CourtDiagramView: View {
             if let diagram {
                 var clipped = ctx
                 clipped.clip(to: rounded)
-                // shade is shade: every shadow (buildings, trees, the court's own walls) is drawn solid into one
-                // layer, which is then laid over the court at one opacity, so overlaps don't get darker
-                // Soft corners: the shadows are drawn into a layer that is blurred by half a metre and cut back at
-                // half strength, which rounds tips and notches while straight edges stay put. It works on pixels,
-                // so it changes smoothly from one moment to the next (path booleans glitched on shared edges).
-                var shade = clipped
-                shade.opacity = 0.42
-                shade.addFilter(.alphaThreshold(min: 0.5, color: Color(red: 0.12, green: 0.16, blue: 0.35)))
-                shade.addFilter(.blur(radius: 0.5 * sx))
-                shade.drawLayer { layer in
-                    for ring in diagram.wallShadows + diagram.cityShadows {
-                        layer.fill(path(ring), with: .color(.black))
-                    }
+                // shade is shade: the same smooth shapes the map draws on this court (buildings, trees and the
+                // court's own walls merged, corners rounded), laid over the court at one opacity
+                var shade = Path()
+                for shape in diagram.shade {
+                    shade.addPath(path(shape.outer))
+                    for hole in shape.holes { shade.addPath(path(hole)) }
                 }
+                clipped.fill(shade, with: .color(Color(red: 0.12, green: 0.16, blue: 0.35).opacity(0.42)), style: FillStyle(eoFill: true))
             }
             ctx.stroke(rounded, with: .color(.white), lineWidth: 1.5)
             var lines = Path()
