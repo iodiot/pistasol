@@ -42,6 +42,9 @@ public struct Court: Identifiable, Sendable {
     public var access: String?
     public var fee: Bool?
     public var verified: Bool
+    /// The court's number at its club; estimated when it was worked out from the court's place, not mapped.
+    public var number: String? = nil
+    public var numberEstimated: Bool = false
 
     public var hasReliableOrientation: Bool { bearingDeg != nil && plausible }
     public var isUnderRoof: Bool { indoor == true || covered == true }

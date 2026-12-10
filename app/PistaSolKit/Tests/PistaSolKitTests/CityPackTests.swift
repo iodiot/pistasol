@@ -1,4 +1,5 @@
 import Foundation
+import SQLite3
 import Testing
 @testable import PistaSolKit
 
@@ -42,4 +43,28 @@ let fixturePack = Bundle.module.url(forResource: "test-pack", withExtension: nil
 
 @Test func missingDirectoryThrows() {
     #expect(throws: (any Error).self) { try CityPack(directory: URL(filePath: "/nope")) }
+}
+
+@Test func readsCourtNumbers() throws {
+    let courts = Dictionary(uniqueKeysWithValues: try CityPack(directory: fixturePack).courts().map { ($0.id, $0) })
+    #expect(courts["way/101"]?.number == "2")                 // mapped as "Pista 2"
+    #expect(courts["way/101"]?.numberEstimated == false)
+    #expect(courts["way/102"]?.number == "1")                 // counted to agree with it
+    #expect(courts["way/102"]?.numberEstimated == true)
+    #expect(courts["node/103"]?.number == nil)
+}
+
+@Test func readsAPackFromBeforeCourtNumbers() throws {
+    // a city downloaded before numbers were added has no number columns: its courts simply have none
+    let dir = FileManager.default.temporaryDirectory.appending(path: "old-pack-\(UUID().uuidString)")
+    try FileManager.default.copyItem(at: fixturePack, to: dir)
+    defer { try? FileManager.default.removeItem(at: dir) }
+    var db: OpaquePointer?
+    #expect(sqlite3_open(dir.appending(path: "pack.sqlite").path, &db) == SQLITE_OK)
+    #expect(sqlite3_exec(db, "ALTER TABLE courts DROP COLUMN number; ALTER TABLE courts DROP COLUMN number_estimated",
+                         nil, nil, nil) == SQLITE_OK)
+    sqlite3_close(db)
+    let courts = try CityPack(directory: dir).courts()
+    #expect(courts.count == 4)
+    #expect(courts.allSatisfy { $0.number == nil })
 }

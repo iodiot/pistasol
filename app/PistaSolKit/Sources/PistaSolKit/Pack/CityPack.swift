@@ -42,16 +42,23 @@ public final class CityPack: @unchecked Sendable {
     public var timeZone: TimeZone { TimeZone(identifier: manifest.timezone) ?? .current }
 
     public func courts() throws -> [Court] {
-        try query("""
+        // packs built before court numbers (a city downloaded earlier) have no number columns
+        let numbers = try hasColumn("number", in: "courts") ? "number, number_estimated" : "NULL, NULL"
+        return try query("""
             SELECT id, club_id, polygon_geojson, lon, lat, bearing_deg, length_m, width_m, plausible, surface,
-                   lit, indoor, covered, access, fee, verified FROM courts ORDER BY id
+                   lit, indoor, covered, access, fee, verified, \(numbers) FROM courts ORDER BY id
             """) { row in
             Court(id: row.text(0)!, clubID: row.text(1), polygon: row.text(2).flatMap(Self.polygonFromGeoJSON),
                   center: GeoPoint(lon: row.double(3)!, lat: row.double(4)!), bearingDeg: row.double(5),
                   lengthM: row.double(6), widthM: row.double(7), plausible: row.bool(8) ?? false,
                   surface: row.text(9), lit: row.bool(10), indoor: row.bool(11), covered: row.bool(12),
-                  access: row.text(13), fee: row.bool(14), verified: row.bool(15) ?? false)
+                  access: row.text(13), fee: row.bool(14), verified: row.bool(15) ?? false,
+                  number: row.text(16), numberEstimated: row.bool(17) ?? false)
         }
+    }
+
+    private func hasColumn(_ column: String, in table: String) throws -> Bool {
+        try query("SELECT name FROM pragma_table_info('\(table)')") { $0.text(0) }.contains(column)
     }
 
     public func clubs() throws -> [Club] {
