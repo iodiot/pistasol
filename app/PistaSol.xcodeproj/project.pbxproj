@@ -10,6 +10,7 @@
 		0D2F5A1D51711244EFCBDA1C /* WeatherRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 977C5E8B53148263120B9844 /* WeatherRow.swift */; };
 		148D7C8A0A486BC4C7C2A550 /* WeatherStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115F82B05C421EB005C59012 /* WeatherStore.swift */; };
 		24413F18F0FFD13D7518960B /* AmenitiesSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D67ADE3AF0EB89539D22D967 /* AmenitiesSection.swift */; };
+		36D3D9A05EBFD1EDCD9C45BD /* CityStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2985584A0EEB7413E9FCD4F4 /* CityStore.swift */; };
 		3745356F9494A9D0E9F852B3 /* SettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F89C24718C86B5C8D2CBA9DB /* SettingsSheet.swift */; };
 		3A297033C6062A0D73DF7522 /* StyleE.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FE15D773929AA708B2DE1DE /* StyleE.swift */; };
 		3C65E2670062AD45FD2EE8F1 /* AttributionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02105C67970FC57327735A9A /* AttributionView.swift */; };
@@ -45,6 +46,7 @@
 		0B62E55D961201F91102E245 /* PistaSol.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PistaSol.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		10A50D506897BA1D3D168971 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		115F82B05C421EB005C59012 /* WeatherStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherStore.swift; sourceTree = "<group>"; };
+		2985584A0EEB7413E9FCD4F4 /* CityStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityStore.swift; sourceTree = "<group>"; };
 		2D7750E78559CB3B5CFCCF78 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		34EFE49C172BF75948A0AC8D /* style-e.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "style-e.json"; sourceTree = "<group>"; };
 		3C39697C489091DED5D4CCE0 /* TopBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopBar.swift; sourceTree = "<group>"; };
@@ -157,6 +159,14 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		B7CF904E9F2E597DC911A863 /* Cities */ = {
+			isa = PBXGroup;
+			children = (
+				2985584A0EEB7413E9FCD4F4 /* CityStore.swift */,
+			);
+			path = Cities;
+			sourceTree = "<group>";
+		};
 		C395F67189E9361566FD7BC9 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -174,6 +184,7 @@
 				9CC934E24AE98D4339A013BD /* AppModel.swift */,
 				C09BD8E27F396B659437EF77 /* PistaSol.entitlements */,
 				DA55D78EDDD8E2EE816049C1 /* PistaSolApp.swift */,
+				B7CF904E9F2E597DC911A863 /* Cities */,
 				6A9F80BF3D87638291E3B858 /* Map */,
 				C395F67189E9361566FD7BC9 /* Resources */,
 				11814240BC758EAE4B15D8A8 /* UI */,
@@ -293,6 +304,7 @@
 				24413F18F0FFD13D7518960B /* AmenitiesSection.swift in Sources */,
 				A04BD96B27AE4026405C1CD7 /* AppModel.swift in Sources */,
 				3C65E2670062AD45FD2EE8F1 /* AttributionView.swift in Sources */,
+				36D3D9A05EBFD1EDCD9C45BD /* CityStore.swift in Sources */,
 				FAF9F32A6476A580FC5C2D2C /* CourtDetail.swift in Sources */,
 				C19B0E8462E7590D652B53F9 /* CourtDiagram.swift in Sources */,
 				B88A039F0D7664E1DF2DBB84 /* CourtSheet.swift in Sources */,
@@ -383,7 +395,7 @@
 				CODE_SIGN_ENTITLEMENTS = PistaSol/PistaSol.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = 4JQ8X9VKSU;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -415,7 +427,7 @@
 				CODE_SIGN_ENTITLEMENTS = PistaSol/PistaSol.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = 4JQ8X9VKSU;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
