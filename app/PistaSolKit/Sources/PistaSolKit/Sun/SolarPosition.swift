@@ -60,3 +60,10 @@ public func nightDarkness(altitudeDeg: Double) -> Double {
     let t = min(1, max(0, (start - altitudeDeg) / (start - end)))
     return t * t * (3 - 2 * t)
 }
+
+/// How far dusk has gone, 0 at sunset to 1 at the end of civil twilight (6° below the horizon), eased: courts keep
+/// the colour of shade at sunset and turn to night colours through dusk instead of switching.
+public func duskProgress(altitudeDeg: Double) -> Double {
+    let t = min(1, max(0, -altitudeDeg / 6))
+    return t * t * (3 - 2 * t)
+}

@@ -23,6 +23,20 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     private var sunPathSource: MLNShapeSource?
     private var courtShadeSource: MLNShapeSource?
     private var nightLayer: MLNBackgroundStyleLayer?
+    private var courtFillLayer: MLNFillStyleLayer?
+
+    /// Courts coloured by their sun; with the sun down, `noSun`.
+    private static func courtFillColor(noSun: UIColor) -> NSExpression {
+        NSExpression(
+            forMLNMatchingKey: NSExpression(forKeyPath: "exposure"),
+            in: [
+                NSExpression(forConstantValue: Exposure.sun.rawValue): NSExpression(forConstantValue: StyleE.courtSun),
+                NSExpression(forConstantValue: Exposure.partly.rawValue): NSExpression(forConstantValue: StyleE.courtSun),
+                NSExpression(forConstantValue: Exposure.shade.rawValue): NSExpression(forConstantValue: StyleE.courtShade),
+                NSExpression(forConstantValue: Exposure.underRoof.rawValue): NSExpression(forConstantValue: StyleE.courtRoof),
+            ],
+            default: NSExpression(forConstantValue: noSun))
+    }
     private var clubSource: MLNShapeSource?
     private var pulseLayer: MLNCircleStyleLayer?
     private var pulseTimer: Timer?
@@ -172,16 +186,10 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         nightLayer = night
 
         let courtFill = MLNFillStyleLayer(identifier: "courts-fill", source: courts)
-        courtFill.fillColor = NSExpression(
-            forMLNMatchingKey: NSExpression(forKeyPath: "exposure"),
-            in: [
-                NSExpression(forConstantValue: Exposure.sun.rawValue): NSExpression(forConstantValue: StyleE.courtSun),
-                NSExpression(forConstantValue: Exposure.partly.rawValue): NSExpression(forConstantValue: StyleE.courtSun),
-                NSExpression(forConstantValue: Exposure.shade.rawValue): NSExpression(forConstantValue: StyleE.courtShade),
-                NSExpression(forConstantValue: Exposure.underRoof.rawValue): NSExpression(forConstantValue: StyleE.courtRoof),
-            ],
-            default: NSExpression(forConstantValue: StyleE.courtNoSun))
+        courtFill.fillColor = Self.courtFillColor(noSun: StyleE.courtNoSun)
+        courtFill.fillColorTransition = MLNTransition(duration: 0.35, delay: 0)
         style.addLayer(courtFill)
+        courtFillLayer = courtFill
 
         // shade falling on the courts themselves, drawn over the court colour
         let courtShade = MLNShapeSource(identifier: "court-shade", shape: nil, options: nil)
@@ -415,6 +423,9 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         model.selectedDiagram = snapshot.diagram
         // dusk deepens gradually from a low sun to the end of civil twilight
         nightLayer?.backgroundOpacity = NSExpression(forConstantValue: 0.35 * nightDarkness(altitudeDeg: snapshot.sunAltitudeDeg))
+        // at sunset the courts keep the colour of shade, turning to their night colour through dusk
+        courtFillLayer?.fillColor = Self.courtFillColor(
+            noSun: StyleE.courtShade.mixed(with: StyleE.courtNoSun, amount: duskProgress(altitudeDeg: snapshot.sunAltitudeDeg)))
         updateSelectedProfile()
     }
 

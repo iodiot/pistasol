@@ -92,3 +92,11 @@ func changingTheDayKeepsTheWallClockTime(from: String, toDay: String) {
     #expect(nightDarkness(altitudeDeg: -6) == 1)             // the end of civil twilight: night
     #expect(nightDarkness(altitudeDeg: -30) == 1)
 }
+
+@Test func courtsTurnFromShadeToNightThroughDusk() {
+    #expect(duskProgress(altitudeDeg: 5) == 0)
+    #expect(duskProgress(altitudeDeg: 0) == 0)            // at sunset a court looks as in shade, no jump
+    let mid = duskProgress(altitudeDeg: -3)
+    #expect(mid > 0.3 && mid < 0.7)
+    #expect(duskProgress(altitudeDeg: -6) == 1)           // the end of civil twilight: night colours
+}
