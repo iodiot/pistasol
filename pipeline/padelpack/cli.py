@@ -24,7 +24,7 @@ from .index import write_index
 from .osm import extract
 from .overrides import apply_overrides, loose_added_courts
 from .pack import write_pack
-from .private import drop_private
+from .private import mark_private
 from .report import write_report
 from .shade import court_shade_area
 from .tiles import build_tiles
@@ -122,8 +122,7 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
     courts = infer_orientations(split_blocks(build_courts(raw))) + added_inside
     clubs = build_clubs(courts, raw.club_areas, raw.padel_places, raw.named_places)
     courts, clubs, warnings = apply_overrides(courts, clubs, overrides)
-    courts, clubs, dropped = drop_private(courts, clubs, raw.residential)
-    log.info("private courts left out: %d", dropped)
+    log.info("residents' courts marked private: %d", mark_private(courts, clubs, raw.residential))
     number_courts(courts, clubs)
     # Buildings and trees are kept only where their shadows can reach a court.
     shade_area = court_shade_area(courts)
