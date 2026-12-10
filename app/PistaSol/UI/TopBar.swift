@@ -11,6 +11,9 @@ struct TopBar: View {
     var tools: ToolsPlacement = .hangingLocateFloats
     /// The tools (search included) live in the system's vertical bar, so the bar shows only the city and the time.
     var systemBar = false
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    /// The iPhone Duo, open or closed.
+    private var systemSheets: Bool { horizontalSizeClass == .regular || systemBar }
     @State private var showCities = false
     @State private var showDate = false
     @State private var showSearch = false
@@ -33,9 +36,9 @@ struct TopBar: View {
                 .alignmentGuide(.bottom) { $0[.top] - 10 }
         }
         .padding(.horizontal, 14)
-        .sheet(isPresented: $showCities) { CityPicker(model: model).presentationDetents([.height(260), .large]) }
-        .sheet(isPresented: $showSearch) { SearchSheet(model: model).presentationDetents([.medium, .large]) }
-        .sheet(isPresented: $showDate) { DateSheet(model: model).presentationDetents([.medium, .large]) }
+        .bottomCard(isPresented: $showCities, system: systemSheets) { CityPicker(model: model) }
+        .sheet(isPresented: $showSearch) { SearchSheet(model: model) }
+        .bottomCard(isPresented: $showDate, system: systemSheets) { DateSheet(model: model) }
     }
 
     private func row(withCount: Bool) -> some View {
@@ -161,12 +164,23 @@ struct MapToolsGroup: View {
 struct CityPicker: View {
     let model: AppModel
     @Environment(CityStore.self) private var cities
-    @Environment(\.dismiss) private var dismiss
+    @Environment(CardControl.self) private var card
+    @State private var showSources = false
 
     var body: some View {
-        NavigationStack {
+        if showSources {
+            CardHeader("Data sources", back: { withAnimation(.snappy) { showSources = false } })
+            AttributionView(manifest: model.pack.manifest)
+                .padding(.horizontal, -20)
+                .containerRelativeFrame(.vertical) { height, _ in height * 0.6 }
+        } else {
+            CardHeader("City")
+            CardScroll { list }
+        }
+    }
+
+    private var list: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("City").font(StyleE.serif(20, bold: true))
             VStack(spacing: 0) {
                 if cities.cities.isEmpty {
                     // no list of cities yet (offline): the city on screen
@@ -187,16 +201,10 @@ struct CityPicker: View {
                     .font(StyleE.serif(13)).foregroundStyle(Color(StyleE.accent))
             }
             Text("More cities are coming.").font(StyleE.serif(13, italic: true)).foregroundStyle(Color(StyleE.secondaryText))
-            NavigationLink("Data sources") { AttributionView(manifest: model.pack.manifest) }
+            Button("Data sources") { withAnimation(.snappy) { showSources = true } }
                 .font(StyleE.serif(15))
-            Spacer()
         }
-        .foregroundStyle(Color(StyleE.sheetText))
-        .padding(24)
-        .background(Color(StyleE.sheet))
-        }
-        .presentationBackground(Color(StyleE.sheet))
-        .preferredColorScheme(.light)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func size(_ entry: CityEntry) -> String {
@@ -211,8 +219,7 @@ struct CityPicker: View {
         return HStack(spacing: 12) {
             Button {
                 if installed {
-                    cities.show(entry.id)
-                    dismiss()
+                    card.close { cities.show(entry.id) }
                 } else {
                     Task { await cities.download(entry, thenShow: true) }
                 }
@@ -259,24 +266,18 @@ struct CityPicker: View {
 
 struct DateSheet: View {
     @Bindable var model: AppModel
-    @Environment(\.dismiss) private var dismiss
+    @Environment(CardControl.self) private var card
 
     var body: some View {
-        VStack(spacing: 12) {
-            HStack {
-                Text("Day").font(StyleE.serif(20, bold: true))
-                Spacer()
-                Button("Now") { model.date = .now; dismiss() }.font(StyleE.serif(16, bold: true))
-            }
+        CardHeader("Day", accessory: {
+            Button("Now") { model.date = .now; card.close() }.font(StyleE.serif(16, bold: true))
+        })
+        CardScroll {
             DatePicker("Day", selection: dayBinding, displayedComponents: .date)
                 .datePickerStyle(.graphical)
                 .environment(\.timeZone, model.timeZone)
                 .tint(Color(StyleE.ink))
         }
-        .foregroundStyle(Color(StyleE.sheetText))
-        .padding(20)
-        .presentationBackground(Color(StyleE.sheet))
-        .preferredColorScheme(.light)
     }
 
     /// Changing the day keeps the time of day.

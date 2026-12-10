@@ -52,6 +52,11 @@ struct SearchSheet: View {
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Club or address")
             .navigationTitle("Find a court")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { dismiss() } label: { Image(systemName: "xmark") }.accessibilityLabel("Close")
+                }
+            }
         }
         .presentationBackground(Color(StyleE.sheet))
         .preferredColorScheme(.light)

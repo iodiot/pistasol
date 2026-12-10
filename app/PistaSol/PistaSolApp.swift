@@ -55,6 +55,8 @@ struct ContentView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var showSearch = false
     @State private var showSettings = false
+    /// The room the iPhone Duo's vertical bar takes on the trailing side.
+    @State private var barInset: CGFloat = 0
 
     /// Changes only when the selected court or the local day changes, not while scrubbing within a day.
     private var weatherKey: String {
@@ -76,6 +78,9 @@ struct ContentView: View {
         // vertical bar), so the content keeps the top room it would otherwise give up to it
         .ignoresSafeArea(.container, edges: model.hasVerticalBar ? .top : [])
         .background { VerticalBarReader { model.hasVerticalBar = $0 } }
+        .background {
+            Color.clear.onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.trailing } action: { barInset = $0 }
+        }
         .toolbar {
             if model.hasVerticalBar {
                 VerticalBarTools(model: model, showSearch: $showSearch, showSettings: $showSettings)
@@ -83,7 +88,7 @@ struct ContentView: View {
         }
         .toolbar(model.hasVerticalBar ? .visible : .hidden, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $showSearch) { SearchSheet(model: model).presentationDetents([.medium, .large]) }
+        .sheet(isPresented: $showSearch) { SearchSheet(model: model) }
         .settingsCover(isPresented: $showSettings, language: $language)
         .overlay(alignment: .top) {
             if let toast = model.toast {
@@ -143,7 +148,8 @@ struct ContentView: View {
                     // devices whose safe area has no top inset (iPhone Duo) still need air under the rounded corner
                     .padding(.top, 10)
                 Spacer()
-                BottomPanel(model: model)
+                BottomPanel(model: model, barInset: barInset)
+                    .padding(.trailing, -barInset)
                     // the locate button floats just above the card's trailing corner, moving with it
                     .overlay(alignment: .topTrailing) {
                         if !model.hasVerticalBar, model.toolsPlacement == .hangingLocateFloats {
@@ -163,6 +169,8 @@ struct BottomPanel: View {
     @Bindable var model: AppModel
     /// A side panel on wide screens: always shows the whole card, scrolling only when it does not fit.
     var side = false
+    /// The card runs to the screen's edge under a vertical bar; what can be as high as the bar keeps clear of it.
+    var barInset: CGFloat = 0
     private var expanded: Bool {
         get { model.cardExpanded }
         nonmutating set { model.cardExpanded = newValue }
@@ -204,6 +212,7 @@ struct BottomPanel: View {
                     .onTapGesture { withAnimation(.snappy) { expanded.toggle() } }
                     .gesture(pull)
                     .accessibilityLabel(expanded ? Text("Collapse") : Text("Expand"))
+                Group {
                 if expanded {
                     // the club and the close button stay at the top; the rest scrolls under them
                     CourtHeader(model: model, court: court)
@@ -219,6 +228,8 @@ struct BottomPanel: View {
                     CourtSheet(model: model, court: court)
                         .gesture(pull)
                 }
+                }
+                .padding(.trailing, barInset)
             }
             TimeControls(model: model)
         }
@@ -238,9 +249,7 @@ struct BottomPanel: View {
         if side {
             RoundedRectangle(cornerRadius: 22).fill(Color(StyleE.sheet)).shadow(color: .black.opacity(0.12), radius: 8, y: -2)
         } else {
-            UnevenRoundedRectangle(topLeadingRadius: 22, topTrailingRadius: 22, style: .continuous)
-                .fill(Color(StyleE.sheet)).shadow(color: .black.opacity(0.12), radius: 8, y: -2)
-                .ignoresSafeArea(edges: .bottom)
+            CardShape()
         }
     }
 }

@@ -24,6 +24,7 @@
 		7CD653FCB64F01BC790327D7 /* HourlyStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5D4B1D7A66A91585A66AD05 /* HourlyStrip.swift */; };
 		83554839480531FC6374A77A /* SearchSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B26240D6F507295EF3123F47 /* SearchSheet.swift */; };
 		8D99ABC6F0745B19A7AB16AE /* VerticalBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E7CE19B09A2FE5A5A8D112A /* VerticalBar.swift */; };
+		9CAC4517B33564490A8DBFE0 /* BottomCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC769DAE1BD67C7DDCCD5165 /* BottomCard.swift */; };
 		A04BD96B27AE4026405C1CD7 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CC934E24AE98D4339A013BD /* AppModel.swift */; };
 		A2359628100002A844C12E80 /* MapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFBF1EAA8875FE7B1AD46D82 /* MapView.swift */; };
 		A72BFF3D9C8592F833206C89 /* WeatherKitProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6A79DEB186099A4FAD4A63A /* WeatherKitProvider.swift */; };
@@ -64,6 +65,7 @@
 		977C5E8B53148263120B9844 /* WeatherRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherRow.swift; sourceTree = "<group>"; };
 		9CC934E24AE98D4339A013BD /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		A357AFA8A6725648AB71A846 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		AC769DAE1BD67C7DDCCD5165 /* BottomCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottomCard.swift; sourceTree = "<group>"; };
 		B26240D6F507295EF3123F47 /* SearchSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchSheet.swift; sourceTree = "<group>"; };
 		B3CAF6C0DC2D037B91073229 /* Filters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Filters.swift; sourceTree = "<group>"; };
 		B5D4B1D7A66A91585A66AD05 /* HourlyStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HourlyStrip.swift; sourceTree = "<group>"; };
@@ -97,6 +99,7 @@
 			children = (
 				D67ADE3AF0EB89539D22D967 /* AmenitiesSection.swift */,
 				02105C67970FC57327735A9A /* AttributionView.swift */,
+				AC769DAE1BD67C7DDCCD5165 /* BottomCard.swift */,
 				FC8A317063C96DABFDE45B6F /* CourtDetail.swift */,
 				7DFA0910ADE3690D8A42EAFE /* CourtDiagram.swift */,
 				F749CD9BD8407B88D0DFF4E1 /* CourtSheet.swift */,
@@ -307,6 +310,7 @@
 				24413F18F0FFD13D7518960B /* AmenitiesSection.swift in Sources */,
 				A04BD96B27AE4026405C1CD7 /* AppModel.swift in Sources */,
 				3C65E2670062AD45FD2EE8F1 /* AttributionView.swift in Sources */,
+				9CAC4517B33564490A8DBFE0 /* BottomCard.swift in Sources */,
 				36D3D9A05EBFD1EDCD9C45BD /* CityStore.swift in Sources */,
 				FAF9F32A6476A580FC5C2D2C /* CourtDetail.swift in Sources */,
 				C19B0E8462E7590D652B53F9 /* CourtDiagram.swift in Sources */,
