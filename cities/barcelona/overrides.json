@@ -1884,6 +1884,96 @@
       "lon": 2.1353451,
       "lat": 41.3533738,
       "bearing_deg": 155
+    },
+    "manual/torribera-1": {
+      "club": "way/36942168",
+      "lon": 2.2126121,
+      "lat": 41.4654977,
+      "bearing_deg": 172.0
+    },
+    "manual/torribera-2": {
+      "club": "way/36942168",
+      "lon": 2.2127593,
+      "lat": 41.4655059,
+      "bearing_deg": 172.0
+    },
+    "manual/torribera-3": {
+      "club": "way/36942168",
+      "lon": 2.2129077,
+      "lat": 41.4655142,
+      "bearing_deg": 172.0
+    },
+    "manual/torribera-4": {
+      "club": "way/36942168",
+      "lon": 2.2126862,
+      "lat": 41.4653154,
+      "bearing_deg": 172.0
+    },
+    "manual/torribera-5": {
+      "club": "way/36942168",
+      "lon": 2.2128692,
+      "lat": 41.4653301,
+      "bearing_deg": 172.0
+    },
+    "manual/molins-1": {
+      "club": "cluster/node/13720800118",
+      "lon": 2.0150936,
+      "lat": 41.4168395,
+      "bearing_deg": 66.0
+    },
+    "manual/molins-2": {
+      "club": "cluster/node/13720800118",
+      "lon": 2.01498,
+      "lat": 41.4165972,
+      "bearing_deg": 158.0
+    },
+    "manual/molins-3": {
+      "club": "cluster/node/13720800118",
+      "lon": 2.0151147,
+      "lat": 41.4166325,
+      "bearing_deg": 158.0
+    },
+    "manual/molins-4": {
+      "club": "cluster/node/13720800118",
+      "lon": 2.0152527,
+      "lat": 41.4166842,
+      "bearing_deg": 158.0
+    },
+    "manual/canals-1": {
+      "club": "cluster/way/265313974",
+      "lon": 2.0069244,
+      "lat": 41.3880122,
+      "bearing_deg": 121.0
+    },
+    "manual/canals-2": {
+      "club": "cluster/way/265313974",
+      "lon": 2.0071412,
+      "lat": 41.3879122,
+      "bearing_deg": 121.0
+    },
+    "manual/mirasol-1": {
+      "club": "cluster/way/1442745319",
+      "lon": 2.060561,
+      "lat": 41.4669235,
+      "bearing_deg": 166.0
+    },
+    "manual/mirasol-2": {
+      "club": "cluster/way/1442745319",
+      "lon": 2.06069,
+      "lat": 41.466948,
+      "bearing_deg": 166.0
+    },
+    "manual/mirasol-3": {
+      "club": "cluster/way/1442745319",
+      "lon": 2.0608202,
+      "lat": 41.4669706,
+      "bearing_deg": 166.0
+    },
+    "manual/mirasol-4": {
+      "club": "cluster/way/1442745319",
+      "lon": 2.0609492,
+      "lat": 41.4669951,
+      "bearing_deg": 166.0
     }
   },
   "clubs": {
@@ -1892,7 +1982,9 @@
       "phone": "+34 636 242 557",
       "playtomic_url": "https://playtomic.com/clubs/bela-padel-center-barcelona",
       "changing_rooms": true,
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "courts_total": 20,
+      "courts_under_roof": 9
     },
     "way/740837884": {
       "name": "Uno Padel Teixonera",
@@ -1984,7 +2076,9 @@
       "website": "https://ctlasalut.com/",
       "phone": "+34 932 132 400",
       "opening_hours": "Mo-Su 08:00-23:00; Dec 25 off",
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "courts_total": 10,
+      "courts_under_roof": 4
     },
     "relation/7705103": {
       "website": "https://cemmaresme.com",
@@ -1992,7 +2086,9 @@
       "opening_hours": "Mo-Fr 07:00-23:00; Sa 09:00-20:00; Su,PH 09:00-15:00",
       "playtomic_url": "https://playtomic.com/clubs/cet-10-cem-maresme?q=PADEL~2022-12-29~~~",
       "changing_rooms": true,
-      "name": "Complex Esportiu Municipal Maresme"
+      "name": "Complex Esportiu Municipal Maresme",
+      "courts_total": 5,
+      "courts_under_roof": 0
     },
     "relation/7339960": {
       "website": "https://cemolimpia.com/",
@@ -2023,7 +2119,8 @@
       "website": "https://www.nickpadel.com/",
       "phone": "+34 605 67 13 55",
       "opening_hours": "Mo-Fr 09:00-22:30; Sa,Su,PH 09:00-21:00",
-      "playtomic_url": "https://playtomic.io/nick-club-padel-barcelona/1c7bab17-5899-4813-aadb-49b8c8e8aee0?q=PADEL"
+      "playtomic_url": "https://playtomic.io/nick-club-padel-barcelona/1c7bab17-5899-4813-aadb-49b8c8e8aee0?q=PADEL",
+      "courts_total": 8
     },
     "way/626224400": {
       "website": "https://padelbarcelonaelprat.com/",
@@ -2099,7 +2196,9 @@
       "phone": "+34 652 830 200",
       "opening_hours": "Mo-Fr 08:00-22:00; Sa,Su,PH 09:00-22:00",
       "playtomic_url": "https://playtomic.io/wl/2e832c53-4893-4043-a024-a82067f97c5d?q=PADEL~2023-05-09~~~",
-      "changing_rooms": true
+      "changing_rooms": true,
+      "courts_total": 2,
+      "courts_under_roof": 2
     },
     "cluster/way/1499577443": {
       "name": "Club Tennis El Molí",
@@ -2225,17 +2324,9 @@
       "changing_rooms": true,
       "lockers": true,
       "cafe_on_site": true,
-      "parking_on_site": true
-    },
-    "node/7171921059": {
-      "changing_rooms": true,
-      "lockers": true,
-      "cafe_on_site": true,
       "parking_on_site": true,
-      "racket_rental": true,
-      "aliases": [
-        "Aurial Padel"
-      ]
+      "courts_total": 16,
+      "courts_under_roof": 16
     },
     "way/112452003": {
       "website": "https://www.ripollet.cat/serveis/esports/instal-lacions-esportives/poliesportiu-municipal",
@@ -2246,7 +2337,9 @@
       "changing_rooms": true,
       "lockers": true,
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "courts_total": 6,
+      "courts_under_roof": 3
     },
     "cluster/way/1442745319": {
       "opening_hours": "Mo-Sa 09:00-23:00; Su,PH 09:00-21:00",
@@ -2279,6 +2372,16 @@
       "name": "Vall Parc",
       "website": "https://www.vallparc.com/",
       "opening_hours": "Mo-Su 06:00-24:00"
+    },
+    "cluster/photo/2.08090,41.35538": {
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true,
+      "aliases": [
+        "Aurial Padel"
+      ]
     }
   },
   "hide": [
@@ -2308,7 +2411,27 @@
     "way/1265831651#15",
     "way/1265831651#16",
     "way/1265831651#17",
-    "way/1265831651#18"
+    "way/1265831651#18",
+    "way/37568849",
+    "way/37568851",
+    "node/13720800118",
+    "way/265313974",
+    "way/1442745319#1",
+    "way/1442745319#2",
+    "way/1442745319#3",
+    "way/1442745319#4",
+    "way/1442745319#5",
+    "way/1442745319#6",
+    "way/1442745319#7",
+    "way/1442745319#8",
+    "way/1442745319#9",
+    "way/1442745319#10",
+    "way/1442745319#11",
+    "way/1442745319#12",
+    "way/1442745319#13",
+    "way/1442745319#14",
+    "way/1442745319#15",
+    "node/7171921059#court"
   ],
   "merge_clubs": [
     [
