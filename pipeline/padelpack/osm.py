@@ -50,6 +50,7 @@ class RawFeatures:
     amenities: list[RawFeature] = field(default_factory=list)
     padel_places: list[RawFeature] = field(default_factory=list)  # named padel clubs (often without mapped courts)
     named_places: list[RawFeature] = field(default_factory=list)  # named sports places, schools and parks
+    residential: list[RawFeature] = field(default_factory=list)  # housing estates (landuse=residential)
 
 
 def _sports(tags: dict[str, str]) -> set[str]:
@@ -118,7 +119,7 @@ class _Handler(osmium.SimpleHandler):
         self.wkb = osmium.geom.WKBFactory()
         self.boundary: BaseGeometry | None = None
         self.out: dict[str, list[RawFeature]] = {k: [] for k in ("courts", "club_areas", "buildings", "stops", "parking", "amenities", "padel_places",
-                                                        "named_places")}
+                                                        "named_places", "residential")}
 
     def _classify(self, tags: dict[str, str]) -> list[str]:
         kinds = []
@@ -138,6 +139,8 @@ class _Handler(osmium.SimpleHandler):
             kinds.append("padel_places")
         if is_named_place(tags) and not is_court(tags):
             kinds.append("named_places")
+        if tags.get("landuse") == "residential":
+            kinds.append("residential")
         return kinds
 
     def _add(self, kinds: list[str], osm_id: str, geom: BaseGeometry, tags: dict[str, str]) -> None:
@@ -150,7 +153,7 @@ class _Handler(osmium.SimpleHandler):
         if not n.tags:
             return
         tags = {t.k: t.v for t in n.tags}
-        kinds = [k for k in self._classify(tags) if k not in ("buildings", "club_areas")]   # a point cannot contain courts
+        kinds = [k for k in self._classify(tags) if k not in ("buildings", "club_areas", "residential")]   # a point cannot contain courts
         if kinds:
             self._add(kinds, f"node/{n.id}", shapely.from_wkb(self.wkb.create_point(n)), tags)
 

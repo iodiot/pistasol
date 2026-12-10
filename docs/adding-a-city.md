@@ -52,6 +52,9 @@ metres (EPSG:25831); everything is stored as WGS84 longitude/latitude.
    words in a row, so "CN Montjuïc" finds Club Natació Montjuïc and "CEM Maresme" the Complex Esportiu Municipal.
 7. **Overrides** (`overrides.py`): hand-checked corrections from `cities/<city>/overrides.json` win over the data
    (see below). An override naming an id that is no longer in OSM is reported as stale, the build goes on.
+   Then **courts people cannot book** are left out (`private.py`): at a club with no name, a court tagged
+   `access=private|residents|no`, and the one or two courts that stand inside `landuse=residential` (residents'
+   courts; Madrid had 450 of them). A club with a name, in OSM or in the overrides, keeps all its courts.
    Then **court numbers** (`court_numbers.py`): a court's number comes from its `ref`, `local_ref` or
    `court:number`, or a `name` like "Pista 3", or an override. The other courts of a club are numbered the way a club
    counts: rows of courts side by side, one row after another. Of the eight ways to run that count, the one that puts
