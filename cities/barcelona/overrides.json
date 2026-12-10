@@ -1,5 +1,9 @@
 {
-  "courts": {},
+  "courts": {
+    "way/653722831": {
+      "number": "1"
+    }
+  },
   "clubs": {
     "cluster/way/1392309771": {
       "website": "https://belapadelcenter.com/bela-padel-center-barcelona/",
