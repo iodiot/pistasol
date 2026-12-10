@@ -1,7 +1,7 @@
 """Draws a city pack's courts over the PNOA aerial photo, to check them by eye and place courts the map lacks.
 
     cd pipeline && uv run --with pillow python ../tools/court_photo.py barcelona way/198347641 [club ...] \
-        [--add x,y,bearing ...] [--out photo.png]
+        [--at lon,lat] [--margin m] [--add x,y,bearing ...] [--split id:AxB] [--out photo.png]
 
 Courts of the named clubs are outlined in red with their number and index; other courts nearby in orange. A grid
 marks every 10 m, labelled in metres east and north of the picture's south-west corner, so a court seen on the photo
@@ -61,7 +61,8 @@ def split_block(poly, n_along: int, n_across: int) -> list[tuple[float, float, f
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("city")
-    ap.add_argument("clubs", nargs="+")
+    ap.add_argument("clubs", nargs="*")
+    ap.add_argument("--at", help="lon,lat to centre the photo on, instead of clubs")
     ap.add_argument("--add", action="append", default=[], help="x,y,bearing in the picture's metres")
     ap.add_argument("--split", action="append", default=[],
                     help="court_id:ALONGxACROSS, a mapped block cut into courts, ALONG of them down its long side")
@@ -71,10 +72,14 @@ def main() -> None:
 
     db = sqlite3.connect(ROOT / "build" / args.city / "pack.sqlite")
     rows = db.execute("SELECT id, club_id, polygon_geojson, lon, lat, number, number_estimated FROM courts").fetchall()
-    ours = [r for r in rows if r[1] in args.clubs]
-    if not ours:
-        sys.exit("no courts for those clubs")
-    pts = [to_metric(Point(r[3], r[4])) for r in ours]
+    if args.at:
+        lon, lat = (float(v) for v in args.at.split(","))
+        pts = [to_metric(Point(lon, lat))]
+    else:
+        ours = [r for r in rows if r[1] in args.clubs]
+        if not ours:
+            sys.exit("no courts for those clubs")
+        pts = [to_metric(Point(r[3], r[4])) for r in ours]
     x0 = math.floor(min(p.x for p in pts) - args.margin)
     y0 = math.floor(min(p.y for p in pts) - args.margin)
     x1 = math.ceil(max(p.x for p in pts) + args.margin)
@@ -107,11 +112,11 @@ def main() -> None:
         mine = r[1] in args.clubs
         colour = (255, 40, 40) if mine else (255, 160, 0)
         draw.line([px(*c) for c in poly.exterior.coords], fill=colour, width=3)
+        c = poly.centroid
+        label = f"{r[5] or '-'}{'~' if r[6] else ''}"
         if mine:
-            c = poly.centroid
-            label = f"{r[5] or '-'}{'~' if r[6] else ''}"
             draw.text(px(c.x - 2, c.y + 1), label, fill=colour, font=font)
-            print(f"{r[0]}  club {r[1]}  centre {c.x - x0:.1f},{c.y - y0:.1f}  number {label}")
+        print(f"{r[0]}  club {r[1]}  centre {c.x - x0:.1f},{c.y - y0:.1f}  number {label}")
     by_id = {r[0]: r for r in rows}
     for spec in args.split:
         cid, grid = spec.rsplit(":", 1)
