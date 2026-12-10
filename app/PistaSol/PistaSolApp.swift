@@ -86,10 +86,8 @@ struct ContentView: View {
             model.toast = notice
             model.location.notice = nil
         }
-        .onChange(of: model.location.fixCount) { _, _ in
-            guard model.location.pendingRecentre, let c = model.location.location else { return }
-            model.location.pendingRecentre = false
-            let p = GeoPoint(lon: c.longitude, lat: c.latitude)
+        .onChange(of: model.location.recentreCount) { _, _ in
+            guard let p = model.location.recentreTarget else { return }
             if model.isInsideCity(p) { model.flyZoom = 15; model.flyTo = p } else { model.toast = "You're outside Barcelona" }
         }
         .task(id: weatherKey) {
