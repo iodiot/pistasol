@@ -18,19 +18,36 @@ final class LocationController: NSObject, CLLocationManagerDelegate {
     private(set) var recentreCount = 0
     /// One-off message for the user (permission refused, no fix).
     var notice: String?
+    /// Location updates run while the app is open, so a press has the position at hand instead of waiting
+    /// seconds for a one-off fix.
+    private var tracking = false
 
     override init() {
         super.init()
         manager.delegate = self
+        // a court is tens of metres across: that is close enough, and such a fix comes far sooner than the best one
+        manager.desiredAccuracy = kCLLocationAccuracyNearestTenMeters
+        manager.distanceFilter = 10
         authorization = manager.authorizationStatus
+        startTracking()
+    }
+
+    private var authorized: Bool { authorization == .authorizedWhenInUse || authorization == .authorizedAlways }
+
+    private func startTracking() {
+        guard authorized, !tracking else { return }
+        tracking = true
+        manager.startUpdatingLocation()
     }
 
     func locate() {
         pendingRecentre = true
-        if let now = recentre.pressed(lastFix: denied ? nil : lastFix, at: .now) { show(now) }
+        let live = tracking && lastFix != nil
+        if let now = recentre.pressed(lastFix: denied ? nil : lastFix, at: .now, tracking: live) { show(now) }
+        if live { pendingRecentre = false; return }
         switch manager.authorizationStatus {
         case .notDetermined: manager.requestWhenInUseAuthorization()
-        case .authorizedWhenInUse, .authorizedAlways: manager.requestLocation()
+        case .authorizedWhenInUse, .authorizedAlways: startTracking(); manager.requestLocation()
         default: break
         }
     }
@@ -46,7 +63,9 @@ final class LocationController: NSObject, CLLocationManagerDelegate {
         let status = manager.authorizationStatus
         MainActor.assumeIsolated {
             authorization = status
+            startTracking()
             if pendingRecentre, status == .authorizedWhenInUse || status == .authorizedAlways { self.manager.requestLocation() }
+            if status == .denied || status == .restricted, tracking { tracking = false; self.manager.stopUpdatingLocation() }
             if pendingRecentre, status == .denied || status == .restricted {
                 pendingRecentre = false
                 _ = recentre.failed()

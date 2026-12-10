@@ -33,7 +33,10 @@ struct SearchSheet: View {
                     ForEach(hits, id: \.courtID) { hit in
                         Button { if let c = model.courts.first(where: { $0.id == hit.courtID }) { open(c) } } label: {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(hit.clubID.flatMap { id in model.clubs.first { $0.id == id }?.name } ?? String(localized: "Padel court", bundle: .app)).font(StyleE.serif(15, bold: true))
+                                // the name searched for (another name of the club leads, its own beneath); an unnamed
+                                // club is a padel court, in the app's language
+                                let named = hit.clubID.flatMap { id in model.clubs.first { $0.id == id }?.name } != nil
+                                Text(named ? hit.title : String(localized: "Padel court", bundle: .app)).font(StyleE.serif(15, bold: true))
                                 if !hit.subtitle.isEmpty {
                                     Text(hit.subtitle).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
                                 }

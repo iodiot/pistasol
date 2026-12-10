@@ -18,6 +18,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     weak var mapView: MLNMapView?
     private var styleLoaded = false
     private var shadowSource: MLNShapeSource?
+    private var crownSource: MLNShapeSource?
     private var courtSource: MLNShapeSource?
     private var sunPathSource: MLNShapeSource?
     private var courtShadeSource: MLNShapeSource?
@@ -153,6 +154,15 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         } else {
             style.addLayer(shadowFill)
         }
+        // the trees whose shadows these are, over their shade and under the buildings
+        let crowns = MLNShapeSource(identifier: "crowns", shape: nil, options: nil)
+        style.addSource(crowns)
+        crownSource = crowns
+        let crownFill = MLNFillStyleLayer(identifier: "crowns-fill", source: crowns)
+        crownFill.fillColor = NSExpression(forConstantValue: StyleE.crown)
+        crownFill.fillOpacity = NSExpression(forMLNInterpolating: NSExpression(forKeyPath: "fade"), curveType: .linear,
+                                             parameters: nil, stops: NSExpression(forConstantValue: [0: 0.9, 1: 0]))
+        style.insertLayer(crownFill, above: shadowFill)
 
         let night = MLNBackgroundStyleLayer(identifier: "night")
         night.backgroundColor = NSExpression(forConstantValue: StyleE.night)
@@ -281,6 +291,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         var diagram: CourtDiagram?
         var sunUp: Bool
         var courtShade: [(ring: [GeoPoint], exposure: String)] = []
+        var crowns: [(ring: [GeoPoint], fade: Double)] = []
         var partial = false   // only courts in view were recomputed (while scrubbing)
     }
 
@@ -322,6 +333,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             // shadows only around the selected court, fading out towards the edge of its scene
             var shadows: [(ring: [GeoPoint], holes: [[GeoPoint]], fade: Double)] = []
             var courtShade: [(ring: [GeoPoint], exposure: String)] = []
+            var crowns: [(ring: [GeoPoint], fade: Double)] = []
             var diagram: CourtDiagram?
             if let selected {
                 let selSun = sunPosition(at: date, lat: selected.center.lat, lon: selected.center.lon)
@@ -333,13 +345,24 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
                 for (piece, d) in zip(set.polygons, pieceDistances(set, scene: scene)) where d < Self.fadeEndM {
                     near.append(piece)
                 }
-                for shape in softShade(near, halfExtentM: Self.fadeEndM + 180) {
+                // roofs stay lit: the shade lies on the ground and starts at each building's walls
+                let roofs = scene.footprints(within: Self.fadeEndM + 180)
+                for shape in softShade(near, halfExtentM: Self.fadeEndM + 180, roofs: roofs) {
                     // a shape fades by where its outline's middle lies
                     let c = shape.outer.reduce(LocalPoint(x: 0, y: 0), +) * (1 / Double(shape.outer.count))
                     let fade = min(1, max(0, (hypot(c.x, c.y) - Self.fadeStartM) / (Self.fadeEndM - Self.fadeStartM)))
                     guard fade < 1 else { continue }
                     shadows.append((shape.outer.map(scene.projection.unproject),
                                     shape.holes.map { $0.map(scene.projection.unproject) }, fade))
+                }
+                for crown in scene.crowns(within: Self.fadeEndM) {
+                    let d = hypot(crown.center.x, crown.center.y)
+                    let fade = min(1, max(0, (d - Self.fadeStartM) / (Self.fadeEndM - Self.fadeStartM)))
+                    let ring = (0..<16).map { i -> LocalPoint in
+                        let a = Double(i) / 16 * 2 * .pi
+                        return crown.center + LocalPoint(x: cos(a) * crown.radiusM, y: sin(a) * crown.radiusM)
+                    }
+                    crowns.append((ring.map(scene.projection.unproject), fade))
                 }
                 diagram = courtDiagram(court: selected, scene: scene, shadowSet: set, sun: selSun)
                 for court in courts where court.id == selected.id || (selected.clubID != nil && court.clubID == selected.clubID) {
@@ -349,10 +372,14 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
                     for ring in courtShadePolygons(court: court, scene: cs, shadowSet: cs.shadowSet(sun: cSun), sun: cSun) {
                         courtShade.append((ring, exposure))
                     }
+                    // and the shade of the court's own walls, as the court diagram shows it
+                    for ring in courtWallShadePolygons(court: court, projection: cs.projection, sun: cSun) {
+                        courtShade.append((ring, exposure))
+                    }
                 }
             }
             return Snapshot(shadows: shadows, states: states, diagram: diagram, sunUp: sun.isUp, courtShade: courtShade,
-                            partial: scrubbing)
+                            crowns: crowns, partial: scrubbing)
         }.value
 
         let computed = Date()
@@ -376,6 +403,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
 
     private func apply(_ snapshot: Snapshot) {
         shadowSource?.shape = MLNShapeCollectionFeature(shapes: snapshot.shadows.map { ShadowFeatures.polygon($0.ring, holes: $0.holes, attributes: ["fade": $0.fade]) })
+        crownSource?.shape = MLNShapeCollectionFeature(shapes: snapshot.crowns.map { ShadowFeatures.polygon($0.ring, attributes: ["fade": $0.fade]) })
         let selected = model.selectedCourtID
         let courtKey = courtLayerKey(snapshot.states, selected: selected)
         if courtKey != lastCourtKey {
@@ -415,7 +443,9 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     /// Day profile for the selected court, recomputed when the selection or the day changes.
     private var profileKey: String?
     private func updateSelectedProfile() {
-        guard let court = model.selectedCourt else { model.selectedProfile = nil; profileKey = nil; return }
+        guard let court = model.selectedCourt else {
+            model.selectedProfile = nil; model.nextDayProfile = nil; profileKey = nil; return
+        }
         let day = localDayRange(containing: model.date, timeZone: model.timeZone).start
         let key = "\(court.id)|\(day.timeIntervalSince1970)"
         guard key != profileKey else { return }
@@ -427,6 +457,12 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
             await MainActor.run { [weak self] in
                 guard let self, self.profileKey == key else { return }
                 self.model.selectedProfile = profile
+            }
+            let next = localDayRange(containing: day.addingTimeInterval(36 * 3600), timeZone: timeZone).start
+            let nextProfile = dayProfile(court: court, scene: scene, day: next, timeZone: timeZone)
+            await MainActor.run { [weak self] in
+                guard let self, self.profileKey == key else { return }
+                self.model.nextDayProfile = nextProfile
             }
         }
     }
@@ -592,7 +628,21 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
     // MARK: - Place labels
 
     /// Area names drawn by SwiftUI in Georgia italic, positioned from the basemap's place points.
+    private var placeLabelsQueued = false
+
+    /// Camera moves (some of them started from inside a SwiftUI update) ask for new labels; they are worked out
+    /// on the next turn of the run loop, at most once a turn, so the model never changes in the middle of an update.
     func updatePlaceLabels() {
+        guard !placeLabelsQueued else { return }
+        placeLabelsQueued = true
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            self.placeLabelsQueued = false
+            self.computePlaceLabels()
+        }
+    }
+
+    private func computePlaceLabels() {
         guard styleLoaded, let map = mapView else { return }
         let features = map.visibleFeatures(in: map.bounds, styleLayerIdentifiers: ["place-points"])
         var seen = Set<String>()

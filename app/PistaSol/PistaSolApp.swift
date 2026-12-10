@@ -3,7 +3,7 @@ import SwiftUI
 
 @main
 struct PistaSolApp: App {
-    @State private var model = AppModel.load()
+    @State private var cities = CityStore()
     @State private var language: AppLanguage = {
         let lang = AppLanguage.current
         lang.apply()
@@ -13,9 +13,11 @@ struct PistaSolApp: App {
     var body: some Scene {
         WindowGroup {
             Group {
-                if let model {
-                    // the navigation stack hosts the toolbar that the iPhone Duo shows in its vertical bar
+                if let model = cities.model {
+                    // the navigation stack hosts the toolbar that the iPhone Duo shows in its vertical bar;
+                    // another city is a new map, so everything is built afresh for it
                     NavigationStack { ContentView(model: model, language: $language) }
+                        .id(ObjectIdentifier(model))
                 } else {
                     Text("City data is missing from the app.").font(StyleE.serif(17))
                 }
@@ -23,9 +25,20 @@ struct PistaSolApp: App {
             // The map style and every card are designed for light; dark mode made the lists unreadable.
             .preferredColorScheme(.light)
             .environment(\.locale, language.locale)
-            // rebuild every view when the language changes so all text is looked up again
-            .id(language)
-            .onChange(of: language) { _, lang in lang.apply() }
+            .environment(cities)
+            .task { await cities.refreshIndex() }
+            // where the person is decides the city: a downloaded one comes up, another is offered
+            .alert(cities.offer.map { String(localized: "You're in \($0.name)", bundle: .app) } ?? "",
+                   isPresented: Binding(get: { cities.offer != nil }, set: { if !$0 { cities.offer = nil } }),
+                   presenting: cities.offer) { entry in
+                Button(String(localized: "Download", bundle: .app)) {
+                    Task { await cities.download(entry, thenShow: true) }
+                }
+                Button(String(localized: "Not now", bundle: .app), role: .cancel) {}
+            } message: { entry in
+                let size = ByteCountFormatter.string(fromByteCount: Int64(entry.totalBytes), countStyle: .file)
+                Text(String(localized: "Download the courts and the map of \(entry.name) (\(size))?", bundle: .app))
+            }
         }
     }
 }
@@ -33,6 +46,7 @@ struct PistaSolApp: App {
 struct ContentView: View {
     @Bindable var model: AppModel
     @Binding var language: AppLanguage
+    @Environment(CityStore.self) private var cities
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var showSearch = false
     @State private var showSettings = false
@@ -45,30 +59,79 @@ struct ContentView: View {
 
     var body: some View {
         ZStack {
+            // the map stays as it is when the language changes: a new one would load its style and work out
+            // every court's sun again
             MapView(model: model).ignoresSafeArea()
             PlaceLabelsOverlay(labels: model.placeLabels).ignoresSafeArea().allowsHitTesting(false)
-            if horizontalSizeClass == .regular {
-                // wide screens (iPhone Duo open): the card is a panel on the leading half, clear of the fold,
-                // and the map keeps the other half
-                GeometryReader { geo in
-                    VStack(spacing: 8) {
-                        // the unfolded screen has no top inset and a large rounded corner: keep the bar clear of it
-                        TopBar(model: model, language: $language, systemBar: model.hasVerticalBar)
-                            .padding(.top, 16).padding(.leading, 10)
+            // the bar and the card are rebuilt when the language changes, so all their text is looked up again
+            controls.id(language)
+        }
+        // with a vertical bar the toolbar's horizontal bar stays empty (its items and the status sit in the
+        // vertical bar), so the content keeps the top room it would otherwise give up to it
+        .ignoresSafeArea(.container, edges: model.hasVerticalBar ? .top : [])
+        .background { VerticalBarReader { model.hasVerticalBar = $0 } }
+        .toolbar {
+            if model.hasVerticalBar {
+                VerticalBarTools(model: model, showSearch: $showSearch, showSettings: $showSettings)
+            }
+        }
+        .toolbar(model.hasVerticalBar ? .visible : .hidden, for: .navigationBar)
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showSearch) { SearchSheet(model: model).presentationDetents([.medium, .large]) }
+        .settingsCover(isPresented: $showSettings, language: $language)
+        .overlay(alignment: .top) {
+            if let toast = model.toast {
+                Text(LocalizedStringKey(toast)).font(StyleE.serif(14, bold: true)).foregroundStyle(Color(StyleE.sheet))
+                    .padding(.horizontal, 16).padding(.vertical, 10)
+                    .background(Capsule().fill(Color(StyleE.ink)))
+                    .padding(.top, 70)
+                    .task { try? await Task.sleep(for: .seconds(2.5)); model.toast = nil }
+            }
+        }
+        // the first fix often comes before this view: look at the one there is, too
+        .onChange(of: model.location.location.map { "\($0.latitude),\($0.longitude)" }, initial: true) { _, _ in
+            guard let c = model.location.location else { return }
+            cities.locationChanged(GeoPoint(lon: c.longitude, lat: c.latitude))
+        }
+        .onChange(of: model.location.notice) { _, notice in
+            guard let notice else { return }
+            model.toast = notice
+            model.location.notice = nil
+        }
+        .onChange(of: model.location.recentreCount) { _, _ in
+            guard let p = model.location.recentreTarget else { return }
+            if model.isInsideCity(p) { model.flyZoom = 15; model.flyTo = p } else { model.toast = "You're outside Barcelona" }
+        }
+        .task(id: weatherKey) {
+            guard let court = model.selectedCourt else { return }
+            model.weatherStore.load(place: model.weatherPlace(for: court), at: court.center, day: model.date, timeZone: model.timeZone)
+        }
+    }
+
+    /// The bar, the card and the map tools over the map.
+    @ViewBuilder private var controls: some View {
+        if horizontalSizeClass == .regular {
+            // wide screens (iPhone Duo open): the card is a panel on the leading half, clear of the fold,
+            // and the map keeps the other half
+            GeometryReader { geo in
+                VStack(spacing: 8) {
+                    // the unfolded screen has no top inset and a large rounded corner: keep the bar clear of it
+                    TopBar(model: model, language: $language, systemBar: model.hasVerticalBar)
+                        .padding(.top, 16).padding(.leading, 10)
+                    Spacer(minLength: 0)
+                    HStack(alignment: .bottom, spacing: 0) {
+                        // leading edge in line with the top bar's (24 pt from the screen edge)
+                        BottomPanel(model: model, side: true)
+                            .frame(width: min(440, geo.size.width / 2 - 28))
+                            .padding(.leading, 14)
                         Spacer(minLength: 0)
-                        HStack(alignment: .bottom, spacing: 0) {
-                            // leading edge in line with the top bar's (24 pt from the screen edge)
-                            BottomPanel(model: model, side: true)
-                                .frame(width: min(440, geo.size.width / 2 - 28))
-                                .padding(.leading, 14)
-                            Spacer(minLength: 0)
-                            if !model.hasVerticalBar {
-                                LocateButton(model: model).padding(.trailing, 24).padding(.bottom, 16)
-                            }
+                        if !model.hasVerticalBar {
+                            LocateButton(model: model).padding(.trailing, 24).padding(.bottom, 16)
                         }
                     }
                 }
-            } else {
+            }
+        } else {
             VStack {
                 TopBar(model: model, language: $language, tools: model.toolsPlacement, systemBar: model.hasVerticalBar)
                     // devices whose safe area has no top inset (iPhone Duo) still need air under the rounded corner
@@ -85,42 +148,6 @@ struct ContentView: View {
                         }
                     }
             }
-            }
-        }
-        // with a vertical bar the toolbar's horizontal bar stays empty (its items and the status sit in the
-        // vertical bar), so the content keeps the top room it would otherwise give up to it
-        .ignoresSafeArea(.container, edges: model.hasVerticalBar ? .top : [])
-        .background { VerticalBarReader { model.hasVerticalBar = $0 } }
-        .toolbar {
-            if model.hasVerticalBar {
-                VerticalBarTools(model: model, showSearch: $showSearch, showSettings: $showSettings)
-            }
-        }
-        .toolbar(model.hasVerticalBar ? .visible : .hidden, for: .navigationBar)
-        .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $showSearch) { SearchSheet(model: model).presentationDetents([.medium, .large]) }
-        .sheet(isPresented: $showSettings) { SettingsSheet(language: $language).presentationDetents([.large]) }
-        .overlay(alignment: .top) {
-            if let toast = model.toast {
-                Text(LocalizedStringKey(toast)).font(StyleE.serif(14, bold: true)).foregroundStyle(Color(StyleE.sheet))
-                    .padding(.horizontal, 16).padding(.vertical, 10)
-                    .background(Capsule().fill(Color(StyleE.ink)))
-                    .padding(.top, 70)
-                    .task { try? await Task.sleep(for: .seconds(2.5)); model.toast = nil }
-            }
-        }
-        .onChange(of: model.location.notice) { _, notice in
-            guard let notice else { return }
-            model.toast = notice
-            model.location.notice = nil
-        }
-        .onChange(of: model.location.recentreCount) { _, _ in
-            guard let p = model.location.recentreTarget else { return }
-            if model.isInsideCity(p) { model.flyZoom = 15; model.flyTo = p } else { model.toast = "You're outside Barcelona" }
-        }
-        .task(id: weatherKey) {
-            guard let court = model.selectedCourt else { return }
-            model.weatherStore.load(place: model.weatherPlace(for: court), at: court.center, day: model.date, timeZone: model.timeZone)
         }
     }
 }
@@ -130,7 +157,10 @@ struct BottomPanel: View {
     @Bindable var model: AppModel
     /// A side panel on wide screens: always shows the whole card, scrolling only when it does not fit.
     var side = false
-    @State private var expanded = false
+    private var expanded: Bool {
+        get { model.cardExpanded }
+        nonmutating set { model.cardExpanded = newValue }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -155,7 +185,8 @@ struct BottomPanel: View {
                             CourtDetail(model: model, court: court)
                         }
                     }
-                    .frame(maxHeight: 560)
+                    // open, the card rises to a fixed line, like a sheet, and scrolls inside
+                    .containerRelativeFrame(.vertical) { height, _ in height * 0.6 }
                 } else {
                     CourtSheet(model: model, court: court)
                         .gesture(DragGesture(minimumDistance: 20).onEnded { g in
@@ -166,11 +197,24 @@ struct BottomPanel: View {
             TimeControls(model: model)
         }
         .onChange(of: model.selectedCourtID) { _, id in if id == nil { expanded = false } }
-        .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 8)
-        .background(RoundedRectangle(cornerRadius: 22).fill(Color(StyleE.sheet)).shadow(color: .black.opacity(0.12), radius: 8, y: -2))
-        .padding(.horizontal, 10)
+        .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, side ? 8 : 4)
+        .frame(maxWidth: side ? nil : .infinity, alignment: .leading)
+        .background { cardShape }
+        .padding(.horizontal, side ? 10 : 0)
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { model.panelFrame = $0 }
-        .padding(.bottom, 6)
+        .padding(.bottom, side ? 6 : 0)
+    }
+
+    /// A side panel floats with all its corners round; the bottom card spans the screen and runs down under the
+    /// home indicator, round only at the top, so no map shows beside or below it.
+    @ViewBuilder private var cardShape: some View {
+        if side {
+            RoundedRectangle(cornerRadius: 22).fill(Color(StyleE.sheet)).shadow(color: .black.opacity(0.12), radius: 8, y: -2)
+        } else {
+            UnevenRoundedRectangle(topLeadingRadius: 22, topTrailingRadius: 22, style: .continuous)
+                .fill(Color(StyleE.sheet)).shadow(color: .black.opacity(0.12), radius: 8, y: -2)
+                .ignoresSafeArea(edges: .bottom)
+        }
     }
 }
 

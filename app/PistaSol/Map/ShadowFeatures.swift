@@ -41,6 +41,8 @@ enum ShadowFeatures {
 
     /// The court's outline, or a nominal 20 x 10 m rectangle for courts mapped as a point.
     static func courtRing(_ court: Court) -> [GeoPoint] {
+        // the court its shade is worked out for, so the map and the court diagram show the same court
+        if let footprint = courtFootprint(court: court) { return footprint }
         if let polygon = court.polygon, polygon.count >= 4 { return polygon }
         let proj = LocalProjection(origin: court.center)
         let b = (court.bearingDeg ?? 0) * .pi / 180

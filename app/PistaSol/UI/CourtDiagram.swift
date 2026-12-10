@@ -9,12 +9,58 @@ struct CourtDiagramView: View {
     var windKmh: Double? = nil
     /// Wind too light for an arrow (under `calmWindKmh`): the diagram says so instead of showing nothing.
     var calmKmh: Double? = nil
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// The court's rectangle inside a diagram of this size.
+    private static func courtRect(_ size: CGSize) -> CGRect {
+        CGRect(origin: .zero, size: size).insetBy(dx: size.width * 0.09, dy: size.height * 0.13)
+    }
+
+    /// The wind arrow across the court centre, in the direction the wind blows, kept inside the court at any angle
+    /// (the margin leaves room for the arrowhead and its halo). `d` is the unit direction.
+    private static func windArrow(_ size: CGSize, deg: Double) -> (tail: CGPoint, tip: CGPoint, d: CGPoint, len: CGFloat) {
+        let court = courtRect(size)
+        let a = deg * .pi / 180
+        let d = CGPoint(x: cos(a), y: sin(a))
+        let margin: CGFloat = 12
+        var len = min(court.width, court.height * 2) * 0.28
+        if abs(d.x) > 0.001 { len = min(len, (court.width / 2 - margin) / abs(d.x)) }
+        if abs(d.y) > 0.001 { len = min(len, (court.height / 2 - margin) / abs(d.y)) }
+        return (CGPoint(x: court.midX - d.x * len, y: court.midY - d.y * len),
+                CGPoint(x: court.midX + d.x * len, y: court.midY + d.y * len), d, len)
+    }
 
     var body: some View {
+        diagram(windRelativeDeg: windRelativeDeg)
+            .overlay {
+                // light streaks run along the arrow, tail to tip, faster in a stronger wind: the air moves
+                // (a layer of its own, so the shadows under it are not redrawn every frame)
+                if let w = windRelativeDeg, !reduceMotion {
+                    TimelineView(.animation(minimumInterval: 1.0 / 30)) { timeline in
+                        Canvas { ctx, size in
+                            let arrow = Self.windArrow(size, deg: w)
+                            let back = CGPoint(x: arrow.tip.x - arrow.d.x * 9, y: arrow.tip.y - arrow.d.y * 9)
+                            var shaft = Path()
+                            shaft.move(to: arrow.tail); shaft.addLine(to: back)
+                            let speed = 14 + min(windKmh ?? 10, 60) * 1.5   // points a second
+                            let period: Double = 18
+                            let run = (timeline.date.timeIntervalSinceReferenceDate * speed).truncatingRemainder(dividingBy: period)
+                            ctx.stroke(shaft, with: .color(.white.opacity(0.85)),
+                                       style: StrokeStyle(lineWidth: 1.3, lineCap: .round, dash: [4, period - 4],
+                                                          dashPhase: CGFloat(period - run)))
+                        }
+                    }
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                }
+            }
+    }
+
+    private func diagram(windRelativeDeg: Double?) -> some View {
         Canvas { ctx, size in
             // the court sits inside a margin; the sun travels on an ellipse in that margin, never outside the frame
             let sunR: CGFloat = max(6, size.height * 0.05)
-            let court = CGRect(origin: .zero, size: size).insetBy(dx: size.width * 0.09, dy: size.height * 0.13)
+            let court = Self.courtRect(size)
             let sx = court.width / 20, sy = court.height / 10
             func pt(_ p: LocalPoint) -> CGPoint { CGPoint(x: court.midX + p.x * sx, y: court.midY + p.y * sy) }
             func path(_ ring: [LocalPoint]) -> Path {
@@ -60,19 +106,12 @@ struct CourtDiagramView: View {
                 return
             }
             let letter = max(11, size.height * 0.11)
-            ctx.draw(Text("A").font(StyleE.serif(letter, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.minX + 2.2 * sx, y: court.midY))
-            ctx.draw(Text("B").font(StyleE.serif(letter, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.maxX - 2.2 * sx, y: court.midY))
+            // each letter in the middle of its back zone, between the back wall and the service line (6.95 m from the net)
+            let backZone = (10 - 6.95) / 2 * sx
+            ctx.draw(Text("A").font(StyleE.serif(letter, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.minX + backZone, y: court.midY))
+            ctx.draw(Text("B").font(StyleE.serif(letter, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.maxX - backZone, y: court.midY))
             if let w = windRelativeDeg {
-                // arrow across the court centre in the direction the wind blows, kept inside the court at any angle
-                // (the margin leaves room for the arrowhead and its halo)
-                let a = w * .pi / 180
-                let d = CGPoint(x: cos(a), y: sin(a))
-                let margin: CGFloat = 12
-                var len = min(court.width, court.height * 2) * 0.28
-                if abs(d.x) > 0.001 { len = min(len, (court.width / 2 - margin) / abs(d.x)) }
-                if abs(d.y) > 0.001 { len = min(len, (court.height / 2 - margin) / abs(d.y)) }
-                let tip = CGPoint(x: court.midX + d.x * len, y: court.midY + d.y * len)
-                let tail = CGPoint(x: court.midX - d.x * len, y: court.midY - d.y * len)
+                let (tail, tip, d, len) = Self.windArrow(size, deg: w)
                 var arrow = Path()
                 arrow.move(to: tail); arrow.addLine(to: tip)
                 let back = CGPoint(x: tip.x - d.x * 9, y: tip.y - d.y * 9)

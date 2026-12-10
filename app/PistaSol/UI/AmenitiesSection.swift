@@ -49,8 +49,9 @@ struct AmenityIconsRow: View {
         let onSite = items.filter { AmenityStyle.all[$0.kind]!.group == .atClub }
         let near = items.filter { AmenityStyle.all[$0.kind]!.group != .atClub }
         if !items.isEmpty {
-            // one line per group, captions aligned; a group with nothing in it is left out
-            VStack(alignment: .leading, spacing: 6) {
+            // one line per group, the icons starting just after the longest caption shown, so both lines line up
+            // without a wide gap after a short caption; a group with nothing in it is left out
+            Grid(alignment: .topLeading, horizontalSpacing: 10, verticalSpacing: 6) {
                 if !onSite.isEmpty { row("At the club", onSite) }
                 // the card keeps to one line here; the full list is in the expanded card
                 if !near.isEmpty { row("Nearby", Array(near.prefix(7))) }
@@ -59,8 +60,8 @@ struct AmenityIconsRow: View {
     }
 
     private func row(_ title: LocalizedStringKey, _ items: [Amenity]) -> some View {
-        HStack(alignment: .top, spacing: 8) {
-            caption(title).frame(width: 70, height: 30, alignment: .leading)
+        GridRow {
+            caption(title).frame(height: 30, alignment: .leading)
             FlowLayout(spacing: 5, lineSpacing: 5) {
                 ForEach(items, id: \.kind) { icon($0) }
             }

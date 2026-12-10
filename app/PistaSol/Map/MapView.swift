@@ -54,7 +54,8 @@ enum StyleLoader {
         var packPath = packDirectory.standardizedFileURL.path(percentEncoded: false)
         while packPath.hasSuffix("/") { packPath.removeLast() }
         let filled = text.replacingOccurrences(of: "{PACK}", with: packPath)
-        let out = FileManager.default.temporaryDirectory.appending(path: "style-e.json")
+        // one file per city: the map would otherwise keep the first city's style
+        let out = FileManager.default.temporaryDirectory.appending(path: "style-e-\(packDirectory.lastPathComponent).json")
         try? filled.write(to: out, atomically: true, encoding: .utf8)
         return out
     }

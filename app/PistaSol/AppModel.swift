@@ -36,6 +36,8 @@ final class AppModel {
         return .inBar
     }
     var placeLabels: [PlaceLabel] = []
+    /// The bottom card shows the full court detail; kept here so a language switch, which rebuilds the views, leaves it open.
+    var cardExpanded = false
     var isScrubbing = false
     let location = LocationController()
     /// Where the map should fly next (search result, "where am I"); the map clears it.
@@ -53,10 +55,12 @@ final class AppModel {
     var courtStates: [String: CourtSunState] = [:]
     /// Sun/shade through the day for the selected court, for the slider track and the sheet.
     var selectedProfile: [(Date, Exposure)]?
+    /// The same for the day after: the best time moves to it when the shown day has no time to play left.
+    var nextDayProfile: [(Date, Exposure)]?
     /// Shadows on the selected court in its own frame, for the sheet's diagram.
     var selectedDiagram: CourtDiagram?
     /// Debug/screenshot hook: initial camera from launch arguments (-PSCamera "lon,lat,zoom").
-    let initialCamera: (lon: Double, lat: Double, zoom: Double)?
+    var initialCamera: (lon: Double, lat: Double, zoom: Double)?
 
     var timeZone: TimeZone { pack.timeZone }
     var center: GeoPoint { GeoPoint(lon: pack.manifest.center[0], lat: pack.manifest.center[1]) }
@@ -79,7 +83,9 @@ final class AppModel {
     /// Weather is cached per club (or per court when it has no club).
     func weatherPlace(for court: Court) -> String { court.clubID ?? court.id }
 
-    init(pack: CityPack, directory: URL) throws {
+    /// `launchArguments`: take the day, camera and court from the launch arguments (screenshots, tests); only the
+    /// first city shown does.
+    init(pack: CityPack, directory: URL, launchArguments: Bool = true) throws {
         self.pack = pack
         packDirectory = directory
         courts = try pack.courts()
@@ -92,10 +98,10 @@ final class AppModel {
             : defaults.string(forKey: "PSFakeWeather").map { FakeWeatherProvider(kind: $0) } ?? WeatherKitProvider()
         weatherStore = WeatherStore(provider: provider, fallback: offline ? nil : OpenMeteoProvider(),
                                     airClient: AirClient(offline: offline))
-        date = Self.launchDate(defaults.string(forKey: "PSDate"), timeZone: pack.timeZone) ?? .now
-        let camera = defaults.string(forKey: "PSCamera")?.split(separator: ",").compactMap { Double($0) }
+        date = (launchArguments ? Self.launchDate(defaults.string(forKey: "PSDate"), timeZone: pack.timeZone) : nil) ?? .now
+        let camera = launchArguments ? defaults.string(forKey: "PSCamera")?.split(separator: ",").compactMap { Double($0) } : nil
         initialCamera = camera?.count == 3 ? (camera![0], camera![1], camera![2]) : nil
-        selectedCourtID = defaults.string(forKey: "PSCourt")
+        selectedCourtID = launchArguments ? defaults.string(forKey: "PSCourt") : nil
     }
 
     /// Parses "2026-12-21T10:00" as local time in the city's time zone.
@@ -108,10 +114,9 @@ final class AppModel {
         return f.date(from: text)
     }
 
-    static func load() -> AppModel? {
-        guard let dir = Bundle.main.url(forResource: "Pack", withExtension: nil),
-              let pack = try? CityPack(directory: dir) else { return nil }
-        return try? AppModel(pack: pack, directory: dir)
+    static func load(directory dir: URL, launchArguments: Bool) -> AppModel? {
+        guard let pack = try? CityPack(directory: dir) else { return nil }
+        return try? AppModel(pack: pack, directory: dir, launchArguments: launchArguments)
     }
 }
 

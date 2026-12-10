@@ -160,18 +160,31 @@ struct MapToolsGroup: View {
 
 struct CityPicker: View {
     let model: AppModel
+    @Environment(CityStore.self) private var cities
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
         VStack(alignment: .leading, spacing: 14) {
             Text("City").font(StyleE.serif(20, bold: true))
-            Button { dismiss() } label: {
-                HStack {
-                    Text(model.pack.manifest.name).font(StyleE.serif(17))
-                    Spacer()
-                    Image(systemName: "checkmark")
+            VStack(spacing: 0) {
+                if cities.cities.isEmpty {
+                    // no list of cities yet (first launch offline): the one inside the app
+                    HStack {
+                        Text(model.pack.manifest.name).font(StyleE.serif(17))
+                        Spacer()
+                        Image(systemName: "checkmark")
+                    }
+                    .padding(.vertical, 10)
                 }
+                ForEach(cities.cities) { entry in
+                    row(entry)
+                    if entry.id != cities.cities.last?.id { Divider() }
+                }
+            }
+            if let failed = cities.failed, let name = cities.cities.first(where: { $0.id == failed })?.name {
+                Text(String(localized: "The download of \(name) failed. Try again.", bundle: .app))
+                    .font(StyleE.serif(13)).foregroundStyle(Color(StyleE.accent))
             }
             Text("More cities are coming.").font(StyleE.serif(13, italic: true)).foregroundStyle(Color(StyleE.secondaryText))
             NavigationLink("Data sources") { AttributionView(manifest: model.pack.manifest) }
@@ -184,6 +197,63 @@ struct CityPicker: View {
         }
         .presentationBackground(Color(StyleE.sheet))
         .preferredColorScheme(.light)
+    }
+
+    private func size(_ entry: CityEntry) -> String {
+        ByteCountFormatter.string(fromByteCount: Int64(entry.totalBytes), countStyle: .file)
+    }
+
+    /// A city: tap to show it, downloading it first when it is not on the phone yet.
+    private func row(_ entry: CityEntry) -> some View {
+        let installed = cities.isInstalled(entry.id)
+        let current = entry.id == cities.currentCity
+        let progress = cities.progress[entry.id]
+        return HStack(spacing: 12) {
+            Button {
+                if installed {
+                    cities.show(entry.id)
+                    dismiss()
+                } else {
+                    Task { await cities.download(entry, thenShow: true) }
+                }
+            } label: {
+                HStack {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(entry.name).font(StyleE.serif(17))
+                        if let progress {
+                            ProgressView(value: progress).tint(Color(StyleE.ink)).frame(maxWidth: 180)
+                        } else if !installed {
+                            let s = size(entry)
+                            Text(String(localized: "Download · \(s)", bundle: .app))
+                                .font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
+                        }
+                    }
+                    Spacer()
+                    if current {
+                        Image(systemName: "checkmark")
+                    } else if !installed && progress == nil {
+                        Image(systemName: "arrow.down.circle").font(.system(size: 18))
+                    }
+                }
+                .contentShape(Rectangle())
+            }
+            .disabled(progress != nil)
+            if installed, progress == nil, cities.hasUpdate(entry) {
+                let s = size(entry)
+                Button(String(localized: "Update · \(s)", bundle: .app)) {
+                    Task { await cities.download(entry, thenShow: false) }
+                }
+                .font(StyleE.serif(12, bold: true))
+            }
+        }
+        .padding(.vertical, 10)
+        .contextMenu {
+            if cities.isDownloaded(entry.id), !current {
+                Button(String(localized: "Delete download", bundle: .app), systemImage: "trash", role: .destructive) {
+                    cities.deleteDownload(entry.id)
+                }
+            }
+        }
     }
 }
 

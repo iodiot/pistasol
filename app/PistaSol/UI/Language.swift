@@ -32,10 +32,16 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         UserDefaults.standard.set(rawValue, forKey: Self.storageKey)
         if self == .system {
             UserDefaults.standard.removeObject(forKey: "AppleLanguages")
+            // the strings the app launched with may be another language's: look up the iPhone's own list
+            // (with the app's choice removed, the defaults answer with the system's)
+            let iPhone = UserDefaults.standard.stringArray(forKey: "AppleLanguages") ?? Locale.preferredLanguages
+            let code = Bundle.preferredLocalizations(from: Bundle.main.localizations, forPreferences: iPhone)
+                .first { $0 != "Base" }
+            LanguageBundle.install(code)
         } else {
             UserDefaults.standard.set([rawValue], forKey: "AppleLanguages")
+            LanguageBundle.install(rawValue)
         }
-        LanguageBundle.install(self == .system ? nil : rawValue)
     }
 }
 

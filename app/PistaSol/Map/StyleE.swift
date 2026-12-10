@@ -9,6 +9,8 @@ enum StyleE {
     static let avenue = UIColor(hex: 0xFFF4DF)
     static let water = UIColor(hex: 0x8CC3CF)
     static let park = UIColor(hex: 0xB9C995)
+    /// Tree crowns around the selected court, a deeper green than the parks, so a tree's shadow has a tree.
+    static let crown = UIColor(hex: 0x93AB74)
     static let accent = UIColor(hex: 0xE8613C)
     /// Cool grey-mauve: land blended with 25 % ink, opaque so overlapping shadows never darken.
     /// (The earlier warm tan read as more terracotta, not as shade.)
