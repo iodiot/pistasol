@@ -173,7 +173,7 @@ def build_clubs(courts: list[Court], club_areas: list[RawFeature], padel_places:
     for group in _clusters(loose):
         group.sort(key=lambda c: c.id)
         centroid = MultiPoint([c.centroid for c in group]).centroid
-        clubs.append(Club(id=f"cluster/{group[0].id}", name=_court_name(group),
+        clubs.append(Club(id=f"cluster/{group[0].id.split('#')[0]}", name=_court_name(group),
                           court_ids=[c.id for c in group], centroid=centroid))
     _name_from_places(clubs, list(padel_places))
     _name_from_surroundings(clubs, list(named_places))

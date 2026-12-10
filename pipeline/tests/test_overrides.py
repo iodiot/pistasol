@@ -76,3 +76,22 @@ def test_report(data, tmp_path):
     text = p.read_text(encoding="utf-8")
     assert "Courts: 4" in text and "https://www.openstreetmap.org/way/200" in text
     assert "stale override: way/1" in text
+
+
+def test_add_court_seen_on_the_aerial_photo(data):
+    # a court the map lacks, placed by its centre and the bearing of its long side, joins its club
+    courts, clubs, warnings = apply(data, {"add_courts": {"manual/way/200-3": {
+        "club": "way/200", "lon": 2.1501, "lat": 41.3801, "bearing_deg": 90, "covered": True}}})
+    c = next(c for c in courts if c.id == "manual/way/200-3")
+    assert c.bearing_deg == pytest.approx(90) and c.plausible and (c.length_m, c.width_m) == (20, 10)
+    assert c.covered is True and c.polygon is not None
+    assert c.centroid.x == pytest.approx(2.1501) and c.centroid.y == pytest.approx(41.3801)
+    assert "manual/way/200-3" in next(cl for cl in clubs if cl.id == "way/200").court_ids
+    assert warnings == []
+
+
+def test_add_court_to_a_missing_club_warns(data):
+    courts, _, warnings = apply(data, {"add_courts": {"manual/x": {"club": "way/999", "lon": 2.15, "lat": 41.38,
+                                                                      "bearing_deg": 0}}})
+    assert not any(c.id == "manual/x" for c in courts)
+    assert warnings == ["stale override: add manual/x to way/999"]

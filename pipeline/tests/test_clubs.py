@@ -95,3 +95,9 @@ def test_a_court_number_is_not_a_club_name():
     # "Pista 1" names the court, not the club
     clubs = build_clubs([court("way/1", 2.15, 41.4, name="Pista 1"), court("way/2", 2.15048, 41.4)], [])
     assert clubs[0].name is None
+
+
+def test_a_cluster_keeps_its_id_when_its_first_court_is_cut_from_a_block():
+    # overrides name clusters by their first court's OSM id; a block cut into courts must keep that id
+    clubs = build_clubs([court("way/7#1", 2.15, 41.4), court("way/7#2", 2.15013, 41.4)], [])
+    assert clubs[0].id == "cluster/way/7"

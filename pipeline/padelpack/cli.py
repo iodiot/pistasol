@@ -18,7 +18,7 @@ from .catastro import PARTS_SUFFIX, fetch_catastro
 from .city import CityConfig, city_dir, load_city
 from .clubs import build_clubs
 from .court_numbers import number_courts
-from .courts import build_courts, infer_orientations
+from .courts import build_courts, infer_orientations, split_blocks
 from .heights import load_catastro, resolve_buildings
 from .index import write_index
 from .osm import extract
@@ -112,7 +112,7 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
     else:
         log.info("catastro: unavailable")
 
-    courts = infer_orientations(build_courts(raw))
+    courts = infer_orientations(split_blocks(build_courts(raw)))
     clubs = build_clubs(courts, raw.club_areas, raw.padel_places, raw.named_places)
     overrides = json.loads((city_dir(city.id, root) / "overrides.json").read_text(encoding="utf-8"))
     courts, clubs, warnings = apply_overrides(courts, clubs, overrides)

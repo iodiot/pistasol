@@ -35,6 +35,9 @@ metres (EPSG:25831); everything is stored as WGS84 longitude/latitude.
    width and orientation (bearing of the long side). A shape of 16–25 × 8–13 m is a real court. A court under a
    building or `building=roof` (≥ 50 % overlap) is marked indoor or covered. A named padel place with no mapped court
    within 150 m becomes one unmapped court, so the club can still be found.
+   An outline that holds a grid of courts (a row side by side, or rows of them) is cut into those courts
+   (`split_blocks`, ids `<osm id>#1`, `#2`, ...) when its size divides into cells of 18–24 × 9–13.5 m and it is
+   close to a rectangle. Barcelona: 75 courts come from such blocks.
 5. **Orientation for the rest** (`infer_orientations`): a mapped shape that is not a single court still tells the
    orientation. A block about 20 m deep holds courts side by side across it, a narrow or half-mapped court follows its
    long side. A square outline, or a court mapped as a point, takes the orientation of the nearest known court within
@@ -87,6 +90,12 @@ metres (EPSG:25831); everything is stored as WGS84 longitude/latitude.
 ```
 
 - Court fields: `indoor`, `covered`, `lit`, `bearing_deg`, `surface`, `access`, `fee`, `name`, `number`, `verified`.
+- `add_courts`: a court the map lacks, seen on the aerial photo, as `{"manual/<club id>-<n>": {"club": ..., "lon":
+  ..., "lat": ..., "bearing_deg": ...}}` plus any court field. It is a standard 20 × 10 m court at that centre.
+- `tools/court_photo.py <city> <club id> ...` draws a pack's courts over the PNOA aerial photo with a 10 m grid
+  (`--margin` for more around them). `--add x,y,bearing` draws a court at a point read off the grid and prints its
+  `lon`/`lat` for `add_courts`; `--split <court id>:3x1` shows how a mapped block divides. Club websites give how
+  many courts a club has; the photo shows where they are.
 - Club fields: `name`, `aliases` (added to the ones from OSM), `website`, `phone`, `address`, `opening_hours`,
   `playtomic_url`, `note` (English required), `verified`, and what is on site: `showers`, `lockers`,
   `changing_rooms`, `racket_rental`, `cafe_on_site`, `parking_on_site`.

@@ -1,14 +1,34 @@
 """Hand-written corrections from cities/<id>/overrides.json, applied last."""
 from __future__ import annotations
 
+from shapely.affinity import rotate
+from shapely.geometry import Point, box
+
 from .clubs import Club
-from .courts import Court
+from .courts import NOMINAL_LENGTH_M, NOMINAL_WIDTH_M, Court
+from .geo import to_metric, to_wgs84
 
 COURT_FIELDS = {"indoor", "covered", "lit", "bearing_deg", "surface", "access", "fee", "name", "verified", "number"}
 ON_SITE_FIELDS = {"showers", "lockers", "changing_rooms", "racket_rental", "cafe_on_site", "parking_on_site"}
 CLUB_FIELDS = ({"name", "aliases", "website", "phone", "address", "opening_hours", "playtomic_url", "note", "verified"}
                | ON_SITE_FIELDS)
+ADD_FIELDS = {"club", "lon", "lat", "bearing_deg"} | (COURT_FIELDS - {"bearing_deg"})
 LANGUAGES = {"en", "es", "ca", "uk"}
+
+
+def _added_court(cid: str, fields: dict) -> Court:
+    """A standard court the map lacks, placed by hand from the aerial photo: its centre and its long side's bearing."""
+    centre = to_metric(Point(fields["lon"], fields["lat"]))
+    hl, hw = NOMINAL_LENGTH_M / 2, NOMINAL_WIDTH_M / 2
+    rect = rotate(box(centre.x - hw, centre.y - hl, centre.x + hw, centre.y + hl), -fields["bearing_deg"],
+                  origin=(centre.x, centre.y))
+    court = Court(id=cid, polygon=to_wgs84(rect), centroid=Point(fields["lon"], fields["lat"]),
+                  bearing_deg=float(fields["bearing_deg"]), length_m=NOMINAL_LENGTH_M, width_m=NOMINAL_WIDTH_M,
+                  plausible=True, surface=None, lit=None, indoor=None, covered=None, access=None, fee=None, name=None)
+    for key, value in fields.items():
+        if key in COURT_FIELDS - {"bearing_deg"}:
+            setattr(court, key, value)
+    return court
 
 
 def _check(kind: str, item_id: str, fields: dict, allowed: set[str]) -> None:
@@ -26,8 +46,17 @@ def _check(kind: str, item_id: str, fields: dict, allowed: set[str]) -> None:
 
 def apply_overrides(courts: list[Court], clubs: list[Club], overrides: dict) -> tuple[list[Court], list[Club], list[str]]:
     warnings: list[str] = []
-    court_by_id = {c.id: c for c in courts}
     club_by_id = {c.id: c for c in clubs}
+    courts = list(courts)
+    for cid, fields in overrides.get("add_courts", {}).items():
+        _check("added court", cid, fields, ADD_FIELDS)
+        club = club_by_id.get(fields["club"])
+        if club is None:
+            warnings.append(f"stale override: add {cid} to {fields['club']}")
+            continue
+        courts.append(_added_court(cid, fields))
+        club.court_ids.append(cid)
+    court_by_id = {c.id: c for c in courts}
 
     for cid, fields in overrides.get("courts", {}).items():
         _check("court", cid, fields, COURT_FIELDS)

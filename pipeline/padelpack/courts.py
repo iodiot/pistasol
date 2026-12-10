@@ -1,13 +1,14 @@
 """Court records: orientation, tags and indoor/roof detection."""
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass, replace
 
 from shapely.geometry import Point, Polygon
 from shapely.strtree import STRtree
 
-from .geo import fit_court, is_plausible_court, to_metric
+from .geo import fit_court, is_plausible_court, to_metric, to_wgs84
 from .osm import RawFeatures
 
 OVERLAP_SHARE = 0.5
@@ -192,4 +193,66 @@ def infer_orientations(courts: list[Court]) -> list[Court]:
         j = min(near, key=lambda k: points[k].distance(here))
         out[i] = replace(c, bearing_deg=known[j].bearing_deg, length_m=NOMINAL_LENGTH_M, width_m=NOMINAL_WIDTH_M,
                          plausible=True)
+    return out
+
+
+# A mapped outline can hold a grid of courts (a row side by side, or rows of them): cut into cells this size (a court
+# and its share of the space around it), it becomes those courts. The outline must be close to a rectangle.
+CELL_LONG_M = (18.0, 24.0)
+CELL_SHORT_M = (9.0, 13.5)
+CELL_IDEAL_M = (20.5, 11.0)
+BLOCK_FILL = 0.85
+
+
+def _block_grid(length: float, width: float) -> tuple[int, int] | None:
+    """How many courts down the block's long side and across it, if its size is a grid of court cells."""
+    best, best_err = None, None
+    for n_along in range(1, 11):
+        for n_across in range(1, 6):
+            if n_along * n_across < 2:
+                continue
+            a, b = length / n_along, width / n_across
+            long_, short = max(a, b), min(a, b)
+            if not (CELL_LONG_M[0] <= long_ <= CELL_LONG_M[1] and CELL_SHORT_M[0] <= short <= CELL_SHORT_M[1]):
+                continue
+            err = abs(long_ - CELL_IDEAL_M[0]) + abs(short - CELL_IDEAL_M[1])
+            if best_err is None or err < best_err:
+                best, best_err = (n_along, n_across), err
+    return best
+
+
+def split_blocks(courts: list[Court]) -> list[Court]:
+    """Mapped outlines that hold several courts, cut into those courts (ids get #1, #2, ...)."""
+    out = []
+    for c in courts:
+        if c.polygon is None or c.number is not None:
+            out.append(c)
+            continue
+        poly_m = to_metric(c.polygon)
+        rect = poly_m.minimum_rotated_rectangle
+        corners = list(rect.exterior.coords)[:4]
+        e1 = (corners[1][0] - corners[0][0], corners[1][1] - corners[0][1])
+        e2 = (corners[3][0] - corners[0][0], corners[3][1] - corners[0][1])
+        if math.hypot(*e1) < math.hypot(*e2):
+            e1, e2 = e2, e1
+        length, width = math.hypot(*e1), math.hypot(*e2)
+        grid = _block_grid(length, width) if rect.area > 0 and poly_m.area / rect.area >= BLOCK_FILL else None
+        if grid is None:
+            out.append(c)
+            continue
+        n_along, n_across = grid
+        o = (corners[0][0], corners[0][1])
+        k = 0
+        for i in range(n_along):
+            for j in range(n_across):
+                def at(fa, fb):
+                    return (o[0] + e1[0] * fa + e2[0] * fb, o[1] + e1[1] * fa + e2[1] * fb)
+                cell = Polygon([at(i / n_along, j / n_across), at((i + 1) / n_along, j / n_across),
+                                at((i + 1) / n_along, (j + 1) / n_across), at(i / n_along, (j + 1) / n_across)])
+                fit = fit_court(cell)
+                k += 1
+                part = to_wgs84(cell)
+                out.append(replace(c, id=f"{c.id}#{k}", polygon=part, centroid=part.centroid,
+                                   bearing_deg=fit.bearing_deg, length_m=fit.length_m, width_m=fit.width_m,
+                                   plausible=is_plausible_court(fit)))
     return out
