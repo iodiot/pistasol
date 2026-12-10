@@ -14,10 +14,10 @@ App Privacy: Data Not Collected.
 **Subtitle:** Padel courts in sun or shade
 
 **Promotional text:**
-Pick a padel court in Barcelona and a time: see where the shade falls, who gets the sun in the eyes and how the wind crosses the court.
+Pick a padel court and a time: see where the shade falls, who gets the sun in the eyes and how the wind crosses the court.
 
 **Description:**
-Pista Sol shows every padel court in Barcelona and around it on a warm, hand-styled map, and tells you whether it will be in the sun or in the shade at the hour you want to play.
+Pista Sol shows padel courts on a warm, hand-styled map and tells you whether a court will be in the sun or in the shade at the hour you want to play.
 
 SUN AND SHADE, BY THE HOUR
 Drag the slider through the day or pick another date. Shadows of nearby buildings and trees move with it, right on the court, worked out from real building heights and the sun's position.
@@ -37,7 +37,7 @@ Café, changing rooms, lockers, racket rental and parking from the club's own we
 GET THERE
 Directions in Apple Maps or Google Maps, and the club's website or phone in one tap.
 
-Made for iPhone and iPhone Duo. In English, Spanish, Catalan and Ukrainian. Free, with no account, no ads and no tracking.
+Covers Barcelona and the towns around it for now. Made for iPhone and iPhone Duo. In English, Spanish, Catalan and Ukrainian. Free, with no account, no ads and no tracking.
 
 Map data © OpenStreetMap contributors.
 
@@ -50,10 +50,10 @@ Map data © OpenStreetMap contributors.
 **Subtitle:** Pádel: pistas al sol o sombra
 
 **Promotional text:**
-Elige una pista de pádel en Barcelona y una hora: mira dónde cae la sombra, a quién le da el sol en los ojos y cómo cruza el viento la pista.
+Elige una pista de pádel y una hora: mira dónde cae la sombra, a quién le da el sol en los ojos y cómo cruza el viento la pista.
 
 **Description:**
-Pista Sol muestra todas las pistas de pádel de Barcelona y alrededores en un mapa cálido y cuidado, y te dice si estarán al sol o a la sombra a la hora en que quieres jugar.
+Pista Sol muestra las pistas de pádel en un mapa cálido y cuidado, y te dice si una pista estará al sol o a la sombra a la hora en que quieres jugar.
 
 SOL Y SOMBRA, HORA A HORA
 Desliza por el día o elige otra fecha. Las sombras de los edificios y árboles cercanos se mueven con él, sobre la propia pista, calculadas con la altura real de los edificios y la posición del sol.
@@ -73,7 +73,7 @@ Cafetería, vestuarios, taquillas, alquiler de palas y parking según la web del
 CÓMO LLEGAR
 Ruta en Apple Maps o Google Maps, y la web o el teléfono del club con un toque.
 
-Para iPhone y iPhone Duo. En inglés, español, catalán y ucraniano. Gratis, sin cuenta, sin anuncios y sin rastreo.
+Por ahora cubre Barcelona y los municipios de alrededor. Para iPhone y iPhone Duo. En inglés, español, catalán y ucraniano. Gratis, sin cuenta, sin anuncios y sin rastreo.
 
 Datos del mapa © colaboradores de OpenStreetMap.
 
@@ -84,10 +84,10 @@ Datos del mapa © colaboradores de OpenStreetMap.
 **Subtitle:** Pàdel: pistes al sol o ombra
 
 **Promotional text:**
-Tria una pista de pàdel a Barcelona i una hora: mira on cau l'ombra, a qui li toca el sol als ulls i com travessa el vent la pista.
+Tria una pista de pàdel i una hora: mira on cau l'ombra, a qui li toca el sol als ulls i com travessa el vent la pista.
 
 **Description:**
-Pista Sol mostra totes les pistes de pàdel de Barcelona i rodalies en un mapa càlid i acurat, i et diu si seran al sol o a l'ombra a l'hora que vols jugar.
+Pista Sol mostra les pistes de pàdel en un mapa càlid i acurat, i et diu si una pista serà al sol o a l'ombra a l'hora que vols jugar.
 
 SOL I OMBRA, HORA A HORA
 Llisca pel dia o tria una altra data. Les ombres dels edificis i arbres propers es mouen amb ell, damunt de la mateixa pista, calculades amb l'alçada real dels edificis i la posició del sol.
@@ -107,7 +107,7 @@ Cafeteria, vestidors, taquilles, lloguer de pales i pàrquing segons el web del 
 COM ARRIBAR-HI
 Ruta a Apple Maps o Google Maps, i el web o el telèfon del club amb un toc.
 
-Per a iPhone i iPhone Duo. En anglès, castellà, català i ucraïnès. Gratuïta, sense compte, sense anuncis i sense seguiment.
+De moment cobreix Barcelona i els municipis del voltant. Per a iPhone i iPhone Duo. En anglès, castellà, català i ucraïnès. Gratuïta, sense compte, sense anuncis i sense seguiment.
 
 Dades del mapa © col·laboradors d'OpenStreetMap.
 
@@ -118,10 +118,10 @@ Dades del mapa © col·laboradors d'OpenStreetMap.
 **Subtitle:** Падел-корти на сонці чи в тіні
 
 **Promotional text:**
-Оберіть падел-корт у Барселоні й час: побачите, куди падає тінь, кому сонце світить в очі та як вітер дме над кортом.
+Оберіть падел-корт і час: побачите, куди падає тінь, кому сонце світить в очі та як вітер дме над кортом.
 
 **Description:**
-Pista Sol показує всі падел-корти Барселони та околиць на теплій, ретельно стилізованій мапі й підказує, чи буде корт на сонці чи в тіні саме тоді, коли ви хочете грати.
+Pista Sol показує падел-корти на теплій, ретельно стилізованій мапі й підказує, чи буде корт на сонці чи в тіні саме тоді, коли ви хочете грати.
 
 СОНЦЕ Й ТІНЬ ПОГОДИННО
 Рухайте повзунок упродовж дня або оберіть іншу дату. Тіні сусідніх будинків і дерев рухаються разом із ним просто на корті — з урахуванням справжньої висоти будівель і положення сонця.
@@ -141,7 +141,7 @@ Pista Sol показує всі падел-корти Барселони та о
 ЯК ДІСТАТИСЯ
 Маршрут в Apple Maps або Google Maps, сайт чи телефон клубу одним дотиком.
 
-Для iPhone та iPhone Duo. Англійською, іспанською, каталонською та українською. Безкоштовно, без акаунта, без реклами й без стеження.
+Поки що охоплює Барселону та сусідні міста. Для iPhone та iPhone Duo. Англійською, іспанською, каталонською та українською. Безкоштовно, без акаунта, без реклами й без стеження.
 
 Дані мапи © учасники OpenStreetMap.
 
@@ -149,4 +149,4 @@ Pista Sol показує всі падел-корти Барселони та о
 
 ## App Review notes
 
-Pista Sol needs no account. Open the app, tap any yellow or blue court on the map (or a club dot when zoomed out) to see its card; drag the time slider at the bottom to watch the shade move. The map and courts are built into the app (OpenStreetMap data for Barcelona and 5 km around it). Weather comes from WeatherKit, with Open-Meteo as a fallback. Location is optional and only used on the device to centre the map.
+Pista Sol needs no account. Open the app, tap any yellow or blue court on the map (or a club dot when zoomed out) to see its card; drag the time slider at the bottom to watch the shade move. The map and courts are built into the app (OpenStreetMap data; the first city is Barcelona and 5 km around it). Weather comes from WeatherKit, with Open-Meteo as a fallback. Location is optional and only used on the device to centre the map.
