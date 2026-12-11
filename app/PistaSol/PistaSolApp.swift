@@ -41,7 +41,7 @@ struct PistaSolApp: App {
                 }
                 Button(String(localized: "Not now", bundle: .app), role: .cancel) {}
             } message: { entry in
-                let size = ByteCountFormatter.string(fromByteCount: Int64(entry.totalBytes), countStyle: .file)
+                let size = entry.sizeText
                 Text(String(localized: "Download the courts and the map of \(entry.name) (\(size))?", bundle: .app))
             }
         }
@@ -53,7 +53,10 @@ struct ContentView: View {
     @Binding var language: AppLanguage
     @Environment(CityStore.self) private var cities
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    // here, above the bar: folding or unfolding the iPhone Duo rebuilds the bar, and what it opened stays open
     @State private var showSearch = false
+    @State private var showCities = false
+    @State private var showDate = false
     @State private var showSettings = false
     /// The room the iPhone Duo's vertical bar takes on the trailing side.
     @State private var barInset: CGFloat = 0
@@ -89,6 +92,8 @@ struct ContentView: View {
         .toolbar(model.hasVerticalBar ? .visible : .hidden, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showSearch) { SearchSheet(model: model) }
+        .bottomCard(isPresented: $showCities, system: isDuo) { CityPicker(model: model) }
+        .bottomCard(isPresented: $showDate, system: isDuo) { DateSheet(model: model) }
         .settingsCover(isPresented: $showSettings, language: $language)
         .overlay(alignment: .top) {
             if let toast = model.toast {
@@ -111,13 +116,19 @@ struct ContentView: View {
         }
         .onChange(of: model.location.recentreCount) { _, _ in
             guard let p = model.location.recentreTarget else { return }
-            if model.isInsideCity(p) { model.flyZoom = 15; model.flyTo = p } else { model.toast = "You're outside Barcelona" }
+            if model.isInsideCity(p) { model.flyZoom = 15; model.flyTo = p } else { 
+                let city = model.pack.manifest.name
+                model.toast = String(localized: "You're outside \(city)", bundle: .app)
+            }
         }
         .task(id: weatherKey) {
             guard let court = model.selectedCourt else { return }
             model.weatherStore.load(place: model.weatherPlace(for: court), at: court.center, day: model.date, timeZone: model.timeZone)
         }
     }
+
+    /// The iPhone Duo, open or closed.
+    private var isDuo: Bool { horizontalSizeClass == .regular || model.hasVerticalBar }
 
     /// The bar, the card and the map tools over the map.
     @ViewBuilder private var controls: some View {
@@ -127,7 +138,8 @@ struct ContentView: View {
             GeometryReader { geo in
                 VStack(spacing: 8) {
                     // the unfolded screen has no top inset and a large rounded corner: keep the bar clear of it
-                    TopBar(model: model, language: $language, systemBar: model.hasVerticalBar)
+                    TopBar(model: model, language: $language, showSearch: $showSearch, showCities: $showCities,
+                           showDate: $showDate, systemBar: model.hasVerticalBar)
                         .padding(.top, 16).padding(.leading, 10)
                     Spacer(minLength: 0)
                     HStack(alignment: .bottom, spacing: 0) {
@@ -144,7 +156,8 @@ struct ContentView: View {
             }
         } else {
             VStack {
-                TopBar(model: model, language: $language, tools: model.toolsPlacement, systemBar: model.hasVerticalBar)
+                TopBar(model: model, language: $language, showSearch: $showSearch, showCities: $showCities,
+                       showDate: $showDate, tools: model.toolsPlacement, systemBar: model.hasVerticalBar)
                     // devices whose safe area has no top inset (iPhone Duo) still need air under the rounded corner
                     .padding(.top, 10)
                 Spacer()

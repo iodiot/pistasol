@@ -97,12 +97,12 @@ public func nearbyCourts(from origin: GeoPoint, courts: [Court], limit: Int = 20
 }
 
 /// Map filters. Unknown roof status counts as outdoor; "lit only" needs lit == true;
-/// "public only" drops only courts explicitly private (access=private/no/customers).
+/// "public only" drops only courts explicitly private (access=private/residents/no/customers/members).
 public func filterCourts(_ courts: [Court], outdoorOnly: Bool, litOnly: Bool, publicOnly: Bool) -> [Court] {
     courts.filter { c in
         if outdoorOnly, c.isUnderRoof { return false }
         if litOnly, c.lit != true { return false }
-        if publicOnly, ["private", "no", "customers", "members"].contains(c.access ?? "") { return false }
+        if publicOnly, c.isPrivate || ["customers", "members"].contains(c.access ?? "") { return false }
         return true
     }
 }

@@ -140,3 +140,16 @@ func firstHit(_ q: String) -> String? { searchClubsAndCourts(q, clubs: catalanCl
     #expect(firstHit("montjuic barcino") == nil)
     #expect(firstHit("cx montjuic") == nil)
 }
+
+@Test func residentsCourtsArePrivate() {
+    func withAccess(_ access: String?) -> Court {
+        var c = court(bearing: 90)
+        c.access = access
+        return c
+    }
+    #expect(["private", "residents", "no"].allSatisfy { withAccess($0).isPrivate })
+    #expect([nil, "yes", "customers", "members"].allSatisfy { !withAccess($0).isPrivate })
+    // "public only" leaves out all of them, and the clubs' members-only courts
+    let all = [nil, "yes", "private", "residents", "no", "members"].map(withAccess)
+    #expect(filterCourts(all, outdoorOnly: false, litOnly: false, publicOnly: true).map(\.access) == [nil, "yes"])
+}

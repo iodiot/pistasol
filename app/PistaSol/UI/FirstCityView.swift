@@ -44,7 +44,7 @@ struct FirstCityView: View {
 
     private func row(_ entry: CityEntry) -> some View {
         let progress = cities.progress[entry.id]
-        let size = ByteCountFormatter.string(fromByteCount: Int64(entry.totalBytes), countStyle: .file)
+        let size = entry.sizeText
         return Button {
             Task { await cities.download(entry, thenShow: true) }
         } label: {

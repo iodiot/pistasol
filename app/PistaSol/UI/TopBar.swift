@@ -7,16 +7,13 @@ private let topBarHeight: CGFloat = 40
 struct TopBar: View {
     @Bindable var model: AppModel
     @Binding var language: AppLanguage
+    @Binding var showSearch: Bool
+    @Binding var showCities: Bool
+    @Binding var showDate: Bool
     /// Where the map tools go; regular width keeps the locate button over the map's corner.
     var tools: ToolsPlacement = .hangingLocateFloats
     /// The tools (search included) live in the system's vertical bar, so the bar shows only the city and the time.
     var systemBar = false
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    /// The iPhone Duo, open or closed.
-    private var systemSheets: Bool { horizontalSizeClass == .regular || systemBar }
-    @State private var showCities = false
-    @State private var showDate = false
-    @State private var showSearch = false
 
     var body: some View {
         // one row: the place (search and city) on the leading side, the time on the trailing side
@@ -36,9 +33,8 @@ struct TopBar: View {
                 .alignmentGuide(.bottom) { $0[.top] - 10 }
         }
         .padding(.horizontal, 14)
-        .bottomCard(isPresented: $showCities, system: systemSheets) { CityPicker(model: model) }
-        .sheet(isPresented: $showSearch) { SearchSheet(model: model) }
-        .bottomCard(isPresented: $showDate, system: systemSheets) { DateSheet(model: model) }
+        // the largest text sizes would not leave the city and the time side by side, or even on the screen
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 
     private func row(withCount: Bool) -> some View {
@@ -77,8 +73,8 @@ struct TopBar: View {
                             .foregroundStyle(Color(StyleE.secondaryText)).lineLimit(1).fixedSize()
                     }
                 }
-                .padding(.leading, systemBar ? 14 : 10).padding(.trailing, 14)
-                .frame(height: topBarHeight)
+                .padding(.leading, systemBar ? 14 : 10).padding(.trailing, 14).padding(.vertical, 4)
+                .frame(minHeight: topBarHeight)
                 .contentShape(Rectangle())
             }
         }
@@ -88,32 +84,34 @@ struct TopBar: View {
     }
 
     private var dateButton: some View {
-            Button { showDate = true } label: {
-                HStack(spacing: 5) {
-                    Image(systemName: isSunUp ? "sun.max.fill" : "moon.fill")
-                    Text(dayLabel + clockLabel(model.date, timeZone: model.timeZone)).lineLimit(1).fixedSize()
+            let day = dayLabel
+            return Button { showDate = true } label: {
+                // as wide as the widest time of the day: the digits differ in width, and a pill that followed them
+                // moved as the slider did, with the courts' count beside it coming and going as it fitted or not
+                ZStack(alignment: .leading) {
+                    ForEach(0..<10) { digit in
+                        timeLabel(day + "\(digit)\(digit):\(digit)\(digit)", icon: "sun.max.fill")
+                    }
+                    .hidden()
+                    timeLabel(day + clockLabel(model.date, timeZone: model.timeZone), icon: isSunUp ? "sun.max.fill" : "moon.fill")
                 }
                 .font(StyleE.serif(14, bold: true))
                 .foregroundStyle(Color(StyleE.sheet))
-                .padding(.horizontal, 14)
-                .frame(height: topBarHeight)
+                .padding(.horizontal, 14).padding(.vertical, 4)
+                .frame(minHeight: topBarHeight)
                 .background(Capsule().fill(Color(StyleE.ink)))
             }
         }
 
-    private func cityLabel(withCount: Bool) -> some View {
-        HStack(spacing: 6) {
-            Text(model.pack.manifest.name).font(StyleE.serif(15, bold: true)).lineLimit(1).fixedSize()
-            Image(systemName: "chevron.down").font(.system(size: 10, weight: .bold))
-            if withCount {
-                Text("\(model.visibleCourts.count) courts").font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
-                    .lineLimit(1).fixedSize()
+    private func timeLabel(_ time: String, icon: String) -> some View {
+        HStack(spacing: 5) {
+            ZStack {
+                // the sun is wider than the moon
+                Image(systemName: "sun.max.fill").hidden()
+                Image(systemName: icon)
             }
+            Text(time).lineLimit(1).fixedSize()
         }
-        .foregroundStyle(Color(StyleE.sheetText))
-        .padding(.horizontal, 14).padding(.vertical, 9)
-        .background(Capsule().fill(Color(StyleE.sheet).opacity(0.96)))
-        .shadow(color: .black.opacity(0.08), radius: 4, y: 1)
     }
 
     private var isSunUp: Bool {
@@ -207,10 +205,6 @@ struct CityPicker: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func size(_ entry: CityEntry) -> String {
-        ByteCountFormatter.string(fromByteCount: Int64(entry.totalBytes), countStyle: .file)
-    }
-
     /// A city: tap to show it, downloading it first when it is not on the phone yet.
     private func row(_ entry: CityEntry) -> some View {
         let installed = cities.isInstalled(entry.id)
@@ -230,7 +224,7 @@ struct CityPicker: View {
                         if let progress {
                             ProgressView(value: progress).tint(Color(StyleE.ink)).frame(maxWidth: 180)
                         } else if !installed {
-                            let s = size(entry)
+                            let s = entry.sizeText
                             Text(String(localized: "Download · \(s)", bundle: .app))
                                 .font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
                         }
@@ -246,7 +240,7 @@ struct CityPicker: View {
             }
             .disabled(progress != nil)
             if installed, progress == nil, cities.hasUpdate(entry) {
-                let s = size(entry)
+                let s = entry.sizeText
                 Button(String(localized: "Update · \(s)", bundle: .app)) {
                     Task { await cities.download(entry, thenShow: false) }
                 }

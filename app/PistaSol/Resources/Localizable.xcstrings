@@ -1305,6 +1305,28 @@
         }
       }
     },
+    "Private": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privada"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privada"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приватний"
+          }
+        }
+      }
+    },
     "Public only": {
       "localizations": {
         "es": {
@@ -2475,24 +2497,24 @@
         }
       }
     },
-    "You're outside Barcelona": {
+    "You're outside %@": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Estás fuera de Barcelona"
+            "value": "Estás fuera de %@"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ets fora de Barcelona"
+            "value": "Ets fora de %@"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ви не в Барселоні"
+            "value": "Ви за межами міста %@"
           }
         }
       }

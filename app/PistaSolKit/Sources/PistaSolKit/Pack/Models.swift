@@ -48,6 +48,8 @@ public struct Court: Identifiable, Sendable {
 
     public var hasReliableOrientation: Bool { bearingDeg != nil && plausible }
     public var isUnderRoof: Bool { indoor == true || covered == true }
+    /// For the people who live there, not for anyone to book.
+    public var isPrivate: Bool { ["private", "residents", "no"].contains(access ?? "") }
 }
 
 public struct Club: Identifiable, Sendable {

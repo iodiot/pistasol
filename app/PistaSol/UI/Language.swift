@@ -1,5 +1,6 @@
 import Foundation
 import ObjectiveC
+import PistaSolKit
 
 /// The app's own language choice; "system" follows the iPhone's language list.
 enum AppLanguage: String, CaseIterable, Identifiable {
@@ -67,5 +68,12 @@ private final class LanguageBundle: Bundle, @unchecked Sendable {
         if !(Bundle.main is LanguageBundle) { object_setClass(Bundle.main, LanguageBundle.self) }
         let target = code.flatMap { Bundle.main.path(forResource: $0, ofType: "lproj") }.flatMap(Bundle.init(path:))
         objc_setAssociatedObject(Bundle.main, &overrideKey, target, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+    }
+}
+
+extension CityEntry {
+    /// The size of its download, in the app's language (the system's formatter keeps to the one the app started in).
+    var sizeText: String {
+        Int64(totalBytes).formatted(.byteCount(style: .file).locale(AppLanguage.current.locale))
     }
 }

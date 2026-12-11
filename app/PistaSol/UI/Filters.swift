@@ -59,8 +59,13 @@ func clubCourtsLine(_ club: Club?, onMap: Int) -> String? {
     return String(localized: "Courts at the club: \(total)", bundle: .app)
 }
 
-/// Localised version of PistaSolKit's English courtFactsLine.
+/// Under a roof or which way the court faces, and whether it is private.
 func factsLine(_ court: Court) -> String {
+    court.isPrivate ? placeLine(court) + " · " + String(localized: "Private", bundle: .app) : placeLine(court)
+}
+
+/// Localised version of PistaSolKit's English courtFactsLine.
+private func placeLine(_ court: Court) -> String {
     if court.indoor == true { return String(localized: "Indoor", bundle: .app) }
     if court.covered == true { return String(localized: "Covered", bundle: .app) }
     guard court.hasReliableOrientation, let bearing = court.bearingDeg else { return String(localized: "Orientation unknown", bundle: .app) }
