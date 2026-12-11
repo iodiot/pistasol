@@ -24,7 +24,9 @@
     "way/468867550": {
       "website": "https://albal.es/arees-i-servicis/educacio-cultura-i-esports/esports/",
       "opening_hours": "Mo-Fr 08:00-22:30; Sa 08:00-20:30; Su 08:00-13:30",
-      "parking_on_site": true
+      "parking_on_site": true,
+      "address": "Carrer de la Tabacalera",
+      "courts_total": 4
     },
     "cluster/node/14334072847": {
       "website": "https://espacio-padel.com",
@@ -41,21 +43,29 @@
     },
     "way/165839383": {
       "website": "https://www.rcnv.es/padel/",
-      "phone": "+34 963 679 011"
+      "phone": "+34 963 679 011",
+      "address": "Camí del Canal 91",
+      "cafe_on_site": true
     },
     "cluster/node/12593875439": {
       "website": "https://www.tupadelvalencia.com/",
       "phone": "+34 623 118 025",
       "opening_hours": "Mo-Su 08:00-24:00",
-      "courts_total": 5
+      "courts_total": 5,
+      "address": "Carrer de València 39"
     },
     "way/197668230": {
       "website": "https://www.fdmvalencia.es/instalaciones/polideportivo-malilla/",
       "phone": "+34 960 018 776",
-      "changing_rooms": true
+      "changing_rooms": true,
+      "address": "Carrer de Bernat Descoll 21",
+      "courts_total": 4
     },
     "way/118695434": {
-      "website": "https://www.fdmvalencia.es/instalaciones/poliesportiu-quatre-carreres/"
+      "website": "https://www.fdmvalencia.es/instalaciones/poliesportiu-quatre-carreres/",
+      "address": "Carrer de la Prolongació d'Àngel de Villena",
+      "phone": "+34 963 375 471",
+      "courts_total": 4
     },
     "way/118695392": {
       "website": "https://www.fdmvalencia.es/instalaciones/poliesportiu-juan-antonio-samaranch/",
@@ -73,17 +83,24 @@
       "website": "https://www.sportingclubdetenis.com/",
       "phone": "+34 963 372 625",
       "opening_hours": "Mo-Su 07:30-22:00",
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "address": "Avinguda de les Balears 29",
+      "courts_total": 3,
+      "parking_on_site": true
     },
     "way/905761023": {
       "website": "https://www.fdmvalencia.es/instalaciones/polideportivo-asturias/",
       "phone": "+34 963 372 625",
-      "opening_hours": "Mo-Su 08:00-22:30"
+      "opening_hours": "Mo-Su 08:00-22:30",
+      "address": "Carrer d'Astúries 20-22",
+      "courts_total": 3
     },
     "way/23502235": {
       "website": "https://www.fdmvalencia.es/instalaciones/poliesportiu-dr-lluch/",
       "phone": "+34 960 915 250",
-      "opening_hours": "Mo-Fr 09:00-22:30; Sa 09:00-20:00; Su 10:00-15:00"
+      "opening_hours": "Mo-Fr 09:00-22:30; Sa 09:00-20:00; Su 10:00-15:00",
+      "address": "Carrer del Doctor Lluch",
+      "courts_total": 2
     },
     "way/23396728": {
       "changing_rooms": true,
@@ -101,12 +118,15 @@
       "changing_rooms": true,
       "cafe_on_site": true,
       "parking_on_site": true,
-      "courts_total": 7
+      "courts_total": 7,
+      "address": "Carrer de Ramón Asensio 10"
     },
     "way/32935382": {
       "website": "https://www.clubdetenisvalencia.es/",
       "phone": "+34 963 690 658",
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "address": "Carrer de Cavanilles 7",
+      "courts_total": 5
     },
     "way/144840960": {
       "website": "https://www.escuelassj.com/escuela-instalaciones/",
@@ -125,15 +145,19 @@
       "phone": "+34 693 699 256",
       "opening_hours": "Mo-Fr 08:30-22:00; Sa,Su 09:00-14:30,16:30-22:00",
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "address": "Carrer d'Utiel 7",
+      "courts_total": 3
     },
     "way/463215574": {
       "phone": "+34 619 966 196",
-      "opening_hours": "Mo-Fr 08:00-24:00"
+      "opening_hours": "Mo-Fr 08:00-24:00",
+      "website": "http://www.tavernesblanques.es/va/pagina/poliesportiu"
     },
     "relation/7240807": {
       "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su,PH 09:00-21:00",
-      "racket_rental": false
+      "racket_rental": false,
+      "courts_total": 2
     },
     "cluster/way/1112743920": {
       "website": "https://www.padelspinout.com/valencia",
@@ -143,12 +167,17 @@
       "changing_rooms": true,
       "cafe_on_site": true,
       "parking_on_site": true,
-      "name": "Padel Spin Out"
+      "name": "Padel Spin Out",
+      "address": "Carrer Algepser 107",
+      "courts_total": 8,
+      "courts_under_roof": 4
     },
     "way/69214207": {
       "website": "https://www.meliana.es/va/node/1403",
       "phone": "+34 961 493 873",
-      "changing_rooms": true
+      "changing_rooms": true,
+      "address": "Carrer del Calvari 36",
+      "courts_total": 2
     },
     "way/38208190": {
       "phone": "+34 961 461 612",
@@ -175,7 +204,9 @@
       "phone": "+34 609 988 901",
       "opening_hours": "Mo-Su 08:30-22:00",
       "changing_rooms": true,
-      "name": "Poliesportiu Municipal de Catarroja"
+      "name": "Poliesportiu Municipal de Catarroja",
+      "address": "Camí Vereda de Animales 4",
+      "courts_total": 5
     },
     "cluster/way/1546121462": {
       "website": "https://www.aquaval.es/ver/431/Alquiler-pistas.html",
@@ -186,7 +217,8 @@
     "way/28562114": {
       "website": "https://www.fdmtorrent.com/es/Instalaciones/Instalaciones-deportivas/Parc-Central",
       "phone": "+34 606 754 075",
-      "opening_hours": "Mo-Fr 07:00-22:00; Sa,Su 09:00-14:00"
+      "opening_hours": "Mo-Fr 07:00-22:00; Sa,Su 09:00-14:00",
+      "address": "Ronda de Vicente Pallardó"
     },
     "way/243726480": {
       "website": "https://www.alaquas.org/web/documento.asp?id_do=16628&i=0",
@@ -203,20 +235,27 @@
       "website": "https://aldaia.es/es/deportes/instalaciones/",
       "phone": "+34 961 500 702",
       "changing_rooms": true,
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "address": "Carrer de Joaquín Blume",
+      "courts_total": 3
     },
     "way/15679612": {
       "website": "https://www.barriodelcristo.es/pagina/instalaciones-deportivas",
-      "phone": "+34 961 514 743"
+      "phone": "+34 961 514 743",
+      "address": "Carrer del Pintor Segrelles 2",
+      "courts_total": 2
     },
     "way/23700934": {
       "website": "https://www.mislata.es/es/ayuntamiento/edificios-y-dependencias-municipales/complejo-deportivo-la-canaleta",
       "phone": "+34 962 110 054",
-      "opening_hours": "Mo-Fr 09:00-13:00,16:00-23:00; Sa 09:00-14:00,16:00-22:00; Su 09:00-15:00,16:00-20:00"
+      "opening_hours": "Mo-Fr 09:00-13:00,16:00-23:00; Sa 09:00-14:00,16:00-22:00; Su 09:00-15:00,16:00-20:00",
+      "address": "Camí del Sol"
     },
     "way/40583169": {
       "website": "https://www.manises.es/es/esports/pagina/polideportivo-municipal",
-      "phone": "+34 610 739 513"
+      "phone": "+34 610 739 513",
+      "address": "Avinguda dels Esports",
+      "courts_total": 2
     },
     "way/168966810": {
       "website": "https://clubvalencianodenatacion.es/",
@@ -229,30 +268,38 @@
       "phone": "+34 961 370 227",
       "opening_hours": "Mo-Fr 09:15-12:00,17:00-22:30; Sa 10:00-14:00,17:00-21:30; Su 09:00-14:00",
       "name": "Polideportivo Valterna Nord",
-      "courts_total": 5
+      "courts_total": 5,
+      "address": "Carrer de la Malva"
     },
     "way/899578627": {
       "website": "https://www.bonreposimirambell.es/es/pagina/polideportivo-municipal",
       "phone": "+34 961 859 117",
       "opening_hours": "Mo-Fr 17:00-24:00; Sa 09:00-22:00; Su 09:00-14:00",
-      "name": "Poliesportiu Municipal de Bonrepòs i Mirambell"
+      "name": "Poliesportiu Municipal de Bonrepòs i Mirambell",
+      "address": "Carrer de Macarella"
     },
     "way/351727131": {
       "website": "https://www.cngestiondeportiva.com/club-deportivo-campo-olivar.html",
       "phone": "+34 963 640 942",
-      "name": "Club Deportivo Campo Olivar"
+      "name": "Club Deportivo Campo Olivar",
+      "address": "Avinguda de les Acàcies 16"
     },
     "way/884431576": {
       "website": "https://www.vinalesa.es/es/polideportivo-municipal",
       "phone": "+34 961 499 798",
       "opening_hours": "Mo-Fr 16:00-22:00; Sa 08:00-22:00; Su 09:00-14:00,17:00-20:00",
-      "name": "Poliesportiu Municipal de Vinalesa"
+      "name": "Poliesportiu Municipal de Vinalesa",
+      "address": "Avinguda de Manuel Sanchis Guarner",
+      "courts_total": 2
     },
     "way/486949488": {
       "website": "https://www.santabarbaraclubdecampo.com/",
       "phone": "+34 961 310 228",
       "opening_hours": "Mo-Su 08:00-22:00",
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "address": "Avinguda de les Corts Valencianes 11",
+      "courts_total": 4,
+      "courts_under_roof": 0
     },
     "way/231613704": {
       "website": "http://www.albalatdelssorells.net/es/mapa/polideportivo-municipal-jose-munoz"
@@ -261,12 +308,15 @@
       "website": "https://www.cettenis.com/",
       "phone": "+34 961 310 000",
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "address": "Carretera de Burjassot a Torres Torres km 4,6",
+      "courts_total": 6
     },
     "way/77951916": {
       "website": "https://www.elpuig.es/es/seccion/esports",
       "phone": "+34 961 472 000",
-      "opening_hours": "Mo-Fr 07:15-22:00; Sa 08:15-21:00; Su 08:30-14:30"
+      "opening_hours": "Mo-Fr 07:15-22:00; Sa 08:15-21:00; Su 08:30-14:30",
+      "address": "Avinguda de l'Esport"
     },
     "way/1415913710": {
       "website": "https://www.betera.es/es/poliesportiu",
@@ -276,7 +326,13 @@
       "name": "Poliesportiu Municipal de Picanya"
     },
     "way/164943632": {
-      "name": "CDM Moncada"
+      "name": "CDM Moncada",
+      "address": "Carrer de la Pedrereta 4",
+      "opening_hours": "Mo-Fr 07:00-22:00; Sa 08:00-14:00; Su 09:00-14:00",
+      "website": "http://centrodeportivomoncada.com/",
+      "phone": "+34 962 060 336",
+      "courts_total": 4,
+      "cafe_on_site": true
     },
     "way/685784402": {
       "website": null
@@ -287,10 +343,14 @@
       "phone": "+34 961 387 400",
       "opening_hours": "Mo-Fr 06:30-22:30; Sa 09:00-21:30; Su,PH 09:00-20:30",
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "address": "CV-35 km 7",
+      "courts_total": 21,
+      "courts_under_roof": 4
     },
     "way/42968361": {
-      "website": "https://www.massanassa.es/va/pagina/installacions-esportives"
+      "website": "https://www.massanassa.es/va/pagina/installacions-esportives",
+      "courts_total": 2
     },
     "split/sportcity": {
       "name": "BamVolea Sportcity",
@@ -309,7 +369,8 @@
       "lockers": true
     },
     "way/1416784006": {
-      "opening_hours": "Mo-Fr 08:00-22:00; Sa 09:00-14:00"
+      "opening_hours": "Mo-Fr 08:00-22:00; Sa 09:00-14:00",
+      "website": "https://www.rafelbunyol.es/es/pagina/instalaciones-complejo-deportivo"
     },
     "way/1415855417": {
       "website": "https://www.resortmascamarena.es/",
@@ -329,7 +390,330 @@
       "courts_under_roof": 1
     },
     "way/690587596": {
-      "phone": "+34 963 828 843"
+      "phone": "+34 963 828 843",
+      "address": "Avinguda dels Tarongers"
+    },
+    "cluster/hall/tu-padel-valencia": {
+      "name": "Tu Padel Valencia",
+      "address": "Carrer dels Fogainers 5",
+      "website": "https://www.tupadelvalencia.com/",
+      "phone": "+34 622 55 99 43",
+      "courts_total": 5,
+      "cafe_on_site": true
+    },
+    "cluster/hall/flow-padel": {
+      "name": "Flow Pádel Club",
+      "address": "Carrer Ciutat de Sevilla 43",
+      "website": "https://www.flowpadelclub.es/",
+      "phone": "+34 644 39 44 48",
+      "opening_hours": "24/7",
+      "courts_total": 7,
+      "courts_under_roof": 7,
+      "cafe_on_site": true
+    },
+    "cluster/hall/calderona": {
+      "name": "Calderona Pádel",
+      "aliases": [
+        "Calderona Wellness"
+      ],
+      "address": "Carrer Botxí 2",
+      "website": "https://www.calderonawellness.com/",
+      "phone": "+34 659 39 89 64",
+      "opening_hours": "Mo-Su 07:00-23:30",
+      "courts_total": 15,
+      "courts_under_roof": 8,
+      "playtomic_url": "https://playtomic.com/clubs/calderona-padel",
+      "cafe_on_site": true
+    },
+    "cluster/hall/padel-horta-nord-albalat": {
+      "name": "Padel Valencia Horta Nord",
+      "aliases": [
+        "Pádel Indoor Albalat"
+      ],
+      "address": "Carrer de Llíria 17",
+      "website": "https://padelvalenciahortanord.es/",
+      "phone": "+34 684 47 46 44",
+      "courts_total": 6,
+      "courts_under_roof": 6
+    },
+    "cluster/hall/domotik-meliana": {
+      "name": "Domotik Interclub Meliana",
+      "address": "Carrer dels Matricers 1",
+      "website": "https://domotikpadel.com/valencia/meliana/",
+      "phone": "+34 962 52 28 28",
+      "opening_hours": "24/7",
+      "courts_total": 3,
+      "changing_rooms": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/suma-alfafar": {
+      "name": "SUMA Pádel Club Alfafar",
+      "address": "Carrer de Manuel Baixauli Andrés",
+      "website": "https://sumapadelclub.com/",
+      "phone": "+34 610 23 76 58",
+      "opening_hours": "Mo-Fr 08:00-23:00; Sa,Su 08:00-20:00",
+      "courts_total": 15,
+      "courts_under_roof": 11,
+      "playtomic_url": "https://playtomic.com/clubs/suma-padel-club-alfafar",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/padel-galaxy-benetusser": {
+      "name": "Padel Galaxy Benetússer",
+      "address": "Carrer de l'Orba 8",
+      "website": "https://www.padelgalaxy.es/",
+      "phone": "+34 699 99 22 88",
+      "courts_total": 9,
+      "cafe_on_site": true
+    },
+    "cluster/hall/padel-galaxy-torrent": {
+      "name": "Padel Galaxy Torrent",
+      "aliases": [
+        "Domotik Padel Torrent"
+      ],
+      "address": "Carretera del Mas del Jutge 37",
+      "website": "https://www.padelgalaxy.es/",
+      "phone": "+34 627 33 27 89",
+      "courts_total": 7
+    },
+    "cluster/hall/family-sport-center": {
+      "name": "Family Sport Center",
+      "address": "Carrer del Barranc 50",
+      "website": "https://www.familysportcenter.com/",
+      "phone": "+34 961 11 11 33",
+      "opening_hours": "Mo-Fr 08:00-24:00; Sa,Su,PH 08:00-22:00",
+      "courts_total": 24,
+      "playtomic_url": "https://playtomic.com/clubs/family-sport-center-valencia",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/alhambra-albal": {
+      "name": "Alhambra Pádel Albal",
+      "address": "Carrer de la Font del Barco 18-22",
+      "website": "http://www.alhambrapadelalbal.com/",
+      "phone": "+34 722 39 79 90",
+      "courts_total": 6,
+      "changing_rooms": true,
+      "showers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/padel-a-cobert": {
+      "name": "Esportiu A Cobert",
+      "aliases": [
+        "Padel a Cobert"
+      ],
+      "address": "Carrer dels Atandadors 11",
+      "website": "http://www.padelacobert.com/",
+      "phone": "+34 659 42 95 17",
+      "courts_total": 4,
+      "courts_under_roof": 4,
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/padel-sedavi": {
+      "name": "Padel Sedaví",
+      "address": "Carrer de l'Assagador de la Torre 13",
+      "website": "https://padelsedavi.com/",
+      "phone": "+34 645 88 73 53",
+      "courts_total": 8
+    },
+    "cluster/hall/padel-paiporta": {
+      "name": "Padel Paiporta",
+      "address": "Carretera de València 38",
+      "website": "https://padelpaiporta.com/",
+      "phone": "+34 693 81 46 59",
+      "opening_hours": "Mo-Su,PH 08:00-24:00",
+      "courts_total": 5,
+      "courts_under_roof": 5,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/terracota": {
+      "name": "Terracota Pádel",
+      "address": "Camí de les Encreullades 19",
+      "website": "https://terracotapadel.com/",
+      "phone": "+34 660 73 75 11",
+      "opening_hours": "Mo-Su 09:00-23:00",
+      "courts_total": 8,
+      "courts_under_roof": 8,
+      "changing_rooms": true,
+      "showers": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/x3-aldaia": {
+      "name": "X3 Padel Aldaia",
+      "address": "Carrer de Manuel Sanchis Guarner 19",
+      "website": "https://x3padel.es/",
+      "phone": "+34 622 79 24 13",
+      "courts_total": 5,
+      "cafe_on_site": true
+    },
+    "cluster/hall/padel-a3": {
+      "name": "Padel A3",
+      "address": "Avinguda de les Comarques del País Valencià 99",
+      "website": "https://www.padela3.com/",
+      "phone": "+34 640 15 08 51",
+      "opening_hours": "Mo-Su 08:30-23:30",
+      "courts_total": 6,
+      "courts_under_roof": 6,
+      "changing_rooms": true,
+      "showers": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/padel-smash-manises": {
+      "name": "Padel Smash Manises",
+      "address": "Carrer la Safor 9",
+      "website": "https://padelsmash.es/",
+      "phone": "+34 617 59 67 59",
+      "opening_hours": "Mo-Fr 09:30-24:00; Sa,Su 09:30-14:00",
+      "courts_total": 5,
+      "courts_under_roof": 5,
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/padel-esport-manises": {
+      "name": "Pádel Esport Manises",
+      "address": "Carrer de Quart 15",
+      "website": "https://www.padelesport.es/",
+      "phone": "+34 961 14 34 80",
+      "courts_total": 4,
+      "courts_under_roof": 4,
+      "changing_rooms": true,
+      "cafe_on_site": true
+    },
+    "node/3841159876": {
+      "name": "Nuevo Origen Pádel",
+      "aliases": [
+        "Origen Padel Club",
+        "Padel Sport Valencia"
+      ],
+      "address": "Carrer Ciutat d'Ontinyent 10",
+      "website": "https://origenpadelclub.es/",
+      "phone": "+34 961 34 46 73",
+      "opening_hours": "Mo-Fr 09:30-23:00; Sa 09:00-20:00; Su 09:00-14:00",
+      "courts_total": 5,
+      "courts_under_roof": 4
+    },
+    "cluster/photo/-0.44095,39.47805": {
+      "name": "Dream Padel",
+      "address": "Avinguda del Mediterrani 6",
+      "website": "https://dreampadel.com/",
+      "phone": "+34 607 36 74 94",
+      "cafe_on_site": true
+    },
+    "split/padel-interclub": {
+      "name": "Pádel Interclub Meliana",
+      "address": "Carrer dels Matricers 10-16",
+      "website": "https://padelinterclub.com/",
+      "phone": "+34 623 18 42 17",
+      "courts_total": 6,
+      "courts_under_roof": 6,
+      "changing_rooms": true,
+      "showers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/photo/-0.38265,39.54876": {
+      "name": "Universidad CEU Cardenal Herrera"
+    },
+    "cluster/photo/-0.46777,39.47864": {
+      "name": "Desafío Pádel",
+      "address": "Carrer de Pere el Cerimoniós 4",
+      "website": "https://desafiopadel.com/",
+      "phone": "+34 644 21 95 53",
+      "courts_total": 7,
+      "courts_under_roof": 5,
+      "cafe_on_site": true
+    },
+    "cluster/photo/-0.30005,39.55294": {
+      "name": "Hotel Florazar",
+      "website": "http://www.hotel-florazar.com"
+    },
+    "cluster/photo/-0.40708,39.38233": {
+      "name": "Domotik Padel Beniparrell",
+      "address": "Carrer de les Escoles 53",
+      "phone": "+34 691 78 15 25",
+      "opening_hours": "Mo-Th,Su 08:00-22:00; Fr,Sa 08:00-01:30",
+      "courts_total": 4,
+      "courts_under_roof": 0,
+      "playtomic_url": "https://playtomic.com/clubs/domotik-padel-beniparrell",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/photo/-0.43671,39.45520": {
+      "name": "VEST Club Xirivella",
+      "address": "Carrer dels Encordadors 28",
+      "website": "https://vestpadelclub.com/",
+      "phone": "+34 611 96 39 51",
+      "opening_hours": "Mo-Fr 08:30-23:30; Sa,Su 08:00-21:00"
+    },
+    "way/268140954": {
+      "name": "SUMA Pádel Club Patacona",
+      "aliases": [
+        "Complejo Deportivo Patacona"
+      ],
+      "address": "Avinguda de Blasco Ibáñez",
+      "website": "https://www.sumafitnessclub.com/patacona/pistas-padel-valencia/",
+      "phone": "+34 963 20 51 80",
+      "courts_total": 4,
+      "courts_under_roof": 0,
+      "changing_rooms": true,
+      "showers": true,
+      "lockers": true
+    },
+    "cluster/photo/-0.38702,39.49330": {
+      "opening_hours": "Mo-Fr 06:30-22:30; Sa,Su 08:00-20:30; PH 08:00-15:00",
+      "website": "https://atalantaclub.com/club-ronda-norte/",
+      "phone": "+34 963 489 531",
+      "courts_total": 7,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "way/351726878": {
+      "address": "Carrer de Sant Antoni",
+      "phone": "+34 963 900 094",
+      "cafe_on_site": true
+    },
+    "relation/20242338": {
+      "address": "Avinguda de les Comarques del País Valencià 2",
+      "phone": "+34 961 534 320",
+      "cafe_on_site": true
+    },
+    "cluster/photo/-0.35796,39.49087": {
+      "website": "https://www.instalacionespjo.es/",
+      "phone": "+34 963 391 550",
+      "opening_hours": "Mo-Fr 17:00-23:00; Sa 10:30-12:30,16:30-18:30; Su off",
+      "courts_total": 3
+    },
+    "cluster/node/12593875461": {
+      "name": "Padel Picanya",
+      "address": "Carrer de l'Alqueria de Raga 12",
+      "website": "https://www.padelpicanya.com/",
+      "phone": "+34 646 637 057",
+      "courts_total": 2,
+      "courts_under_roof": 2,
+      "changing_rooms": true,
+      "cafe_on_site": true
+    },
+    "way/1264499030": {
+      "address": "Avinguda de la Marcelina",
+      "phone": "+34 961 794 347",
+      "website": "https://www.benifaio.es/va/poliesportiu-municipal"
+    },
+    "way/801862303": {
+      "address": "Carrer del Molí de Baix"
     }
   },
   "merge_clubs": [],
@@ -351,7 +735,13 @@
     "way/1018568566",
     "way/1018568567",
     "way/1018568568",
-    "way/1018568569"
+    "way/1018568569",
+    "photo/-0.36619,39.49291",
+    "photo/-0.36600,39.49306",
+    "photo/-0.36590,39.49299",
+    "photo/-0.36609,39.49285",
+    "way/544359883",
+    "way/544359884"
   ],
   "add_courts": {
     "photo/-0.37961,39.51353": {
@@ -1163,6 +1553,307 @@
       "lon": -0.2909054,
       "lat": 39.5640944,
       "bearing_deg": 23.0
+    },
+    "photo/-0.47260,39.52212": {
+      "club": "node/3841159876",
+      "lon": -0.4726044,
+      "lat": 39.5221154,
+      "bearing_deg": 40.0
+    },
+    "photo/-0.48759,39.56026": {
+      "lon": -0.4875879,
+      "lat": 39.5602586,
+      "bearing_deg": 26.5
+    },
+    "photo/-0.48768,39.56008": {
+      "lon": -0.4876766,
+      "lat": 39.5600785,
+      "bearing_deg": 26.0
+    },
+    "photo/-0.40804,39.50314": {
+      "lon": -0.4080398,
+      "lat": 39.5031355,
+      "bearing_deg": 88.0
+    },
+    "photo/-0.39317,39.46026": {
+      "lon": -0.3931709,
+      "lat": 39.4602648,
+      "bearing_deg": 6.0
+    },
+    "photo/-0.38278,39.54877": {
+      "lon": -0.3827798,
+      "lat": 39.5487707,
+      "bearing_deg": 7.0,
+      "access": "private"
+    },
+    "photo/-0.38265,39.54876": {
+      "lon": -0.3826481,
+      "lat": 39.5487646,
+      "bearing_deg": 6.0,
+      "access": "private"
+    },
+    "photo/-0.37897,39.51404": {
+      "club": "way/168966810",
+      "lon": -0.3789658,
+      "lat": 39.5140384,
+      "bearing_deg": 47.0
+    },
+    "photo/-0.37876,39.51393": {
+      "club": "way/168966810",
+      "lon": -0.3787641,
+      "lat": 39.5139317,
+      "bearing_deg": 142.0
+    },
+    "photo/-0.32730,39.48729": {
+      "lon": -0.3273025,
+      "lat": 39.4872882,
+      "bearing_deg": 100.0
+    },
+    "photo/-0.32707,39.48726": {
+      "lon": -0.3270687,
+      "lat": 39.4872625,
+      "bearing_deg": 100.0
+    },
+    "photo/-0.32732,39.48719": {
+      "lon": -0.3273189,
+      "lat": 39.487195,
+      "bearing_deg": 100.0
+    },
+    "photo/-0.32709,39.48717": {
+      "lon": -0.3270852,
+      "lat": 39.4871692,
+      "bearing_deg": 100.0
+    },
+    "photo/-0.27534,39.27360": {
+      "lon": -0.2753416,
+      "lat": 39.2735956,
+      "bearing_deg": 71.0
+    },
+    "photo/-0.41429,39.30512": {
+      "lon": -0.4142918,
+      "lat": 39.3051225,
+      "bearing_deg": 24.0
+    },
+    "photo/-0.41440,39.30494": {
+      "lon": -0.4143954,
+      "lat": 39.3049393,
+      "bearing_deg": 24.0
+    },
+    "photo/-0.47488,39.57935": {
+      "lon": -0.4748833,
+      "lat": 39.5793498,
+      "bearing_deg": 168.0
+    },
+    "photo/-0.47475,39.57939": {
+      "lon": -0.4747458,
+      "lat": 39.5793945,
+      "bearing_deg": 168.0
+    },
+    "photo/-0.47460,39.57944": {
+      "lon": -0.4746025,
+      "lat": 39.5794393,
+      "bearing_deg": 168.0
+    },
+    "photo/-0.47447,39.57947": {
+      "lon": -0.4744705,
+      "lat": 39.5794748,
+      "bearing_deg": 168.0
+    },
+    "photo/-0.47485,39.57954": {
+      "lon": -0.4748518,
+      "lat": 39.5795354,
+      "bearing_deg": 78.0
+    },
+    "photo/-0.47461,39.57961": {
+      "lon": -0.4746055,
+      "lat": 39.5796149,
+      "bearing_deg": 78.0
+    },
+    "photo/-0.47435,39.57964": {
+      "lon": -0.4743507,
+      "lat": 39.5796405,
+      "bearing_deg": 168.0
+    },
+    "photo/-0.46801,39.47862": {
+      "lon": -0.46801,
+      "lat": 39.4786222,
+      "bearing_deg": 86.0
+    },
+    "photo/-0.46777,39.47864": {
+      "lon": -0.4677728,
+      "lat": 39.4786428,
+      "bearing_deg": 86.0
+    },
+    "photo/-0.30005,39.55294": {
+      "lon": -0.300054,
+      "lat": 39.5529357,
+      "bearing_deg": 116.0,
+      "access": "customers"
+    },
+    "photo/-0.37922,39.41746": {
+      "lon": -0.3792163,
+      "lat": 39.4174595,
+      "bearing_deg": 98.0
+    },
+    "photo/-0.37924,39.41737": {
+      "lon": -0.379241,
+      "lat": 39.4173705,
+      "bearing_deg": 98.0
+    },
+    "photo/-0.37925,39.41724": {
+      "lon": -0.3792523,
+      "lat": 39.4172441,
+      "bearing_deg": 98.0
+    },
+    "photo/-0.37927,39.41715": {
+      "lon": -0.3792721,
+      "lat": 39.4171489,
+      "bearing_deg": 98.0
+    },
+    "photo/-0.37766,39.41676": {
+      "lon": -0.3776592,
+      "lat": 39.4167565,
+      "bearing_deg": 14.0
+    },
+    "photo/-0.40722,39.38236": {
+      "lon": -0.407223,
+      "lat": 39.3823599,
+      "bearing_deg": 15.0
+    },
+    "photo/-0.40708,39.38233": {
+      "lon": -0.4070824,
+      "lat": 39.3823325,
+      "bearing_deg": 15.0
+    },
+    "photo/-0.40725,39.38217": {
+      "lon": -0.4072546,
+      "lat": 39.3821743,
+      "bearing_deg": 15.0
+    },
+    "photo/-0.40712,39.38215": {
+      "lon": -0.4071198,
+      "lat": 39.3821468,
+      "bearing_deg": 15.0
+    },
+    "photo/-0.43671,39.45520": {
+      "lon": -0.4367065,
+      "lat": 39.4552042,
+      "bearing_deg": 162.0
+    },
+    "photo/-0.41452,39.38316": {
+      "lon": -0.41452,
+      "lat": 39.38316,
+      "bearing_deg": 2.0
+    },
+    "hall/tu-padel-valencia": {
+      "lon": -0.4058703,
+      "lat": 39.4610428,
+      "name": "Tu Padel Valencia"
+    },
+    "hall/flow-padel": {
+      "lon": -0.4645104,
+      "lat": 39.5199794,
+      "name": "Flow Pádel Club",
+      "indoor": true
+    },
+    "hall/calderona": {
+      "lon": -0.47528,
+      "lat": 39.5795,
+      "name": "Calderona Pádel",
+      "indoor": true
+    },
+    "hall/padel-horta-nord-albalat": {
+      "lon": -0.3455,
+      "lat": 39.5494,
+      "name": "Padel Valencia Horta Nord",
+      "indoor": true
+    },
+    "hall/domotik-meliana": {
+      "lon": -0.3509156,
+      "lat": 39.5240495,
+      "name": "Domotik Interclub Meliana",
+      "indoor": true
+    },
+    "hall/suma-alfafar": {
+      "lon": -0.390269,
+      "lat": 39.4178317,
+      "name": "SUMA Pádel Club Alfafar",
+      "indoor": true
+    },
+    "hall/padel-galaxy-benetusser": {
+      "lon": -0.3964037,
+      "lat": 39.4180654,
+      "name": "Padel Galaxy Benetússer",
+      "indoor": true
+    },
+    "hall/padel-galaxy-torrent": {
+      "lon": -0.47916,
+      "lat": 39.43836,
+      "name": "Padel Galaxy Torrent",
+      "indoor": true
+    },
+    "hall/family-sport-center": {
+      "lon": -0.41429,
+      "lat": 39.38312,
+      "name": "Family Sport Center",
+      "indoor": true
+    },
+    "hall/alhambra-albal": {
+      "lon": -0.4200765,
+      "lat": 39.3956143,
+      "name": "Alhambra Pádel Albal"
+    },
+    "hall/padel-a-cobert": {
+      "lon": -0.3886964,
+      "lat": 39.4112921,
+      "name": "Esportiu A Cobert",
+      "indoor": true
+    },
+    "hall/padel-sedavi": {
+      "lon": -0.3850902,
+      "lat": 39.4320748,
+      "name": "Padel Sedaví"
+    },
+    "hall/padel-paiporta": {
+      "lon": -0.4081393,
+      "lat": 39.434644,
+      "name": "Padel Paiporta",
+      "indoor": true
+    },
+    "hall/terracota": {
+      "lon": -0.4717044,
+      "lat": 39.4592483,
+      "name": "Terracota Pádel",
+      "indoor": true
+    },
+    "hall/x3-aldaia": {
+      "lon": -0.4724582,
+      "lat": 39.4622126,
+      "name": "X3 Padel Aldaia"
+    },
+    "hall/padel-a3": {
+      "lon": -0.47636,
+      "lat": 39.477413,
+      "name": "Padel A3",
+      "indoor": true
+    },
+    "hall/padel-smash-manises": {
+      "lon": -0.4848,
+      "lat": 39.4985,
+      "name": "Padel Smash Manises",
+      "indoor": true
+    },
+    "hall/padel-esport-manises": {
+      "lon": -0.4585808,
+      "lat": 39.4874802,
+      "name": "Pádel Esport Manises",
+      "indoor": true
+    },
+    "manual/padel-interclub": {
+      "lon": -0.35125,
+      "lat": 39.5244,
+      "name": "Pádel Interclub Meliana",
+      "indoor": true
     }
   },
   "split_clubs": {
@@ -1179,6 +1870,12 @@
         "way/1335927468",
         "way/1335927469",
         "way/1335927470"
+      ]
+    },
+    "split/padel-interclub": {
+      "from": "cluster/hall/domotik-meliana",
+      "courts": [
+        "manual/padel-interclub"
       ]
     }
   }
