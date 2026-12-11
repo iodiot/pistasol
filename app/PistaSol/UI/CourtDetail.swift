@@ -46,7 +46,8 @@ struct CourtDetail: View {
         }
     }
 
-    /// Day and month names in the app's language, capitalised ("Пн", "Lun", "Dl"), and the words around them.
+    /// Day and month names in the app's language and the words around them: each starts with a capital, as the cells of
+    /// a table do ("Пн", "Свята", "Cerrado").
     private var hoursWords: OpeningHoursWords {
         var cal = Calendar(identifier: .gregorian)
         cal.locale = locale
@@ -54,9 +55,9 @@ struct CourtDetail: View {
         let days = Array(sundayFirst[1...]) + [sundayFirst[0]]
         func capital(_ s: String) -> String { s.prefix(1).uppercased(with: locale) + s.dropFirst() }
         return OpeningHoursWords(days: days.map(capital), months: cal.shortStandaloneMonthSymbols,
-                                 holidays: String(localized: "holidays", bundle: .app),
-                                 closed: String(localized: "closed", bundle: .app),
-                                 allDay: String(localized: "open 24 hours", bundle: .app))
+                                 holidays: capital(String(localized: "holidays", bundle: .app)),
+                                 closed: capital(String(localized: "closed", bundle: .app)),
+                                 allDay: capital(String(localized: "open 24 hours", bundle: .app)))
     }
 
     private var nextDay: Date {
