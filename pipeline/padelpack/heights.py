@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Literal
 
 from pyproj import Transformer
-from shapely.geometry import MultiPolygon, Polygon, box
+from shapely.geometry import Polygon, box
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
@@ -116,11 +116,9 @@ def resolve_buildings(buildings: list[RawFeature], catastro: list[CatastroBuildi
                                                "catastro_floors", False))
                 continue
         height, source = found or (DEFAULT_HEIGHT_M, "default")
-        footprint = f.geom
-        if not is_roof and not _is_part(f):
-            footprint = _outside_its_parts(f.geom, parts_m, part_tree)
-        if footprint is not None:
-            result.append(Building(f.osm_id, footprint, height, source, is_roof))
+        pieces = [f.geom] if is_roof or _is_part(f) else _outside_its_parts(f.geom, parts_m, part_tree)
+        for n, piece in enumerate(pieces, 1):
+            result.append(Building(f.osm_id if len(pieces) == 1 else f"{f.osm_id}#{n}", piece, height, source, is_roof))
     return result
 
 
@@ -129,8 +127,8 @@ def _is_part(f: RawFeature) -> bool:
     return f.tags.get("building:part", "no") not in ("no", "roof") and _osm_height(f.tags) is not None
 
 
-def _outside_its_parts(outline: BaseGeometry, parts: list[BaseGeometry], tree: STRtree) -> BaseGeometry | None:
-    """The piece of a building not drawn as parts of it, None when the parts are the whole building.
+def _outside_its_parts(outline: BaseGeometry, parts: list[BaseGeometry], tree: STRtree) -> list[BaseGeometry]:
+    """The pieces of a building not drawn as parts of it, none when the parts are the whole building.
 
     A building's outline carries the height of its highest part: where its low parts are drawn, theirs counts."""
     whole = to_metric(outline)
@@ -139,12 +137,11 @@ def _outside_its_parts(outline: BaseGeometry, parts: list[BaseGeometry], tree: S
     inside = [parts[int(i)] for i in tree.query(whole, predicate="intersects")]
     inside = [p for p in inside if p.intersection(whole).area >= CATASTRO_INSIDE_SHARE * p.area]
     if not inside:
-        return outline
+        return [outline]
     rest = whole.difference(unary_union(inside)).buffer(-REST_MIN_WIDTH_M / 2).buffer(REST_MIN_WIDTH_M / 2, join_style="mitre")
     if rest.area < REST_MIN_SHARE * whole.area:
-        return None
-    pieces = [piece for poly in getattr(rest, "geoms", [rest]) for piece in _without_holes(poly)]
-    return to_wgs84(pieces[0] if len(pieces) == 1 else MultiPolygon(pieces))
+        return []
+    return [to_wgs84(piece) for poly in getattr(rest, "geoms", [rest]) for piece in _without_holes(poly)]
 
 
 def _without_holes(poly: Polygon) -> list[Polygon]:

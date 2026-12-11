@@ -165,7 +165,7 @@ def test_a_tower_in_the_middle_leaves_no_hole_in_the_rest():
     # the app reads outer rings only: a hole would be filled at the rest's height
     outline = _square("way/1", 0, 0, 100, 50, building="yes", building__levels="20")
     patio = _square("way/2", 40, 10, 60, 40, building__part="yes", building__levels="1")
-    out = {b.id: b for b in resolve_buildings([outline, patio], None)}
-    rest = out["way/1"].footprint
-    assert all(not p.interiors for p in getattr(rest, "geoms", [rest]))
-    assert to_metric(rest).area == pytest.approx(100 * 50 - 20 * 30, rel=0.01)
+    rest = [b.footprint for b in resolve_buildings([outline, patio], None) if b.id.startswith("way/1")]
+    # each piece is a building of its own: pieces that touch do not make a valid shape together
+    assert rest and all(p.geom_type == "Polygon" and p.is_valid and not p.interiors for p in rest)
+    assert sum(to_metric(p).area for p in rest) == pytest.approx(100 * 50 - 20 * 30, rel=0.01)
