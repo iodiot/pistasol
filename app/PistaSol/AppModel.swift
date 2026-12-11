@@ -34,14 +34,15 @@ final class AppModel {
     var hasVerticalBar = false
     /// Where the map tools go, by the room between the top bar and the card. The tools (filters and settings) hang
     /// 10 pt under the bar, and the locate button floats 10 pt over the card; with less room the locate button joins
-    /// the hanging tools, and with less still they all sit in the bar.
+    /// the hanging tools, and with less still, over a card opened to its full height, there are none: closing or
+    /// lowering the card brings them back.
     var toolsPlacement: ToolsPlacement {
         guard panelFrame != .zero else { return .hangingLocateFloats }
         let room = panelFrame.minY - topBarBottom
         let two = 2 * mapControlSize + 1, three = 3 * mapControlSize + 2   // with the lines between them
         if room >= 10 + two + 10 + mapControlSize + 20 { return .hangingLocateFloats }
         if room >= 10 + three + 10 { return .hangingWithLocate }
-        return .inBar
+        return .hidden
     }
     var placeLabels: [PlaceLabel] = []
     var courtNumberLabels: [CourtNumberLabel] = []
@@ -129,4 +130,4 @@ final class AppModel {
     }
 }
 
-enum ToolsPlacement { case hangingLocateFloats, hangingWithLocate, inBar }
+enum ToolsPlacement { case hangingLocateFloats, hangingWithLocate, hidden }

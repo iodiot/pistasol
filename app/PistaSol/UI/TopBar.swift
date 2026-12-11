@@ -20,14 +20,14 @@ struct TopBar: View {
             row(withCount: false)
             VStack(alignment: .trailing, spacing: 8) {
                 HStack { place(withCount: false); Spacer(minLength: 0) }
-                HStack(spacing: 10) { if toolsInBar { toolsGroup(.horizontal) }; dateButton }
+                dateButton
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { model.topBarBottom = $0 }
         // otherwise the map tools hang 10 pt under the row's trailing end, over the map, taking no room from the card
         .overlay(alignment: .bottomTrailing) {
             // the guide sits on a container: SwiftUI drops it from a view inside an `if`
-            VStack { if !systemBar, tools != .inBar { toolsGroup(.vertical) } }
+            VStack { if !systemBar, tools != .hidden { toolsGroup } }
                 .alignmentGuide(.bottom) { $0[.top] - 10 }
         }
         .padding(.horizontal, 14)
@@ -39,15 +39,12 @@ struct TopBar: View {
         HStack(spacing: 10) {
             place(withCount: withCount)
             Spacer(minLength: 10)
-            if toolsInBar { toolsGroup(.horizontal) }
             dateButton
         }
     }
 
-    private var toolsInBar: Bool { !systemBar && tools == .inBar }
-
-    private func toolsGroup(_ axis: Axis) -> some View {
-        MapToolsGroup(model: model, language: $language, withLocate: tools != .hangingLocateFloats, axis: axis)
+    private var toolsGroup: some View {
+        MapToolsGroup(model: model, language: $language, withLocate: tools != .hangingLocateFloats)
     }
 
     /// Search and the city in one capsule: the magnifier finds a court, the name opens the city.
@@ -132,17 +129,15 @@ struct TopBar: View {
     }
 }
 
-/// Filters and settings (and locate, when it has no room over the card) in one light capsule: stacked under
-/// the time, or in a row inside the top bar when the card leaves no room under it.
+/// Filters and settings (and locate, when it has no room over the card) in one light capsule, stacked under
+/// the time.
 struct MapToolsGroup: View {
     @Bindable var model: AppModel
     @Binding var language: AppLanguage
     var withLocate = false
-    var axis: Axis = .vertical
 
     var body: some View {
-        let layout = axis == .vertical ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(spacing: 0))
-        layout {
+        VStack(spacing: 0) {
             if withLocate {
                 LocateButton(model: model, plain: true)
                 divider
@@ -157,7 +152,7 @@ struct MapToolsGroup: View {
 
     private var divider: some View {
         Rectangle().fill(Color(StyleE.secondaryText).opacity(0.3))
-            .frame(width: axis == .vertical ? 20 : 1, height: axis == .vertical ? 1 : 20)
+            .frame(width: 20, height: 1)
     }
 }
 

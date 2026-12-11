@@ -10,15 +10,26 @@ struct HourlyStrip: View {
     var body: some View {
         let range = sliderRange(day: model.date, lat: court.center.lat, lon: court.center.lon, timeZone: model.timeZone)
         let firstHour = Int((range.lowerBound / 60).rounded(.up)), lastHour = Int(range.upperBound / 60)
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 4) {
-                ForEach(firstHour...max(firstHour, lastHour), id: \.self) { h in
-                    let t = dateForSlider(minutes: Double(h * 60), day: model.date, timeZone: model.timeZone)
-                    column(t, weather?.hour(at: t), selected: abs(t.timeIntervalSince(model.date)) < 1800)
-                        .onTapGesture { model.date = t }
+        // the hour on the slider stays in sight, and the hours run on to the card's edges rather than stop short of them
+        ScrollViewReader { strip in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 4) {
+                    ForEach(firstHour...max(firstHour, lastHour), id: \.self) { h in
+                        let t = dateForSlider(minutes: Double(h * 60), day: model.date, timeZone: model.timeZone)
+                        column(t, weather?.hour(at: t), selected: abs(t.timeIntervalSince(model.date)) < 1800)
+                            .onTapGesture { model.date = t }
+                    }
                 }
             }
+            .contentMargins(.horizontal, 20, for: .scrollContent)
+            .onChange(of: shownHour, initial: true) { _, hour in strip.scrollTo(hour, anchor: .center) }
         }
+        .padding(.horizontal, -20)
+    }
+
+    /// The hour nearest the slider's time.
+    private var shownHour: Int {
+        Int((sliderMinutes(for: model.date, timeZone: model.timeZone) / 60).rounded())
     }
 
     private func column(_ t: Date, _ w: HourlyWeather?, selected: Bool) -> some View {
