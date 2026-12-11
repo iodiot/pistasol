@@ -102,7 +102,8 @@ struct CourtDiagramView: View {
             lines.move(to: CGPoint(x: court.midX - 6.95 * sx, y: court.midY)); lines.addLine(to: CGPoint(x: court.midX + 6.95 * sx, y: court.midY))
             ctx.stroke(lines, with: .color(.white.opacity(0.9)), lineWidth: 1)
             if unknown {
-                ctx.draw(Text("?").font(StyleE.serif(28, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.midX, y: court.midY))
+                // no mark while a city's shade is still being worked out
+                if exposure != nil { ctx.draw(Text("?").font(StyleE.serif(28, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.midX, y: court.midY)) }
                 return
             }
             let letter = max(11, size.height * 0.11)

@@ -84,7 +84,8 @@ struct CourtSheet: View {
         return VStack(alignment: .leading, spacing: 2) {
             line {
                 Text(clockLabel(model.date, timeZone: model.timeZone)).font(StyleE.serif(24, bold: true))
-                Text(exposureText(state?.exposure)).font(StyleE.serif(15, bold: true))
+                // nothing, while a city's shade is still being worked out
+                (state.map { Text(exposureText($0.exposure)) } ?? Text(verbatim: " ")).font(StyleE.serif(15, bold: true))
                 if !sun.isUp {
                     Text("sun is down").font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
                 }
@@ -141,14 +142,14 @@ struct CourtSheet: View {
         return h.windKmh
     }
 
-    private func exposureText(_ e: Exposure?) -> LocalizedStringKey {
+    private func exposureText(_ e: Exposure) -> LocalizedStringKey {
         switch e {
         case .sun: "In the sun"
         case .partly: "Partly in shade"
         case .shade: "In the shade"
         case .noSun: "No sun"
         case .underRoof: "Under a roof"
-        default: "Orientation unknown"
+        case .unknown: "Orientation unknown"
         }
     }
 

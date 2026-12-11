@@ -31,7 +31,7 @@ from .report import write_report
 from .shade import court_shade_area
 from .tiles import build_tiles
 from .transit import transit_points
-from .trees import load_trees, load_trees_geojson, load_trees_projected_csv
+from .trees import load_trees, load_trees_aged_csv, load_trees_geojson, load_trees_projected_csv
 
 log = logging.getLogger("padelpack")
 DEFAULT_ROOT = Path(__file__).resolve().parents[2]
@@ -137,7 +137,9 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
     near = [b for b in raw.buildings if shade_area.intersects(b.geom)]
     log.info("buildings near courts: %d of %d", len(near), len(raw.buildings))
     buildings = resolve_buildings(near, catastro)
-    if (data / "trees.csv").exists() and city.sources.get("trees_csv_columns"):
+    if (data / "trees.csv").exists() and city.sources.get("trees_csv_aged"):
+        trees = load_trees_aged_csv(data / "trees.csv", shade_area, city.sources["trees_csv_aged"])
+    elif (data / "trees.csv").exists() and city.sources.get("trees_csv_columns"):
         trees = load_trees_projected_csv(data / "trees.csv", shade_area, city.sources["trees_csv_columns"])
     elif (data / "trees.csv").exists():
         trees = load_trees(data / "trees.csv", shade_area)

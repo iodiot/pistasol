@@ -134,3 +134,41 @@ def load_trees_projected_csv(path: Path, boundary: BaseGeometry, columns: dict[s
             trees.append(Tree(str(row[columns["id"]]), point, h, _crown_radius_from_height(h),
                               canopy_source="height_estimate"))
     return trees
+
+
+# About how tall a street tree is after so many years: (its age from, metres).
+_HEIGHT_BY_AGE = ((81, 20.0), (51, 18.0), (41, 15.0), (31, 13.0), (21, 10.0), (11, 7.0), (0, 4.0))
+# Kinds that stay small, and those that grow narrow.
+_SMALL = {"camellia", "lagerstroemia", "cercis", "prunus", "ligustrum", "laurus", "pittosporum", "callistemon", "nerium",
+          "hibiscus", "malus", "pyrus", "crataegus", "photinia", "syringa", "olea", "arbutus", "citrus", "sambucus"}
+_PALMS = {"phoenix", "washingtonia", "trachycarpus", "chamaerops", "butia", "syagrus", "jubaea", "livistona", "brahea"}
+_NARROW = {"cupressus", "thuja", "chamaecyparis", "taxus"}
+_SMALL_HEIGHT_M = 5.0
+_NARROW_RADIUS_M = 1.5
+
+
+def load_trees_aged_csv(path: Path, boundary: BaseGeometry, crs: str) -> list[Tree]:
+    """Trees from Porto's inventory, which records each one's kind and age, not its size: that is estimated."""
+    from pyproj import Transformer
+    to_wgs84 = Transformer.from_crs(crs, "EPSG:4326", always_xy=True)
+    shapely.prepare(boundary)
+    trees = []
+    with open(path, encoding="utf-8-sig", newline="") as fh:
+        for row in csv.DictReader(fh, quotechar="'"):
+            try:
+                x, y = (float(v) for v in row["esriGeometryPoint"].split(","))
+            except (KeyError, ValueError, AttributeError):
+                continue
+            point = Point(*to_wgs84.transform(x, y))
+            if not boundary.contains(point):
+                continue
+            kind = (row.get("Espécie da árvore") or "").split(" ")[0].lower()
+            age = re.search(r"\d+", row.get("Idade da árvore") or "")
+            height = next(h for a, h in _HEIGHT_BY_AGE if int(age.group()) >= a) if age else UNKNOWN_SIZE[0]
+            if kind in _SMALL:
+                height = min(height, _SMALL_HEIGHT_M)
+            radius = _NARROW_RADIUS_M if kind in _NARROW else _crown_radius_from_height(height)
+            if kind in _PALMS:
+                height, radius = PALM_SIZE
+            trees.append(Tree(str(row["objectid"]), point, height, radius, canopy_source="height_estimate"))
+    return trees

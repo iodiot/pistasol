@@ -14,6 +14,10 @@
   "area_buffer_m": 6000,
   "basemap_margin_deg": 0.05,
   "sources": {
+    "trees_csv": "https://dadosabertos.cm-porto.pt/dataset/7177befc-9e19-11f1-84ed-6abdb6d5cf34/resource/ed573cc6-3c01-462d-b136-f6a4d059e9a6/download/identificacao-e-caracterizacao-do-arvoredo-do-municipio-do-porto.csv",
+    "trees_csv_aged": "EPSG:3763",
+    "trees_name": "Câmara Municipal do Porto — Dados Abertos",
+    "trees_licence": "CC0",
     "pnoa": false,
     "others": [
       {
