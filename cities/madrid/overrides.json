@@ -319,7 +319,41 @@
       "indoor": true
     },
     "node/9507615168#court": {
-      "indoor": true
+      "indoor": true,
+      "lit": true
+    },
+    "way/361949690": {
+      "lit": true
+    },
+    "way/361949693": {
+      "lit": true
+    },
+    "way/361949694": {
+      "lit": true
+    },
+    "way/361949697": {
+      "lit": true
+    },
+    "way/456850711": {
+      "lit": true
+    },
+    "way/456850712": {
+      "lit": true
+    },
+    "way/456850713": {
+      "lit": true
+    },
+    "way/456850718": {
+      "lit": true
+    },
+    "way/456850719": {
+      "lit": true
+    },
+    "way/456850720": {
+      "lit": true
+    },
+    "way/456850721": {
+      "lit": true
     }
   },
   "add_courts": {
@@ -2080,6 +2114,13 @@
       "lon": -3.7840572,
       "lat": 40.4281331,
       "bearing_deg": 90.0
+    },
+    "photo/-3.60764,40.47098": {
+      "club": "cluster/way/254692733",
+      "lon": -3.6076445,
+      "lat": 40.4709826,
+      "bearing_deg": 29.3,
+      "covered": true
     }
   },
   "clubs": {
@@ -2089,12 +2130,21 @@
       "lockers": true,
       "cafe_on_site": true,
       "parking_on_site": true,
-      "racket_rental": true
+      "racket_rental": true,
+      "name": "Centro Deportivo Villalkor",
+      "aliases": [
+        "Villakor"
+      ],
+      "address": "Calle de Asturias 8",
+      "courts_total": 4,
+      "courts_under_roof": 4
     },
     "way/24387499": {
       "website": "https://www.clublasencinas.es",
       "phone": "+34916331100",
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "opening_hours": "Mo-Fr 08:00-22:30; Sa 08:00-24:00; Su,PH 08:00-23:00",
+      "changing_rooms": true
     },
     "way/28683909": {
       "phone": "+34915063610",
@@ -2121,7 +2171,11 @@
       "changing_rooms": true,
       "lockers": true,
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "address": "Calle Pedriza 6",
+      "racket_rental": true,
+      "courts_total": 8,
+      "courts_under_roof": 7
     },
     "cluster/way/594276580": {
       "opening_hours": "Mo-Fr 07:00-24:00; Sa,Su,PH 08:00-24:00",
@@ -2146,7 +2200,10 @@
       "changing_rooms": true,
       "lockers": true,
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "address": "Avenida Juan Antonio Samaranch Torelló 8",
+      "courts_total": 12,
+      "courts_under_roof": 4
     },
     "way/29063926": {
       "changing_rooms": true
@@ -2160,26 +2217,42 @@
       "changing_rooms": true,
       "lockers": true,
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "name": "DreamFit Alcorcón",
+      "aliases": [
+        "Ciudad del Pádel de Alcorcón"
+      ],
+      "opening_hours": "Mo-Fr 07:30-23:00; Sa,Su 09:00-22:30",
+      "courts_total": 16,
+      "courts_under_roof": 12
     },
     "cluster/node/12165254062": {
       "opening_hours": "Mo-Fr 09:00-24:00; Sa,Su,PH 08:30-24:00",
       "changing_rooms": true,
       "cafe_on_site": true,
-      "racket_rental": true
+      "racket_rental": true,
+      "address": "Calle Cavilas 2",
+      "courts_total": 4,
+      "courts_under_roof": 4
     },
     "cluster/way/254692733": {
       "opening_hours": "Mo-Su,PH 09:00-22:00",
       "changing_rooms": true,
       "lockers": true,
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "website": "https://olivar.golf",
+      "phone": "+34 917 211 889",
+      "address": "Avenida de Dublín"
     },
     "node/4637528203": {
       "changing_rooms": true,
       "lockers": true,
       "parking_on_site": true,
-      "racket_rental": true
+      "racket_rental": true,
+      "opening_hours": "Mo-Fr 07:00-01:00; Sa,Su,PH 07:00-00:30",
+      "address": "Calle Vía de los Poblados 3",
+      "courts_total": 5
     },
     "way/1015845668": {
       "changing_rooms": true,
@@ -2197,7 +2270,10 @@
       "showers": true,
       "changing_rooms": true,
       "cafe_on_site": true,
-      "racket_rental": false
+      "racket_rental": false,
+      "name": "Club de Tenis Parque Conde Orgaz",
+      "website": "",
+      "playtomic_url": "https://playtomic.com/clubs/parque-conde-orgaz"
     },
     "cluster/node/7798717713": {
       "cafe_on_site": true
@@ -2256,8 +2332,9 @@
       "racket_rental": true
     },
     "relation/17283145": {
-      "website": "https://fapostolsantiago.org/",
-      "phone": "+34 917 264 059"
+      "website": "https://fundacionapostolsantiago.com/",
+      "phone": "+34 917 264 059",
+      "address": "Calle de Méjico 53"
     },
     "way/150469128": {
       "website": "https://ccvm.es",
@@ -2297,7 +2374,9 @@
       "lockers": true,
       "cafe_on_site": true,
       "parking_on_site": true,
-      "racket_rental": true
+      "racket_rental": true,
+      "courts_total": 18,
+      "courts_under_roof": 18
     },
     "way/538991027": {
       "opening_hours": "Mo-Fr 07:00-24:00; Sa,Su,PH 08:30-23:00",
@@ -2313,7 +2392,8 @@
       "lockers": true,
       "cafe_on_site": true,
       "parking_on_site": true,
-      "racket_rental": true
+      "racket_rental": true,
+      "address": "Carretera de El Pardo, km 3,400"
     },
     "way/262634609": {
       "website": "https://clubbuenavista.es",
@@ -2321,15 +2401,19 @@
       "name": "Club Buenavista"
     },
     "way/28344769": {
-      "website": "https://todoenrivas.rivasciudad.es/en/shops/polideportivo-municipal-cerro-del-telegrafo"
+      "website": "https://todoenrivas.rivasciudad.es/en/shops/polideportivo-municipal-cerro-del-telegrafo",
+      "opening_hours": "Mo-Sa 09:00-15:00,16:00-22:00; Su 09:00-15:00"
     },
     "way/301967418": {
-      "opening_hours": "Mo-Fr 10:00-23:00; Sa,Su,PH 09:00-23:00",
+      "opening_hours": "Mo-Th 10:00-23:00; Fr 10:00-24:00; Sa 09:00-24:00; Su 09:00-23:00",
       "changing_rooms": true,
       "lockers": true,
       "cafe_on_site": true,
       "parking_on_site": true,
-      "racket_rental": true
+      "racket_rental": true,
+      "website": "https://www.clubalameda.com",
+      "phone": "+34 917 410 694",
+      "address": "Paseo de la Alameda de Osuna 52"
     },
     "way/538991028": {
       "opening_hours": "Mo-Fr 07:00-24:00; Sa,Su,PH 08:30-23:00",
@@ -2360,12 +2444,15 @@
     },
     "cluster/way/964013810": {
       "opening_hours": "Mo-Su,PH 09:00-22:00",
-      "parking_on_site": true
+      "parking_on_site": true,
+      "address": "Calle Pajares 22"
     },
     "way/1087751638": {
       "opening_hours": "Mo-Su 07:00-23:00",
       "changing_rooms": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "address": "Avenida de la Iglesia 14",
+      "courts_total": 2
     },
     "way/28401225": {
       "website": "https://sansedeporte.es/categoria/instalaciones",
@@ -2393,7 +2480,8 @@
       "changing_rooms": true,
       "lockers": true,
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "courts_total": 13
     },
     "cluster/way/320689048": {
       "website": "https://www.rcphierro.com"
@@ -2407,7 +2495,8 @@
       "opening_hours": "Mo-Su 09:00-22:00"
     },
     "way/1183374642": {
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "courts_total": 13
     },
     "way/242538505": {
       "phone": "+34 913 205 028",
@@ -2561,7 +2650,16 @@
     },
     "cluster/way/258337281": {
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=4b781021e8d81110VgnVCM1000000b205a0aRCRD",
-      "name": "Pistas de pádel Avenida de Burgos"
+      "name": "Pistas de pádel Avenida de Burgos",
+      "aliases": [
+        "SPC M30",
+        "School Padel Center"
+      ],
+      "opening_hours": "Mo-Su,PH 09:00-23:00",
+      "address": "Avenida de Burgos 18-20",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true
     },
     "way/408992586": {
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=75d200123edb2110VgnVCM1000000b205a0aRCRD"
@@ -2575,7 +2673,15 @@
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=015e0a47f441f010VgnVCM2000000c205a0aRCRD"
     },
     "way/505057932": {
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=93832246ce7e5310VgnVCM2000000c205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=93832246ce7e5310VgnVCM2000000c205a0aRCRD",
+      "aliases": [
+        "Padel Club Usera"
+      ],
+      "opening_hours": "Mo-Fr 09:00-13:00,16:30-23:00; Sa,Su 09:00-23:00",
+      "showers": true,
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "racket_rental": true
     },
     "cluster/way/289308197": {
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=a507007ddcb21410VgnVCM1000000b205a0aRCRD",
@@ -2586,7 +2692,13 @@
     },
     "cluster/photo/-3.68570,40.45636": {
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=cbf5c8d56fd81110VgnVCM1000000b205a0aRCRD",
-      "name": "Pistas de pádel Padre Damián"
+      "name": "Pistas de pádel Padre Damián",
+      "opening_hours": "Mo-Fr 09:00-22:00; Sa,Su,PH 10:00-21:00",
+      "address": "Calle del Padre Damián 26",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "racket_rental": true
     },
     "cluster/way/359651864": {
       "phone": "+34 699 354 506",
@@ -2870,6 +2982,21 @@
     },
     "way/297616229": {
       "opening_hours": "Mo-Sa 09:00-23:00; Su,PH 09:00-22:00"
+    },
+    "cluster/photo/-3.90001,40.53276": {
+      "phone": "+34 916 319 679"
+    },
+    "cluster/way/1228324060": {
+      "opening_hours": "Mo-Fr 09:30-24:00; Sa,Su 09:00-23:00",
+      "changing_rooms": true,
+      "parking_on_site": true,
+      "aliases": [
+        "Everest Sports Club"
+      ]
+    },
+    "way/32030106": {
+      "opening_hours": "Mo 10:00-14:00; Tu-Th 10:00-21:00; Fr 10:00-22:00; Sa 10:00-00:30; Su,PH 10:00-23:00",
+      "cafe_on_site": true
     }
   },
   "hide": [

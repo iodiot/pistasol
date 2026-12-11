@@ -18,7 +18,7 @@ def test_basemap_bbox_has_margin_around_the_city():
     m = c.basemap_margin_deg
     assert b[0] == pytest.approx(c.bbox[0] - m) and b[2] == pytest.approx(c.bbox[2] + m)
     assert b[1] == pytest.approx(c.bbox[1] - m) and b[3] == pytest.approx(c.bbox[3] + m)
-    assert c.area_buffer_m == 7000
+    assert c.area_buffer_m == 7100
 
 
 def test_a_city_can_say_where_its_map_opens():

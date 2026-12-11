@@ -649,7 +649,8 @@
       "lon": -8.6955,
       "lat": 41.2049,
       "indoor": true,
-      "name": "88 Padel House"
+      "name": "88 Padel House",
+      "lit": true
     },
     "hall/black-padel": {
       "lon": -8.697618,
@@ -667,7 +668,8 @@
       "lon": -8.6249355,
       "lat": 41.1901858,
       "indoor": true,
-      "name": "The Lob"
+      "name": "The Lob",
+      "lit": true
     },
     "hall/monserrate-gaia": {
       "lon": -8.6377,
@@ -679,7 +681,8 @@
       "lon": -8.5792679,
       "lat": 41.1171546,
       "indoor": true,
-      "name": "Major Padel Club Douro"
+      "name": "Major Padel Club Douro",
+      "lit": true
     },
     "hall/m9": {
       "lon": -8.63549563,

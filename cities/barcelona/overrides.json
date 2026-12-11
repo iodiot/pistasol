@@ -101,6 +101,66 @@
     },
     "way/707305722#court": {
       "indoor": true
+    },
+    "way/1392309771": {
+      "lit": true
+    },
+    "way/1392309772": {
+      "lit": true
+    },
+    "way/1392309773": {
+      "lit": true
+    },
+    "way/1392309774": {
+      "lit": true
+    },
+    "way/1392309775": {
+      "lit": true
+    },
+    "way/1392309776": {
+      "lit": true
+    },
+    "way/1392309777": {
+      "lit": true
+    },
+    "way/1392309778": {
+      "lit": true
+    },
+    "way/1392309779": {
+      "lit": true
+    },
+    "way/1392309780": {
+      "lit": true
+    },
+    "way/1392309781": {
+      "lit": true
+    },
+    "way/1041398287": {
+      "lit": true
+    },
+    "way/1041398288": {
+      "lit": true
+    },
+    "way/1041398289": {
+      "lit": true
+    },
+    "way/1041398290": {
+      "lit": true
+    },
+    "way/1041398291": {
+      "lit": true
+    },
+    "way/1041398292": {
+      "lit": true
+    },
+    "way/1245558592": {
+      "lit": true
+    },
+    "way/1245558593": {
+      "lit": true
+    },
+    "way/1245558594": {
+      "lit": true
     }
   },
   "add_courts": {
@@ -1222,21 +1282,6 @@
       "lat": 41.4264428,
       "bearing_deg": 0
     },
-    "photo/2.26827,41.48717": {
-      "lon": 2.2682696,
-      "lat": 41.4871713,
-      "bearing_deg": 90
-    },
-    "photo/2.26827,41.48708": {
-      "lon": 2.2682706,
-      "lat": 41.4870831,
-      "bearing_deg": 90
-    },
-    "photo/2.26830,41.48699": {
-      "lon": 2.2682992,
-      "lat": 41.4869941,
-      "bearing_deg": 90
-    },
     "photo/2.29014,41.48828": {
       "lon": 2.2901358,
       "lat": 41.4882785,
@@ -1475,22 +1520,26 @@
     "photo/2.11241,41.34374": {
       "lon": 2.1124095,
       "lat": 41.3437374,
-      "bearing_deg": 134.5
+      "bearing_deg": 134.5,
+      "lit": true
     },
     "photo/2.11232,41.34366": {
       "lon": 2.1123108,
       "lat": 41.3436614,
-      "bearing_deg": 134.5
+      "bearing_deg": 134.5,
+      "lit": true
     },
     "photo/2.11223,41.34359": {
       "lon": 2.1122096,
       "lat": 41.3435849,
-      "bearing_deg": 134.5
+      "bearing_deg": 134.5,
+      "lit": true
     },
     "photo/2.11215,41.34352": {
       "lon": 2.1121042,
       "lat": 41.3435025,
-      "bearing_deg": 134.5
+      "bearing_deg": 134.5,
+      "lit": true
     },
     "photo/2.24684,41.46544": {
       "lon": 2.2468544,
@@ -2744,22 +2793,26 @@
     "photo/2.19617,41.51370": {
       "lon": 2.1961693,
       "lat": 41.5136973,
-      "bearing_deg": 40.0
+      "bearing_deg": 40.0,
+      "lit": true
     },
     "photo/2.19635,41.51365": {
       "lon": 2.1963537,
       "lat": 41.5136532,
-      "bearing_deg": 130.0
+      "bearing_deg": 130.0,
+      "lit": true
     },
     "photo/2.19626,41.51357": {
       "lon": 2.1962623,
       "lat": 41.5135698,
-      "bearing_deg": 130.0
+      "bearing_deg": 130.0,
+      "lit": true
     },
     "photo/2.19617,41.51349": {
       "lon": 2.1961747,
       "lat": 41.5134898,
-      "bearing_deg": 130.0
+      "bearing_deg": 130.0,
+      "lit": true
     },
     "hall/vila-padel": {
       "lon": 2.03199,
@@ -2849,6 +2902,48 @@
       "lon": 2.2015646,
       "lat": 41.4128829,
       "bearing_deg": 46.0
+    },
+    "manual/way/205729774-7": {
+      "club": "way/205729774",
+      "lon": 2.2084808,
+      "lat": 41.5276832,
+      "bearing_deg": 3.5
+    },
+    "manual/way/205729774-8": {
+      "club": "way/205729774",
+      "lon": 2.2084618,
+      "lat": 41.5274741,
+      "bearing_deg": 3.5
+    },
+    "photo/2.08929,41.50092": {
+      "lon": 2.08929,
+      "lat": 41.5009194,
+      "bearing_deg": 2
+    },
+    "photo/2.08942,41.50092": {
+      "lon": 2.0894206,
+      "lat": 41.5009178,
+      "bearing_deg": 2
+    },
+    "photo/2.08955,41.50092": {
+      "lon": 2.0895513,
+      "lat": 41.5009161,
+      "bearing_deg": 2
+    },
+    "photo/2.08996,41.50121": {
+      "lon": 2.0899593,
+      "lat": 41.5012076,
+      "bearing_deg": 120
+    },
+    "photo/2.08989,41.50112": {
+      "lon": 2.0898946,
+      "lat": 41.5011215,
+      "bearing_deg": 120
+    },
+    "photo/2.08983,41.50104": {
+      "lon": 2.0898298,
+      "lat": 41.5010426,
+      "bearing_deg": 120
     }
   },
   "clubs": {
@@ -2879,7 +2974,8 @@
     "relation/8908424": {
       "website": "https://eurofitness.com/centres/eurofitness-can-drago-cem-can-drago/",
       "phone": "+34 932 760 480",
-      "opening_hours": "Mo-Fr 07:00-22:45; Sa 09:00-20:45; Su,PH 09:00-13:45"
+      "opening_hours": "Mo-Fr 07:00-22:45; Sa 09:00-20:45; Su,PH 09:00-13:45",
+      "address": "Carrer de Rosselló i Porcel 7-11"
     },
     "relation/22783354": {
       "website": "https://guia.barcelona.cat/en/detall/centre-esportiu-municipal-can-caralleu_92086010504.html",
@@ -2998,7 +3094,8 @@
       "phone": "+34 605 67 13 55",
       "opening_hours": "Mo-Fr 09:00-22:30; Sa,Su,PH 09:00-21:00",
       "playtomic_url": "https://playtomic.io/nick-club-padel-barcelona/1c7bab17-5899-4813-aadb-49b8c8e8aee0?q=PADEL",
-      "courts_total": 8
+      "courts_total": 8,
+      "address": "Carrer Campoamor 66"
     },
     "way/626224400": {
       "website": "https://padelbarcelonaelprat.com/",
@@ -3056,7 +3153,8 @@
     "way/198347641": {
       "website": "https://novaicaria.com/",
       "phone": "+34 932 212 580",
-      "opening_hours": "Mo-Fr 07:00-23:00; Sa 08:00-22:00; Su 08:00-15:00; PH 09:00-15:00"
+      "opening_hours": "Mo-Fr 07:00-23:00; Sa 08:00-22:00; Su 08:00-15:00; PH 09:00-15:00",
+      "address": "Avinguda d'Icària 167"
     },
     "way/556744932": {
       "website": "https://rcpolo.com",
@@ -3104,7 +3202,8 @@
       "aliases": [
         "Can Cuyas Golf & Padel"
       ],
-      "website": "https://www.cancuyasclub.com/"
+      "website": "https://www.cancuyasclub.com/",
+      "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su,PH 08:00-18:00"
     },
     "cluster/way/500898935": {
       "name": "Eurofitness Cerdanyola",
@@ -3113,7 +3212,8 @@
       ],
       "website": "https://eurofitness.com/centres/eurofitness-cerdanyola-cem-riu-sec/",
       "phone": "+34 937 430 972",
-      "opening_hours": "Mo-Fr 08:00-23:00; Sa 08:00-22:00; Su 08:00-15:00"
+      "opening_hours": "Mo-Fr 08:00-23:00; Sa 08:00-22:00; Su 08:00-15:00",
+      "address": "Carrer Riu Sec 31"
     },
     "way/1039560877": {
       "name": "Club Tennis Barcino",
@@ -3197,7 +3297,8 @@
       "cafe_on_site": true,
       "parking_on_site": true,
       "racket_rental": true,
-      "playtomic_url": "https://playtomic.com/clubs/club-padel-molins"
+      "playtomic_url": "https://playtomic.com/clubs/club-padel-molins",
+      "address": "Carrer d'Anselm Clavé 44"
     },
     "way/1547746281": {
       "name": "Uno Padel Meiland",
@@ -3240,7 +3341,8 @@
       "cafe_on_site": true,
       "parking_on_site": true,
       "racket_rental": true,
-      "playtomic_url": "https://playtomic.com/clubs/papiol-padel-club"
+      "playtomic_url": "https://playtomic.com/clubs/papiol-padel-club",
+      "address": "Camí de Can Puig"
     },
     "node/12687207301": {
       "opening_hours": "Mo-Fr 09:30-24:00; Sa,Su,PH 08:30-22:00",
@@ -3280,7 +3382,8 @@
       "cafe_on_site": true,
       "parking_on_site": true,
       "racket_rental": true,
-      "playtomic_url": "https://playtomic.com/clubs/padel-mirasol-sant-cugat-del-valles"
+      "playtomic_url": "https://playtomic.com/clubs/padel-mirasol-sant-cugat-del-valles",
+      "address": "Passeig de Sevilla 53"
     },
     "way/453368409": {
       "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su 09:00-20:00",
@@ -3289,7 +3392,8 @@
       "cafe_on_site": true,
       "parking_on_site": true,
       "racket_rental": true,
-      "playtomic_url": "https://playtomic.com/clubs/padel-cerdanyola"
+      "playtomic_url": "https://playtomic.com/clubs/padel-cerdanyola",
+      "address": "Passeig de Cordelles 40"
     },
     "relation/22792335": {
       "opening_hours": "Mo-Fr 07:00-23:00; Sa,Su 07:00-20:00; PH 08:00-20:00",
@@ -3303,7 +3407,9 @@
       "courts_under_roof": 0
     },
     "cluster/way/265313974": {
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "address": "Carrer Claverol 2"
     },
     "cluster/photo/2.08090,41.35538": {
       "changing_rooms": true,
@@ -3354,7 +3460,8 @@
       "changing_rooms": true,
       "lockers": true,
       "cafe_on_site": true,
-      "playtomic_url": "https://playtomic.com/clubs/cn-sant-andreu"
+      "playtomic_url": "https://playtomic.com/clubs/cn-sant-andreu",
+      "address": "Rambla de Fabra i Puig 47"
     },
     "way/1090710626": {
       "phone": "+34 657 289 188",
@@ -3389,14 +3496,16 @@
     "way/122814557": {
       "website": "https://www.duinclub.com/en/servicio/padel-can-zam/?club=2793",
       "phone": "+34 934 682 690",
-      "opening_hours": "Mo-Fr 07:00-22:30; Sa 08:00-20:00; Su,PH 09:00-14:00"
+      "opening_hours": "Mo-Fr 07:00-22:30; Sa 08:00-20:00; Su,PH 09:00-14:00",
+      "address": "Carrer Víctor Hugo"
     },
     "way/326686790": {
       "opening_hours": "Mo-Fr 09:00-22:30; Sa,Su,PH 08:00-19:30",
       "changing_rooms": true,
       "lockers": true,
       "cafe_on_site": true,
-      "playtomic_url": "https://playtomic.com/clubs/cem-tennis-l-hospitalet"
+      "playtomic_url": "https://playtomic.com/clubs/cem-tennis-l-hospitalet",
+      "address": "Camí del Pau Redó 10"
     },
     "cluster/photo/2.05892,41.48029": {
       "website": "https://www.dir.cat/en/gyms-barcelona/sant-cugat",
@@ -3820,6 +3929,122 @@
       "phone": "+34 936 406 686",
       "address": "Carrer dels Pollancres 2",
       "courts_total": 11
+    },
+    "way/222558502": {
+      "name": "DUIN CEM Pau Gasol",
+      "aliases": [
+        "Centre complex esportiu Pau Gasol"
+      ],
+      "website": "https://www.duinclub.com/en/servicio/padel-cem-la-plana/?club=2789",
+      "phone": "+34 936 354 226",
+      "opening_hours": "Mo-Fr 07:00-22:30; Sa 08:00-20:00; Su,PH 09:00-14:00",
+      "address": "Carrer de Lluís Companys 23"
+    },
+    "cluster/way/358965487": {
+      "name": "DUIN 25 de Setembre",
+      "aliases": [
+        "Duet Sports 25 de Setembre"
+      ],
+      "opening_hours": "Mo-Fr 07:00-22:30; Sa 08:00-20:00; Su,PH 09:00-14:00",
+      "address": "Carrer de l'Inventor Edison",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/duin-25-de-setembre"
+    },
+    "way/754683415": {
+      "name": "Mas Ram Sports",
+      "aliases": [
+        "Club Esportiu Mas Ram",
+        "Escola Garbí Pere Vergés"
+      ],
+      "website": "https://masramsports.com/",
+      "phone": "+34 653 758 123",
+      "opening_hours": "Mo-Fr 08:00-22:30; Sa,Su,PH 09:00-21:00",
+      "address": "Plaça dels Eucaliptus 3",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true
+    },
+    "cluster/photo/2.28035,41.47188": {
+      "name": "New Turomar",
+      "aliases": [
+        "Club Esportiu Turó de Mar",
+        "Turomar"
+      ],
+      "opening_hours": "Mo-Fr 08:00-23:00; Sa,Su 08:00-21:00",
+      "address": "Avinguda Jordana 72",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true,
+      "playtomic_url": "https://playtomic.com/clubs/new-turomar"
+    },
+    "cluster/way/1300285818": {
+      "name": "Casino de Tiana",
+      "address": "Carrer d'Edith Llaurador 4-18"
+    },
+    "way/152785945": {
+      "name": "DUIN Jordi Marí",
+      "aliases": [
+        "CEM Jordi Marí",
+        "Zona esportiva municipal de Tiana"
+      ],
+      "website": "https://www.duinclub.com/en/servicio/padel-marsh/?club=2798",
+      "phone": "+34 934 970 309",
+      "opening_hours": "Mo-Fr 07:00-22:30; Sa 08:00-20:00; Su,PH 09:00-14:00",
+      "address": "Carrer d'Eduard Fontserè 3"
+    },
+    "cluster/way/441379892": {
+      "name": "Centre Esportiu Municipal Can Lladó",
+      "aliases": [
+        "CEM Can Lladó"
+      ]
+    },
+    "cluster/photo/2.07655,41.49334": {
+      "name": "Gym Colonial Parque Norte"
+    },
+    "cluster/photo/2.10659,41.38102": {
+      "name": "Esports UB",
+      "aliases": [
+        "Instal·lacions Esportives Universitàries UB",
+        "Universitat de Barcelona"
+      ],
+      "website": "https://web.ub.edu/web/esports",
+      "phone": "+34 934 039 343",
+      "opening_hours": "Mo-Sa 09:00-21:00; Su,PH off",
+      "address": "Avinguda Diagonal 695-701",
+      "parking_on_site": true
+    },
+    "cluster/photo/1.99930,41.42012": {
+      "name": "Pistes de pàdel municipals de Pallejà",
+      "aliases": [
+        "Camp de Futbol Municipal"
+      ]
+    },
+    "way/208066852": {
+      "phone": "+34 676 864 881",
+      "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su,PH 09:00-21:30",
+      "website": "https://www.catalunyapadelclub.com/",
+      "showers": true,
+      "changing_rooms": true,
+      "parking_on_site": true,
+      "courts_total": 10,
+      "courts_under_roof": 7
+    },
+    "way/810502564": {
+      "name": "Club Esportiu Valldoreix",
+      "website": "https://www.clubesportiuvalldoreix.com",
+      "phone": "+34 936 741 117",
+      "address": "Carrer del Pintor Goya"
+    },
+    "way/120291810": {
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "address": "Carrer de Bosch i Gimpera 5-13",
+      "courts_total": 5,
+      "courts_under_roof": 2
     }
   },
   "hide": [
@@ -3926,7 +4151,9 @@
     "way/1245558596",
     "way/1245558597",
     "way/1245558598",
-    "way/1245558599"
+    "way/1245558599",
+    "way/1201556829#1",
+    "way/1201556829#2"
   ],
   "merge_clubs": [
     [
@@ -3948,6 +4175,10 @@
     [
       "cluster/way/1245558592",
       "way/208066852"
+    ],
+    [
+      "cluster/photo/2.27887,41.47047",
+      "cluster/photo/2.28035,41.47188"
     ]
   ],
   "split_clubs": {

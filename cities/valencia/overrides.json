@@ -18,7 +18,8 @@
       "website": "https://www.silla.es/pagina/serveis-i-espais-municipals",
       "phone": "+34 961 210 530",
       "opening_hours": "Mo 09:30-22:00; Tu-Fr 09:30-23:00; Sa 09:00-21:00; Su 09:00-19:00; PH off",
-      "name": "Poliesportiu Municipal de Silla"
+      "name": "Poliesportiu Municipal de Silla",
+      "address": "Avinguda de Gandia"
     },
     "way/468867550": {
       "website": "https://albal.es/arees-i-servicis/educacio-cultura-i-esports/esports/",
@@ -30,7 +31,8 @@
       "phone": "+34 671 185 879",
       "opening_hours": "Mo-Su 08:30-24:00",
       "courts_total": 3,
-      "courts_under_roof": 3
+      "courts_under_roof": 3,
+      "address": "Carrer 21, nau 113, P.I. Catarroja"
     },
     "way/42195012": {
       "website": "https://www.benetusser.es/es/pagina/deportes",
@@ -64,7 +66,8 @@
     "way/1018563300": {
       "website": "https://www.7padel.com/",
       "phone": "+34 615 071 010",
-      "opening_hours": "Mo-Su 08:00-24:00"
+      "opening_hours": "Mo-Su 08:00-24:00",
+      "cafe_on_site": true
     },
     "way/156164356": {
       "website": "https://www.sportingclubdetenis.com/",
@@ -108,7 +111,8 @@
     "way/144840960": {
       "website": "https://www.escuelassj.com/escuela-instalaciones/",
       "phone": "+34 963 499 011",
-      "opening_hours": "Mo-Fr 17:00-23:00; Sa 08:00-21:00; Su 08:00-14:00"
+      "opening_hours": "Mo-Fr 17:00-23:00; Sa 08:00-21:00; Su 08:00-14:00",
+      "address": "Avinguda de les Corts Valencianes 1"
     },
     "cluster/way/1117446487": {
       "website": "https://www.escuelassj.com/escuela-instalaciones/",
@@ -148,7 +152,9 @@
     },
     "way/38208190": {
       "phone": "+34 961 461 612",
-      "opening_hours": "Mo-Sa 09:00-22:30; Su 09:00-19:00"
+      "opening_hours": "Mo-Sa 09:00-22:30; Su 09:00-19:00",
+      "address": "Avinguda del Mar 25",
+      "cafe_on_site": true
     },
     "cluster/way/1148432405": {
       "website": "https://www.padelmas.es/",
@@ -304,6 +310,26 @@
     },
     "way/1416784006": {
       "opening_hours": "Mo-Fr 08:00-22:00; Sa 09:00-14:00"
+    },
+    "way/1415855417": {
+      "website": "https://www.resortmascamarena.es/",
+      "phone": "+34 961 814 655",
+      "opening_hours": "Mo-Su 08:00-23:00",
+      "cafe_on_site": true
+    },
+    "way/10531147": {
+      "phone": "+34 963 983 245",
+      "address": "Avinguda de Menéndez Pelayo 19",
+      "website": "https://www.uv.es/uvweb/physical-education-and-sports-service/en/esports/padel-1285927993927.html"
+    },
+    "cluster/way/1453904946": {
+      "opening_hours": "Mo-Fr 08:00-23:00; Sa,Su 08:00-22:00",
+      "lockers": true,
+      "courts_total": 5,
+      "courts_under_roof": 1
+    },
+    "way/690587596": {
+      "phone": "+34 963 828 843"
     }
   },
   "merge_clubs": [],
@@ -986,7 +1012,8 @@
     "photo/-0.33474,39.42759": {
       "lon": -0.3347391,
       "lat": 39.4275899,
-      "bearing_deg": 1
+      "bearing_deg": 1,
+      "lit": true
     },
     "photo/-0.33624,39.57219": {
       "lon": -0.3362355,
