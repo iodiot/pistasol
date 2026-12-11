@@ -57,6 +57,24 @@ struct TimeControls: View {
             .foregroundStyle(Color(StyleE.secondaryText))
         }
         .onChange(of: held) { _, held in if !held { letGo() } }
+        // under the finger: a light tick every half hour, a firmer one where the sun comes or goes
+        .sensoryFeedback(trigger: notch) { before, now in
+            guard model.isScrubbing else { return nil }
+            return before.light != now.light ? .impact(weight: .medium) : .selection
+        }
+    }
+
+    /// What the slider's handle stands on.
+    private struct Notch: Equatable {
+        var halfHour: Int
+        var light: TrackLight
+    }
+
+    private var notch: Notch {
+        let minutes = sliderMinutes(for: model.date, timeZone: model.timeZone)
+        return Notch(halfHour: Int((minutes / 30).rounded(.down)),
+                     light: TrackLight(at: model.date, profile: model.selectedCourt == nil ? nil : model.selectedProfile,
+                                       centre: model.center))
     }
 
     /// Snaps to five minutes, so the label reads cleanly.
@@ -102,15 +120,30 @@ private struct Track: View, Equatable {
     }
 
     private func color(at t: Date) -> Color {
-        if let profile {
-            switch profile.last(where: { $0.0 <= t })?.1 ?? .noSun {
-            case .sun, .partly: return Color(StyleE.courtSun)
-            case .shade: return Color(StyleE.courtShade).opacity(0.75)
-            case .underRoof: return Color(StyleE.courtRoof)
-            default: return Color(StyleE.courtNoSun).opacity(0.7)
-            }
+        switch TrackLight(at: t, profile: profile, centre: centre) {
+        case .sun: Color(StyleE.courtSun)
+        case .shade: Color(StyleE.courtShade).opacity(0.75)
+        case .roof: Color(StyleE.courtRoof)
+        case .dark: Color(StyleE.courtNoSun).opacity(0.7)
+        case .cityNight: Color(StyleE.courtShade).opacity(0.55)
         }
-        let sun = sunPosition(at: t, lat: centre.lat, lon: centre.lon)
-        return sun.isUp ? Color(StyleE.courtSun) : Color(StyleE.courtShade).opacity(0.55)
+    }
+}
+
+/// The stretches of the day the slider's track shows: of the selected court, or of the city with none selected.
+private enum TrackLight: Equatable {
+    case sun, shade, roof, dark, cityNight
+
+    init(at t: Date, profile: [(Date, Exposure)]?, centre: GeoPoint) {
+        guard let profile else {
+            self = sunPosition(at: t, lat: centre.lat, lon: centre.lon).isUp ? .sun : .cityNight
+            return
+        }
+        switch profile.last(where: { $0.0 <= t })?.1 ?? .noSun {
+        case .sun, .partly: self = .sun
+        case .shade: self = .shade
+        case .underRoof: self = .roof
+        default: self = .dark
+        }
     }
 }
