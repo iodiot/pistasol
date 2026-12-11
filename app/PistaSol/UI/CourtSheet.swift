@@ -155,6 +155,9 @@ struct CourtSheet: View {
 
 }
 
+/// How tall the buttons at the bottom of the card are.
+private let actionSize: CGFloat = 36
+
 /// Directions in Apple Maps or Google Maps (the app if installed, otherwise the website).
 private struct DirectionsMenu: View {
     let lat: Double
@@ -173,9 +176,10 @@ private struct DirectionsMenu: View {
             } label: { Label("Google Maps", systemImage: "globe") }
         } label: {
             Label("Directions", systemImage: "arrow.triangle.turn.up.right.diamond")
-                .font(StyleE.serif(12, bold: true)).lineLimit(1)
-                .padding(.horizontal, 10).padding(.vertical, 7)
-                .background(Capsule().fill(Color(StyleE.land)))
+                .font(StyleE.serif(13, bold: true)).lineLimit(1)
+                .padding(.horizontal, 13).padding(.vertical, 4)
+                .frame(minHeight: actionSize)
+                .background(Capsule(style: .circular).fill(Color(StyleE.land)))
         }
     }
 
@@ -192,7 +196,7 @@ private struct ActionButton: View {
         Button { openURL(url) } label: {
             Image(systemName: icon).font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(Color(StyleE.sheet))
-                .frame(width: 36, height: 36)
+                .frame(width: actionSize, height: actionSize)
                 .background(Circle().fill(Color(StyleE.ink)))
         }
         .accessibilityLabel(Text(title))
