@@ -56,6 +56,8 @@ final class AppModel {
     /// Updated by the map on every camera change.
     var mapCentre: GeoPoint = GeoPoint(lon: 2.17, lat: 41.39)
     var toast: String?
+    /// The court whose mistakes the person is correcting.
+    var fixing: Court?
     var outdoorOnly = false
     var litOnly = false
     var publicOnly = false

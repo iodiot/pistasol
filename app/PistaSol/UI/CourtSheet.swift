@@ -114,6 +114,14 @@ struct CourtSheet: View {
             if let link = club?.playtomicURL, let url = URL(string: link) {
                 ActionButton(title: "Playtomic", icon: "calendar.badge.plus", url: url)
             }
+            Spacer(minLength: 0)
+            Button { model.fixing = court } label: {
+                Image(systemName: "wrench.adjustable").font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(Color(StyleE.sheetText))
+                    .frame(width: 36, height: 36)
+                    .background(Circle().fill(Color(StyleE.land)))
+            }
+            .accessibilityLabel("Fix a mistake")
         }
     }
 

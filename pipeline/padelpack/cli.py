@@ -7,6 +7,7 @@ import json
 import logging
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import requests
@@ -19,6 +20,7 @@ from .city import CityConfig, city_dir, load_city
 from .clubs import build_clubs
 from .court_numbers import number_courts
 from .courts import build_courts, infer_orientations, split_blocks
+from .fixes import apply_fix, describe, parse_fix
 from .heights import load_catastro, resolve_buildings
 from .index import write_index
 from .osm import extract
@@ -168,20 +170,41 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
     return 0
 
 
+def fix(root: Path, mail: str, write: bool) -> int:
+    """A correction sent from the app: shown, and with `write` put into the city's overrides."""
+    data = parse_fix(mail)
+    path = city_dir(data["city"], root) / "overrides.json"
+    if not path.exists():
+        raise ValueError(f"no such city: {data['city']}")
+    overrides, notes = apply_fix(json.loads(path.read_text(encoding="utf-8")), data)
+    for line in describe(data):
+        print(line)
+    for note in notes:
+        print(f"  LOOK: {note}")
+    if write:
+        path.write_text(json.dumps(overrides, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"written to {path}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="padelpack")
-    parser.add_argument("command", choices=["fetch", "build", "report", "index"])
-    parser.add_argument("city", nargs="?", help="the city (not needed for index)")
+    parser.add_argument("command", choices=["fetch", "build", "report", "index", "fix"])
+    parser.add_argument("city", nargs="?", help="the city (not needed for index and fix)")
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     parser.add_argument("--osm", type=Path, help="use this OSM file instead of fetching and clipping")
     parser.add_argument("--no-tiles", action="store_true")
     parser.add_argument("--base-url", help="index: where the pack files are served (default: the GitHub release)")
+    parser.add_argument("--mail", type=Path, help="fix: a file with the mail's text (default: standard input)")
+    parser.add_argument("--write", action="store_true", help="fix: write it into the city's overrides, not only show it")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     if args.command == "index":
         out = write_index(args.root, args.base_url) if args.base_url else write_index(args.root)
         log.info("index written to %s", out)
         return 0
+    if args.command == "fix":
+        return fix(args.root, args.mail.read_text(encoding="utf-8") if args.mail else sys.stdin.read(), args.write)
     if not args.city:
         parser.error("a city is needed")
     city = load_city(args.city, args.root)

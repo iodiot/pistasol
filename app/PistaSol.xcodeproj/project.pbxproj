@@ -36,6 +36,7 @@
 		D2CE7607B7F38409A75BFDEC /* Rating.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF1B8C90A9DA5049BC83F974 /* Rating.swift */; };
 		D354FFB947862E5635547D6F /* LocationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8443520832832F7F6233F14E /* LocationController.swift */; };
 		DBAFCBAAF0E1A76795BB9557 /* style-e.json in Resources */ = {isa = PBXBuildFile; fileRef = 34EFE49C172BF75948A0AC8D /* style-e.json */; };
+		DC8F528D9B1F9CA6D2AB4CB8 /* FixSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FAE64C26547BBDA27C2F7C9 /* FixSheet.swift */; };
 		DC93973C6955994F3672A0B4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2D7750E78559CB3B5CFCCF78 /* Assets.xcassets */; };
 		EB3855B1543D6C0BEA858480 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60FD738ECA6F44B260BD3A40 /* Language.swift */; };
 		F15F95D149612D8C77678674 /* Filters.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3CAF6C0DC2D037B91073229 /* Filters.swift */; };
@@ -48,6 +49,7 @@
 /* Begin PBXFileReference section */
 		02105C67970FC57327735A9A /* AttributionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttributionView.swift; sourceTree = "<group>"; };
 		0B62E55D961201F91102E245 /* PistaSol.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PistaSol.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0FAE64C26547BBDA27C2F7C9 /* FixSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FixSheet.swift; sourceTree = "<group>"; };
 		10A50D506897BA1D3D168971 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		115F82B05C421EB005C59012 /* WeatherStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherStore.swift; sourceTree = "<group>"; };
 		22A1E06C201B70490C46B339 /* FirstCityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstCityView.swift; sourceTree = "<group>"; };
@@ -109,6 +111,7 @@
 				F749CD9BD8407B88D0DFF4E1 /* CourtSheet.swift */,
 				B3CAF6C0DC2D037B91073229 /* Filters.swift */,
 				22A1E06C201B70490C46B339 /* FirstCityView.swift */,
+				0FAE64C26547BBDA27C2F7C9 /* FixSheet.swift */,
 				E1F9F94021391E2825FB5D85 /* Haptics.swift */,
 				B5D4B1D7A66A91585A66AD05 /* HourlyStrip.swift */,
 				60FD738ECA6F44B260BD3A40 /* Language.swift */,
@@ -323,6 +326,7 @@
 				B88A039F0D7664E1DF2DBB84 /* CourtSheet.swift in Sources */,
 				F15F95D149612D8C77678674 /* Filters.swift in Sources */,
 				784332AA48D6C02AEDCEEF0C /* FirstCityView.swift in Sources */,
+				DC8F528D9B1F9CA6D2AB4CB8 /* FixSheet.swift in Sources */,
 				6818BE69FEAC6E9BB9B49FBF /* Haptics.swift in Sources */,
 				7CD653FCB64F01BC790327D7 /* HourlyStrip.swift in Sources */,
 				EB3855B1543D6C0BEA858480 /* Language.swift in Sources */,

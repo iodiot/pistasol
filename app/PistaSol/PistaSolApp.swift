@@ -106,6 +106,7 @@ struct ContentView: View {
         .bottomCard(isPresented: $showCities, system: isDuo) { CityPicker(model: model) }
         .bottomCard(isPresented: $showDate, system: isDuo) { DateSheet(model: model) }
         .settingsCover(isPresented: $showSettings, language: $language)
+        .fixCover(court: $model.fixing, system: isDuo, model: model)
         .overlay(alignment: .top) {
             if let toast = model.toast {
                 Text(LocalizedStringKey(toast)).font(StyleE.serif(14, bold: true)).foregroundStyle(Color(StyleE.sheet))
