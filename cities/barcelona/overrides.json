@@ -3827,7 +3827,9 @@
       "opening_hours": "Mo-Su 09:00-22:00",
       "parking_on_site": false,
       "racket_rental": false,
-      "showers": true
+      "showers": true,
+      "name": "Mike’s House",
+      "website": "https://iodiot.github.io"
     },
     "cluster/hall/vila-padel": {
       "name": "Vila Padel Indoor",
