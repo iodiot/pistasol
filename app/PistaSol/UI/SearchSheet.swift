@@ -88,14 +88,9 @@ struct SearchSheet: View {
 }
 
 extension View {
-    /// Search over the whole screen, its cream filling every corner; on the iPhone Duo (`system`) a system sheet, which
-    /// the system places clear of the fold. (Elsewhere a sheet's round bottom corners cut the list.)
-    func searchCover(isPresented: Binding<Bool>, system: Bool, model: AppModel) -> some View {
-        sheet(isPresented: Binding(get: { isPresented.wrappedValue && system }, set: { isPresented.wrappedValue = $0 })) {
-            SearchSheet(model: model)
-        }
-        .fullScreenCover(isPresented: Binding(get: { isPresented.wrappedValue && !system }, set: { isPresented.wrappedValue = $0 })) {
-            SearchSheet(model: model)
-        }
+    /// Search over the whole screen, like Settings: a sheet's round bottom corners cut the list, and on the closed
+    /// iPhone Duo it stands off the screen's edges.
+    func searchCover(isPresented: Binding<Bool>, model: AppModel) -> some View {
+        fullScreenCover(isPresented: isPresented) { SearchSheet(model: model) }
     }
 }

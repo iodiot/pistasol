@@ -102,11 +102,11 @@ struct ContentView: View {
         }
         .toolbar(model.hasVerticalBar ? .visible : .hidden, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
-        .searchCover(isPresented: $showSearch, system: isDuo, model: model)
+        .searchCover(isPresented: $showSearch, model: model)
         .bottomCard(isPresented: $showCities, system: isDuo) { CityPicker(model: model) }
         .bottomCard(isPresented: $showDate, system: isDuo) { DateSheet(model: model) }
         .settingsCover(isPresented: $showSettings, language: $language)
-        .fixCover(court: $model.fixing, system: isDuo, model: model)
+        .fixCover(court: $model.fixing, model: model)
         .overlay(alignment: .top) {
             if let toast = model.toast {
                 Text(LocalizedStringKey(toast)).font(StyleE.serif(14, bold: true)).foregroundStyle(Color(StyleE.sheet))

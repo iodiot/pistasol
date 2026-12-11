@@ -355,9 +355,8 @@ private struct CourtPlacePage: View {
 }
 
 extension View {
-    /// The corrections over the whole screen; on the iPhone Duo (`system`) a system sheet, clear of the fold.
-    func fixCover(court: Binding<Court?>, system: Bool, model: AppModel) -> some View {
-        sheet(item: Binding(get: { system ? court.wrappedValue : nil }, set: { court.wrappedValue = $0 })) { FixSheet(model: model, court: $0) }
-            .fullScreenCover(item: Binding(get: { system ? nil : court.wrappedValue }, set: { court.wrappedValue = $0 })) { FixSheet(model: model, court: $0) }
+    /// The corrections over the whole screen, like Settings: a sheet on the closed iPhone Duo stands off its edges.
+    func fixCover(court: Binding<Court?>, model: AppModel) -> some View {
+        fullScreenCover(item: court) { FixSheet(model: model, court: $0) }
     }
 }
