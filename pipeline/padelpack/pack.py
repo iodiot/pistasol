@@ -106,7 +106,9 @@ def write_pack(out_dir: Path, city: CityConfig, courts: list[Court], clubs: list
     db.close()
 
     # the map opens on the median court: the middle of the bbox can be fields (València's area runs far south)
-    if courts:
+    if city.center:
+        centre = Point(city.center)
+    elif courts:
         centre = Point(statistics.median(c.centroid.x for c in courts), statistics.median(c.centroid.y for c in courts))
     else:
         centre = box(*city.bbox).centroid

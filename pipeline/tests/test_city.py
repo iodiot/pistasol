@@ -19,3 +19,10 @@ def test_basemap_bbox_has_margin_around_the_city():
     assert b[0] == pytest.approx(c.bbox[0] - m) and b[2] == pytest.approx(c.bbox[2] + m)
     assert b[1] == pytest.approx(c.bbox[1] - m) and b[3] == pytest.approx(c.bbox[3] + m)
     assert c.area_buffer_m == 7000
+
+
+def test_a_city_can_say_where_its_map_opens():
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    assert load_city("barcelona", root).center == (2.162, 41.393)
+    assert load_city("madrid", root).center is None

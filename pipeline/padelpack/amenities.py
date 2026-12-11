@@ -1,13 +1,15 @@
 """What is around each club (OSM, within 150 m) and on site (overrides)."""
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Literal
 
-from shapely.geometry import Point
+from shapely.geometry import MultiPoint, Point
 from shapely.strtree import STRtree
 
 from .clubs import Club
+from .courts import Court
 from .geo import to_metric
 from .osm import RawFeature, RawFeatures
 from .transit import _stop_kind
@@ -48,7 +50,9 @@ def _point(f: RawFeature) -> Point:
     return f.geom if f.geom.geom_type == "Point" else f.geom.representative_point()
 
 
-def build_amenities(clubs: list[Club], raw: RawFeatures) -> list[Amenity]:
+def build_amenities(clubs: list[Club], raw: RawFeatures, courts: Sequence[Court] = ()) -> list[Amenity]:
+    """`courts`: near a club is near its courts, which can be far from the middle of its grounds."""
+    where = {c.id: c.centroid for c in courts}
     pois: list[tuple[str, Point]] = []
     seen: set[str] = set()
     for f in [*raw.amenities, *raw.parking, *raw.stops]:
@@ -60,7 +64,8 @@ def build_amenities(clubs: list[Club], raw: RawFeatures) -> list[Amenity]:
 
     rows: list[Amenity] = []
     for club in clubs:
-        centre = to_metric(club.centroid)
+        its = [where[cid] for cid in club.court_ids if cid in where]
+        centre = to_metric(MultiPoint(its) if its else club.centroid)
         found: dict[str, list[float]] = {}
         if tree is not None:
             for i in tree.query(centre.buffer(RADIUS_M)):

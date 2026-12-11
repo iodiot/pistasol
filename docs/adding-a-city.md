@@ -144,6 +144,8 @@ the city knows first-hand (they play there) is fine.
      (`codi`, `longitud`, `latitud`, `categoria_arbrat`, `tipus_element`); another city needs its own small reader,
      or no trees (shadows then come from buildings only). Porto's inventory (`trees_csv_aged`: its coordinate system)
      records each tree's kind and age, and the size is estimated from them.
+   - `center`: where the map opens, when the middle of its courts is no place to start (Barcelona's lies in the hills).
+   - `bbox` must hold the whole area (the boundary with `area_buffer_m` around it): the build stops when it does not.
    - `country`: the ISO code ("ES", "PT"); the app lists the cities by country, under its flag.
    - `photo`: the aerial photo the review tools use (`wms`, `layer`, and `crs` when the service does not know
      EPSG:25831), else Spain's PNOA. Porto's is the DGT's 25 cm one of 2025.

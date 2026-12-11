@@ -7,7 +7,6 @@ Numbers worked out this way are marked estimated.
 from __future__ import annotations
 
 import math
-import statistics
 
 from .clubs import Club
 from .courts import Court, court_number  # noqa: F401  (read in build_courts)
@@ -21,8 +20,8 @@ def _orders(courts: list[Court]) -> list[list[Court]]:
     """The ways a club may count its courts, the default (west to east, or north to south) first."""
     bearings = [c.bearing_deg for c in courts if c.bearing_deg is not None]
     # the courts' long axis, as an angle from north, folded to [0, 180)
-    axis = statistics.median([b % 180 for b in bearings]) if bearings else 0.0
-    a = math.radians(axis)
+    # (the mean of the doubled angles: 2 and 178 degrees are the same way, and their middle is 0, not 90)
+    a = math.atan2(sum(math.sin(math.radians(2 * b)) for b in bearings), sum(math.cos(math.radians(2 * b)) for b in bearings)) / 2
     along = (math.sin(a), math.cos(a))      # east, north components of the long axis
     across = (along[1], -along[0])
     # point both axes the reading way: east first, otherwise south when the axis runs north-south

@@ -108,3 +108,11 @@ def test_one_known_number_prefers_a_count_from_one():
     courts = [_court(str(i), dx=12 * i, number="4" if i == 1 else None) for i in range(5)]
     number_courts(courts, [_club(courts)])
     assert [c.number for c in courts] == ["5", "4", "3", "2", "1"]
+
+
+def test_a_north_south_club_is_counted_west_to_east_though_its_bearings_lie_on_both_sides_of_north():
+    courts = [_court(f"c{i}", dx=12 * i, bearing=178 if i % 2 else 2) for i in range(4)]
+    courts += [_court(f"d{i}", dx=12 * i, dy=-25, bearing=178 if i % 2 else 2) for i in range(4)]
+    number_courts(courts, [_club(courts)])
+    rows = {tuple(c.number for c in courts[:4]), tuple(c.number for c in courts[4:])}
+    assert rows == {("1", "2", "3", "4"), ("5", "6", "7", "8")}

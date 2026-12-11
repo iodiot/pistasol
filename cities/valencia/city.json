@@ -5,10 +5,10 @@
   "osm_extract_url": "https://download.geofabrik.de/europe/spain/valencia/valencia-latest.osm.pbf",
   "boundary_relation_id": 344953,
   "bbox": [
-    -0.49,
+    -0.492,
     39.23,
     -0.21,
-    39.61
+    39.613
   ],
   "timezone": "Europe/Madrid",
   "sources": {

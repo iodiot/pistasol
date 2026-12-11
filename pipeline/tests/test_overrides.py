@@ -165,3 +165,10 @@ def test_an_added_court_can_be_shorter_than_the_standard(data):
     c = next(c for c in courts if c.id == "photo/short")
     assert (c.length_m, c.width_m) == (15.5, 6.0)
     assert to_metric(c.polygon).area == pytest.approx(93, abs=1)
+
+
+def test_a_direction_given_to_a_court_mapped_as_a_point_counts(data):
+    # the app believes a direction only of a court of a court's size
+    courts, _, _ = apply(data, {"courts": {"node/103": {"bearing_deg": 30}}})
+    c = next(c for c in courts if c.id == "node/103")
+    assert (c.bearing_deg, c.plausible, c.length_m, c.width_m) == (30, True, 20.0, 10.0)

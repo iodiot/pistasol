@@ -33,9 +33,6 @@
     "way/653722832#1": {
       "number": "7"
     },
-    "way/346913329#court": {
-      "indoor": true
-    },
     "way/1562517318#1": {
       "access": "customers"
     },
@@ -101,12 +98,6 @@
     },
     "way/314986758#court": {
       "indoor": true
-    },
-    "way/923969474": {
-      "covered": true
-    },
-    "way/923969475": {
-      "covered": true
     },
     "way/707305722#court": {
       "indoor": true
@@ -966,30 +957,30 @@
       "bearing_deg": 61.5
     },
     "photo/2.13523,41.41422": {
-      "lon": 2.1352112,
-      "lat": 41.4142208,
+      "lon": 2.1352431,
+      "lat": 41.4142228,
       "bearing_deg": 163.2,
       "width_m": 6
     },
     "photo/2.13534,41.41424": {
-      "lon": 2.1353088,
-      "lat": 41.4142427,
+      "lon": 2.1353435,
+      "lat": 41.4142468,
       "bearing_deg": 163.2
     },
     "photo/2.13531,41.41405": {
-      "lon": 2.1352834,
-      "lat": 41.4140441,
+      "lon": 2.1353168,
+      "lat": 41.4140477,
       "bearing_deg": 163.2,
       "width_m": 6
     },
     "photo/2.13540,41.41406": {
-      "lon": 2.1353806,
-      "lat": 41.4140669,
+      "lon": 2.1354172,
+      "lat": 41.4140716,
       "bearing_deg": 163.2
     },
     "photo/2.13545,41.41389": {
-      "lon": 2.1354533,
-      "lat": 41.4138922,
+      "lon": 2.1354905,
+      "lat": 41.4138973,
       "bearing_deg": 163.2
     },
     "photo/2.16972,41.43551": {
@@ -1021,9 +1012,9 @@
       "bearing_deg": 158
     },
     "photo/2.01601,41.43591": {
-      "lon": 2.0160095,
-      "lat": 41.4359079,
-      "bearing_deg": 165
+      "lon": 2.0160399,
+      "lat": 41.4359124,
+      "bearing_deg": 155.0
     },
     "photo/2.05892,41.48029": {
       "lon": 2.0589979,
@@ -1279,26 +1270,22 @@
     "photo/2.03610,41.48405": {
       "lon": 2.0361033,
       "lat": 41.4840494,
-      "bearing_deg": 142,
-      "covered": true
+      "bearing_deg": 142
     },
     "photo/2.03626,41.48390": {
       "lon": 2.0362599,
       "lat": 41.4839048,
-      "bearing_deg": 142,
-      "covered": true
+      "bearing_deg": 142
     },
     "photo/2.03641,41.48376": {
       "lon": 2.0364083,
       "lat": 41.4837565,
-      "bearing_deg": 142,
-      "covered": true
+      "bearing_deg": 142
     },
     "photo/2.03655,41.48362": {
       "lon": 2.0365505,
       "lat": 41.4836154,
-      "bearing_deg": 142,
-      "covered": true
+      "bearing_deg": 142
     },
     "photo/2.06749,41.37134": {
       "lon": 2.0674918,
@@ -2587,9 +2574,9 @@
       "bearing_deg": 28
     },
     "photo/2.09828,41.47887": {
-      "lon": 2.0982847,
-      "lat": 41.4788701,
-      "bearing_deg": 108
+      "lon": 2.0982851,
+      "lat": 41.478883,
+      "bearing_deg": 121.0
     },
     "photo/2.09767,41.47853": {
       "lon": 2.0976702,
@@ -2797,6 +2784,71 @@
       "lat": 41.41555,
       "indoor": true,
       "name": "The Padel Box Tibidabo"
+    },
+    "photo/2.07779,41.27936": {
+      "lon": 2.0777884,
+      "lat": 41.279357,
+      "bearing_deg": 178.0
+    },
+    "manual/baldiri-A": {
+      "club": "way/463719839",
+      "lon": 2.0368306,
+      "lat": 41.3392859,
+      "bearing_deg": 143.0
+    },
+    "manual/baldiri-B": {
+      "club": "way/463719839",
+      "lon": 2.0369385,
+      "lat": 41.3393486,
+      "bearing_deg": 143.0
+    },
+    "manual/baldiri-C": {
+      "club": "way/463719839",
+      "lon": 2.0367931,
+      "lat": 41.3391219,
+      "bearing_deg": 143.0
+    },
+    "manual/baldiri-E": {
+      "club": "way/463719839",
+      "lon": 2.0364922,
+      "lat": 41.3391461,
+      "bearing_deg": 53.0
+    },
+    "manual/baldiri-F": {
+      "club": "way/463719839",
+      "lon": 2.0366571,
+      "lat": 41.3389849,
+      "bearing_deg": 53.0
+    },
+    "manual/olimpia-1": {
+      "club": "relation/7339960",
+      "lon": 2.2022589,
+      "lat": 41.4133971,
+      "bearing_deg": 46.0
+    },
+    "manual/olimpia-2": {
+      "club": "relation/7339960",
+      "lon": 2.2020824,
+      "lat": 41.4132663,
+      "bearing_deg": 46.0
+    },
+    "manual/olimpia-3": {
+      "club": "relation/7339960",
+      "lon": 2.2019169,
+      "lat": 41.4131438,
+      "bearing_deg": 46.0
+    },
+    "manual/olimpia-4": {
+      "club": "relation/7339960",
+      "lon": 2.201742,
+      "lat": 41.4130143,
+      "bearing_deg": 46.0
+    },
+    "manual/olimpia-5": {
+      "club": "relation/7339960",
+      "lon": 2.2015646,
+      "lat": 41.4128829,
+      "bearing_deg": 46.0
     }
   },
   "clubs": {
@@ -3817,8 +3869,6 @@
     "way/1442745319#13",
     "way/1442745319#14",
     "way/1442745319#15",
-    "node/7171921059#court",
-    "way/1346389090#court",
     "way/316544487",
     "way/316544488",
     "node/14056971801#court",
@@ -3858,7 +3908,25 @@
     "way/358965487#2",
     "way/358965487#3",
     "way/358965487#4",
-    "way/358965487#5"
+    "way/358965487#5",
+    "way/1350897957",
+    "way/1350897958",
+    "way/1350897959",
+    "way/1350897960",
+    "way/1350897961",
+    "way/1350897962",
+    "way/151613059",
+    "way/151613061",
+    "way/317092220",
+    "way/463719821#1",
+    "way/463719821#2",
+    "way/463719807",
+    "place/relation/7339960",
+    "way/1245558595",
+    "way/1245558596",
+    "way/1245558597",
+    "way/1245558598",
+    "way/1245558599"
   ],
   "merge_clubs": [
     [
@@ -3876,6 +3944,10 @@
     [
       "cluster/photo/2.11449,41.37929",
       "cluster/photo/2.11597,41.37964"
+    ],
+    [
+      "cluster/way/1245558592",
+      "way/208066852"
     ]
   ],
   "split_clubs": {

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Sequence
 from pathlib import Path
 
 # Every pack file is an asset of this release, named <city>-<file> (assets are one flat list).
@@ -21,9 +22,10 @@ def _sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def write_index(root: Path, base_url: str = RELEASE_URL) -> Path:
+def write_index(root: Path, base_url: str = RELEASE_URL, skip: Sequence[str] = (), published: dict | None = None) -> Path:
     """Writes build/cities.json for every city built under build/ and returns its path. `base_url` is where the
-    files are served: the release, or a local server for trying a pack out."""
+    files are served: the release, or a local server for trying a pack out. A city in `skip`, whose files are not
+    uploaded now, is on the list as `published` (the list people's apps read today) has it."""
     build = root / "build"
     cities = []
     for manifest_path in sorted(build.glob("*/manifest.json")):
@@ -31,6 +33,9 @@ def write_index(root: Path, base_url: str = RELEASE_URL) -> Path:
         if not all((folder / f).exists() for f in PACK_FILES):
             continue
         m = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if m["city"] in skip:
+            cities += [c for c in (published or {}).get("cities", []) if c["id"] == m["city"]]
+            continue
         config = root / "cities" / m["city"] / "city.json"
         country = json.loads(config.read_text(encoding="utf-8")).get("country") if config.exists() else None
         cities.append({

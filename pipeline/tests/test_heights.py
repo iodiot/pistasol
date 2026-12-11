@@ -180,3 +180,13 @@ def test_without_a_cadastre_an_unknown_height_goes_by_the_size_of_the_building()
     tall = resolve_buildings([b("way/1", {"building": "yes", "building:levels": "5"},
                                 to_wgs84(metric_box(430000, 4580000, 430006, 4580006)))], None, by_size=True)[0]
     assert tall.height_m == 16.0
+
+
+def test_a_courtyard_in_the_outline_is_not_filled():
+    # the app reads outer rings only: a court in the yard would stand on the roof
+    ring = to_metric(_square("way/1", 0, 0, 60, 60, building="yes").geom).difference(
+        to_metric(_square("way/2", 20, 20, 40, 40, building="yes").geom))
+    outline = RawFeature("relation/1", to_wgs84(ring), {"building": "yes", "building:levels": "6"})
+    out = resolve_buildings([outline], None)
+    assert not any(to_metric(b.footprint).interiors for b in out)
+    assert sum(to_metric(b.footprint).area for b in out) == pytest.approx(60 * 60 - 20 * 20, rel=0.01)

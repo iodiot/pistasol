@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass, replace
 
 from shapely.geometry import Point, Polygon
@@ -83,9 +84,11 @@ def _largest_polygon(geom) -> Polygon | None:
 PLACE_RADIUS_M = 150.0
 
 
-def place_courts(raw: RawFeatures, courts: list[Court]) -> list[Court]:
-    """One unmapped court for each named padel place with no mapped court within 150 m, so the club can be found."""
-    mapped = [to_metric(c.centroid) for c in courts]
+def place_courts(raw: RawFeatures, courts: list[Court], photo: Sequence[Point] = ()) -> list[Court]:
+    """One unmapped court for each named padel place with no mapped court within 150 m, so the club can be found.
+    `photo`: where courts were seen on the aerial photo, as good as mapped. A club drawn as several places is one."""
+    mapped = [to_metric(c.centroid) for c in courts] + [to_metric(p) for p in photo]
+    placed: list[tuple[str, Point]] = []
     tree = STRtree(mapped) if mapped else None
     out = []
     for p in raw.padel_places:
@@ -94,6 +97,9 @@ def place_courts(raw: RawFeatures, courts: list[Court]) -> list[Court]:
         if tree is not None and any(mapped[int(i)].distance(pm) <= PLACE_RADIUS_M for i in tree.query(pm.buffer(PLACE_RADIUS_M))):
             continue
         name = p.tags.get("name", "")
+        if any(name and n == name and q.distance(pm) <= PLACE_RADIUS_M for n, q in placed):
+            continue
+        placed.append((name, pm))
         out.append(Court(id=f"{p.osm_id}#court", polygon=None, centroid=point, bearing_deg=None, length_m=None,
                          width_m=None, plausible=False, surface=None, lit=None,
                          indoor=True if "indoor" in name.lower() else _yes_no(p.tags.get("indoor")),
@@ -101,7 +107,7 @@ def place_courts(raw: RawFeatures, courts: list[Court]) -> list[Court]:
     return out
 
 
-def build_courts(raw: RawFeatures) -> list[Court]:
+def build_courts(raw: RawFeatures, photo: Sequence[Point] = ()) -> list[Court]:
     relevant = [b for b in raw.buildings if b.tags.get("building") == "roof" or _encloses(b.tags)]
     buildings_m = [to_metric(b.geom) for b in relevant]
     roofs = [b.tags.get("building") == "roof" for b in relevant]
@@ -141,7 +147,7 @@ def build_courts(raw: RawFeatures) -> list[Court]:
             surface=tags.get("surface"), lit=_yes_no(tags.get("lit")),
             indoor=indoor, covered=covered, access=tags.get("access"),
             fee=_yes_no(tags.get("fee")), name=tags.get("name"), number=court_number(tags)))
-    return courts + place_courts(raw, courts)
+    return courts + place_courts(raw, courts, photo)
 
 
 # A mapped shape this close to square says nothing about which way the court runs.

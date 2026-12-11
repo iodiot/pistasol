@@ -40,3 +40,13 @@ def test_index_says_which_country_a_city_is_in(tmp_path):
     cities = {c["id"]: c for c in json.loads(write_index(tmp_path).read_text())["cities"]}
     assert cities["porto"]["country"] == "PT"
     assert "country" not in cities["elsewhere"]
+
+
+def test_a_city_left_out_of_a_publish_stays_on_the_list_as_it_is_published(tmp_path):
+    _pack(tmp_path, "madrid", "Madrid", "20261212.2")     # built again here, and not for publishing
+    _pack(tmp_path, "porto", "Porto", "20261212.1")
+    _pack(tmp_path, "sevilla", "Sevilla", "20261212.1")   # never published
+    live = {"format": 1, "cities": [{"id": "madrid", "version": "20261211.6", "files": []},
+                                    {"id": "porto", "version": "20261211.6", "files": []}]}
+    index = json.loads(write_index(tmp_path, skip=["madrid", "sevilla"], published=live).read_text())
+    assert {c["id"]: c["version"] for c in index["cities"]} == {"madrid": "20261211.6", "porto": "20261212.1"}

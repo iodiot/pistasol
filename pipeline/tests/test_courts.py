@@ -1,7 +1,7 @@
 import pytest
 from shapely.geometry import Polygon
 
-from padelpack.courts import build_courts
+from padelpack.courts import build_courts, place_courts
 from padelpack.osm import RawFeature, RawFeatures
 
 
@@ -90,3 +90,25 @@ def test_node_court_inside_hall_is_indoor():
                       buildings=[RawFeature("way/9", _square(2.15, 41.40, 0.0003, 0.00012), {"building": "sports_hall"})])
     cs = {c.id: c for c in build_courts(raw)}
     assert cs["node/1"].indoor is True and cs["node/2"].indoor is None
+
+
+def _places(*at):
+    """Padel places of these names at these metres east of a point."""
+    from padelpack.osm import RawFeature, RawFeatures
+    from padelpack.geo import to_metric, to_wgs84
+    from shapely.geometry import Point
+    here = to_metric(Point(2.15, 41.38))
+    raw = RawFeatures(boundary=here.buffer(1))
+    raw.padel_places = [RawFeature(f"node/{i}", to_wgs84(Point(here.x + x, here.y)), {"name": name})
+                        for i, (name, x) in enumerate(at)]
+    return raw, [to_wgs84(Point(here.x + x, here.y)) for _, x in at]
+
+
+def test_one_club_drawn_as_several_places_is_one():
+    raw, _ = _places(("Euroindoor", 0), ("Euroindoor", 30), ("Another Club", 60), ("Euroindoor", 400))
+    assert [c.name for c in place_courts(raw, [])] == ["Euroindoor", "Another Club", "Euroindoor"]
+
+
+def test_a_place_with_courts_seen_on_the_photo_needs_no_court_of_its_own():
+    raw, points = _places(("Pistas de paddle", 0))
+    assert place_courts(raw, [], photo=points) == []

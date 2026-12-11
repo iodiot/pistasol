@@ -12,6 +12,7 @@ from pathlib import Path
 
 import requests
 import shapely
+from shapely.geometry import box
 
 from .amenities import build_amenities
 from .basemap import export_layers
@@ -22,7 +23,7 @@ from .court_numbers import number_courts
 from .courts import build_courts, infer_orientations, split_blocks
 from .fixes import apply_fix, describe, parse_fix
 from .heights import load_catastro, resolve_buildings
-from .index import write_index
+from .index import RELEASE_URL, write_index
 from .osm import extract
 from .overrides import apply_overrides, loose_added_courts
 from .pack import write_pack
@@ -35,6 +36,7 @@ from .trees import load_trees, load_trees_aged_csv, load_trees_geojson, load_tre
 
 log = logging.getLogger("padelpack")
 DEFAULT_ROOT = Path(__file__).resolve().parents[2]
+BBOX_SLACK_DEG = 0.001
 
 
 def _download(url: str, dest: Path) -> Path:
@@ -110,6 +112,9 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
         fetch(city, data)
         osm = clip(city, data)
     raw = extract(osm, city)
+    if not box(*city.bbox).buffer(BBOX_SLACK_DEG).covers(raw.area):
+        # what lies outside the bbox is not read, and the app thinks its people are elsewhere
+        raise ValueError(f"{city.id}: the bbox does not hold the city's area, {tuple(round(v, 4) for v in raw.area.bounds)}")
     log.info("raw: %d courts, %d buildings", len(raw.courts), len(raw.buildings))
 
     catastro = None
@@ -126,7 +131,7 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
     added_inside = [c for c in added if raw.area.contains(c.centroid)]
     if len(added_inside) < len(added):
         log.info("added courts: %d outside the city's area, left out", len(added) - len(added_inside))
-    courts = infer_orientations(split_blocks(build_courts(raw))) + added_inside
+    courts = infer_orientations(split_blocks(build_courts(raw, [c.centroid for c in added_inside if c.polygon is not None]))) + added_inside
     clubs = build_clubs(courts, raw.club_areas, raw.padel_places, raw.named_places)
     courts, clubs, warnings = apply_overrides(courts, clubs, overrides)
     log.info("residents' courts marked private: %d", mark_private(courts, clubs, raw.residential))
@@ -162,7 +167,7 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
         sources.append({"name": "Instituto Geográfico Nacional — PNOA", "licence": "CC BY 4.0", "date": today})
     sources.extend(extra_sources(city))
     write_pack(out, city, courts, clubs, buildings, trees, transit_points(raw), sources,
-               amenities=build_amenities(clubs, raw))
+               amenities=build_amenities(clubs, raw, courts))
     if tiles:
         layers = export_layers(osm, city, data / "layers")
         build_tiles(layers, out / "basemap.pmtiles")
@@ -198,12 +203,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--osm", type=Path, help="use this OSM file instead of fetching and clipping")
     parser.add_argument("--no-tiles", action="store_true")
     parser.add_argument("--base-url", help="index: where the pack files are served (default: the GitHub release)")
+    parser.add_argument("--skip", help="index: cities whose files are not uploaded now, as they are published")
     parser.add_argument("--report", type=Path, help="fix: a file with the report (default: standard input)")
     parser.add_argument("--write", action="store_true", help="fix: write it into the city's overrides, not only show it")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     if args.command == "index":
-        out = write_index(args.root, args.base_url) if args.base_url else write_index(args.root)
+        skip = (args.skip or "").split()
+        published = None
+        if skip:
+            r = requests.get(f"{RELEASE_URL}/cities.json", timeout=60)
+            r.raise_for_status()
+            published = r.json()
+        out = write_index(args.root, args.base_url or RELEASE_URL, skip, published)
         log.info("index written to %s", out)
         return 0
     if args.command == "fix":

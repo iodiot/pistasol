@@ -1,5 +1,15 @@
 {
-  "courts": {},
+  "courts": {
+    "node/3841159876#court": {
+      "indoor": true
+    },
+    "way/1018563301#court": {
+      "indoor": true
+    },
+    "way/1255373454#court": {
+      "indoor": true
+    }
+  },
   "clubs": {
     "way/1255373454": {
       "opening_hours": "Mo-Fr 07:00-22:00; Sa 08:30-13:00"
@@ -308,7 +318,14 @@
     "way/1018568563",
     "way/1018568564",
     "way/1018568565",
-    "way/1416784006#court"
+    "way/625729298",
+    "node/8081892734#court",
+    "way/899578625#court",
+    "way/1528009904",
+    "way/1018568566",
+    "way/1018568567",
+    "way/1018568568",
+    "way/1018568569"
   ],
   "add_courts": {
     "photo/-0.37961,39.51353": {
@@ -1083,6 +1100,42 @@
       "lon": -0.3301347,
       "lat": 39.4803663,
       "bearing_deg": 13.2
+    },
+    "manual/tennis-center-1": {
+      "club": "way/1018568554",
+      "lon": -0.3307431,
+      "lat": 39.4808127,
+      "bearing_deg": 11.6
+    },
+    "manual/tennis-center-2": {
+      "club": "way/1018568554",
+      "lon": -0.3306031,
+      "lat": 39.4807958,
+      "bearing_deg": 11.6
+    },
+    "manual/tennis-center-3": {
+      "club": "way/1018568554",
+      "lon": -0.3307868,
+      "lat": 39.4806194,
+      "bearing_deg": 11.6
+    },
+    "manual/tennis-center-4": {
+      "club": "way/1018568554",
+      "lon": -0.3306473,
+      "lat": 39.4805998,
+      "bearing_deg": 11.6
+    },
+    "manual/bonrepos-1": {
+      "club": "way/899578627",
+      "lon": -0.3630395,
+      "lat": 39.5214653,
+      "bearing_deg": 32.0
+    },
+    "manual/way-1528009904-1": {
+      "club": "cluster/way/1528009904",
+      "lon": -0.2909054,
+      "lat": 39.5640944,
+      "bearing_deg": 23.0
     }
   },
   "split_clubs": {

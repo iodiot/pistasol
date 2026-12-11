@@ -87,6 +87,8 @@ def apply_overrides(courts: list[Court], clubs: list[Club], overrides: dict) -> 
             continue
         for key, value in fields.items():
             setattr(court, key, value)
+        if "bearing_deg" in fields and not court.plausible:     # a direction is believed only of a court of a court's size
+            court.plausible, court.length_m, court.width_m = True, NOMINAL_LENGTH_M, NOMINAL_WIDTH_M
 
     for source_id, target_id in overrides.get("merge_clubs", []):
         source, target = club_by_id.get(source_id), club_by_id.get(target_id)

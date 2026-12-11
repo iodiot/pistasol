@@ -143,7 +143,8 @@ def _outside_its_parts(outline: BaseGeometry, parts: list[BaseGeometry], tree: S
     inside = [parts[int(i)] for i in tree.query(whole, predicate="intersects")]
     inside = [p for p in inside if p.intersection(whole).area >= CATASTRO_INSIDE_SHARE * p.area]
     if not inside:
-        return [outline]
+        holes = any(g.interiors for g in getattr(whole, "geoms", [whole]) if g.geom_type == "Polygon")
+        return [to_wgs84(p) for g in getattr(whole, "geoms", [whole]) for p in _without_holes(g)] if holes else [outline]
     rest = whole.difference(unary_union(inside)).buffer(-REST_MIN_WIDTH_M / 2).buffer(REST_MIN_WIDTH_M / 2, join_style="mitre")
     if rest.area < REST_MIN_SHARE * whole.area:
         return []

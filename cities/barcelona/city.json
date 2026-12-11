@@ -5,10 +5,14 @@
   "osm_extract_url": "https://download.geofabrik.de/europe/spain/cataluna-latest.osm.pbf",
   "boundary_relation_id": 347950,
   "bbox": [
-    1.989,
-    41.269,
-    2.292,
-    41.516
+    1.968,
+    41.253,
+    2.313,
+    41.532
+  ],
+  "center": [
+    2.162,
+    41.393
   ],
   "timezone": "Europe/Madrid",
   "sources": {

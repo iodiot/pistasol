@@ -101,6 +101,225 @@
     },
     "photo/-3.90130,40.53764": {
       "access": "private"
+    },
+    "way/365397243": {
+      "covered": true
+    },
+    "way/365397245": {
+      "covered": true
+    },
+    "way/365397246": {
+      "covered": true
+    },
+    "way/365397250": {
+      "covered": true
+    },
+    "way/365397254": {
+      "covered": true
+    },
+    "way/365397257": {
+      "covered": true
+    },
+    "way/365397260": {
+      "covered": true
+    },
+    "way/365397261": {
+      "covered": true
+    },
+    "way/594276580": {
+      "covered": true
+    },
+    "way/594276582": {
+      "covered": true
+    },
+    "way/594276586": {
+      "covered": true
+    },
+    "way/594276588": {
+      "covered": true
+    },
+    "way/1183374629": {
+      "covered": true
+    },
+    "way/1183374630": {
+      "covered": true
+    },
+    "way/1183374631": {
+      "covered": true
+    },
+    "way/1183374632": {
+      "covered": true
+    },
+    "way/1183374633": {
+      "covered": true
+    },
+    "way/1183374634": {
+      "covered": true
+    },
+    "way/234456325": {
+      "covered": true
+    },
+    "way/234456331": {
+      "covered": true
+    },
+    "way/234456332": {
+      "covered": true
+    },
+    "way/234456337": {
+      "covered": true
+    },
+    "way/456854578": {
+      "covered": true
+    },
+    "way/456854579": {
+      "covered": true
+    },
+    "way/456854580": {
+      "covered": true
+    },
+    "way/456854582": {
+      "covered": true
+    },
+    "way/1184607354": {
+      "covered": true
+    },
+    "way/1184607355": {
+      "covered": true
+    },
+    "way/1184607356": {
+      "covered": true
+    },
+    "way/545018910": {
+      "covered": true
+    },
+    "way/641002433": {
+      "covered": true
+    },
+    "way/641002434": {
+      "covered": true
+    },
+    "way/641002435": {
+      "covered": true
+    },
+    "way/641002436": {
+      "covered": true
+    },
+    "way/641002437": {
+      "covered": true
+    },
+    "way/641002438": {
+      "covered": true
+    },
+    "way/641002439": {
+      "covered": true
+    },
+    "way/543504861": {
+      "covered": true
+    },
+    "way/238852708": {
+      "covered": true
+    },
+    "way/238852711": {
+      "covered": true
+    },
+    "way/238852715": {
+      "covered": true
+    },
+    "way/238852717": {
+      "covered": true
+    },
+    "way/238852718": {
+      "covered": true
+    },
+    "way/238852719": {
+      "covered": true
+    },
+    "way/156266743": {
+      "covered": true
+    },
+    "way/156266747": {
+      "covered": true
+    },
+    "way/156266748": {
+      "covered": true
+    },
+    "way/156266750": {
+      "covered": true
+    },
+    "way/1216742009": {
+      "covered": true
+    },
+    "way/1216742010": {
+      "covered": true
+    },
+    "way/1216742011": {
+      "covered": true
+    },
+    "way/1216742012": {
+      "covered": true
+    },
+    "way/650097198": {
+      "covered": true
+    },
+    "way/650097199": {
+      "covered": true
+    },
+    "way/650097201": {
+      "covered": true
+    },
+    "way/650097203": {
+      "covered": true
+    },
+    "way/650097205": {
+      "covered": true
+    },
+    "way/650097207": {
+      "covered": true
+    },
+    "way/650097208": {
+      "covered": true
+    },
+    "way/650097210": {
+      "covered": true
+    },
+    "way/650097211": {
+      "covered": true
+    },
+    "way/650097213": {
+      "covered": true
+    },
+    "way/650097214": {
+      "covered": true
+    },
+    "way/650097216": {
+      "covered": true
+    },
+    "way/650097217": {
+      "covered": true
+    },
+    "way/650097219": {
+      "covered": true
+    },
+    "way/650097221": {
+      "covered": true
+    },
+    "way/650097222": {
+      "covered": true
+    },
+    "way/650097224": {
+      "covered": true
+    },
+    "way/650949293": {
+      "covered": true
+    },
+    "way/650949294": {
+      "covered": true
+    },
+    "way/299756308#court": {
+      "indoor": true
+    },
+    "node/9507615168#court": {
+      "indoor": true
     }
   },
   "add_courts": {
@@ -1609,6 +1828,258 @@
       "lat": 40.3635394,
       "bearing_deg": 63,
       "access": "private"
+    },
+    "manual/monistrol-1": {
+      "club": "cluster/way/289308197",
+      "lon": -3.7254468,
+      "lat": 40.4221221,
+      "bearing_deg": 28.8
+    },
+    "manual/monistrol-2": {
+      "club": "cluster/way/289308197",
+      "lon": -3.7253398,
+      "lat": 40.4220851,
+      "bearing_deg": 28.8
+    },
+    "manual/monistrol-3": {
+      "club": "cluster/way/289308197",
+      "lon": -3.7252046,
+      "lat": 40.4220391,
+      "bearing_deg": 28.8
+    },
+    "manual/monistrol-4": {
+      "club": "cluster/way/289308197",
+      "lon": -3.7250878,
+      "lat": 40.421999,
+      "bearing_deg": 28.8
+    },
+    "manual/monistrol-5": {
+      "club": "cluster/way/289308197",
+      "lon": -3.7249481,
+      "lat": 40.4219497,
+      "bearing_deg": 28.8
+    },
+    "manual/monistrol-6": {
+      "club": "cluster/way/289308197",
+      "lon": -3.7248313,
+      "lat": 40.4219096,
+      "bearing_deg": 28.8
+    },
+    "manual/valdelasfuentes-1": {
+      "club": "way/158906567",
+      "lon": -3.6482317,
+      "lat": 40.5522691,
+      "bearing_deg": 8.3
+    },
+    "manual/valdelasfuentes-2": {
+      "club": "way/158906567",
+      "lon": -3.6481014,
+      "lat": 40.5522627,
+      "bearing_deg": 8.3
+    },
+    "manual/valdelasfuentes-3": {
+      "club": "way/158906567",
+      "lon": -3.6479372,
+      "lat": 40.5522529,
+      "bearing_deg": 8.3
+    },
+    "manual/valdelasfuentes-4": {
+      "club": "way/158906567",
+      "lon": -3.6478081,
+      "lat": 40.5522465,
+      "bearing_deg": 8.3
+    },
+    "manual/valdelasfuentes-5": {
+      "club": "way/158906567",
+      "lon": -3.6476532,
+      "lat": 40.5522381,
+      "bearing_deg": 8.3
+    },
+    "manual/valdelasfuentes-6": {
+      "club": "way/158906567",
+      "lon": -3.6475228,
+      "lat": 40.5522317,
+      "bearing_deg": 8.3
+    },
+    "manual/valdelasfuentes-7": {
+      "club": "way/158906567",
+      "lon": -3.6473573,
+      "lat": 40.5522236,
+      "bearing_deg": 8.3
+    },
+    "manual/valdelasfuentes-8": {
+      "club": "way/158906567",
+      "lon": -3.6472281,
+      "lat": 40.5522173,
+      "bearing_deg": 8.3
+    },
+    "manual/urjc-1": {
+      "club": "cluster/way/507538152",
+      "lon": -3.8460582,
+      "lat": 40.3461322,
+      "bearing_deg": 49.5
+    },
+    "manual/urjc-2": {
+      "club": "cluster/way/507538152",
+      "lon": -3.8459705,
+      "lat": 40.3460661,
+      "bearing_deg": 49.5
+    },
+    "manual/urjc-3": {
+      "club": "cluster/way/507538152",
+      "lon": -3.8462269,
+      "lat": 40.3460011,
+      "bearing_deg": 49.5
+    },
+    "manual/urjc-4": {
+      "club": "cluster/way/507538152",
+      "lon": -3.8461391,
+      "lat": 40.3459351,
+      "bearing_deg": 49.5
+    },
+    "manual/highlands-1": {
+      "club": "way/1132267988",
+      "lon": -3.8719502,
+      "lat": 40.4400918,
+      "bearing_deg": 69.0
+    },
+    "manual/highlands-2": {
+      "club": "way/1132267988",
+      "lon": -3.8721538,
+      "lat": 40.4400109,
+      "bearing_deg": 69.0
+    },
+    "manual/cristalia-1": {
+      "club": "node/4637528203",
+      "lon": -3.6321688,
+      "lat": 40.4756614,
+      "bearing_deg": 55.0,
+      "width_m": 6
+    },
+    "manual/cristalia-2": {
+      "club": "node/4637528203",
+      "lon": -3.6320526,
+      "lat": 40.4756146,
+      "bearing_deg": 53.0
+    },
+    "manual/cristalia-3": {
+      "club": "node/4637528203",
+      "lon": -3.6319991,
+      "lat": 40.4754868,
+      "bearing_deg": 55.0
+    },
+    "manual/cristalia-4": {
+      "club": "node/4637528203",
+      "lon": -3.6319254,
+      "lat": 40.4754111,
+      "bearing_deg": 55.0
+    },
+    "manual/factoryfit-1": {
+      "club": "node/12171428143",
+      "lon": -3.630168,
+      "lat": 40.435081,
+      "bearing_deg": 158.0
+    },
+    "manual/factoryfit-2": {
+      "club": "node/12171428143",
+      "lon": -3.6302823,
+      "lat": 40.4350356,
+      "bearing_deg": 158.0
+    },
+    "manual/factoryfit-3": {
+      "club": "node/12171428143",
+      "lon": -3.6303981,
+      "lat": 40.4349907,
+      "bearing_deg": 158.0
+    },
+    "manual/san-blas-1": {
+      "club": "way/31467873",
+      "lon": -3.6134295,
+      "lat": 40.4283099,
+      "bearing_deg": 178.0
+    },
+    "manual/san-blas-2": {
+      "club": "way/31467873",
+      "lon": -3.6132789,
+      "lat": 40.4283226,
+      "bearing_deg": 178.0
+    },
+    "manual/san-blas-3": {
+      "club": "way/31467873",
+      "lon": -3.6134568,
+      "lat": 40.428499,
+      "bearing_deg": 178.0
+    },
+    "manual/san-blas-4": {
+      "club": "way/31467873",
+      "lon": -3.6133063,
+      "lat": 40.4285117,
+      "bearing_deg": 178.0
+    },
+    "manual/juan-carlos-i-1": {
+      "club": "cluster/way/330648400",
+      "lon": -3.6111676,
+      "lat": 40.4573385,
+      "bearing_deg": 127.0
+    },
+    "manual/juan-carlos-i-2": {
+      "club": "cluster/way/330648400",
+      "lon": -3.6112324,
+      "lat": 40.4572615,
+      "bearing_deg": 127.0
+    },
+    "manual/way-386459963-1": {
+      "club": "cluster/way/386459963",
+      "lon": -3.8850775,
+      "lat": 40.5546211,
+      "bearing_deg": 126.0,
+      "access": "private"
+    },
+    "manual/way-386459963-2": {
+      "club": "cluster/way/386459963",
+      "lon": -3.8851403,
+      "lat": 40.5545431,
+      "bearing_deg": 126.0,
+      "access": "private"
+    },
+    "manual/las-rejas-1": {
+      "club": "way/1015845668",
+      "lon": -3.868996,
+      "lat": 40.4472223,
+      "bearing_deg": 3.7
+    },
+    "manual/las-rejas-2": {
+      "club": "way/1015845668",
+      "lon": -3.8688731,
+      "lat": 40.4472189,
+      "bearing_deg": 3.7
+    },
+    "manual/way-1110421139-1": {
+      "club": "cluster/way/1110421139",
+      "lon": -3.527955,
+      "lat": 40.3787328,
+      "bearing_deg": 0.0,
+      "access": "private"
+    },
+    "manual/way-1462016623-1": {
+      "club": "cluster/way/1462016623",
+      "lon": -3.8591813,
+      "lat": 40.4627996,
+      "bearing_deg": 161.0,
+      "access": "private"
+    },
+    "manual/way-1462016623-2": {
+      "club": "cluster/way/1462016623",
+      "lon": -3.8592737,
+      "lat": 40.4629665,
+      "bearing_deg": 161.0,
+      "access": "private"
+    },
+    "manual/somosaguas-1": {
+      "club": "way/1087751638",
+      "lon": -3.7840572,
+      "lat": 40.4281331,
+      "bearing_deg": 90.0
     }
   },
   "clubs": {
@@ -2459,7 +2930,57 @@
     "way/1155234985#1",
     "way/1155234985#2",
     "way/1155234985#3",
-    "way/1106608695#4"
+    "way/1106608695#4",
+    "way/1325920677",
+    "way/1351158841",
+    "way/1353371406",
+    "way/1363647607",
+    "way/1245206437#1",
+    "way/1245206437#2",
+    "way/1245206437#3",
+    "way/1245206437#4",
+    "way/289308197#1",
+    "way/289308197#2",
+    "way/289308197#3",
+    "way/289308197#4",
+    "way/289308197#5",
+    "way/289308197#6",
+    "way/289308197#7",
+    "way/289308197#8",
+    "way/1111436965#1",
+    "way/1111436965#2",
+    "way/1111436965#3",
+    "way/1111436965#4",
+    "way/1111436965#5",
+    "way/1111436965#6",
+    "way/1111436965#7",
+    "way/1111436965#8",
+    "way/1111436965#9",
+    "way/1111436965#10",
+    "way/507538152",
+    "way/507538153",
+    "way/507538154",
+    "way/507538155",
+    "way/1132268000",
+    "way/1132268001",
+    "node/4637528203#court",
+    "node/12171428143#court",
+    "way/336116713#1",
+    "way/336116713#2",
+    "way/336116713#3",
+    "way/336116713#4",
+    "way/330648400#1",
+    "way/330648400#2",
+    "way/386459963#1",
+    "way/386459963#2",
+    "way/1015845676",
+    "way/1015845677",
+    "way/1110421139",
+    "way/1462016623",
+    "way/1462016624",
+    "way/1462016625",
+    "way/1462016626",
+    "way/1087751638#court"
   ],
   "merge_clubs": [
     [
@@ -2477,6 +2998,14 @@
     [
       "cluster/way/1492204909",
       "way/23911698"
+    ],
+    [
+      "way/650097186",
+      "way/28307416"
+    ],
+    [
+      "cluster/photo/-3.60045,40.62061",
+      "way/28262482"
     ]
   ]
 }

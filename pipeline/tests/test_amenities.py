@@ -34,3 +34,12 @@ def test_on_site_override_rows(raw, clubs):
 
 def test_club_with_nothing_nearby_has_no_rows(raw, clubs):
     assert by_kind(build_amenities(clubs, raw), "cluster/node/103") == {}
+
+
+def test_what_is_near_is_near_the_courts_not_the_middle_of_the_grounds(raw, clubs):
+    from dataclasses import replace
+    from shapely.geometry import Point
+    courts = build_courts(raw)
+    far = [replace(c, centroid=Point(c.centroid.x + 0.02, c.centroid.y)) if c.id == "way/200" else c for c in clubs]
+    rows = by_kind(build_amenities(far, raw, courts), "way/200")
+    assert rows["cafe"].nearest_m < 150

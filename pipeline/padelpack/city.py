@@ -19,6 +19,8 @@ class CityConfig:
     basemap_margin_deg: float = 0.12
     # Courts, clubs and shade are kept this far around the city boundary (neighbouring towns count too).
     area_buffer_m: float = 0.0
+    # Where the map opens, for a city whose middle court is out in the hills.
+    center: tuple[float, float] | None = None
 
     @property
     def basemap_bbox(self) -> tuple[float, float, float, float]:
@@ -43,4 +45,5 @@ def load_city(city_id: str, root: Path) -> CityConfig:
         sources=dict(raw.get("sources", {})),
         basemap_margin_deg=float(raw.get("basemap_margin_deg", 0.12)),
         area_buffer_m=float(raw.get("area_buffer_m", 0.0)),
+        center=tuple(float(v) for v in raw["center"]) if "center" in raw else None,
     )
