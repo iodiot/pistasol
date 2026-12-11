@@ -1,9 +1,6 @@
 import PistaSolKit
 import SwiftUI
 
-/// Height of the top bar's capsules.
-private let topBarHeight: CGFloat = 40
-
 struct TopBar: View {
     @Bindable var model: AppModel
     @Binding var language: AppLanguage
@@ -58,8 +55,8 @@ struct TopBar: View {
         HStack(spacing: 0) {
             if !systemBar {
                 Button { showSearch = true } label: {
-                    Image(systemName: "magnifyingglass").font(.system(size: 15, weight: .semibold))
-                        .frame(width: 42, height: topBarHeight)
+                    Image(systemName: "magnifyingglass").font(.system(size: 17, weight: .semibold))
+                        .frame(width: mapControlSize, height: mapControlSize)
                         .contentShape(Rectangle())
                 }
                 .accessibilityLabel("Find a court")
@@ -79,7 +76,7 @@ struct TopBar: View {
                     }
                 }
                 .padding(.leading, systemBar ? 14 : 10).padding(.trailing, 14).padding(.vertical, 4)
-                .frame(minHeight: topBarHeight)
+                .frame(minHeight: mapControlSize)
                 .contentShape(Rectangle())
             }
         }
@@ -103,7 +100,7 @@ struct TopBar: View {
                 .font(StyleE.serif(14, bold: true))
                 .foregroundStyle(Color(StyleE.sheet))
                 .padding(.horizontal, 14).padding(.vertical, 4)
-                .frame(minHeight: topBarHeight)
+                .frame(minHeight: mapControlSize)
                 .background(Capsule().fill(Color(StyleE.ink)))
             }
         }

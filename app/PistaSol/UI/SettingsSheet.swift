@@ -164,7 +164,7 @@ struct SettingsButton: View {
 
     var body: some View {
         Button { show = true } label: {
-            MapControlIcon(systemName: "gearshape", size: 40, plain: plain)
+            MapControlIcon(systemName: "gearshape", plain: plain)
         }
         .accessibilityLabel("Settings")
         .settingsCover(isPresented: $show, language: $language)

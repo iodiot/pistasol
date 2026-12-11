@@ -32,14 +32,15 @@ final class AppModel {
     var topBarBottom: CGFloat = 0
     /// The system places a vertical bar on this scene (iPhone Duo): the map tools live in it as toolbar items.
     var hasVerticalBar = false
-    /// Where the map tools go, by the room between the top bar and the card. The tools (filters and settings,
-    /// 81 pt) hang 10 pt under the bar, and the locate button floats 10 pt over the card (44 + 2 × 10 pt);
-    /// with less room the locate button joins the hanging tools (122 pt), and with less still they all sit in the bar.
+    /// Where the map tools go, by the room between the top bar and the card. The tools (filters and settings) hang
+    /// 10 pt under the bar, and the locate button floats 10 pt over the card; with less room the locate button joins
+    /// the hanging tools, and with less still they all sit in the bar.
     var toolsPlacement: ToolsPlacement {
         guard panelFrame != .zero else { return .hangingLocateFloats }
         let room = panelFrame.minY - topBarBottom
-        if room >= 10 + 81 + 64 + 10 { return .hangingLocateFloats }
-        if room >= 10 + 122 + 10 { return .hangingWithLocate }
+        let two = 2 * mapControlSize + 1, three = 3 * mapControlSize + 2   // with the lines between them
+        if room >= 10 + two + 10 + mapControlSize + 20 { return .hangingLocateFloats }
+        if room >= 10 + three + 10 { return .hangingWithLocate }
         return .inBar
     }
     var placeLabels: [PlaceLabel] = []

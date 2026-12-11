@@ -187,10 +187,10 @@ struct ContentView: View {
                     // the locate button floats just above the card's trailing corner, moving with it
                     .overlay(alignment: .topTrailing) {
                         if !model.hasVerticalBar, model.toolsPlacement == .hangingLocateFloats {
-                            // 44 pt button, 10 pt clear of the card's top edge
+                            // 10 pt clear of the card's top edge
                             LocateButton(model: model)
                                 .padding(.trailing, 14)
-                                .offset(y: -54)
+                                .offset(y: -mapControlSize - 10)
                         }
                     }
             }
@@ -318,7 +318,7 @@ struct LocateButton: View {
             }
         } label: {
             MapControlIcon(systemName: model.location.location == nil ? "location" : "location.fill",
-                           size: plain ? 40 : 44, plain: plain)
+                           plain: plain)
         }
         .accessibilityLabel("Show my location")
     }

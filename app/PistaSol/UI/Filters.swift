@@ -14,26 +14,28 @@ struct FiltersButton: View {
             Toggle("Public only", isOn: $model.publicOnly)
         } label: {
             MapControlIcon(systemName: model.filtersActive ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease",
-                           size: 40, plain: plain)
+                           plain: plain)
         }
         .accessibilityLabel("Filters")
     }
 }
 
+/// How big every control over the map is: the search and city, the time, the tools, the locate button.
+let mapControlSize: CGFloat = 44
+
 /// A light round map button; plain inside a group that draws its own background.
 struct MapControlIcon: View {
     let systemName: String
-    var size: CGFloat = 38
     var plain = false
 
     var body: some View {
         Image(systemName: systemName)
-            .font(.system(size: size > 40 ? 17 : 15, weight: .semibold))
+            .font(.system(size: 17, weight: .semibold))
             .foregroundStyle(Color(StyleE.sheetText))
-            .frame(width: size, height: size)
+            .frame(width: mapControlSize, height: mapControlSize)
             .contentShape(Rectangle())
             .background(Circle().fill(Color(StyleE.sheet).opacity(plain ? 0 : 0.96)))
-            .shadow(color: .black.opacity(plain ? 0 : 0.1), radius: 4, y: 1)
+            .shadow(color: .black.opacity(plain ? 0 : 0.08), radius: 4, y: 1)
     }
 }
 
