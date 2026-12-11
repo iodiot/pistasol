@@ -41,6 +41,15 @@
     },
     "way/1562517318#2": {
       "access": "customers"
+    },
+    "way/1291239565": {
+      "indoor": true
+    },
+    "way/1291239566": {
+      "indoor": true
+    },
+    "way/1291239567": {
+      "indoor": true
     }
   },
   "add_courts": {
@@ -209,44 +218,44 @@
       "bearing_deg": 8
     },
     "photo/2.05641,41.45056": {
-      "lon": 2.0564141,
-      "lat": 41.4505637,
-      "bearing_deg": 0
+      "lon": 2.056418,
+      "lat": 41.4505701,
+      "bearing_deg": 5.0
     },
     "photo/2.05656,41.45056": {
-      "lon": 2.0565566,
-      "lat": 41.4505649,
-      "bearing_deg": 0
+      "lon": 2.0565631,
+      "lat": 41.4505569,
+      "bearing_deg": 5.0
     },
     "photo/2.05669,41.45057": {
-      "lon": 2.0566943,
-      "lat": 41.450566,
-      "bearing_deg": 0
+      "lon": 2.0567045,
+      "lat": 41.4505472,
+      "bearing_deg": 5.0
     },
     "photo/2.05684,41.45057": {
-      "lon": 2.0568415,
-      "lat": 41.4505672,
-      "bearing_deg": 0
+      "lon": 2.0568507,
+      "lat": 41.4505358,
+      "bearing_deg": 5.0
     },
     "photo/2.05639,41.45037": {
-      "lon": 2.0563931,
-      "lat": 41.4503662,
-      "bearing_deg": 0
+      "lon": 2.0563947,
+      "lat": 41.4503664,
+      "bearing_deg": 5.0
     },
     "photo/2.05653,41.45037": {
-      "lon": 2.0565295,
-      "lat": 41.4503674,
-      "bearing_deg": 0
+      "lon": 2.0565373,
+      "lat": 41.450354,
+      "bearing_deg": 5.0
     },
     "photo/2.05667,41.45037": {
-      "lon": 2.0566696,
-      "lat": 41.4503685,
-      "bearing_deg": 0
+      "lon": 2.0566823,
+      "lat": 41.4503444,
+      "bearing_deg": 5.0
     },
     "photo/2.05682,41.45037": {
-      "lon": 2.0568192,
-      "lat": 41.4503697,
-      "bearing_deg": 0
+      "lon": 2.0568249,
+      "lat": 41.4503357,
+      "bearing_deg": 5.0
     },
     "photo/2.08090,41.35538": {
       "lon": 2.0809044,
@@ -344,14 +353,14 @@
       "bearing_deg": 145
     },
     "photo/2.13745,41.38886": {
-      "lon": 2.1374537,
-      "lat": 41.3888611,
-      "bearing_deg": 53
+      "lon": 2.1374787,
+      "lat": 41.3888532,
+      "bearing_deg": 55.0
     },
     "photo/2.13748,41.38862": {
-      "lon": 2.1374831,
-      "lat": 41.3886208,
-      "bearing_deg": 145
+      "lon": 2.1375161,
+      "lat": 41.3886264,
+      "bearing_deg": 144.0
     },
     "photo/2.15516,41.49351": {
       "lon": 2.1551387,
@@ -503,46 +512,44 @@
       "bearing_deg": 122
     },
     "photo/2.06518,41.31696": {
-      "lon": 2.0651837,
-      "lat": 41.3169597,
-      "bearing_deg": 150
+      "lon": 2.0651629,
+      "lat": 41.3169656,
+      "bearing_deg": 155.0
     },
     "photo/2.06529,41.31701": {
-      "lon": 2.0652858,
-      "lat": 41.3170056,
-      "bearing_deg": 150
+      "lon": 2.0652772,
+      "lat": 41.3170093,
+      "bearing_deg": 155.0
     },
     "photo/2.06540,41.31708": {
-      "lon": 2.065403,
-      "lat": 41.3170786,
-      "bearing_deg": 150
+      "lon": 2.0654037,
+      "lat": 41.3170762,
+      "bearing_deg": 155.0
     },
     "photo/2.06551,41.31712": {
-      "lon": 2.0655051,
-      "lat": 41.3171245,
-      "bearing_deg": 150
+      "lon": 2.0655124,
+      "lat": 41.3171163,
+      "bearing_deg": 155.0
     },
     "photo/2.06530,41.31677": {
-      "lon": 2.0653035,
-      "lat": 41.3167706,
-      "bearing_deg": 150
+      "lon": 2.065292,
+      "lat": 41.3167658,
+      "bearing_deg": 155.0
     },
     "photo/2.06541,41.31682": {
-      "lon": 2.0654318,
-      "lat": 41.3168194,
-      "bearing_deg": 150
+      "lon": 2.0654367,
+      "lat": 41.3168167,
+      "bearing_deg": 155.0
     },
     "photo/2.06545,41.31661": {
-      "lon": 2.0654255,
-      "lat": 41.3165969,
-      "bearing_deg": 150,
-      "covered": true
+      "lon": 2.0654438,
+      "lat": 41.3165812,
+      "bearing_deg": 155.0
     },
     "photo/2.06555,41.31665": {
-      "lon": 2.0655898,
-      "lat": 41.3166342,
-      "bearing_deg": 150,
-      "covered": true
+      "lon": 2.0655948,
+      "lat": 41.3166329,
+      "bearing_deg": 155.0
     },
     "photo/2.06961,41.38818": {
       "lon": 2.0696135,
@@ -685,19 +692,19 @@
       "bearing_deg": 170
     },
     "photo/2.21322,41.46513": {
-      "lon": 2.2132153,
-      "lat": 41.4651307,
-      "bearing_deg": 170
+      "lon": 2.2132112,
+      "lat": 41.4651252,
+      "bearing_deg": 170.0
     },
     "photo/2.21331,41.46532": {
-      "lon": 2.2133076,
-      "lat": 41.4653205,
-      "bearing_deg": 170
+      "lon": 2.2132951,
+      "lat": 41.4653431,
+      "bearing_deg": 170.0
     },
     "photo/2.21336,41.46513": {
-      "lon": 2.213359,
-      "lat": 41.4651317,
-      "bearing_deg": 170
+      "lon": 2.2133552,
+      "lat": 41.465149,
+      "bearing_deg": 170.0
     },
     "photo/2.04112,41.45448": {
       "lon": 2.0411195,
@@ -803,26 +810,22 @@
     "photo/2.15748,41.41238": {
       "lon": 2.1574785,
       "lat": 41.4123803,
-      "bearing_deg": 150,
-      "covered": true
+      "bearing_deg": 150
     },
     "photo/2.15758,41.41243": {
       "lon": 2.1575832,
       "lat": 41.412427,
-      "bearing_deg": 150,
-      "covered": true
+      "bearing_deg": 150
     },
     "photo/2.15771,41.41247": {
       "lon": 2.157707,
       "lat": 41.4124739,
-      "bearing_deg": 150,
-      "covered": true
+      "bearing_deg": 150
     },
     "photo/2.15781,41.41252": {
       "lon": 2.1578117,
       "lat": 41.4125206,
-      "bearing_deg": 150,
-      "covered": true
+      "bearing_deg": 150
     },
     "photo/2.23788,41.51522": {
       "lon": 2.237881,
@@ -915,39 +918,41 @@
       "bearing_deg": 79
     },
     "photo/2.13517,41.41438": {
-      "lon": 2.135173,
-      "lat": 41.4143784,
-      "bearing_deg": 74
+      "lon": 2.1351868,
+      "lat": 41.4143882,
+      "bearing_deg": 60.8
     },
     "photo/2.13539,41.41447": {
-      "lon": 2.1353859,
-      "lat": 41.4144746,
-      "bearing_deg": 74
+      "lon": 2.1353981,
+      "lat": 41.4144779,
+      "bearing_deg": 61.5
     },
     "photo/2.13523,41.41422": {
-      "lon": 2.1352289,
-      "lat": 41.4142221,
-      "bearing_deg": 166
+      "lon": 2.1352112,
+      "lat": 41.4142208,
+      "bearing_deg": 163.2,
+      "width_m": 6
     },
     "photo/2.13534,41.41424": {
-      "lon": 2.1353447,
-      "lat": 41.4142419,
-      "bearing_deg": 166
+      "lon": 2.1353088,
+      "lat": 41.4142427,
+      "bearing_deg": 163.2
     },
     "photo/2.13531,41.41405": {
-      "lon": 2.1353113,
-      "lat": 41.4140516,
-      "bearing_deg": 166
+      "lon": 2.1352834,
+      "lat": 41.4140441,
+      "bearing_deg": 163.2,
+      "width_m": 6
     },
     "photo/2.13540,41.41406": {
-      "lon": 2.1353998,
-      "lat": 41.4140585,
-      "bearing_deg": 166
+      "lon": 2.1353806,
+      "lat": 41.4140669,
+      "bearing_deg": 163.2
     },
     "photo/2.13545,41.41389": {
-      "lon": 2.1354511,
-      "lat": 41.4138851,
-      "bearing_deg": 166
+      "lon": 2.1354533,
+      "lat": 41.4138922,
+      "bearing_deg": 163.2
     },
     "photo/2.16972,41.43551": {
       "lon": 2.1697173,
@@ -1022,65 +1027,46 @@
       "lat": 41.4850117,
       "bearing_deg": 17
     },
-    "photo/2.05895,41.48054": {
-      "lon": 2.0589511,
-      "lat": 41.4805384,
-      "bearing_deg": 8
-    },
-    "photo/2.05908,41.48053": {
-      "lon": 2.059077,
-      "lat": 41.4805305,
-      "bearing_deg": 8
-    },
     "photo/2.05892,41.48029": {
-      "lon": 2.0589188,
-      "lat": 41.480286,
-      "bearing_deg": 8
-    },
-    "photo/2.05904,41.48028": {
-      "lon": 2.0590447,
-      "lat": 41.480278,
-      "bearing_deg": 8
-    },
-    "photo/2.08560,41.38900": {
-      "lon": 2.0855993,
-      "lat": 41.3890039,
-      "bearing_deg": 70
+      "lon": 2.0589979,
+      "lat": 41.4804082,
+      "indoor": true,
+      "name": "DiR Sant Cugat"
     },
     "photo/2.09695,41.47858": {
-      "lon": 2.0969533,
-      "lat": 41.4785822,
-      "bearing_deg": 28
+      "lon": 2.0969433,
+      "lat": 41.4785743,
+      "bearing_deg": 34.0
     },
     "photo/2.09717,41.47854": {
-      "lon": 2.0971694,
-      "lat": 41.4785389,
-      "bearing_deg": 122
+      "lon": 2.0971612,
+      "lat": 41.4785367,
+      "bearing_deg": 122.5
     },
     "photo/2.09736,41.47844": {
-      "lon": 2.0973624,
-      "lat": 41.4784413,
-      "bearing_deg": 122
+      "lon": 2.097368,
+      "lat": 41.4784407,
+      "bearing_deg": 122.5
     },
     "photo/2.09758,41.47833": {
-      "lon": 2.0975795,
-      "lat": 41.4783349,
-      "bearing_deg": 122
+      "lon": 2.0976001,
+      "lat": 41.4783341,
+      "bearing_deg": 122.0
     },
     "photo/2.09684,41.47840": {
-      "lon": 2.096836,
-      "lat": 41.4784012,
-      "bearing_deg": 122
+      "lon": 2.0968145,
+      "lat": 41.4784263,
+      "bearing_deg": 123.2
     },
     "photo/2.09703,41.47832": {
-      "lon": 2.0970287,
-      "lat": 41.4783216,
-      "bearing_deg": 122
+      "lon": 2.0970237,
+      "lat": 41.4783293,
+      "bearing_deg": 123.0
     },
     "photo/2.09726,41.47823": {
-      "lon": 2.0972575,
-      "lat": 41.4782333,
-      "bearing_deg": 122
+      "lon": 2.0972313,
+      "lat": 41.4782309,
+      "bearing_deg": 122.5
     },
     "photo/2.11439,41.51575": {
       "lon": 2.1143853,
@@ -1303,9 +1289,9 @@
       "bearing_deg": 5
     },
     "photo/2.02079,41.43855": {
-      "lon": 2.0207935,
-      "lat": 41.4385474,
-      "bearing_deg": 58
+      "lon": 2.0207965,
+      "lat": 41.4385569,
+      "bearing_deg": 40.8
     },
     "photo/2.03610,41.48405": {
       "lon": 2.0361033,
@@ -1537,64 +1523,64 @@
       "bearing_deg": 114
     },
     "photo/2.11241,41.34374": {
-      "lon": 2.1124077,
-      "lat": 41.3437366,
-      "bearing_deg": 133
+      "lon": 2.1124095,
+      "lat": 41.3437374,
+      "bearing_deg": 134.5
     },
     "photo/2.11232,41.34366": {
-      "lon": 2.1123214,
-      "lat": 41.3436648,
-      "bearing_deg": 133
+      "lon": 2.1123108,
+      "lat": 41.3436614,
+      "bearing_deg": 134.5
     },
     "photo/2.11223,41.34359": {
-      "lon": 2.1122339,
-      "lat": 41.3435929,
-      "bearing_deg": 133
+      "lon": 2.1122096,
+      "lat": 41.3435849,
+      "bearing_deg": 134.5
     },
     "photo/2.11215,41.34352": {
-      "lon": 2.1121476,
-      "lat": 41.3435211,
-      "bearing_deg": 133
+      "lon": 2.1121042,
+      "lat": 41.3435025,
+      "bearing_deg": 134.5
     },
     "photo/2.24684,41.46544": {
-      "lon": 2.2468443,
-      "lat": 41.4654369,
-      "bearing_deg": 137
+      "lon": 2.2468544,
+      "lat": 41.4654187,
+      "bearing_deg": 138.8
     },
     "photo/2.24673,41.46537": {
-      "lon": 2.2467337,
-      "lat": 41.4653686,
-      "bearing_deg": 137
+      "lon": 2.246746,
+      "lat": 41.4653473,
+      "bearing_deg": 138.8
     },
     "photo/2.24663,41.46529": {
-      "lon": 2.2466268,
-      "lat": 41.4652941,
-      "bearing_deg": 137
+      "lon": 2.2466368,
+      "lat": 41.4652765,
+      "bearing_deg": 138.8
     },
     "photo/2.24651,41.46523": {
-      "lon": 2.2465114,
-      "lat": 41.4652267,
-      "bearing_deg": 137
+      "lon": 2.246525,
+      "lat": 41.4652038,
+      "bearing_deg": 138.8
     },
     "photo/2.24704,41.46528": {
-      "lon": 2.2470377,
-      "lat": 41.4652769,
-      "bearing_deg": 137
+      "lon": 2.2470486,
+      "lat": 41.4652512,
+      "bearing_deg": 138.8
     },
     "photo/2.24692,41.46520": {
-      "lon": 2.2469224,
-      "lat": 41.4652023,
-      "bearing_deg": 137
+      "lon": 2.2469376,
+      "lat": 41.4651817,
+      "bearing_deg": 138.8
     },
     "photo/2.24682,41.46513": {
-      "lon": 2.2468167,
-      "lat": 41.4651278,
-      "bearing_deg": 137
+      "lon": 2.2468292,
+      "lat": 41.465109,
+      "bearing_deg": 138.8
     },
     "photo/2.24670,41.46506": {
-      "lon": 2.2467014,
-      "lat": 41.4650595,
-      "bearing_deg": 137
+      "lon": 2.2467183,
+      "lat": 41.4650382,
+      "bearing_deg": 138.8
     },
     "photo/2.24589,41.46586": {
       "lon": 2.2458862,
@@ -1742,28 +1728,25 @@
       "bearing_deg": 81
     },
     "photo/2.10288,41.35150": {
-      "lon": 2.1028813,
-      "lat": 41.3515038,
-      "bearing_deg": 57,
-      "covered": true
+      "lon": 2.1028716,
+      "lat": 41.3515078,
+      "bearing_deg": 57.0
     },
     "photo/2.10280,41.35159": {
-      "lon": 2.1027988,
-      "lat": 41.3515905,
-      "bearing_deg": 57,
-      "covered": true
+      "lon": 2.1027949,
+      "lat": 41.3515948,
+      "bearing_deg": 57.0
     },
     "photo/2.10273,41.35168": {
-      "lon": 2.1027259,
-      "lat": 41.3516755,
-      "bearing_deg": 57,
-      "covered": true
+      "lon": 2.1027202,
+      "lat": 41.3516796,
+      "bearing_deg": 57.0
     },
     "photo/2.10299,41.35162": {
-      "lon": 2.102992,
-      "lat": 41.3516218,
-      "bearing_deg": 147,
-      "covered": true
+      "lon": 2.1029819,
+      "lat": 41.3516203,
+      "bearing_deg": 148.0,
+      "width_m": 6
     },
     "photo/2.20233,41.45506": {
       "lon": 2.2023279,
@@ -1788,20 +1771,17 @@
     "photo/2.22890,41.44235": {
       "lon": 2.2288968,
       "lat": 41.4423509,
-      "bearing_deg": 34,
-      "covered": true
+      "bearing_deg": 34
     },
     "photo/2.22902,41.44229": {
       "lon": 2.2290232,
       "lat": 41.4422887,
-      "bearing_deg": 34,
-      "covered": true
+      "bearing_deg": 34
     },
     "photo/2.22915,41.44223": {
       "lon": 2.2291496,
       "lat": 41.4422265,
-      "bearing_deg": 34,
-      "covered": true
+      "bearing_deg": 34
     },
     "photo/2.07779,41.27936": {
       "lon": 2.0777878,
@@ -1865,33 +1845,33 @@
     },
     "manual/torribera-1": {
       "club": "way/36942168",
-      "lon": 2.2126121,
-      "lat": 41.4654977,
-      "bearing_deg": 172.0
+      "lon": 2.2126031,
+      "lat": 41.4655066,
+      "bearing_deg": 169.0
     },
     "manual/torribera-2": {
       "club": "way/36942168",
-      "lon": 2.2127593,
-      "lat": 41.4655059,
-      "bearing_deg": 172.0
+      "lon": 2.2127567,
+      "lat": 41.4655308,
+      "bearing_deg": 169.0
     },
     "manual/torribera-3": {
       "club": "way/36942168",
-      "lon": 2.2129077,
-      "lat": 41.4655142,
-      "bearing_deg": 172.0
+      "lon": 2.2129081,
+      "lat": 41.4655538,
+      "bearing_deg": 169.0
     },
     "manual/torribera-4": {
       "club": "way/36942168",
-      "lon": 2.2126862,
-      "lat": 41.4653154,
-      "bearing_deg": 172.0
+      "lon": 2.2126839,
+      "lat": 41.4653126,
+      "bearing_deg": 170.0
     },
     "manual/torribera-5": {
       "club": "way/36942168",
-      "lon": 2.2128692,
-      "lat": 41.4653301,
-      "bearing_deg": 172.0
+      "lon": 2.2128525,
+      "lat": 41.4653399,
+      "bearing_deg": 170.0
     },
     "manual/molins-1": {
       "club": "cluster/node/13720800118",
@@ -1955,77 +1935,77 @@
     },
     "manual/nick-1": {
       "club": "way/1346389090",
-      "lon": 2.1543332,
-      "lat": 41.435311,
-      "bearing_deg": 128.0
+      "lon": 2.1543439,
+      "lat": 41.4353154,
+      "bearing_deg": 128.5
     },
     "manual/nick-2": {
       "club": "way/1346389090",
-      "lon": 2.1544175,
-      "lat": 41.4353924,
-      "bearing_deg": 128.0
+      "lon": 2.1544378,
+      "lat": 41.4353974,
+      "bearing_deg": 128.5
     },
     "manual/nick-3": {
       "club": "way/1346389090",
-      "lon": 2.1545018,
-      "lat": 41.4354739,
-      "bearing_deg": 128.0
+      "lon": 2.154529,
+      "lat": 41.435481,
+      "bearing_deg": 128.5
     },
     "manual/nick-4": {
       "club": "way/1346389090",
-      "lon": 2.1545861,
-      "lat": 41.4355553,
-      "bearing_deg": 128.0
+      "lon": 2.1546239,
+      "lat": 41.4355625,
+      "bearing_deg": 128.5
     },
     "manual/nick-5": {
       "club": "way/1346389090",
-      "lon": 2.1546703,
-      "lat": 41.4356367,
-      "bearing_deg": 128.0
+      "lon": 2.154715,
+      "lat": 41.4356461,
+      "bearing_deg": 128.5
     },
     "manual/nick-6": {
       "club": "way/1346389090",
-      "lon": 2.1547546,
-      "lat": 41.4357181,
-      "bearing_deg": 128.0
+      "lon": 2.1548025,
+      "lat": 41.4357307,
+      "bearing_deg": 128.5
     },
     "manual/up-badalona-4": {
       "club": "cluster/way/296669044",
       "lon": 2.2301303,
       "lat": 41.4430077,
-      "bearing_deg": 36.0,
-      "covered": true
+      "bearing_deg": 36.0
     },
     "manual/la-salut-10": {
       "club": "way/120310737",
       "lon": 2.1567744,
       "lat": 41.4126967,
-      "bearing_deg": 150.0
+      "bearing_deg": 150.0,
+      "indoor": true
     },
     "photo/2.17063,41.41287": {
-      "lon": 2.1706339,
-      "lat": 41.4128686,
-      "bearing_deg": 131
+      "lon": 2.1706352,
+      "lat": 41.412861,
+      "bearing_deg": 136.0
     },
     "photo/2.17076,41.41296": {
-      "lon": 2.1707608,
-      "lat": 41.4129578,
-      "bearing_deg": 131
+      "lon": 2.1707579,
+      "lat": 41.4129495,
+      "bearing_deg": 135.7
     },
     "photo/2.17085,41.41302": {
-      "lon": 2.1708521,
-      "lat": 41.4130224,
-      "bearing_deg": 131
+      "lon": 2.1708478,
+      "lat": 41.4130116,
+      "bearing_deg": 135.7
     },
     "photo/2.17094,41.41309": {
-      "lon": 2.1709446,
-      "lat": 41.4130862,
-      "bearing_deg": 131
+      "lon": 2.1709517,
+      "lat": 41.4130822,
+      "bearing_deg": 135.7
     },
     "photo/2.17080,41.41258": {
-      "lon": 2.1708015,
-      "lat": 41.4125825,
-      "bearing_deg": 133
+      "lon": 2.1708099,
+      "lat": 41.4125748,
+      "bearing_deg": 135.4
     },
     "photo/2.16809,41.46019": {
       "lon": 2.1680938,
@@ -2064,14 +2044,14 @@
       "bearing_deg": 135
     },
     "photo/2.12122,41.40636": {
-      "lon": 2.1212181,
-      "lat": 41.4063551,
-      "bearing_deg": 50
+      "lon": 2.1212338,
+      "lat": 41.4063509,
+      "bearing_deg": 48.0
     },
     "photo/2.12104,41.40624": {
-      "lon": 2.1210402,
-      "lat": 41.4062366,
-      "bearing_deg": 50
+      "lon": 2.1210539,
+      "lat": 41.4062302,
+      "bearing_deg": 48.0
     },
     "photo/2.12133,41.40625": {
       "lon": 2.1213272,
@@ -2084,9 +2064,9 @@
       "bearing_deg": 50
     },
     "photo/2.12142,41.40615": {
-      "lon": 2.1214242,
-      "lat": 41.406154,
-      "bearing_deg": 50
+      "lon": 2.1214391,
+      "lat": 41.4061504,
+      "bearing_deg": 50.5
     },
     "photo/2.12123,41.40604": {
       "lon": 2.1212283,
@@ -2094,9 +2074,9 @@
       "bearing_deg": 50
     },
     "photo/2.12639,41.40499": {
-      "lon": 2.1263868,
-      "lat": 41.4049938,
-      "bearing_deg": 136
+      "lon": 2.126373,
+      "lat": 41.4049848,
+      "bearing_deg": 143.0
     },
     "photo/2.12618,41.40493": {
       "lon": 2.1261842,
@@ -2401,59 +2381,59 @@
     },
     "photo/2.19326,41.40003": {
       "club": "node/14056971801",
-      "lon": 2.1932598,
-      "lat": 41.4000299,
-      "bearing_deg": 46
+      "lon": 2.1932407,
+      "lat": 41.4000655,
+      "bearing_deg": 45.0
     },
     "photo/2.19334,41.39996": {
       "club": "node/14056971801",
-      "lon": 2.1933384,
-      "lat": 41.3999611,
-      "bearing_deg": 46
+      "lon": 2.1933278,
+      "lat": 41.3999961,
+      "bearing_deg": 45.0
     },
     "photo/2.19308,41.39990": {
       "club": "node/14056971801",
-      "lon": 2.193082,
-      "lat": 41.3998962,
-      "bearing_deg": 46
+      "lon": 2.1930663,
+      "lat": 41.3999331,
+      "bearing_deg": 45.0
     },
     "photo/2.19317,41.39983": {
       "club": "node/14056971801",
-      "lon": 2.1931665,
-      "lat": 41.3998338,
-      "bearing_deg": 46
+      "lon": 2.1931543,
+      "lat": 41.3998655,
+      "bearing_deg": 45.0
     },
     "photo/2.19341,41.39988": {
       "club": "node/14056971801",
-      "lon": 2.1934089,
-      "lat": 41.399876,
-      "bearing_deg": 46
+      "lon": 2.1933966,
+      "lat": 41.3999074,
+      "bearing_deg": 45.0
     },
     "photo/2.19325,41.39974": {
       "club": "node/14056971801",
-      "lon": 2.193249,
-      "lat": 41.3997425,
-      "bearing_deg": 46
+      "lon": 2.1932384,
+      "lat": 41.399768,
+      "bearing_deg": 45.0
     },
     "photo/2.20862,41.43823": {
-      "lon": 2.208617,
-      "lat": 41.4382346,
-      "bearing_deg": 172
+      "lon": 2.2086216,
+      "lat": 41.4382394,
+      "bearing_deg": 169.0
     },
     "photo/2.20866,41.43804": {
-      "lon": 2.2086636,
-      "lat": 41.438043,
-      "bearing_deg": 172
+      "lon": 2.2086756,
+      "lat": 41.4380462,
+      "bearing_deg": 169.0
     },
     "photo/2.20845,41.43881": {
-      "lon": 2.2084485,
-      "lat": 41.4388072,
-      "bearing_deg": 172
+      "lon": 2.2084618,
+      "lat": 41.4388202,
+      "bearing_deg": 169.0
     },
     "photo/2.20854,41.43850": {
-      "lon": 2.208536,
-      "lat": 41.438497,
-      "bearing_deg": 172
+      "lon": 2.2085524,
+      "lat": 41.4384955,
+      "bearing_deg": 169.0
     },
     "place/relation/7339960": {
       "club": "relation/7339960",
@@ -2564,34 +2544,34 @@
       "bearing_deg": 48
     },
     "photo/2.13669,41.39377": {
-      "lon": 2.136689,
-      "lat": 41.3937735,
-      "bearing_deg": 48
+      "lon": 2.1366609,
+      "lat": 41.3937673,
+      "bearing_deg": 48.5
     },
     "photo/2.13686,41.39389": {
-      "lon": 2.1368632,
-      "lat": 41.3938946,
-      "bearing_deg": 48
+      "lon": 2.1368475,
+      "lat": 41.3938942,
+      "bearing_deg": 48.5
     },
     "photo/2.13704,41.39402": {
-      "lon": 2.1370362,
-      "lat": 41.3940157,
-      "bearing_deg": 48
+      "lon": 2.1370252,
+      "lat": 41.3940186,
+      "bearing_deg": 48.5
     },
     "photo/2.13697,41.39354": {
-      "lon": 2.1369683,
-      "lat": 41.3935423,
-      "bearing_deg": 47
+      "lon": 2.1369401,
+      "lat": 41.3935407,
+      "bearing_deg": 47.5
     },
     "photo/2.13714,41.39367": {
-      "lon": 2.1371413,
-      "lat": 41.3936652,
-      "bearing_deg": 47
+      "lon": 2.1371137,
+      "lat": 41.3936629,
+      "bearing_deg": 47.5
     },
     "photo/2.13731,41.39379": {
-      "lon": 2.1373132,
-      "lat": 41.3937881,
-      "bearing_deg": 47
+      "lon": 2.1372889,
+      "lat": 41.3937865,
+      "bearing_deg": 47.5
     },
     "photo/2.14916,41.43048": {
       "lon": 2.149161,
@@ -2599,14 +2579,14 @@
       "bearing_deg": 37
     },
     "photo/2.17365,41.49242": {
-      "lon": 2.1736535,
-      "lat": 41.4924231,
-      "bearing_deg": 94
+      "lon": 2.1736442,
+      "lat": 41.4923996,
+      "bearing_deg": 97.5
     },
     "photo/2.17362,41.49227": {
-      "lon": 2.1736195,
-      "lat": 41.4922733,
-      "bearing_deg": 95
+      "lon": 2.1736208,
+      "lat": 41.4922616,
+      "bearing_deg": 98.0
     },
     "photo/2.19963,41.49538": {
       "lon": 2.1996254,
@@ -2659,9 +2639,9 @@
       "bearing_deg": 118.0
     },
     "photo/2.09804,41.47871": {
-      "lon": 2.0980354,
-      "lat": 41.4787087,
-      "bearing_deg": 115.0
+      "lon": 2.0980421,
+      "lat": 41.4787125,
+      "bearing_deg": 122.5
     },
     "photo/2.05764,41.46972": {
       "lon": 2.0576418,
@@ -2744,9 +2724,9 @@
       "bearing_deg": 52
     },
     "photo/2.15429,41.43556": {
-      "lon": 2.154293,
-      "lat": 41.4355556,
-      "bearing_deg": 39
+      "lon": 2.1542885,
+      "lat": 41.435547,
+      "bearing_deg": 38.8
     },
     "photo/2.18294,41.42645": {
       "lon": 2.1829386,
@@ -2767,6 +2747,54 @@
       "lon": 2.2137426,
       "lat": 41.41174,
       "bearing_deg": 137
+    },
+    "manual/picornell-1": {
+      "club": "relation/8347627",
+      "lon": 2.1501553,
+      "lat": 41.3662075,
+      "bearing_deg": 1.5
+    },
+    "manual/picornell-2": {
+      "club": "relation/8347627",
+      "lon": 2.1500106,
+      "lat": 41.3662109,
+      "bearing_deg": 2.0
+    },
+    "manual/dir-castillejos-single": {
+      "club": "cluster/photo/2.17063,41.41287",
+      "lon": 2.1707092,
+      "lat": 41.4125308,
+      "bearing_deg": 135.6,
+      "width_m": 6,
+      "length_m": 15.5
+    },
+    "manual/sarria-1": {
+      "club": "cluster/way/316645127",
+      "access": "private",
+      "lon": 2.1236329,
+      "lat": 41.4064579,
+      "bearing_deg": 145.3
+    },
+    "manual/sarria-2": {
+      "club": "cluster/way/316645127",
+      "access": "private",
+      "lon": 2.1237369,
+      "lat": 41.4065172,
+      "bearing_deg": 145.3
+    },
+    "manual/sarria-3": {
+      "club": "cluster/way/316645127",
+      "access": "private",
+      "lon": 2.1238387,
+      "lat": 41.4065742,
+      "bearing_deg": 145.3
+    },
+    "manual/sarria-4": {
+      "club": "cluster/way/316645127",
+      "access": "private",
+      "lon": 2.1239437,
+      "lat": 41.4066308,
+      "bearing_deg": 145.3
     }
   },
   "clubs": {
@@ -3212,11 +3240,6 @@
     "cluster/way/265313974": {
       "cafe_on_site": true
     },
-    "cluster/photo/2.13517,41.41438": {
-      "name": "Vall Parc",
-      "website": "https://www.vallparc.com/",
-      "opening_hours": "Mo-Su 06:00-24:00"
-    },
     "cluster/photo/2.08090,41.35538": {
       "changing_rooms": true,
       "lockers": true,
@@ -3318,7 +3341,7 @@
       "lockers": true,
       "cafe_on_site": true,
       "name": "DiR Sant Cugat",
-      "courts_total": 16,
+      "courts_total": 12,
       "courts_under_roof": 12
     },
     "way/1290247828": {
@@ -3553,15 +3576,6 @@
       "cafe_on_site": true,
       "parking_on_site": true
     },
-    "cluster/way/1543086123": {
-      "name": "Village Padel Club",
-      "note": {
-        "en": "Listed as temporarily out of service in the Catalan register of sports facilities. Check before you go.",
-        "es": "Figura como temporalmente fuera de servicio en el censo catalán de equipamientos deportivos. Compruébalo antes de ir.",
-        "ca": "Consta com a temporalment fora de servei al cens d'equipaments esportius de Catalunya. Comprova-ho abans d'anar-hi.",
-        "uk": "У каталонському реєстрі спортивних об'єктів позначений як тимчасово зачинений. Перевірте, перш ніж їхати."
-      }
-    },
     "cluster/photo/2.01591,41.43631": {
       "name": "Pistes municipals de tennis i pàdel del Papiol",
       "aliases": [
@@ -3692,7 +3706,24 @@
     "way/778304795",
     "way/778304796",
     "way/778304797",
-    "way/778304798"
+    "way/778304798",
+    "way/475169868#1",
+    "way/475169868#3",
+    "node/4024361523",
+    "relation/8347624",
+    "relation/8347625",
+    "way/316645127",
+    "way/316645128",
+    "way/316645129",
+    "way/316645130",
+    "way/1543086123",
+    "way/1543086124",
+    "way/1543086125",
+    "way/1543086126",
+    "way/1543086127",
+    "way/1543086128",
+    "way/1543086129",
+    "way/1543086130"
   ],
   "merge_clubs": [
     [

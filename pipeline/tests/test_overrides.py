@@ -157,3 +157,11 @@ def test_added_single_court_is_narrower(data):
     c = next(c for c in courts if c.id == "photo/single")
     assert (c.length_m, c.width_m, c.bearing_deg) == (20.0, 6.0, 65.0)
     assert to_metric(c.polygon).area == pytest.approx(120, abs=1)
+
+
+def test_an_added_court_can_be_shorter_than_the_standard(data):
+    courts, _, _ = apply(data, {"add_courts": {"photo/short": {
+        "club": "way/200", "lon": 2.1, "lat": 41.4, "bearing_deg": 65, "width_m": 6, "length_m": 15.5}}})
+    c = next(c for c in courts if c.id == "photo/short")
+    assert (c.length_m, c.width_m) == (15.5, 6.0)
+    assert to_metric(c.polygon).area == pytest.approx(93, abs=1)

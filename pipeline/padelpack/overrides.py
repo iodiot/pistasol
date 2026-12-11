@@ -13,7 +13,7 @@ ON_SITE_FIELDS = {"showers", "lockers", "changing_rooms", "racket_rental", "cafe
 CLUB_FIELDS = ({"name", "aliases", "website", "phone", "address", "opening_hours", "playtomic_url", "note", "verified",
                 "courts_total", "courts_under_roof"}
                | ON_SITE_FIELDS)
-ADD_FIELDS = {"club", "lon", "lat", "bearing_deg", "width_m"} | (COURT_FIELDS - {"bearing_deg"})
+ADD_FIELDS = {"club", "lon", "lat", "bearing_deg", "width_m", "length_m"} | (COURT_FIELDS - {"bearing_deg"})
 LANGUAGES = {"en", "es", "ca", "uk"}
 
 
@@ -27,11 +27,12 @@ def _added_court(cid: str, fields: dict) -> Court:
     if "bearing_deg" in fields:
         centre = to_metric(point)
         width = float(fields.get("width_m", NOMINAL_WIDTH_M))       # a single court is as long, but 6 m wide
-        hl, hw = NOMINAL_LENGTH_M / 2, width / 2
+        length = float(fields.get("length_m", NOMINAL_LENGTH_M))    # some single courts are shorter still
+        hl, hw = length / 2, width / 2
         rect = rotate(box(centre.x - hw, centre.y - hl, centre.x + hw, centre.y + hl), -fields["bearing_deg"],
                       origin=(centre.x, centre.y))
         court.polygon, court.bearing_deg, court.plausible = to_wgs84(rect), float(fields["bearing_deg"]), True
-        court.length_m, court.width_m = NOMINAL_LENGTH_M, width
+        court.length_m, court.width_m = length, width
     for key, value in fields.items():
         if key in COURT_FIELDS - {"bearing_deg"}:
             setattr(court, key, value)
