@@ -29,6 +29,13 @@ struct TimeControls: View {
                         .offset(x: x - 12)
                 }
                 .frame(height: 28)
+                .accessibilityElement()
+                .accessibilityLabel(Text("Time of day"))
+                .accessibilityValue(Text(label(value)))
+                .accessibilityAdjustableAction { way in
+                    let minutes = min(max(value + (way == .increment ? 30 : -30), range.lowerBound), range.upperBound)
+                    model.date = dateForSlider(minutes: minutes, day: model.date, timeZone: model.timeZone)
+                }
                 // a finger's width above and below takes hold too, before the card does
                 .contentShape(Rectangle().inset(by: -14))
                 .highPriorityGesture(DragGesture(minimumDistance: 0)
@@ -56,6 +63,8 @@ struct TimeControls: View {
             .font(StyleE.serif(10))
             .foregroundStyle(Color(StyleE.secondaryText))
         }
+        // the iPhone Duo folded under the finger: this slider goes, and another comes
+        .onDisappear { if model.isScrubbing { letGo() } }
         .onChange(of: held) { _, held in if held { Haptics.prepare() } else { letGo() } }
         // under the finger: a tick every half hour, a firmer one where the sun comes or goes
         .onChange(of: notch) { before, now in

@@ -47,3 +47,14 @@ private let evening = AppLike.local("2026-12-10T18:00")
     t.cameBack(at: morning.addingTimeInterval(90_000))
     #expect(t.date == evening)
 }
+
+@Test func aPickedHourIsTheSameHourInACityOfAnotherTimeZone() {
+    let madrid = TimeZone(identifier: "Europe/Madrid")!, lisbon = TimeZone(identifier: "Europe/Lisbon")!
+    var t = ShownTime(now: morning)
+    t.pick(evening)
+    t.move(from: madrid, to: lisbon)
+    #expect(t.date == evening.addingTimeInterval(3600))      // six in the evening there, too
+    var now = ShownTime(now: morning)
+    now.move(from: madrid, to: lisbon)
+    #expect(now.date == morning && now.isNow)                // now is now everywhere
+}

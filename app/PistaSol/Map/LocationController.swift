@@ -75,7 +75,8 @@ final class LocationController: NSObject, CLLocationManagerDelegate {
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        guard let last = locations.last else { return }
+        // the first fix may be the phone's last one from before a flight
+        guard let last = locations.last, -last.timestamp.timeIntervalSinceNow < 300 else { return }
         MainActor.assumeIsolated {
             location = last.coordinate
             let p = GeoPoint(lon: last.coordinate.longitude, lat: last.coordinate.latitude)

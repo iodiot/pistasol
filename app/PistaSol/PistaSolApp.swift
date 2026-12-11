@@ -29,7 +29,9 @@ struct PistaSolApp: App {
             // the newest list of cities, and newer data for the ones on the phone (again after a few hours away)
             .task { await cities.start() }
             .onChange(of: scenePhase, initial: true) { _, phase in
+                if phase == .background { cities.left() }
                 guard phase == .active else { return }
+                cities.cameBack()
                 Rating.used()
                 Task { await cities.start() }
             }
@@ -38,6 +40,7 @@ struct PistaSolApp: App {
                    isPresented: Binding(get: { cities.offer != nil }, set: { if !$0 { cities.offer = nil } }),
                    presenting: cities.offer) { entry in
                 Button(String(localized: "Download", bundle: .app)) {
+                    cities.model?.toast = String(localized: "Downloading \(entry.name)…", bundle: .app)
                     Task { await cities.download(entry, thenShow: true) }
                 }
                 Button(String(localized: "Not now", bundle: .app), role: .cancel) {}
@@ -159,6 +162,7 @@ struct ContentView: View {
         // new data for the city waits while something is open over the map
         .onChange(of: isBusy, initial: true) { _, busy in
             model.isBusy = busy
+            model.isOccupied = busy && !showCities
             guard !busy else { return }
             Task {
                 // what was open has to be off the screen first
@@ -238,10 +242,13 @@ struct BottomPanel: View {
     }
     /// How far the card follows a finger dragging it down.
     @State private var dragDown: CGFloat = 0
+    /// A finger drags it. The system clears it even when it takes the touch away, where a gesture's end never comes.
+    @GestureState private var pulling = false
 
     /// Pulled down by its top edge, an open card folds and a folded one closes; pulled up, it opens.
     private var pull: some Gesture {
         DragGesture(minimumDistance: 6, coordinateSpace: .global)
+            .updating($pulling) { _, pulling, _ in pulling = true }
             .onChanged { g in
                 if dragDown == 0 { Haptics.prepare() }
                 dragDown = max(0, g.translation.height)
@@ -308,6 +315,7 @@ struct BottomPanel: View {
             TimeControls(model: model)
         }
         .onChange(of: model.selectedCourtID) { _, id in if id == nil { expanded = false } }
+        .onChange(of: pulling) { _, pulling in if !pulling, dragDown != 0 { withAnimation(.snappy) { dragDown = 0 } } }
         .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, side ? 8 : 4)
         .frame(maxWidth: side ? nil : .infinity, alignment: .leading)
         .background { cardShape }

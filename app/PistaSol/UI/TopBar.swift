@@ -213,7 +213,7 @@ struct CityPicker: View {
         let progress = cities.progress[entry.id]
         return HStack(spacing: 12) {
             Button {
-                if installed {
+                if cities.isInstalled(entry.id) {
                     card.close { cities.show(entry.id) }
                 } else {
                     Task { await cities.download(entry, thenShow: true) }
@@ -255,7 +255,7 @@ struct CityPicker: View {
         }
         .padding(.vertical, 10)
         .contextMenu {
-            if cities.isDownloaded(entry.id), !current {
+            if cities.isInstalled(entry.id), !current {
                 Button(String(localized: "Delete download", bundle: .app), systemImage: "trash", role: .destructive) {
                     cities.deleteDownload(entry.id)
                 }

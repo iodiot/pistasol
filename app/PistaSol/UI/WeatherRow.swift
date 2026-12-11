@@ -99,6 +99,13 @@ struct WeatherRow: View {
             }
             .accessibilityLabel(Text("Apple Weather, legal information"))
             .fixedSize()
+        } else {
+            // the mark has not come yet, or could not be had
+            Link(destination: URL(string: "https://weatherkit.apple.com/legal-attribution.html")!) {
+                Text(verbatim: "\u{F8FF} Weather").font(.system(size: 10)).foregroundStyle(Color(StyleE.secondaryText))
+            }
+            .accessibilityLabel(Text("Apple Weather, legal information"))
+            .fixedSize()
         }
     }
 

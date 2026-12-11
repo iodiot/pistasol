@@ -37,6 +37,9 @@ final class CardControl {
 
     fileprivate func pulled(_ dy: CGFloat) { if !inSheet { drag = max(0, dy) } }
 
+    /// The touch was taken away (an alert, a call): the card goes back to its place.
+    fileprivate func letGo() { if shown, drag != 0 { withAnimation(.snappy) { drag = 0 } } }
+
     fileprivate func released(_ dy: CGFloat, predicted: CGFloat) {
         if inSheet { return }
         if max(dy, predicted * 0.5) > 90 {
@@ -129,6 +132,8 @@ struct CardHeader<Accessory: View>: View {
     var back: (() -> Void)?
     @ViewBuilder var accessory: Accessory
     @Environment(CardControl.self) private var control
+    /// A finger pulls the card. The system clears it even when it takes the touch away, where a gesture's end never comes.
+    @GestureState private var pulling = false
 
     init(_ title: LocalizedStringKey, back: (() -> Void)? = nil, @ViewBuilder accessory: () -> Accessory = { EmptyView() }) {
         self.title = title
@@ -175,9 +180,11 @@ struct CardHeader<Accessory: View>: View {
         .contentShape(Rectangle())
         .gesture(
             DragGesture(minimumDistance: 6, coordinateSpace: .global)
+                .updating($pulling) { _, pulling, _ in pulling = true }
                 .onChanged { control.pulled($0.translation.height) }
                 .onEnded { control.released($0.translation.height, predicted: $0.predictedEndTranslation.height) }
         )
+        .onChange(of: pulling) { _, pulling in if !pulling { control.letGo() } }
     }
 
     private func icon(_ name: String) -> some View {

@@ -82,3 +82,15 @@ private func range(_ from: Int, _ to: Int) -> OpeningWeek.Range { .init(from: fr
     club.website = nil
     #expect(CourtFix(court: openCourt(bearing: 0), club: club, onSite: []).changes.isEmpty)
 }
+
+@Test func aBreakLiesInsideTheHours() throws {
+    func broken(_ hours: String) throws -> String {
+        var week = try #require(OpeningWeek("Mo-Su " + hours))
+        week.addBreak(in: week.groups[0].id)
+        return week.text
+    }
+    #expect(try broken("09:00-22:00") == "Mo-Su 09:00-14:00,16:00-22:00")
+    #expect(try broken("17:00-23:00") == "Mo-Su 17:00-19:30,20:30-23:00")
+    #expect(try broken("09:30-14:00") == "Mo-Su 09:30-11:00,12:00-14:00")
+    #expect(try broken("18:00-02:00") == "Mo-Su 18:00-21:30,22:30-02:00")
+}

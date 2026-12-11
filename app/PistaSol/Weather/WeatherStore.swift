@@ -79,11 +79,11 @@ final class WeatherStore {
                     failedAt[key] = Date()
                 }
             }
+            if attribution == nil { attribution = try? await WeatherService.shared.attribution }
             if let a = try? await airClient.day(lat: location.lat, lon: location.lon, day: day, timeZone: timeZone) {
                 air[key] = a
                 log.notice("air loaded \(place, privacy: .public)")
             }
-            if attribution == nil { attribution = try? await WeatherService.shared.attribution }
         }
     }
 }

@@ -80,10 +80,17 @@ public struct OpeningWeek: Sendable, Equatable {
 
     public mutating func removeGroup(_ id: Group.ID) { groups.removeAll { $0.id == id } }
 
-    /// Closed for a while in the middle of the day.
+    /// Closed for a while in the middle of the day: from two to four where the club is open then, else an hour halfway.
     public mutating func addBreak(in id: Group.ID) {
         guard let i = groups.firstIndex(where: { $0.id == id }), let only = groups[i].ranges.first else { return }
-        groups[i].ranges = [Range(from: only.from, to: 14 * 60), Range(from: 16 * 60, to: only.to)]
+        let end = only.to > only.from ? only.to : only.to + 24 * 60
+        var pause = (from: 14 * 60, to: 16 * 60)
+        if only.from + 30 > pause.from || pause.to > end - 30 {
+            let middle = (only.from + end) / 2 / 30 * 30
+            pause = (middle - 30, middle + 30)
+            guard pause.from > only.from, pause.to < end else { return }
+        }
+        groups[i].ranges = [Range(from: only.from, to: pause.from % (24 * 60)), Range(from: pause.to % (24 * 60), to: only.to)]
     }
 
     public mutating func removeBreak(in id: Group.ID) {

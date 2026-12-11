@@ -106,13 +106,16 @@ public func decodeOpenMeteoForecast(_ data: Data, timeZone: TimeZone) throws -> 
     f.timeZone = timeZone
     f.dateFormat = "yyyy-MM-dd'T'HH:mm"
     return ForecastDay(hours: h.time.enumerated().compactMap { i, t in
-        func at<T>(_ a: [T?]) -> T? { i < a.count ? a[i] : nil }
+        func at<T>(_ i: Int, _ a: [T?]) -> T? { i < a.count ? a[i] : nil }
+        func at<T>(_ a: [T?]) -> T? { at(i, a) }
+        // rain and gusts are those of the hour that ends then: this hour's come with the next
+        func ahead<T>(_ a: [T?]) -> T? { at(i + 1, a) ?? at(a) }
         guard let date = f.date(from: t), let temp = at(h.temperature_2m), let wind = at(h.wind_speed_10m) else { return nil }
         return HourlyWeather(date: date, temperatureC: temp, feelsLikeC: at(h.apparent_temperature) ?? temp,
-                             windKmh: wind, gustKmh: at(h.wind_gusts_10m) ?? wind,
+                             windKmh: wind, gustKmh: ahead(h.wind_gusts_10m) ?? wind,
                              windFromDeg: at(h.wind_direction_10m) ?? 0,
-                             rainChance: (at(h.precipitation_probability) ?? 0) / 100,
-                             rainMm: at(h.precipitation) ?? 0,
+                             rainChance: (ahead(h.precipitation_probability) ?? 0) / 100,
+                             rainMm: ahead(h.precipitation) ?? 0,
                              uvIndex: Int((at(h.uv_index) ?? 0).rounded()),
                              symbol: symbolForWMO(at(h.weather_code) ?? 3, isDay: (at(h.is_day) ?? 1) == 1))
     })

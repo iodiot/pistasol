@@ -8,6 +8,8 @@ struct FixSheet: View {
     let court: Court
     @State private var fix: CourtFix
     @State private var id = UUID().uuidString
+    /// What was sent last, for a second try to be known from a changed correction.
+    @State private var tried: String?
     @State private var sending = false
     @State private var sent = false
     @State private var canSend = true
@@ -194,6 +196,9 @@ struct FixSheet: View {
         sending = true
         let comment = fix.comment.trimmingCharacters(in: .whitespacesAndNewlines)
         let summary = [comment, fix.summary].filter { !$0.isEmpty }.joined(separator: "\n")
+        // a try that seemed to fail may have arrived: the same again is one record, but what was changed since is another
+        if let tried, tried != summary { id = UUID().uuidString }
+        tried = summary
         let (id, report, city, court) = (id, report, model.pack.manifest.city, court.id)
         Task {
             do {

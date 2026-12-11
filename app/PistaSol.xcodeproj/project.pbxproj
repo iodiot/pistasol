@@ -35,6 +35,7 @@
 		B88A039F0D7664E1DF2DBB84 /* CourtSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F749CD9BD8407B88D0DFF4E1 /* CourtSheet.swift */; };
 		C19B0E8462E7590D652B53F9 /* CourtDiagram.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DFA0910ADE3690D8A42EAFE /* CourtDiagram.swift */; };
 		CEA47722E735ACA8EC859411 /* ShadowFeatures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C61D7FD5E8267A26F78BF55 /* ShadowFeatures.swift */; };
+		CF0565D5290126469629B5DF /* PackDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 176159629007BFA7B8DA4783 /* PackDownloader.swift */; };
 		D2CE7607B7F38409A75BFDEC /* Rating.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF1B8C90A9DA5049BC83F974 /* Rating.swift */; };
 		D354FFB947862E5635547D6F /* LocationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8443520832832F7F6233F14E /* LocationController.swift */; };
 		DBAFCBAAF0E1A76795BB9557 /* style-e.json in Resources */ = {isa = PBXBuildFile; fileRef = 34EFE49C172BF75948A0AC8D /* style-e.json */; };
@@ -54,6 +55,7 @@
 		0FAE64C26547BBDA27C2F7C9 /* FixSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FixSheet.swift; sourceTree = "<group>"; };
 		10A50D506897BA1D3D168971 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		115F82B05C421EB005C59012 /* WeatherStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherStore.swift; sourceTree = "<group>"; };
+		176159629007BFA7B8DA4783 /* PackDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackDownloader.swift; sourceTree = "<group>"; };
 		22A1E06C201B70490C46B339 /* FirstCityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstCityView.swift; sourceTree = "<group>"; };
 		2985584A0EEB7413E9FCD4F4 /* CityStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityStore.swift; sourceTree = "<group>"; };
 		2D7750E78559CB3B5CFCCF78 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -182,6 +184,7 @@
 			isa = PBXGroup;
 			children = (
 				2985584A0EEB7413E9FCD4F4 /* CityStore.swift */,
+				176159629007BFA7B8DA4783 /* PackDownloader.swift */,
 			);
 			path = Cities;
 			sourceTree = "<group>";
@@ -342,6 +345,7 @@
 				D354FFB947862E5635547D6F /* LocationController.swift in Sources */,
 				AD5732B1168E7EB805FA0830 /* MapCoordinator.swift in Sources */,
 				A2359628100002A844C12E80 /* MapView.swift in Sources */,
+				CF0565D5290126469629B5DF /* PackDownloader.swift in Sources */,
 				59872AAD596D789A83AE23ED /* PistaSolApp.swift in Sources */,
 				D2CE7607B7F38409A75BFDEC /* Rating.swift in Sources */,
 				83554839480531FC6374A77A /* SearchSheet.swift in Sources */,

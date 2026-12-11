@@ -39,6 +39,16 @@ public struct ShownTime: Sendable, Equatable {
     /// The clock moved on.
     public mutating func tick(now: Date) { if isNow { date = now } }
 
+    /// Another city: an hour the person picked stays that hour on its clocks.
+    public mutating func move(from old: TimeZone, to new: TimeZone) {
+        guard !isNow else { return }
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = old
+        let wall = cal.dateComponents([.year, .month, .day, .hour, .minute, .second], from: date)
+        cal.timeZone = new
+        date = cal.date(from: wall) ?? date
+    }
+
     public mutating func left(at now: Date) { leftAt = now }
 
     public mutating func cameBack(at now: Date) {

@@ -26,6 +26,18 @@ private func words(_ folded: String) -> [String] {
     folded.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).map(String.init)
 }
 
+/// The words of a name with those an apostrophe or a number runs together taken apart: "d'Hebron" is "d", "hebron" and
+/// "7Padel" is "7", "padel".
+private func apart(_ s: String) -> [String] {
+    var t = ""
+    for ch in s {
+        if "'’`".contains(ch) { t.append(" "); continue }
+        if let last = t.last, ch.isLetter && last.isNumber || ch.isNumber && last.isLetter { t.append(" ") }
+        t.append(ch)
+    }
+    return words(fold(t))
+}
+
 /// Every word of the query matches the text: as the start of one of its words ("montj" → "Montjuïc"), or as the
 /// initials of words in a row, little words skipped ("cn" → "Club Natació", "cem" → "Complex Esportiu Municipal").
 private func wordsMatch(_ query: [String], _ folded: String) -> Bool {
@@ -52,24 +64,27 @@ public func searchClubsAndCourts(_ query: String, clubs: [Club], courts: [Court]
     guard !q.isEmpty else { return [] }
     let qWords = words(q)
     guard !qWords.isEmpty else { return [] }
-    func matches(_ folded: String) -> Bool { folded.contains(q) || wordsMatch(qWords, folded) }
+    let qApart = apart(query)
+    func matches(_ text: String) -> Bool {
+        let folded = fold(text)
+        return folded.contains(q) || wordsMatch(qWords, folded) || wordsMatch(qApart, apart(text).joined(separator: " "))
+    }
     let firstCourt = Dictionary(courts.compactMap { c in c.clubID.map { ($0, c) } }, uniquingKeysWith: { a, _ in a })
     var scored: [(Int, SearchHit)] = []
     for club in clubs {
         guard let court = firstCourt[club.id] else { continue }
         let name = club.name.map(fold) ?? ""
-        let address = club.address.map(fold) ?? ""
         let title = club.name ?? "Padel court"
         var hit = SearchHit(clubID: club.id, courtID: court.id, title: title, subtitle: club.address ?? "", center: club.center)
         let rank: Int
         if name.hasPrefix(q) { rank = 0 }
-        else if matches(name) { rank = 1 }
-        else if let alias = club.aliases.first(where: { fold($0).hasPrefix(q) }) ?? club.aliases.first(where: { matches(fold($0)) }) {
+        else if matches(club.name ?? "") { rank = 1 }
+        else if let alias = club.aliases.first(where: { fold($0).hasPrefix(q) }) ?? club.aliases.first(where: matches) {
             rank = fold(alias).hasPrefix(q) ? 0 : 1
             // a named club shows the name that was searched for, its own beneath; an unnamed one the place it is in
             if club.name != nil { hit.title = alias; hit.subtitle = title } else { hit.subtitle = alias }
         }
-        else if matches(address) { rank = 2 }
+        else if matches(club.address ?? "") { rank = 2 }
         else { continue }
         scored.append((rank, hit))
     }

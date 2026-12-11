@@ -25,6 +25,9 @@ final class CityStore {
     var offer: CityEntry?
 
     private let packsRoot: URL
+    /// The cities whose packs are on the phone.
+    private var installed: Set<String> = []
+    private static let stagingPrefix = ".staging-"
     /// The list was fetched from the release at this launch (until then downloads wait: an old list's hashes fail).
     private(set) var indexIsFresh = false
     /// Fetching the list failed (no connection): the first launch says so and offers to try again.
@@ -43,7 +46,13 @@ final class CityStore {
     private var retryAt: [String: Date] = [:]
     /// A newer pack of the city on screen is on the phone; it shows once nothing is open over the map.
     private var newDataWaits: String?
+    /// A city whose download ended while something was open over the map: it shows once nothing is.
+    private var cityWaits: String?
+    /// The city the person asked for last.
+    private var wanted: String?
     private var locationHandled = false
+    /// When the app went to the background.
+    private var leftAt: Date?
     /// Where the person was when their city came up or was offered: the map opens there.
     private var here: GeoPoint?
     /// The person picked a city in the menu: where they are no longer decides.
@@ -59,6 +68,13 @@ final class CityStore {
         values.isExcludedFromBackup = true
         try? root.setResourceValues(values)
         index = Self.cachedIndex(packsRoot) ?? Self.bundledIndex() ?? CityIndex(format: 1, cities: [])
+        let folders = (try? FileManager.default.contentsOfDirectory(at: packsRoot, includingPropertiesForKeys: [.contentModificationDateKey])) ?? []
+        installed = Set(folders.map(\.lastPathComponent).filter { !$0.hasPrefix(".") && directory(for: $0) != nil })
+        // a download that broke off is taken up again within a day; after that its files only take room
+        for folder in folders where folder.lastPathComponent.hasPrefix(Self.stagingPrefix) {
+            let last = (try? folder.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+            if last.map({ Date().timeIntervalSince($0) > 24 * 3600 }) ?? true { try? FileManager.default.removeItem(at: folder) }
+        }
 
         // the city shown last time, else any city on the phone; with none, the first launch asks for one
         let saved = UserDefaults.standard.string(forKey: "PSCity")
@@ -94,7 +110,7 @@ final class CityStore {
         return downloaded
     }
 
-    func isInstalled(_ id: String) -> Bool { directory(for: id) != nil }
+    func isInstalled(_ id: String) -> Bool { installed.contains(id) }
 
     /// A newer pack of an installed city is on the list.
     func hasUpdate(_ entry: CityEntry) -> Bool {
@@ -112,7 +128,11 @@ final class CityStore {
 
     /// Shows an installed city, keeping the day on the slider. Remembered for the next launch.
     func show(_ id: String, chosenByPerson: Bool = true) {
-        if chosenByPerson { chosen = true }
+        if chosenByPerson {
+            chosen = true
+            wanted = id
+        }
+        cityWaits = nil
         guard id != currentCity, let dir = directory(for: id),
               let next = AppModel.load(directory: dir, launchArguments: false) else { return }
         if let old = model { next.takeTime(from: old) }
@@ -125,9 +145,13 @@ final class CityStore {
         UserDefaults.standard.set(id, forKey: "PSCity")
     }
 
-    /// The newer data of the city on screen, once there is nothing open that it would close: with the same court, place
-    /// on the map, time and filters.
+    /// What waited until there is nothing open that it would close: another city the person asked for, or newer data of
+    /// the one on screen, with the same court, place on the map, time and filters.
     func showNewData() {
+        if let id = cityWaits, model?.isBusy != true {
+            show(id)
+            return
+        }
         guard let id = newDataWaits, id == currentCity, let old = model, !old.isBusy, let dir = directory(for: id),
               let next = AppModel.load(directory: dir, launchArguments: false) else { return }
         newDataWaits = nil
@@ -137,9 +161,9 @@ final class CityStore {
     }
 
     /// Where the person is: the city they are in comes up by itself when it is downloaded, and is offered when it
-    /// is not. Once a launch, and not after they picked a city themselves.
+    /// is not. Once a visit to the app, and not after they picked a city themselves or while they are busy with something.
     func locationChanged(_ p: GeoPoint) {
-        guard !locationHandled, !chosen, let here = index.city(at: p) else { return }
+        guard !locationHandled, !chosen, model?.isBusy != true, let here = index.city(at: p) else { return }
         locationHandled = true
         guard here.id != currentCity else { return }
         self.here = p
@@ -151,70 +175,94 @@ final class CityStore {
         }
     }
 
+    func left() { leftAt = Date() }
+
+    /// After a while away the person may be in another city.
+    func cameBack() {
+        if let leftAt, Date().timeIntervalSince(leftAt) >= ShownTime.awayMax {
+            locationHandled = false
+            chosen = false
+        }
+        leftAt = nil
+    }
+
     // MARK: - Downloads
 
-    /// Downloads a city's pack and shows it when `thenShow`. `unasked`: an update by itself, which keeps off a mobile
-    /// network and says nothing when it fails.
+    /// Downloads a city's pack and shows it when `thenShow`, unless the person picked another city meanwhile.
+    /// `unasked`: an update by itself, which keeps off a mobile network and says nothing when it fails.
     func download(_ listed: CityEntry, thenShow: Bool, unasked: Bool = false) async {
+        if thenShow { wanted = listed.id }
         guard progress[listed.id] == nil else { return }
         progress[listed.id] = 0
-        failed = nil
+        defer { progress[listed.id] = nil }
+        if !unasked { failed = nil }
         // an old list's files are not there any more
         if !indexIsFresh { await refreshIndex() }
-        let entry = index.usable.first { $0.id == listed.id } ?? listed
-        let staging = packsRoot.appending(path: ".staging-\(entry.id)", directoryHint: .isDirectory)
-        let final = packsRoot.appending(path: entry.id, directoryHint: .isDirectory)
-        let fm = FileManager.default
         do {
-            try? fm.removeItem(at: staging)
-            try fm.createDirectory(at: staging, withIntermediateDirectories: true)
-            // files the phone already has, unchanged (the map tiles, most often), are copied rather than downloaded
-            let have = await Self.hashes(of: entry.files.map(\.name), in: final)
-            let fetch = entry.filesToFetch(have: have)
-            for file in entry.files where !fetch.contains(file) {
-                try fm.copyItem(at: final.appending(path: file.name), to: staging.appending(path: file.name))
-            }
-            let total = Double(max(1, fetch.reduce(0) { $0 + $1.bytes }))
-            var done = 0
-            for file in fetch {
-                let base = done
-                try await Self.fetch(file, to: staging.appending(path: file.name), anyNetwork: !unasked) { [weak self] written in
-                    await MainActor.run { self?.progress[entry.id] = Double(base + written) / total }
-                }
-                done += file.bytes
-            }
-            _ = try CityPack(directory: staging)   // it opens: the pack is whole
-            try? fm.removeItem(at: final)
-            try fm.moveItem(at: staging, to: final)
-            progress[entry.id] = nil
-            retryAt[entry.id] = nil
-            if entry.id == currentCity {
-                newDataWaits = entry.id
-                showNewData()
-            } else if thenShow || model == nil {
-                show(entry.id)
+            do {
+                try await fetchPack(index.usable.first { $0.id == listed.id } ?? listed, anyNetwork: !unasked)
+            } catch URLError.cannotDecodeContentData {
+                // not the file on the list: the data changed since, and the new list has the new file's hash
+                await refreshIndex()
+                guard let fresh = index.usable.first(where: { $0.id == listed.id }) else { throw URLError(.cannotDecodeContentData) }
+                try await fetchPack(fresh, anyNetwork: !unasked)
             }
         } catch {
-            try? fm.removeItem(at: staging)
-            progress[entry.id] = nil
-            if unasked { retryAt[entry.id] = Date().addingTimeInterval(15 * 60) } else { failed = entry.id }
-            // not the file on the list: the data changed since, and the next try needs the new list
-            if (error as? URLError)?.code == .cannotDecodeContentData {
-                lastCheck = nil
-                indexIsFresh = false
-                if model == nil { await refreshIndex() }
+            if unasked { retryAt[listed.id] = Date().addingTimeInterval(15 * 60) } else {
+                failed = listed.id
+                model?.toast = String(localized: "The download of \(listed.name) failed. Try again.", bundle: .app)
             }
+            return
         }
+        installed.insert(listed.id)
+        retryAt[listed.id] = nil
+        if listed.id == currentCity {
+            newDataWaits = listed.id
+            showNewData()
+        } else if model == nil || thenShow && wanted == listed.id {
+            if model?.isOccupied == true { cityWaits = listed.id } else { show(listed.id) }
+        }
+    }
+
+    /// Brings a city's pack to the phone, whole and checked, in place of the one there.
+    private func fetchPack(_ entry: CityEntry, anyNetwork: Bool) async throws {
+        let staging = packsRoot.appending(path: Self.stagingPrefix + entry.id, directoryHint: .isDirectory)
+        let final = packsRoot.appending(path: entry.id, directoryHint: .isDirectory)
+        let fm = FileManager.default
+        try fm.createDirectory(at: staging, withIntermediateDirectories: true)
+        let names = entry.files.map(\.name)
+        // the files that came before a download broke off are still good
+        let came = await Self.hashes(of: names, in: staging)
+        let missing = entry.filesToFetch(have: came)
+        for file in missing { try? fm.removeItem(at: staging.appending(path: file.name)) }
+        // files the phone already has, unchanged (the map tiles, most often), are copied rather than downloaded
+        let have = await Self.hashes(of: missing.map(\.name), in: final)
+        let fetch = entry.filesToFetch(have: came.merging(have) { a, _ in a })
+        for file in missing where !fetch.contains(file) {
+            try fm.copyItem(at: final.appending(path: file.name), to: staging.appending(path: file.name))
+        }
+        let total = Double(max(1, fetch.reduce(0) { $0 + $1.bytes }))
+        var done = 0
+        for file in fetch {
+            let base = done
+            try await Self.fetch(file, to: staging.appending(path: file.name), anyNetwork: anyNetwork) { [weak self] written in
+                Task { @MainActor in
+                    guard let self, self.progress[entry.id] != nil else { return }
+                    self.progress[entry.id] = max(self.progress[entry.id] ?? 0, min(1, Double(base + written) / total))
+                }
+            }
+            done += file.bytes
+        }
+        _ = try CityPack(directory: staging)   // it opens: the pack is whole
+        try? fm.removeItem(at: final)
+        try fm.moveItem(at: staging, to: final)
     }
 
     /// Removes a downloaded city (not the one on screen).
     func deleteDownload(_ id: String) {
         guard id != currentCity else { return }
         try? FileManager.default.removeItem(at: packsRoot.appending(path: id, directoryHint: .isDirectory))
-    }
-
-    func isDownloaded(_ id: String) -> Bool {
-        FileManager.default.fileExists(atPath: packsRoot.appending(path: "\(id)/manifest.json").path(percentEncoded: false))
+        installed.remove(id)
     }
 
     /// SHA-256 of the files a city's folder already holds, by name.
@@ -231,42 +279,18 @@ final class CityStore {
         return out
     }
 
-    /// Streams a file to disk, hashing it on the way, and fails when the hash is not the list's.
+    /// Downloads a file and fails when its hash is not the list's.
     nonisolated private static func fetch(_ file: PackFile, to dest: URL, anyNetwork: Bool,
-                                          progress: @Sendable (Int) async -> Void) async throws {
+                                          progress: @escaping @Sendable (Int) -> Void) async throws {
         var request = URLRequest(url: file.url)
         request.allowsExpensiveNetworkAccess = anyNetwork
         request.allowsConstrainedNetworkAccess = anyNetwork
-        let (bytes, response) = try await URLSession.shared.bytes(for: request)
-        if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
-            throw URLError(.badServerResponse)
+        try await PackDownloader.shared.download(request, to: dest, progress: progress)
+        let hash = await hashes(of: [dest.lastPathComponent], in: dest.deletingLastPathComponent())[dest.lastPathComponent]
+        guard hash == file.sha256.lowercased() else {
+            try? FileManager.default.removeItem(at: dest)
+            throw URLError(.cannotDecodeContentData)
         }
-        FileManager.default.createFile(atPath: dest.path(percentEncoded: false), contents: nil)
-        let handle = try FileHandle(forWritingTo: dest)
-        defer { try? handle.close() }
-        var hasher = SHA256()
-        var buffer: [UInt8] = []
-        let chunk = 1 << 20
-        buffer.reserveCapacity(chunk)
-        var written = 0
-        func flush() throws {
-            guard !buffer.isEmpty else { return }
-            hasher.update(data: buffer)
-            try handle.write(contentsOf: buffer)
-            written += buffer.count
-            buffer.removeAll(keepingCapacity: true)
-        }
-        for try await byte in bytes {
-            buffer.append(byte)
-            if buffer.count == chunk {
-                try flush()
-                await progress(written)
-            }
-        }
-        try flush()
-        await progress(written)
-        let digest = hasher.finalize().map { String(format: "%02x", $0) }.joined()
-        guard digest == file.sha256.lowercased() else { throw URLError(.cannotDecodeContentData) }
     }
 
     // MARK: - The list of cities
@@ -294,13 +318,13 @@ final class CityStore {
 
     private func updateInstalled() async {
         guard indexIsFresh, networkIsFree else { return }
-        var installed: [String: String] = [:]
+        var versions: [String: String] = [:]
         for entry in index.usable {
             if let dir = directory(for: entry.id), let pack = try? CityPack(directory: dir) {
-                installed[entry.id] = pack.manifest.version
+                versions[entry.id] = pack.manifest.version
             }
         }
-        for entry in index.updates(installed: installed) where progress[entry.id] == nil {
+        for entry in index.updates(installed: versions) where progress[entry.id] == nil {
             if let wait = retryAt[entry.id], wait > Date() { continue }
             await download(entry, thenShow: false, unasked: true)
         }

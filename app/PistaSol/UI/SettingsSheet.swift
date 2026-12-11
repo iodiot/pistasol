@@ -115,6 +115,10 @@ extension SettingsSheet {
                         ProgressView(value: progress).frame(width: 110)
                     }
                 } else if let update = cities.currentUpdate {
+                    if cities.failed == manifest.city {
+                        Text(String(localized: "The download of \(manifest.name) failed. Try again.", bundle: .app))
+                            .font(StyleE.serif(13)).foregroundStyle(Color(StyleE.accent))
+                    }
                     let size = update.sizeText
                     Button {
                         Task { await cities.download(update, thenShow: false) }

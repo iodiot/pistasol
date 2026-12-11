@@ -42,7 +42,7 @@ func hour(_ iso: String, temp: Double = 22, gust: Double = 10, wind: Double = 6,
 @Test func decodesOpenMeteoForecastHours() throws {
     let tz = TimeZone(identifier: "Europe/Madrid")!
     let json = """
-    {"hourly":{"time":["2026-12-10T12:00","2026-12-10T22:00"],
+    {"hourly":{"time":["2026-12-10T12:00","2026-12-10T13:00"],
      "temperature_2m":[16.4,11.0],"apparent_temperature":[15.1,9.8],
      "wind_speed_10m":[12.0,5.0],"wind_gusts_10m":[25.0,9.0],"wind_direction_10m":[315,90],
      "precipitation_probability":[10,80],"precipitation":[0.0,1.2],"uv_index":[2.6,0.0],
@@ -52,9 +52,9 @@ func hour(_ iso: String, temp: Double = 22, gust: Double = 10, wind: Double = 6,
     #expect(day.hours.count == 2)
     let noon = day.hours[0]
     #expect(noon.temperatureC == 16.4)
-    #expect(noon.gustKmh == 25)
+    #expect(noon.gustKmh == 9)       // from noon to one: Open-Meteo gives gusts and rain for the hour before
     #expect(noon.windFromDeg == 315)
-    #expect(noon.rainChance == 0.1)
+    #expect(noon.rainChance == 0.8 && noon.rainMm == 1.2)
     #expect(noon.uvIndex == 3)
     #expect(noon.symbol == "sun.max")
     #expect(day.hours[1].symbol == "cloud.rain")

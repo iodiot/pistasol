@@ -153,3 +153,17 @@ func firstHit(_ q: String) -> String? { searchClubsAndCourts(q, clubs: catalanCl
     let all = [nil, "yes", "private", "residents", "no", "members"].map(withAccess)
     #expect(filterCourts(all, outdoorOnly: false, litOnly: false, publicOnly: true).map(\.access) == [nil, "yes"])
 }
+
+@Test func wordsRunTogetherByAnApostropheOrANumberAreFoundApart() {
+    let names = ["Centre Municipal de Tennis de la Vall d'Hebron", "Pàdel Indoor L'Hospitalet",
+                 "Poliesportiu Municipal l'Espanya Industrial", "7Padel", "Let's Pàdel"]
+    let cs = names.enumerated().map { club("n\($0.offset)", $0.element, lon: 2.1, lat: 41.4) }
+    let ks = cs.map { courtAt("k" + $0.id, club: $0.id, lon: 2.1, lat: 41.4) }
+    func found(_ q: String) -> [String?] { searchClubsAndCourts(q, clubs: cs, courts: ks).map(\.clubID) }
+    #expect(found("vall hebron") == ["n0"])
+    #expect(found("padel hospitalet") == ["n1"])
+    #expect(found("poliesportiu espanya industrial") == ["n2"])
+    #expect(found("7 padel") == ["n3"])
+    #expect(found("lets padel") == ["n4"])
+    #expect(found("l'hospitalet") == ["n1"])
+}

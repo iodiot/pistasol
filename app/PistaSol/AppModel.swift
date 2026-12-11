@@ -67,6 +67,8 @@ final class AppModel {
     var fixing = false
     /// Something is open over the map, or the time slider is held: no moment to change the data under it.
     var isBusy = false
+    /// Busy with something another city coming up would take away (the list of cities is not: it is where one is asked for).
+    var isOccupied = false
     /// Settings are open (from the map's tools, or the iPhone Duo's vertical bar).
     var showSettings = false
     var outdoorOnly = false
@@ -139,7 +141,10 @@ final class AppModel {
     func cameBack() { shown.cameBack(at: .now) }
 
     /// Another city: the same day and hour.
-    func takeTime(from old: AppModel) { shown = old.shown }
+    func takeTime(from old: AppModel) {
+        shown = old.shown
+        shown.move(from: old.timeZone, to: timeZone)
+    }
 
     /// A newer pack of the same city: everything stays as the person has it.
     func takePlace(of old: AppModel) {
