@@ -4,7 +4,8 @@ import PistaSolKit
 
 /// The app's own language choice; "system" follows the iPhone's language list.
 enum AppLanguage: String, CaseIterable, Identifiable {
-    case system, en, es, ca, uk
+    // pt is Brazilian Portuguese, for Portugal too: the general code is found by whoever reads either
+    case system, en, es, ca, pt, uk
 
     var id: String { rawValue }
 
@@ -15,6 +16,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .en: "English"
         case .es: "Español"
         case .ca: "Català"
+        case .pt: "Português (Brasil)"
         case .uk: "Українська"
         }
     }
@@ -30,16 +32,22 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     static func atLaunch() -> AppLanguage {
         let defaults = UserDefaults.standard
         let stored = Bundle.main.bundleIdentifier.flatMap(defaults.persistentDomain(forName:)) ?? [:]
-        let inSettings = (stored["AppleLanguages"] as? [String])?.first.map { String($0.prefix(2)) }
+        let inSettings = (stored["AppleLanguages"] as? [String])?.first
         var language = current
         // an app's own choice is written to both: when the two differ, the iPhone's is the newer
-        if language != .system, language.rawValue == stored[storageKey] as? String, inSettings != language.rawValue {
+        if language != .system, language.rawValue == stored[storageKey] as? String, !language.isWritten(inSettings) {
             language = .system
             defaults.set(language.rawValue, forKey: storageKey)
         }
         // following the iPhone, the app has started in the right language already
         if language != .system { language.apply() }
         return language
+    }
+
+    /// Whether a language tag names this language, with a region after it ("uk-ES") or without.
+    private func isWritten(_ tag: String?) -> Bool {
+        guard let tag else { return false }
+        return tag == rawValue || tag.hasPrefix(rawValue + "-")
     }
 
     /// Locale for formatting dates and numbers in the chosen language.

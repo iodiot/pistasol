@@ -262,6 +262,7 @@
 				ca,
 				en,
 				es,
+				pt,
 				uk,
 			);
 			mainGroup = 6272C589C2713742A34F57CB;

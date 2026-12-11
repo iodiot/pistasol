@@ -20,6 +20,12 @@
             "state": "translated",
             "value": " Weather"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " Weather"
+          }
         }
       }
     },
@@ -38,6 +44,12 @@
           }
         },
         "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        },
+        "pt": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ · %@"
@@ -64,6 +76,12 @@
             "state": "translated",
             "value": "%@: сонце в очі"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: sol nos olhos"
+          }
         }
       }
     },
@@ -82,6 +100,12 @@
           }
         },
         "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        },
+        "pt": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld"
@@ -174,6 +198,24 @@
               }
             }
           }
+        },
+        "pt": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld quadra"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld quadras"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -196,6 +238,12 @@
             "state": "translated",
             "value": "%lld км/год · пориви %lld"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld km/h · rajadas %lld"
+          }
         }
       }
     },
@@ -214,6 +262,12 @@
           }
         },
         "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "pt": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld%%"
@@ -240,6 +294,12 @@
             "state": "translated",
             "value": "%lld°"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld°"
+          }
         }
       }
     },
@@ -262,6 +322,12 @@
             "state": "translated",
             "value": "%lld° · відчувається %lld°"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld° · sensação %lld°"
+          }
         }
       }
     },
@@ -280,6 +346,12 @@
           }
         },
         "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "?"
+          }
+        },
+        "pt": {
           "stringUnit": {
             "state": "translated",
             "value": "?"
@@ -306,6 +378,12 @@
             "state": "translated",
             "value": "A"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A"
+          }
         }
       }
     },
@@ -324,6 +402,12 @@
           }
         },
         "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B"
+          }
+        },
+        "pt": {
           "stringUnit": {
             "state": "translated",
             "value": "B"
@@ -350,6 +434,12 @@
             "state": "translated",
             "value": "Повітря: %@ (EAQI %lld) · пилок %@"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ar: %@ (EAQI %lld) · pólen %@"
+          }
         }
       }
     },
@@ -371,6 +461,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "У клубі"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No clube"
           }
         }
       }
@@ -394,6 +490,12 @@
             "state": "translated",
             "value": "Назад"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voltar"
+          }
         }
       }
     },
@@ -416,27 +518,39 @@
             "state": "translated",
             "value": "Найкращий час: %@–%@ — %@"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melhor horário: %@–%@ — %@"
+          }
         }
       }
     },
-    "Building heights come from OpenStreetMap and the Spanish Cadastre; where unknown, 12 m is assumed. Tree sizes are estimated from the city's tree categories. Shadows are estimates.": {
+    "Building heights come from OpenStreetMap and, in Spain, the Cadastre; where unknown, 12 m is assumed. Tree sizes are estimated from the city's tree inventory. Shadows are estimates.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las alturas de los edificios vienen de OpenStreetMap y del Catastro; si no se conocen, se asumen 12 m. El tamaño de los árboles se estima por su categoría municipal. Las sombras son estimaciones."
+            "value": "Las alturas de los edificios vienen de OpenStreetMap y, en España, del Catastro; si no se conocen, se asumen 12 m. El tamaño de los árboles se estima a partir del inventario municipal. Las sombras son estimaciones."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les alçades dels edificis provenen d'OpenStreetMap i del Cadastre; si no se saben, se suposen 12 m. La mida dels arbres s'estima per la seva categoria municipal. Les ombres són estimacions."
+            "value": "Les alçades dels edificis venen d’OpenStreetMap i, a Espanya, del Cadastre; si no es coneixen, se suposen 12 m. La mida dels arbres s’estima a partir de l’inventari municipal. Les ombres són estimacions."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Висоти будинків — з OpenStreetMap та іспанського кадастру; якщо невідомі, береться 12 м. Розмір дерев оцінено за категоріями міського реєстру. Тіні — це оцінка."
+            "value": "Висоту будинків узято з OpenStreetMap і, в Іспанії, з кадастру; якщо її не відомо, вважаємо 12 м. Розмір дерев оцінено за міським реєстром. Тіні приблизні."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As alturas dos prédios vêm do OpenStreetMap e, na Espanha, do Cadastro; quando desconhecidas, supõe-se 12 m. O tamanho das árvores é estimado pelo inventário da cidade. As sombras são estimativas."
           }
         }
       }
@@ -460,6 +574,12 @@
             "state": "translated",
             "value": "Подзвонити"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligar"
+          }
         }
       }
     },
@@ -481,6 +601,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Штиль · %lld км/год"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calmo · %lld km/h"
           }
         }
       }
@@ -504,6 +630,12 @@
             "state": "translated",
             "value": "Місто"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cidade"
+          }
         }
       }
     },
@@ -525,6 +657,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Дані міста"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dados da cidade"
           }
         }
       }
@@ -548,6 +686,12 @@
             "state": "translated",
             "value": "Закрити"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fechar"
+          }
         }
       }
     },
@@ -569,6 +713,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Клуб або адреса"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clube ou endereço"
           }
         }
       }
@@ -592,6 +742,12 @@
             "state": "translated",
             "value": "Згорнути"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recolher"
+          }
         }
       }
     },
@@ -613,6 +769,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Схема корту"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esquema da quadra"
           }
         }
       }
@@ -636,6 +798,12 @@
             "state": "translated",
             "value": "Під навісом"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coberta"
+          }
         }
       }
     },
@@ -657,6 +825,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Боковий вітер: свічки зносить убік"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vento lateral: os lobs desviam para o lado"
           }
         }
       }
@@ -686,6 +860,12 @@
             "state": "translated",
             "value": "Джерела даних"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fontes de dados"
+          }
         }
       }
     },
@@ -707,6 +887,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "День"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dia"
           }
         }
       }
@@ -730,6 +916,12 @@
             "state": "translated",
             "value": "Маршрут"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como chegar"
+          }
         }
       }
     },
@@ -751,6 +943,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Оцінки"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimativas"
           }
         }
       }
@@ -774,6 +972,12 @@
             "state": "translated",
             "value": "Розгорнути"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expandir"
+          }
         }
       }
     },
@@ -795,6 +999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Фільтри"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtros"
           }
         }
       }
@@ -818,6 +1028,12 @@
             "state": "translated",
             "value": "Знайти корт"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar quadra"
+          }
         }
       }
     },
@@ -839,6 +1055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Як дістатися"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como chegar"
           }
         }
       }
@@ -862,6 +1084,12 @@
             "state": "translated",
             "value": "Золота година %@"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora dourada %@"
+          }
         }
       }
     },
@@ -883,6 +1111,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Спека: %lld°"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calor: %lld°"
           }
         }
       }
@@ -906,6 +1140,12 @@
             "state": "translated",
             "value": "У тіні"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na sombra"
+          }
         }
       }
     },
@@ -927,6 +1167,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "На сонці"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sol"
           }
         }
       }
@@ -950,6 +1196,12 @@
             "state": "translated",
             "value": "У залі"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indoor"
+          }
         }
       }
     },
@@ -971,6 +1223,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Правова інформація"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informações legais"
           }
         }
       }
@@ -994,6 +1252,12 @@
             "state": "translated",
             "value": "Лише з освітленням"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só com iluminação"
+          }
         }
       }
     },
@@ -1015,6 +1279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Завантаження погоди…"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carregando o tempo…"
           }
         }
       }
@@ -1038,6 +1308,12 @@
             "state": "translated",
             "value": "Мапа"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapa"
+          }
         }
       }
     },
@@ -1059,6 +1335,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Дані мапи © учасники OpenStreetMap, ліцензія Open Database License."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dados do mapa © colaboradores do OpenStreetMap, sob a licença Open Database License."
           }
         }
       }
@@ -1082,6 +1364,12 @@
             "state": "translated",
             "value": "Мапу відмальовує MapLibre Native (BSD 2-Clause)."
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapa desenhado com o MapLibre Native (BSD 2-Clause)."
+          }
         }
       }
     },
@@ -1103,6 +1391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Незабаром будуть інші міста."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais cidades em breve."
           }
         }
       }
@@ -1126,6 +1420,12 @@
             "state": "translated",
             "value": "Біля центру мапи"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perto do centro do mapa"
+          }
         }
       }
     },
@@ -1147,6 +1447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Поруч з вами"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perto de você"
           }
         }
       }
@@ -1170,6 +1476,12 @@
             "state": "translated",
             "value": "Корти не знайдено"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhuma quadra encontrada"
+          }
         }
       }
     },
@@ -1191,6 +1503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сонця немає"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem sol"
           }
         }
       }
@@ -1214,6 +1532,12 @@
             "state": "translated",
             "value": "Зараз"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agora"
+          }
         }
       }
     },
@@ -1235,6 +1559,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Години роботи"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horário de funcionamento"
           }
         }
       }
@@ -1258,6 +1588,12 @@
             "state": "translated",
             "value": "Орієнтація невідома"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orientação desconhecida"
+          }
         }
       }
     },
@@ -1279,6 +1615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Лише відкриті"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só ao ar livre"
           }
         }
       }
@@ -1302,6 +1644,12 @@
             "state": "translated",
             "value": "Відкритий · орієнтація %lld° %@"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ao ar livre · orientada a %lld° %@"
+          }
         }
       }
     },
@@ -1323,6 +1671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Падел-корт"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quadra de padel"
           }
         }
       }
@@ -1346,6 +1700,12 @@
             "state": "translated",
             "value": "Частково в тіні"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parcialmente na sombra"
+          }
         }
       }
     },
@@ -1364,6 +1724,12 @@
           }
         },
         "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playtomic"
+          }
+        },
+        "pt": {
           "stringUnit": {
             "state": "translated",
             "value": "Playtomic"
@@ -1390,6 +1756,12 @@
             "state": "translated",
             "value": "Приватний"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Particular"
+          }
         }
       }
     },
@@ -1411,6 +1783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Лише публічні"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só públicas"
           }
         }
       }
@@ -1434,6 +1812,12 @@
             "state": "translated",
             "value": "Ймовірний дощ (%lld%%)"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuva provável (%lld%%)"
+          }
         }
       }
     },
@@ -1455,6 +1839,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Дощ був %lld год тому — корт може бути мокрим"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choveu há %lld h — a quadra pode estar molhada"
           }
         }
       }
@@ -1478,6 +1868,12 @@
             "state": "translated",
             "value": "Показати, де я"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar minha localização"
+          }
         }
       }
     },
@@ -1499,6 +1895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Схід %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nascer do sol %@"
           }
         }
       }
@@ -1522,6 +1924,12 @@
             "state": "translated",
             "value": "Захід %@"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pôr do sol %@"
+          }
         }
       }
     },
@@ -1543,6 +1951,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Підтримка"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suporte"
           }
         }
       }
@@ -1566,6 +1980,12 @@
             "state": "translated",
             "value": "УФ %lld: сонцезахисний крем"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UV %lld: protetor solar"
+          }
         }
       }
     },
@@ -1587,6 +2007,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Під дахом"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sob um telhado"
           }
         }
       }
@@ -1610,6 +2036,12 @@
             "state": "translated",
             "value": "Погода недоступна"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo indisponível"
+          }
         }
       }
     },
@@ -1631,6 +2063,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сайт"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Site"
           }
         }
       }
@@ -1654,6 +2092,12 @@
             "state": "translated",
             "value": "Вітер уздовж корту від %@: свічки з %@ летять далі, з %@ не долітають"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vento ao longo da quadra, vindo de %@: os lobs de %@ saem longos, os de %@ ficam curtos"
+          }
         }
       }
     },
@@ -1675,6 +2119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Вітер навскіс з боку %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vento na diagonal, vindo do lado %@"
           }
         }
       }
@@ -1698,6 +2148,12 @@
             "state": "translated",
             "value": "У радіусі 150 м"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A menos de 150 m"
+          }
         }
       }
     },
@@ -1719,6 +2175,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "освітлений корт"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "quadra iluminada"
           }
         }
       }
@@ -1742,6 +2204,12 @@
             "state": "translated",
             "value": "частково в тіні"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "parcialmente na sombra"
+          }
         }
       }
     },
@@ -1763,6 +2231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "тінь"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sombra"
           }
         }
       }
@@ -1786,6 +2260,12 @@
             "state": "translated",
             "value": "сонце %lld° · %@"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sol %lld° · %@"
+          }
         }
       }
     },
@@ -1807,6 +2287,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "сонце сіло"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o sol já se pôs"
           }
         }
       }
@@ -1830,6 +2316,12 @@
             "state": "translated",
             "value": "під дахом"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sob um telhado"
+          }
         }
       }
     },
@@ -1851,6 +2343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "до %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "até as %@"
           }
         }
       }
@@ -1874,6 +2372,12 @@
             "state": "translated",
             "value": "Метро"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metrô"
+          }
         }
       }
     },
@@ -1895,6 +2399,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Автобус"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ônibus"
           }
         }
       }
@@ -1918,6 +2428,12 @@
             "state": "translated",
             "value": "Трамвай"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bonde"
+          }
         }
       }
     },
@@ -1940,6 +2456,12 @@
             "state": "translated",
             "value": "Потяг"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trem"
+          }
         }
       }
     },
@@ -1958,6 +2480,12 @@
           }
         },
         "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bicing"
+          }
+        },
+        "pt": {
           "stringUnit": {
             "state": "translated",
             "value": "Bicing"
@@ -1984,6 +2512,12 @@
             "state": "translated",
             "value": "Автостоянка"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estacionamento"
+          }
         }
       }
     },
@@ -2005,6 +2539,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Велопарковка"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bicicletário"
           }
         }
       }
@@ -2028,6 +2568,12 @@
             "state": "translated",
             "value": "Кафе"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cafés"
+          }
         }
       }
     },
@@ -2049,6 +2595,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ресторани"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurantes"
           }
         }
       }
@@ -2072,6 +2624,12 @@
             "state": "translated",
             "value": "Бари"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bares"
+          }
         }
       }
     },
@@ -2093,6 +2651,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Питна вода"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Água potável"
           }
         }
       }
@@ -2116,6 +2680,12 @@
             "state": "translated",
             "value": "Туалети"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banheiros"
+          }
         }
       }
     },
@@ -2137,6 +2707,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Спортзали"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Academias"
           }
         }
       }
@@ -2160,6 +2736,12 @@
             "state": "translated",
             "value": "Зарядка електромобілів"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recarga elétrica"
+          }
         }
       }
     },
@@ -2181,6 +2763,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Спортивні магазини"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lojas de esportes"
           }
         }
       }
@@ -2204,6 +2792,12 @@
             "state": "translated",
             "value": "Душ"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuveiros"
+          }
         }
       }
     },
@@ -2225,6 +2819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Шафки"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Armários"
           }
         }
       }
@@ -2248,6 +2848,12 @@
             "state": "translated",
             "value": "Роздягальні"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vestiários"
+          }
         }
       }
     },
@@ -2270,6 +2876,12 @@
             "state": "translated",
             "value": "Прокат ракеток"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aluguel de raquetes"
+          }
         }
       }
     },
@@ -2291,6 +2903,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Кафе"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Café"
           }
         }
       }
@@ -2320,6 +2938,12 @@
             "state": "translated",
             "value": "good"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bom"
+          }
         }
       }
     },
@@ -2347,6 +2971,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "fair"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "razoável"
           }
         }
       }
@@ -2376,6 +3006,12 @@
             "state": "translated",
             "value": "moderate"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "moderado"
+          }
         }
       }
     },
@@ -2403,6 +3039,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "poor"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ruim"
           }
         }
       }
@@ -2432,6 +3074,12 @@
             "state": "translated",
             "value": "very poor"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "muito ruim"
+          }
         }
       }
     },
@@ -2459,6 +3107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "low"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "baixo"
           }
         }
       }
@@ -2488,6 +3142,12 @@
             "state": "translated",
             "value": "moderate"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "moderado"
+          }
         }
       }
     },
@@ -2516,6 +3176,12 @@
             "state": "translated",
             "value": "high"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alto"
+          }
         }
       }
     },
@@ -2537,6 +3203,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "слабкий вітер"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vento fraco"
           }
         }
       }
@@ -2560,6 +3232,12 @@
             "state": "translated",
             "value": "помірний вітер"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vento moderado"
+          }
         }
       }
     },
@@ -2581,6 +3259,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "сильний вітер"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vento forte"
           }
         }
       }
@@ -2604,6 +3288,12 @@
             "state": "translated",
             "value": "Ви за межами міста %@"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você está fora de %@"
+          }
         }
       }
     },
@@ -2625,6 +3315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Геолокацію для Pista Sol вимкнено в Параметрах"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A localização está desativada para o Pista Sol nos Ajustes"
           }
         }
       }
@@ -2648,6 +3344,12 @@
             "state": "translated",
             "value": "Зараз не вдається визначити, де ви"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível encontrar sua localização agora"
+          }
         }
       }
     },
@@ -2666,6 +3368,12 @@
           }
         },
         "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Maps"
+          }
+        },
+        "pt": {
           "stringUnit": {
             "state": "translated",
             "value": "Apple Maps"
@@ -2692,6 +3400,12 @@
             "state": "translated",
             "value": "Google Maps"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Maps"
+          }
         }
       }
     },
@@ -2713,6 +3427,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сонце"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol"
           }
         }
       }
@@ -2736,6 +3456,12 @@
             "state": "translated",
             "value": "Вітер"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vento"
+          }
         }
       }
     },
@@ -2757,6 +3483,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Парковка клубу"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estacionamento do clube"
           }
         }
       }
@@ -2780,6 +3512,12 @@
             "state": "translated",
             "value": "Поруч"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por perto"
+          }
         }
       }
     },
@@ -2801,6 +3539,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Пориви %lld км/год"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rajadas de %lld km/h"
           }
         }
       }
@@ -2824,6 +3568,12 @@
             "state": "translated",
             "value": "%1$lld°, відчувається як %2$lld°"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld°, sensação de %2$lld°"
+          }
         }
       }
     },
@@ -2845,6 +3595,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld км/год"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld km/h"
           }
         }
       }
@@ -2868,6 +3624,12 @@
             "state": "translated",
             "value": "%1$lld° · відчувається як %2$lld° · вітер %3$lld км/год, пориви %4$lld"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld° · sensação de %2$lld° · vento %3$lld km/h, rajadas %4$lld"
+          }
         }
       }
     },
@@ -2889,6 +3651,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Як на iPhone"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Igual ao iPhone"
           }
         }
       }
@@ -2912,6 +3680,12 @@
             "state": "translated",
             "value": "Мова"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idioma"
+          }
         }
       }
     },
@@ -2933,6 +3707,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Про програму"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobre"
           }
         }
       }
@@ -2956,6 +3736,12 @@
             "state": "translated",
             "value": "Версія"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versão"
+          }
         }
       }
     },
@@ -2977,6 +3763,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Збірка"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compilação"
           }
         }
       }
@@ -3000,6 +3792,12 @@
             "state": "translated",
             "value": "Налаштування"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes"
+          }
         }
       }
     },
@@ -3021,6 +3819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Готово"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
           }
         }
       }
@@ -3044,6 +3848,12 @@
             "state": "translated",
             "value": "Дані карти © учасники OpenStreetMap. Погода: Apple Weather або Open-Meteo. Положення сонця обчислюється на телефоні."
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dados do mapa © colaboradores do OpenStreetMap. Tempo: Apple Weather ou Open-Meteo. A posição do sol é calculada no telefone."
+          }
         }
       }
     },
@@ -3065,6 +3875,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "сонце"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sol"
           }
         }
       }
@@ -3088,6 +3904,12 @@
             "state": "translated",
             "value": "поривчастий вітер"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vento com rajadas"
+          }
         }
       }
     },
@@ -3109,6 +3931,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "дощ %lld%%"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "chuva %lld%%"
           }
         }
       }
@@ -3132,6 +3960,12 @@
             "state": "translated",
             "value": "Найкращий час завтра: %@–%@ — %@"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melhor horário amanhã: %@–%@ — %@"
+          }
         }
       }
     },
@@ -3153,6 +3987,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "свята"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "feriados"
           }
         }
       }
@@ -3176,6 +4016,12 @@
             "state": "translated",
             "value": "зачинено"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fechado"
+          }
         }
       }
     },
@@ -3197,6 +4043,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "цілодобово"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aberto 24 horas"
           }
         }
       }
@@ -3220,6 +4072,12 @@
             "state": "translated",
             "value": "Щодня"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos os dias"
+          }
         }
       }
     },
@@ -3241,6 +4099,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Відчинено до %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aberto até as %@"
           }
         }
       }
@@ -3264,6 +4128,12 @@
             "state": "translated",
             "value": "Зачинено · відчиниться о %@"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fechado · abre às %@"
+          }
         }
       }
     },
@@ -3285,6 +4155,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Зачинено"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fechado"
           }
         }
       }
@@ -3308,6 +4184,12 @@
             "state": "translated",
             "value": "Зачинено весь день"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fechado o dia todo"
+          }
         }
       }
     },
@@ -3329,6 +4211,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ви в місті %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você está em %@"
           }
         }
       }
@@ -3352,6 +4240,12 @@
             "state": "translated",
             "value": "Завантажити"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixar"
+          }
         }
       }
     },
@@ -3373,6 +4267,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не зараз"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agora não"
           }
         }
       }
@@ -3396,6 +4296,12 @@
             "state": "translated",
             "value": "Завантажити корти й мапу міста %@ (%@)?"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixar as quadras e o mapa de %@ (%@)?"
+          }
         }
       }
     },
@@ -3417,6 +4323,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ви в місті %@: показуємо його корти"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você está em %@: mostrando as quadras daqui"
           }
         }
       }
@@ -3440,6 +4352,12 @@
             "state": "translated",
             "value": "Завантажити · %@"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixar · %@"
+          }
         }
       }
     },
@@ -3461,6 +4379,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Оновити · %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizar · %@"
           }
         }
       }
@@ -3484,6 +4408,12 @@
             "state": "translated",
             "value": "Видалити завантаження"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagar download"
+          }
         }
       }
     },
@@ -3505,6 +4435,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не вдалося завантажити %@. Спробуйте ще раз."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível baixar %@. Tente de novo."
           }
         }
       }
@@ -3534,6 +4470,12 @@
             "state": "translated",
             "value": "Корт %@"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quadra %@"
+          }
         }
       }
     },
@@ -3561,6 +4503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Корт %@ (прибл.)"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quadra %@ (aprox.)"
           }
         }
       }
@@ -3590,6 +4538,12 @@
             "state": "translated",
             "value": "Оберіть місто. Його корти й мапа завантажуються один раз, а далі оновлюються самі."
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha uma cidade. As quadras e o mapa são baixados uma vez e depois se atualizam sozinhos."
+          }
         }
       }
     },
@@ -3617,6 +4571,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Немає з'єднання. Підключіться до інтернету, щоб завантажити місто."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem conexão. Conecte-se à internet para baixar uma cidade."
           }
         }
       }
@@ -3646,6 +4606,12 @@
             "state": "translated",
             "value": "Спробувати ще"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentar de novo"
+          }
         }
       }
     },
@@ -3673,6 +4639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Завантаження міст…"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carregando as cidades…"
           }
         }
       }
@@ -3702,6 +4674,12 @@
             "state": "translated",
             "value": "Не вдалося завантажити. Спробуйте ще раз."
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O download falhou. Tente de novo."
+          }
         }
       }
     },
@@ -3729,6 +4707,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Кортів у клубі: %lld"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quadras no clube: %lld"
           }
         }
       }
@@ -3758,6 +4742,12 @@
             "state": "translated",
             "value": "Кортів у клубі: %lld (під дахом: %lld)"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quadras no clube: %lld (%lld cobertas)"
+          }
         }
       }
     },
@@ -3779,6 +4769,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Перевірити нові дані"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar novos dados"
           }
         }
       }
@@ -3802,6 +4798,12 @@
             "state": "translated",
             "value": "Усе свіже"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tudo atualizado"
+          }
         }
       }
     },
@@ -3823,6 +4825,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Немає з’єднання"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem conexão"
           }
         }
       }
@@ -3846,6 +4854,12 @@
             "state": "translated",
             "value": "Завантажуємо нові дані"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixando novos dados"
+          }
         }
       }
     },
@@ -3867,6 +4881,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Є нові дані"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novos dados"
           }
         }
       }
@@ -3890,6 +4910,12 @@
             "state": "translated",
             "value": "Нові дані · %@"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novos dados · %@"
+          }
         }
       }
     },
@@ -3911,6 +4937,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@: дані оновлено"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: os novos dados já chegaram"
           }
         }
       }
@@ -3934,6 +4966,12 @@
             "state": "translated",
             "value": "Оцінити Pista Sol"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaliar o Pista Sol"
+          }
         }
       }
     },
@@ -3955,6 +4993,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Михайло Смагін"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mike Smahin"
           }
         }
       }
@@ -3978,6 +5022,12 @@
             "state": "translated",
             "value": "Виправити помилку"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrigir um erro"
+          }
         }
       }
     },
@@ -3999,6 +5049,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Корт"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A quadra"
           }
         }
       }
@@ -4022,6 +5078,12 @@
             "state": "translated",
             "value": "Тут немає корту"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não há quadra aqui"
+          }
         }
       }
     },
@@ -4043,6 +5105,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Клуб"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O clube"
           }
         }
       }
@@ -4066,6 +5134,12 @@
             "state": "translated",
             "value": "Кафе або ресторан"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Café ou restaurante"
+          }
         }
       }
     },
@@ -4087,6 +5161,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Назва"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome"
           }
         }
       }
@@ -4110,6 +5190,12 @@
             "state": "translated",
             "value": "Телефон"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefone"
+          }
         }
       }
     },
@@ -4131,6 +5217,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Усього кортів"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total de quadras"
           }
         }
       }
@@ -4154,6 +5246,12 @@
             "state": "translated",
             "value": "Що ще не так?"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que mais está errado?"
+          }
         }
       }
     },
@@ -4175,6 +5273,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Щось іще"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais alguma coisa"
           }
         }
       }
@@ -4198,6 +5302,12 @@
             "state": "translated",
             "value": "Надіслати"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar"
+          }
         }
       }
     },
@@ -4219,6 +5329,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Номер"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número"
           }
         }
       }
@@ -4242,6 +5358,12 @@
             "state": "translated",
             "value": "Орієнтація та місце"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orientação e local"
+          }
         }
       }
     },
@@ -4263,6 +5385,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Просто неба"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ao ar livre"
           }
         }
       }
@@ -4286,6 +5414,12 @@
             "state": "translated",
             "value": "У залі"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em um ginásio"
+          }
         }
       }
     },
@@ -4307,6 +5441,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Освітлення"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iluminação"
           }
         }
       }
@@ -4330,6 +5470,12 @@
             "state": "translated",
             "value": "Приватний, для мешканців"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Particular, para moradores"
+          }
         }
       }
     },
@@ -4351,6 +5497,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Невідомо"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não se sabe"
           }
         }
       }
@@ -4374,6 +5526,12 @@
             "state": "translated",
             "value": "Так"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sim"
+          }
         }
       }
     },
@@ -4395,6 +5553,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ні"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não"
           }
         }
       }
@@ -4418,6 +5582,12 @@
             "state": "translated",
             "value": "Дякуємо!"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrigado!"
+          }
         }
       }
     },
@@ -4439,6 +5609,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Дах"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cobertura"
           }
         }
       }
@@ -4462,6 +5638,12 @@
             "state": "translated",
             "value": "Рухайте карту, щоб поставити корт на місце. Повертайте його круглою ручкою або кнопками."
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mova o mapa para colocar a quadra no lugar. Gire pela alça redonda ou com os botões."
+          }
         }
       }
     },
@@ -4483,6 +5665,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Скинути"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redefinir"
           }
         }
       }
@@ -4506,6 +5694,12 @@
             "state": "translated",
             "value": "Повернути ліворуч"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Girar para a esquerda"
+          }
         }
       }
     },
@@ -4527,6 +5721,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Повернути праворуч"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Girar para a direita"
           }
         }
       }
@@ -4550,6 +5750,12 @@
             "state": "translated",
             "value": "Ви завжди можете допомогти: торкніться ключика на корті й напишіть, що не так."
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você sempre pode ajudar: toque na chave inglesa em uma quadra e conte o que está errado."
+          }
         }
       }
     },
@@ -4571,6 +5777,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Додати години"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar horário"
           }
         }
       }
@@ -4594,6 +5806,12 @@
             "state": "translated",
             "value": "Додати інші години"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar outro horário"
+          }
         }
       }
     },
@@ -4615,6 +5833,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Зачинено: %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fechado: %@"
           }
         }
       }
@@ -4638,6 +5862,12 @@
             "state": "translated",
             "value": "Відчинено"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aberto"
+          }
         }
       }
     },
@@ -4659,6 +5889,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Відчиняється"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre"
           }
         }
       }
@@ -4682,6 +5918,12 @@
             "state": "translated",
             "value": "Зачиняється"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha"
+          }
         }
       }
     },
@@ -4703,6 +5945,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Додати перерву"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar intervalo"
           }
         }
       }
@@ -4726,6 +5974,12 @@
             "state": "translated",
             "value": "Без перерви"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem intervalo"
+          }
         }
       }
     },
@@ -4747,6 +6001,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прибрати"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover"
           }
         }
       }
@@ -4770,6 +6030,12 @@
             "state": "translated",
             "value": "Не надіслано"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não enviado"
+          }
         }
       }
     },
@@ -4791,6 +6057,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ваші виправлення надходять одразу до Pista Sol — без вашого імені та пошти."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suas correções vão direto para o Pista Sol, sem seu nome nem e-mail."
           }
         }
       }
@@ -4814,6 +6086,12 @@
             "state": "translated",
             "value": "Щоб надіслати, увійдіть в iCloud у Параметрах."
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para enviar, inicie a sessão no iCloud em Ajustes."
+          }
         }
       }
     },
@@ -4835,6 +6113,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Перевірте з’єднання і спробуйте ще раз."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifique a conexão e tente de novo."
           }
         }
       }
@@ -4858,6 +6142,12 @@
             "state": "translated",
             "value": "Щось пішло не так. Спробуйте пізніше."
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algo deu errado. Tente mais tarde."
+          }
         }
       }
     },
@@ -4879,6 +6169,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ми перевіримо виправлення й оновимо карту."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vamos verificar sua correção e acertar o mapa."
           }
         }
       }
@@ -4902,6 +6198,12 @@
             "state": "translated",
             "value": "Щоб надсилати виправлення, увійдіть в iCloud у Параметрах."
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para enviar correções, inicie a sessão no iCloud em Ajustes."
+          }
         }
       }
     },
@@ -4923,6 +6225,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Відкрити Параметри"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Ajustes"
           }
         }
       }

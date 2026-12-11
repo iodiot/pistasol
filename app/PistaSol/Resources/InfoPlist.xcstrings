@@ -21,6 +21,12 @@
             "state": "translated",
             "value": "Pista Sol показує корти поруч із вами."
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Pista Sol mostra as quadras perto de você."
+          }
         }
       }
     },
@@ -43,6 +49,12 @@
             "state": "translated",
             "value": "Pista Sol"
           }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pista Sol"
+          }
         }
       }
     },
@@ -61,6 +73,12 @@
           }
         },
         "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PistaSol"
+          }
+        },
+        "pt": {
           "stringUnit": {
             "state": "translated",
             "value": "PistaSol"
