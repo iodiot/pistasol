@@ -18,14 +18,19 @@ LANGUAGES = {"en", "es", "ca", "uk"}
 
 
 def _added_court(cid: str, fields: dict) -> Court:
-    """A standard court the map lacks, placed by hand from the aerial photo: its centre and its long side's bearing."""
-    centre = to_metric(Point(fields["lon"], fields["lat"]))
-    hl, hw = NOMINAL_LENGTH_M / 2, NOMINAL_WIDTH_M / 2
-    rect = rotate(box(centre.x - hw, centre.y - hl, centre.x + hw, centre.y + hl), -fields["bearing_deg"],
-                  origin=(centre.x, centre.y))
-    court = Court(id=cid, polygon=to_wgs84(rect), centroid=Point(fields["lon"], fields["lat"]),
-                  bearing_deg=float(fields["bearing_deg"]), length_m=NOMINAL_LENGTH_M, width_m=NOMINAL_WIDTH_M,
-                  plausible=True, surface=None, lit=None, indoor=None, covered=None, access=None, fee=None, name=None)
+    """A standard court the map lacks, placed by hand from the aerial photo: its centre and its long side's bearing.
+
+    Without a bearing (a court inside a hall, or one no photo shows yet) it is a point, like a court the map only marks."""
+    point = Point(fields["lon"], fields["lat"])
+    court = Court(id=cid, polygon=None, centroid=point, bearing_deg=None, length_m=None, width_m=None, plausible=False,
+                  surface=None, lit=None, indoor=None, covered=None, access=None, fee=None, name=None)
+    if "bearing_deg" in fields:
+        centre = to_metric(point)
+        hl, hw = NOMINAL_LENGTH_M / 2, NOMINAL_WIDTH_M / 2
+        rect = rotate(box(centre.x - hw, centre.y - hl, centre.x + hw, centre.y + hl), -fields["bearing_deg"],
+                      origin=(centre.x, centre.y))
+        court.polygon, court.bearing_deg, court.plausible = to_wgs84(rect), float(fields["bearing_deg"]), True
+        court.length_m, court.width_m = NOMINAL_LENGTH_M, NOMINAL_WIDTH_M
     for key, value in fields.items():
         if key in COURT_FIELDS - {"bearing_deg"}:
             setattr(court, key, value)

@@ -119,3 +119,14 @@ def test_a_club_can_say_how_many_courts_it_has(data):
     _, clubs, warnings = apply(data, {"clubs": {"way/200": {"courts_total": 16, "courts_under_roof": 16}}})
     club = next(c for c in clubs if c.id == "way/200")
     assert (club.courts_total, club.courts_under_roof) == (16, 16) and warnings == []
+
+
+def test_court_in_a_hall_can_be_added_without_a_bearing(data):
+    # A club under a roof the map lacks: nobody can see which way its courts run, so it is a point, as when mapped.
+    from padelpack.overrides import loose_added_courts
+    ov = {"add_courts": {"hall/somewhere": {"lon": 2.2000, "lat": 41.4000, "indoor": True, "name": "Somewhere Indoor"}}}
+    court, = loose_added_courts(ov)
+    assert court.polygon is None and court.bearing_deg is None and not court.plausible
+    assert court.indoor is True and (court.centroid.x, court.centroid.y) == (2.2, 41.4)
+    club, = build_clubs([court], [])
+    assert club.id == "cluster/hall/somewhere" and club.name == "Somewhere Indoor"

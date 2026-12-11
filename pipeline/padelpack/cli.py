@@ -97,6 +97,11 @@ def clip(city: CityConfig, data: Path) -> Path:
     return out
 
 
+def extra_sources(city: CityConfig) -> list[dict]:
+    """Sources the city's facts come from besides the ones the build reads itself (a register checked by hand)."""
+    return list(city.sources.get("others", []))
+
+
 def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
     data, out = root / "data" / city.id, root / "build" / city.id
     if osm is None:
@@ -150,6 +155,7 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
     if overrides.get("add_courts"):
         # courts placed by hand from the aerial photo
         sources.append({"name": "Instituto Geográfico Nacional — PNOA", "licence": "CC BY 4.0", "date": today})
+    sources.extend(extra_sources(city))
     write_pack(out, city, courts, clubs, buildings, trees, transit_points(raw), sources,
                amenities=build_amenities(clubs, raw))
     if tiles:
