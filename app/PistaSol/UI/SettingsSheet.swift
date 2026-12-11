@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Language and About.
+/// The language, where the data comes from, and About.
 struct SettingsSheet: View {
     /// The language in use; picking another one closes Settings and hands it to `pick`.
     let language: AppLanguage
@@ -9,46 +9,58 @@ struct SettingsSheet: View {
     @Environment(CityStore.self) private var cities
 
     private static let website = URL(string: "https://iodiot.github.io/pistasol/")!
+    private static let support = URL(string: "https://iodiot.github.io/pistasol/support/")!
 
     private var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?" }
     private var build: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?" }
 
+    /// The views behind are rebuilt in a newly picked language once Settings has closed: rebuilding them while it is
+    /// still up would pull it down mid-presentation.
+    private var chosenLanguage: Binding<AppLanguage> {
+        Binding(get: { language }, set: { picked in
+            guard picked != language else { return }
+            pick(picked)
+            dismiss()
+        })
+    }
+
     var body: some View {
         NavigationStack {
             List {
-                Section("Language") {
-                    ForEach(AppLanguage.allCases) { lang in
-                        Button {
-                            // the views behind are rebuilt in the new language once Settings has closed:
-                            // rebuilding them while it is still up would pull it down mid-presentation
-                            if lang != language { pick(lang) }
-                            dismiss()
-                        } label: {
-                            HStack {
-                                Text(lang.nativeName).foregroundStyle(Color(StyleE.sheetText))
-                                Spacer()
-                                if lang == language {
-                                    Image(systemName: "checkmark").font(.system(size: 14, weight: .bold))
-                                        .foregroundStyle(Color(StyleE.ink))
-                                }
+                Section {
+                    // a menu of its own rather than the picker's, which keeps to the system's font
+                    LabeledContent("Language") {
+                        Menu {
+                            Picker("Language", selection: chosenLanguage) {
+                                ForEach(AppLanguage.allCases) { Text($0.nativeName).tag($0) }
                             }
+                        } label: {
+                            HStack(spacing: 5) {
+                                Text(language.nativeName).font(StyleE.serif(15))
+                                Image(systemName: "chevron.up.chevron.down").font(.system(size: 11, weight: .semibold))
+                            }
+                            .foregroundStyle(Color(StyleE.ink))
                         }
                     }
                 }
-                if let sources = cities.model?.pack.manifest.sources, !sources.isEmpty {
-                    Section("Data sources") {
-                        ForEach(sources, id: \.self) { source in
-                            LabeledContent(source.name, value: source.licence)
-                        }
+                Section {
+                    ForEach(cities.model?.pack.manifest.sources ?? [], id: \.self) { source in
+                        LabeledContent(source.name, value: source.licence)
                     }
-                }
-                Section("About") {
-                    LabeledContent("Version", value: "\(version) (\(build))")
-                    Link(destination: Self.website) {
-                        Label("Website", systemImage: "globe")
-                    }
+                } header: {
+                    Text("Data sources")
+                } footer: {
                     Text("Map data © OpenStreetMap contributors. Weather: Apple Weather or Open-Meteo. Sun positions are calculated on the phone.")
                         .font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
+                }
+                Section("About") {
+                    Link(destination: Self.website) { Label("Website", systemImage: "globe") }
+                    Link(destination: Self.support) { Label("Support", systemImage: "questionmark.circle") }
+                    LabeledContent {
+                        Text(verbatim: "\(version) (\(build))")
+                    } label: {
+                        Label("Version", systemImage: "info.circle")
+                    }
                 }
             }
             .font(StyleE.serif(15))
