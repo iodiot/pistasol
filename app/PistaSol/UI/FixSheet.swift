@@ -12,6 +12,7 @@ struct FixSheet: View {
     @State private var noMail = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    @Environment(\.locale) private var locale
 
     init(model: AppModel, court: Court) {
         self.model = model
@@ -37,10 +38,10 @@ struct FixSheet: View {
                     }
                 }
                 Section("The club") {
-                    field("Name", $fix.name)
+                    longField("Name", $fix.name)
+                    longField("Website", $fix.website).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
+                    hoursRow
                     field("Phone", $fix.phone).keyboardType(.phonePad)
-                    field("Website", $fix.website).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
-                    field("Opening hours", $fix.openingHours)
                     field("Courts in all", $fix.courtsTotal).keyboardType(.numberPad)
                 }
                 Section {
@@ -64,7 +65,7 @@ struct FixSheet: View {
                     Button("Close", systemImage: "xmark") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Send", systemImage: "paperplane.fill") { send() }.disabled(!fix.isWorthSending)
+                    Button("Send", systemImage: "paperplane.fill") { send() }.tint(Color(StyleE.ink)).disabled(!fix.isWorthSending)
                 }
             }
         }
@@ -123,6 +124,45 @@ struct FixSheet: View {
     private func field(_ title: LocalizedStringKey, _ text: Binding<String>) -> some View {
         LabeledContent(title) {
             TextField("Not known", text: text).multilineTextAlignment(.trailing).foregroundStyle(Color(StyleE.ink))
+        }
+    }
+
+    /// For what may take more than a line: the whole width, under its title.
+    private func longField(_ title: LocalizedStringKey, _ text: Binding<String>) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(title).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText)).accessibilityHidden(true)
+            TextField("Not known", text: text, axis: .vertical).foregroundStyle(Color(StyleE.ink)).accessibilityLabel(title)
+                // it grows with the text; Return is done, not a new line
+                .onChange(of: text.wrappedValue) { _, new in
+                    if new.contains(where: \.isNewline) { text.wrappedValue = new.filter { !$0.isNewline } }
+                }
+        }
+        .padding(.vertical, 2)
+    }
+
+    @ViewBuilder private var hoursRow: some View {
+        let start = model.club(for: court)?.openingHours ?? ""
+        if let page = HoursPage(start: start, hours: $fix.openingHours) {
+            NavigationLink { page } label: {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text("Opening hours").font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
+                    if let rows = openingHoursRows(fix.openingHours, words: hoursWords(locale), on: model.date, timeZone: model.timeZone) {
+                        Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 4) {
+                            ForEach(rows.indices, id: \.self) { i in
+                                GridRow(alignment: .firstTextBaseline) {
+                                    Text(rows[i].days ?? String(localized: "Every day", bundle: .app)).foregroundStyle(Color(StyleE.sheetText))
+                                    Text(rows[i].times).monospacedDigit().foregroundStyle(Color(StyleE.ink))
+                                }
+                            }
+                        }
+                    } else {
+                        Text("Not known").foregroundStyle(Color(StyleE.secondaryText))
+                    }
+                }
+                .padding(.vertical, 2)
+            }
+        } else {
+            longField("Opening hours", $fix.openingHours)
         }
     }
 

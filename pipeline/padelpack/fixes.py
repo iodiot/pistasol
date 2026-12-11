@@ -21,7 +21,8 @@ NOW = {"covered", "indoor", "lit", "access"}
 ID = re.compile(r"^[A-Za-z0-9_./,#:-]{1,120}$")
 CITY = re.compile(r"^[a-z][a-z0-9-]{1,40}$")
 _DAYS = r"(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)"
-_RULE = rf"(?:{_DAYS}(?:-{_DAYS})?(?:,{_DAYS}(?:-{_DAYS})?)* )?(?:off|\d\d:\d\d-\d\d:\d\d(?:,\d\d:\d\d-\d\d:\d\d)*)"
+_DATE = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d\d?"
+_RULE = rf"(?:{_DATE}(?:,{_DATE})* off|(?:{_DAYS}(?:-{_DAYS})?(?:,{_DAYS}(?:-{_DAYS})?)* )?(?:off|\d\d:\d\d-\d\d:\d\d(?:,\d\d:\d\d-\d\d:\d\d)*))"
 OPENING_HOURS = re.compile(rf"^(?:24/7|{_RULE}(?:; ?{_RULE})*)$")
 
 

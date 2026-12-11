@@ -99,5 +99,7 @@ def test_what_needs_a_person_is_said_rather_than_done():
         "opening_hours": change("from 8 till late"), "phone": change(None, "1")}))
     assert out == {}
     assert len(notes) == 3 and any("Look at the gate" in n for n in notes)
-    out, notes = apply_fix({}, fix(club_changes={"opening_hours": change("Mo-Fr 08:00-22:00; Sa,Su 09:00-14:00")}))
-    assert out["clubs"]["way/1"]["opening_hours"] == "Mo-Fr 08:00-22:00; Sa,Su 09:00-14:00" and notes == []
+    for hours in ("Mo-Fr 08:00-22:00; Sa,Su 09:00-14:00", "Mo-Su 07:00-01:00; PH off; Jan 01,Dec 25 off",
+                  "Mo-Fr 08:00-14:00,16:00-24:00; Sa,Su off"):      # as the app's editor writes them
+        out, notes = apply_fix({}, fix(club_changes={"opening_hours": change(hours)}))
+        assert out["clubs"]["way/1"]["opening_hours"] == hours and notes == []

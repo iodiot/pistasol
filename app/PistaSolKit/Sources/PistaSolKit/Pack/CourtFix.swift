@@ -48,12 +48,12 @@ public struct CourtFix: Sendable, Equatable {
         isPrivate = court.isPrivate
         name = club?.name ?? ""
         phone = club?.phone ?? ""
-        website = club?.website ?? ""
+        website = Self.bareSite(club?.website ?? "")
         openingHours = club?.openingHours ?? ""
         courtsTotal = club?.courtsTotal.map(String.init) ?? ""
         self.onSite = Dictionary(uniqueKeysWithValues: onSite.filter(Self.onSiteKinds.contains).map { ($0, true) })
         before = Before(number: number, bearingDeg: bearingDeg, center: center, place: place, lit: lit, isPrivate: isPrivate,
-                        access: court.access, numberEstimated: court.numberEstimated, name: name, phone: phone, website: website, openingHours: openingHours,
+                        access: court.access, numberEstimated: court.numberEstimated, name: name, phone: phone, website: club?.website ?? "", openingHours: openingHours,
                         courtsTotal: courtsTotal, onSite: self.onSite)
     }
 
@@ -83,6 +83,14 @@ public struct CourtFix: Sendable, Equatable {
         public init(about: About, field: String, from: Value, to: Value) {
             self.about = about; self.field = field; self.from = from; self.to = to
         }
+    }
+
+    /// An address as people read it, without "https://" and a slash at the end.
+    private static func bareSite(_ s: String) -> String {
+        var s = s.trimmingCharacters(in: .whitespacesAndNewlines)
+        for scheme in ["https://", "http://"] where s.hasPrefix(scheme) { s.removeFirst(scheme.count) }
+        if s.hasSuffix("/") { s.removeLast() }
+        return s
     }
 
     /// Nearer than this to where the app had it, the court was not moved.
@@ -115,7 +123,10 @@ public struct CourtFix: Sendable, Equatable {
         }
         add(.club, "name", text(before.name), text(name))
         add(.club, "phone", text(before.phone), text(phone))
-        add(.club, "website", text(before.website), text(website))
+        if Self.bareSite(before.website) != Self.bareSite(website) {
+            let site = website.trimmingCharacters(in: .whitespacesAndNewlines)
+            add(.club, "website", text(before.website), text(site.isEmpty || site.contains("://") ? site : "https://" + site))
+        }
         add(.club, "opening_hours", text(before.openingHours), text(openingHours))
         func count(_ s: String) -> Value { Int(s.trimmingCharacters(in: .whitespaces)).map { .number(Double($0)) } ?? .none }
         add(.club, "courts_total", count(before.courtsTotal), count(courtsTotal))

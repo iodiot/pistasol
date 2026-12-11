@@ -33,7 +33,7 @@ struct CourtDetail: View {
             }
             AmenitiesSection(amenities: model.amenities(for: court))
             if let hours = club?.openingHours {
-                OpeningHoursSection(hours: hours, words: hoursWords, at: model.date, timeZone: model.timeZone)
+                OpeningHoursSection(hours: hours, words: hoursWords(locale), at: model.date, timeZone: model.timeZone)
             }
             if let address = club?.address {
                 Label(address, systemImage: "mappin.and.ellipse").font(StyleE.serif(12))
@@ -44,20 +44,6 @@ struct CourtDetail: View {
         .task(id: "\(place)|\(nextDay.timeIntervalSince1970)") {
             model.weatherStore.load(place: place, at: court.center, day: nextDay, timeZone: model.timeZone)
         }
-    }
-
-    /// Day and month names in the app's language and the words around them: each starts with a capital, as the cells of
-    /// a table do ("Пн", "Свята", "Cerrado").
-    private var hoursWords: OpeningHoursWords {
-        var cal = Calendar(identifier: .gregorian)
-        cal.locale = locale
-        let sundayFirst = cal.shortStandaloneWeekdaySymbols
-        let days = Array(sundayFirst[1...]) + [sundayFirst[0]]
-        func capital(_ s: String) -> String { s.prefix(1).uppercased(with: locale) + s.dropFirst() }
-        return OpeningHoursWords(days: days.map(capital), months: cal.shortStandaloneMonthSymbols,
-                                 holidays: capital(String(localized: "holidays", bundle: .app)),
-                                 closed: capital(String(localized: "closed", bundle: .app)),
-                                 allDay: capital(String(localized: "open 24 hours", bundle: .app)))
     }
 
     private var nextDay: Date {
@@ -128,6 +114,20 @@ struct CourtDetail: View {
         let pWord = loc(pollen < 10 ? "pollen low" : pollen < 50 ? "pollen moderate" : "pollen high")
         return String(localized: "Air: \(word) (EAQI \(aqi)) · pollen \(pWord)", bundle: .app)
     }
+}
+
+/// Day and month names in the app's language and the words around them: each starts with a capital, as the cells of
+/// a table do ("Пн", "Свята", "Cerrado").
+func hoursWords(_ locale: Locale) -> OpeningHoursWords {
+    var cal = Calendar(identifier: .gregorian)
+    cal.locale = locale
+    let sundayFirst = cal.shortStandaloneWeekdaySymbols
+    let days = Array(sundayFirst[1...]) + [sundayFirst[0]]
+    func capital(_ s: String) -> String { s.prefix(1).uppercased(with: locale) + s.dropFirst() }
+    return OpeningHoursWords(days: days.map(capital), months: cal.shortStandaloneMonthSymbols,
+                             holidays: capital(String(localized: "holidays", bundle: .app)),
+                             closed: capital(String(localized: "closed", bundle: .app)),
+                             allDay: capital(String(localized: "open 24 hours", bundle: .app)))
 }
 
 /// The club's hours as a small table, days on the left and hours on the right, the shown day's row in bold, and

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		049B663BFD626B7A0AA2E34E /* HoursPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FC67622DB27FEBF8829000 /* HoursPage.swift */; };
 		0D2F5A1D51711244EFCBDA1C /* WeatherRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 977C5E8B53148263120B9844 /* WeatherRow.swift */; };
 		148D7C8A0A486BC4C7C2A550 /* WeatherStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115F82B05C421EB005C59012 /* WeatherStore.swift */; };
 		24413F18F0FFD13D7518960B /* AmenitiesSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D67ADE3AF0EB89539D22D967 /* AmenitiesSection.swift */; };
@@ -56,6 +57,7 @@
 		2985584A0EEB7413E9FCD4F4 /* CityStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityStore.swift; sourceTree = "<group>"; };
 		2D7750E78559CB3B5CFCCF78 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		34EFE49C172BF75948A0AC8D /* style-e.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "style-e.json"; sourceTree = "<group>"; };
+		39FC67622DB27FEBF8829000 /* HoursPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoursPage.swift; sourceTree = "<group>"; };
 		3C39697C489091DED5D4CCE0 /* TopBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopBar.swift; sourceTree = "<group>"; };
 		412EC308A3EE34020653B8BD /* PistaSolKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PistaSolKit; path = PistaSolKit; sourceTree = SOURCE_ROOT; };
 		4C61D7FD5E8267A26F78BF55 /* ShadowFeatures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShadowFeatures.swift; sourceTree = "<group>"; };
@@ -114,6 +116,7 @@
 				0FAE64C26547BBDA27C2F7C9 /* FixSheet.swift */,
 				E1F9F94021391E2825FB5D85 /* Haptics.swift */,
 				B5D4B1D7A66A91585A66AD05 /* HourlyStrip.swift */,
+				39FC67622DB27FEBF8829000 /* HoursPage.swift */,
 				60FD738ECA6F44B260BD3A40 /* Language.swift */,
 				B26240D6F507295EF3123F47 /* SearchSheet.swift */,
 				F89C24718C86B5C8D2CBA9DB /* SettingsSheet.swift */,
@@ -329,6 +332,7 @@
 				DC8F528D9B1F9CA6D2AB4CB8 /* FixSheet.swift in Sources */,
 				6818BE69FEAC6E9BB9B49FBF /* Haptics.swift in Sources */,
 				7CD653FCB64F01BC790327D7 /* HourlyStrip.swift in Sources */,
+				049B663BFD626B7A0AA2E34E /* HoursPage.swift in Sources */,
 				EB3855B1543D6C0BEA858480 /* Language.swift in Sources */,
 				D354FFB947862E5635547D6F /* LocationController.swift in Sources */,
 				AD5732B1168E7EB805FA0830 /* MapCoordinator.swift in Sources */,
