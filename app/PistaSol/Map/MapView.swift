@@ -42,6 +42,14 @@ struct MapView: UIViewRepresentable {
         if let c = model.selectedCourt { _ = model.weatherStore.state(place: model.weatherPlace(for: c), day: model.date, timeZone: model.timeZone) }
         _ = model.outdoorOnly; _ = model.litOnly; _ = model.publicOnly
         map.showsUserLocation = model.location.location != nil
+        // the compass (shown while the map is turned) sits under the top bar, at its trailing edge, not behind it;
+        // its margins count from the safe area, the bar's bottom from the screen's top
+        // centred on the column of the map tools (44 pt wide, the compass less), as far under the bar as they keep
+        // from the card
+        let inset = max(0, (mapControlSize - map.compassView.bounds.width) / 2)
+        let compass = CGPoint(x: mapControlMargin + inset,
+                              y: max(0, model.topBarBottom - map.safeAreaInsets.top) + mapControlMargin + inset)
+        if map.compassViewMargins != compass { map.compassViewMargins = compass }
         context.coordinator.modelDidChange()
     }
 }
