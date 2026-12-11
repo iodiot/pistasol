@@ -1,0 +1,31 @@
+{
+  "id": "porto",
+  "name": "Porto",
+  "country": "PT",
+  "osm_extract_url": "https://download.geofabrik.de/europe/portugal/portugal-latest.osm.pbf",
+  "boundary_relation_id": 3372453,
+  "bbox": [
+    -8.765,
+    41.083,
+    -8.479,
+    41.241
+  ],
+  "timezone": "Europe/Lisbon",
+  "area_buffer_m": 6000,
+  "basemap_margin_deg": 0.05,
+  "sources": {
+    "pnoa": false,
+    "others": [
+      {
+        "name": "Direção-Geral do Território — Ortofotos 2025",
+        "licence": "CC BY 4.0",
+        "date": "2026-12-11"
+      }
+    ]
+  },
+  "photo": {
+    "wms": "https://cartografia.dgterritorio.gov.pt/wms/ortos2025",
+    "layer": "Ortos2025-RGB",
+    "crs": "EPSG:3763"
+  }
+}

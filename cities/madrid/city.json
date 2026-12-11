@@ -1,6 +1,7 @@
 {
   "id": "madrid",
   "name": "Madrid",
+  "country": "ES",
   "osm_extract_url": "https://download.geofabrik.de/europe/spain/madrid-latest.osm.pbf",
   "boundary_relation_id": 5326784,
   "bbox": [

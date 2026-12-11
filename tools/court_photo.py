@@ -11,7 +11,6 @@ courts are drawn in cyan and printed as override entries. Photo: PNOA, © Instit
 from __future__ import annotations
 
 import argparse
-import io
 import json
 import math
 import sqlite3
@@ -25,7 +24,7 @@ from shapely.geometry import Point, box, shape
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
-from aerial import photo_url  # noqa: E402
+from aerial import photo  # noqa: E402
 from padelpack.geo import to_metric, to_wgs84  # noqa: E402
 
 M_PER_PX = 0.15
@@ -85,10 +84,7 @@ def main() -> None:
     y1 = math.ceil(max(p.y for p in pts) + args.margin)
     w, h = round((x1 - x0) / M_PER_PX), round((y1 - y0) / M_PER_PX)
     cfg = json.loads((ROOT / "cities" / args.city / "city.json").read_text())
-    req = urllib.request.Request(photo_url(cfg, x0, y0, x1, y1, w, h),
-                                 headers={"User-Agent": "padelpack-court-photo"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        img = Image.open(io.BytesIO(resp.read())).convert("RGB")
+    img = photo(cfg, x0, y0, x1, y1, w, h)
     draw = ImageDraw.Draw(img)
     font = ImageFont.load_default(size=max(14, w // 60))
 

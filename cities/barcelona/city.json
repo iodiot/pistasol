@@ -1,6 +1,7 @@
 {
   "id": "barcelona",
   "name": "Barcelona",
+  "country": "ES",
   "osm_extract_url": "https://download.geofabrik.de/europe/spain/cataluna-latest.osm.pbf",
   "boundary_relation_id": 347950,
   "bbox": [

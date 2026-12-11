@@ -31,8 +31,10 @@ def write_index(root: Path, base_url: str = RELEASE_URL) -> Path:
         if not all((folder / f).exists() for f in PACK_FILES):
             continue
         m = json.loads(manifest_path.read_text(encoding="utf-8"))
+        config = root / "cities" / m["city"] / "city.json"
+        country = json.loads(config.read_text(encoding="utf-8")).get("country") if config.exists() else None
         cities.append({
-            "id": m["city"], "name": m["name"], "version": m["version"], "pack_format": PACK_FORMAT,
+            "id": m["city"], "name": m["name"], **({"country": country} if country else {}), "version": m["version"], "pack_format": PACK_FORMAT,
             "center": m["center"], "bbox": m["bbox"],
             "files": [{"name": f, "url": f"{base_url}/{m['city']}-{f}", "bytes": (folder / f).stat().st_size,
                        "sha256": _sha256(folder / f)} for f in PACK_FILES],

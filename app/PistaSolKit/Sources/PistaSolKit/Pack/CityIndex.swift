@@ -36,6 +36,8 @@ public struct CityIndex: Codable, Sendable {
 public struct CityEntry: Codable, Sendable, Identifiable, Equatable {
     public var id: String
     public var name: String
+    /// The country's ISO code ("ES"); lists from before 1.0.3 have none.
+    public var country: String?
     /// The pack's version (its manifest's): a downloaded pack older than this is replaced.
     public var version: String
     public var packFormat: Int
@@ -44,7 +46,7 @@ public struct CityEntry: Codable, Sendable, Identifiable, Equatable {
     public var files: [PackFile]
 
     enum CodingKeys: String, CodingKey {
-        case id, name, version, center, bbox, files
+        case id, name, country, version, center, bbox, files
         case packFormat = "pack_format"
     }
 
@@ -58,6 +60,33 @@ public struct CityEntry: Codable, Sendable, Identifiable, Equatable {
     public func contains(_ p: GeoPoint) -> Bool {
         bbox.count == 4 && p.lon >= bbox[0] && p.lon <= bbox[2] && p.lat >= bbox[1] && p.lat <= bbox[3]
     }
+}
+
+public struct CountryCities: Sendable, Identifiable {
+    public var code: String?
+    public var cities: [CityEntry]
+    public var id: String { code ?? "" }
+}
+
+/// The cities of each country together, the countries in the order they first come.
+public func byCountry(_ cities: [CityEntry]) -> [CountryCities] {
+    var out: [CountryCities] = []
+    for city in cities {
+        if let i = out.firstIndex(where: { $0.code == city.country }) { out[i].cities.append(city) }
+        else { out.append(CountryCities(code: city.country, cities: [city])) }
+    }
+    return out
+}
+
+/// The flag of a country by its two-letter code.
+public func countryFlag(_ code: String) -> String? {
+    let letters = code.uppercased().unicodeScalars
+    guard letters.count == 2, letters.allSatisfy({ ("A"..."Z").contains($0) }) else { return nil }
+    return String(String.UnicodeScalarView(letters.compactMap { Unicode.Scalar($0.value - 65 + 0x1F1E6) }))
+}
+
+public func countryName(_ code: String, locale: Locale) -> String {
+    locale.localizedString(forRegionCode: code) ?? code
 }
 
 public struct PackFile: Codable, Sendable, Equatable {

@@ -184,9 +184,15 @@ struct CityPicker: View {
                     }
                     .padding(.vertical, 10)
                 }
-                ForEach(cities.cities) { entry in
-                    row(entry)
-                    if entry.id != cities.cities.last?.id { Divider() }
+                ForEach(byCountry(cities.cities)) { country in
+                    if let code = country.code {
+                        CountryHeader(code: code).frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.top, country.id == byCountry(cities.cities).first?.id ? 0 : 18).padding(.bottom, 2)
+                    }
+                    ForEach(country.cities) { entry in
+                        row(entry)
+                        if entry.id != country.cities.last?.id { Divider() }
+                    }
                 }
             }
             if let failed = cities.failed, let name = cities.cities.first(where: { $0.id == failed })?.name {

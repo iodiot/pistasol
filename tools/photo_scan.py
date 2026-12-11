@@ -14,12 +14,10 @@ finding is done by eye. Photo: the one named in city.json, else PNOA, © Institu
 from __future__ import annotations
 
 import argparse
-import io
 import json
 import sqlite3
 import sys
 import time
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -32,7 +30,7 @@ from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
-from aerial import photo_url  # noqa: E402
+from aerial import photo  # noqa: E402
 from padelpack.geo import to_metric  # noqa: E402
 
 PX = 1024
@@ -76,14 +74,9 @@ def fetch(city: str, cfg: dict, i: int, j: int) -> Path | None:
     if path.exists():
         return path
     path.parent.mkdir(parents=True, exist_ok=True)
-    url = photo_url(cfg, i * TILE_M, j * TILE_M, (i + 1) * TILE_M, (j + 1) * TILE_M, PX, PX)
     for attempt in range(4):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "padelpack-photo-scan"})
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                data = resp.read()
-            Image.open(io.BytesIO(data)).verify()
-            path.write_bytes(data)
+            photo(cfg, i * TILE_M, j * TILE_M, (i + 1) * TILE_M, (j + 1) * TILE_M, PX, PX).save(path, quality=90)
             return path
         except Exception:
             time.sleep(2 * (attempt + 1))

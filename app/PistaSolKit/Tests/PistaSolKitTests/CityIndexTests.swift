@@ -73,3 +73,23 @@ let indexJSON = """
     #expect(day.map { [$0.year, $0.month, $0.day] } == [2026, 12, 11])
     #expect(packDay("1.0") == nil && packDay("20261341.1") == nil && packDay("") == nil)
 }
+
+@Test func theCitiesComeByCountry() throws {
+    var index = try JSONDecoder().decode(CityIndex.self, from: Data(indexJSON.utf8))
+    #expect(index.cities.allSatisfy { $0.country == nil })             // a list from before there were countries
+    #expect(byCountry(index.cities).map(\.code) == [nil])
+    let porto = try JSONDecoder().decode(CityEntry.self, from: Data("""
+        {"id": "porto", "name": "Porto", "country": "PT", "version": "1", "pack_format": 2, "center": [-8.6, 41.2], "bbox": [], "files": []}
+        """.utf8))
+    index.cities[0].country = "ES"; index.cities[1].country = "ES"
+    let groups = byCountry([index.cities[0], porto, index.cities[1]])
+    #expect(groups.map(\.code) == ["ES", "PT"])                       // in the order they first come
+    #expect(groups.map { $0.cities.map(\.id) } == [["barcelona", "valencia"], ["porto"]])
+}
+
+@Test func aCountryHasItsFlagAndName() {
+    #expect(countryFlag("ES") == "🇪🇸" && countryFlag("pt") == "🇵🇹")
+    #expect(countryFlag("Spain") == nil && countryFlag("1A") == nil)
+    #expect(countryName("PT", locale: Locale(identifier: "ca")) == "Portugal")
+    #expect(countryName("ES", locale: Locale(identifier: "uk")) == "Іспанія")
+}

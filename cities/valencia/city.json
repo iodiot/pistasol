@@ -1,6 +1,7 @@
 {
   "id": "valencia",
   "name": "València",
+  "country": "ES",
   "osm_extract_url": "https://download.geofabrik.de/europe/spain/valencia/valencia-latest.osm.pbf",
   "boundary_relation_id": 344953,
   "bbox": [

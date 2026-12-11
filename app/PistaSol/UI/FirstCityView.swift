@@ -27,8 +27,13 @@ struct FirstCityView: View {
                 .font(StyleE.serif(17)).foregroundStyle(Color(StyleE.sheetText))
                 .fixedSize(horizontal: false, vertical: true)
             if cities.indexIsFresh {
-                VStack(spacing: 12) {
-                    ForEach(cities.index.usable) { entry in row(entry) }
+                VStack(alignment: .leading, spacing: 20) {
+                    ForEach(byCountry(cities.index.usable)) { country in
+                        VStack(alignment: .leading, spacing: 10) {
+                            if let code = country.code { CountryHeader(code: code) }
+                            ForEach(country.cities) { entry in row(entry) }
+                        }
+                    }
                 }
                 .padding(.top, 8)
             } else if cities.indexFailed {
@@ -95,5 +100,21 @@ struct FirstCityView: View {
         .buttonStyle(.plain)
         // one download at a time; the rows keep their colour while it runs
         .allowsHitTesting(cities.progress.isEmpty)
+    }
+}
+
+/// A country's flag and name, over its cities.
+struct CountryHeader: View {
+    let code: String
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        HStack(spacing: 8) {
+            if let flag = countryFlag(code) { Text(verbatim: flag).font(.system(size: 18)).accessibilityHidden(true) }
+            Text(verbatim: countryName(code, locale: locale)).font(StyleE.serif(15, bold: true))
+                .foregroundStyle(Color(StyleE.secondaryText))
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
     }
 }

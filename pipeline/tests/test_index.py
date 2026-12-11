@@ -29,3 +29,14 @@ def test_index_lists_every_built_city_with_its_files(tmp_path):
     assert files["pack.sqlite"]["bytes"] == len(b"sqlite valencia")
     assert files["pack.sqlite"]["sha256"] == hashlib.sha256(b"sqlite valencia").hexdigest()
     assert files["pack.sqlite"]["url"] == f"{RELEASE_URL}/valencia-pack.sqlite"
+
+
+def test_index_says_which_country_a_city_is_in(tmp_path):
+    _pack(tmp_path, "porto", "Porto", "20261211.1")
+    _pack(tmp_path, "elsewhere", "Elsewhere", "20261211.1")
+    config = tmp_path / "cities" / "porto"
+    config.mkdir(parents=True)
+    (config / "city.json").write_text(json.dumps({"id": "porto", "country": "PT"}))
+    cities = {c["id"]: c for c in json.loads(write_index(tmp_path).read_text())["cities"]}
+    assert cities["porto"]["country"] == "PT"
+    assert "country" not in cities["elsewhere"]
