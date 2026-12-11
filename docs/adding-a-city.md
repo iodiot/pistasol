@@ -180,8 +180,11 @@ the city knows first-hand (they play there) is fine.
    found the ways people type it (full name, single words, initials such as "CN Montjuïc", every alias):
    `PS_REAL_PACK=$PWD/../../build/<id> swift test --filter everyClubIsFound` in `app/PistaSolKit/`.
 8. **Publish**: `tools/publish-packs.sh` writes `build/cities.json` (`padelpack index`: every built city with the
-   size and SHA-256 of each file) and uploads it with the packs to the GitHub release `city-packs`, replacing what
-   was there. The app reads that list at launch, so a new city needs no new app version.
+   size and SHA-256 of each file) and uploads it with the packs to the GitHub release `city-packs`. A file that changed
+   goes up under a new name (`barcelona-pack-<start of its SHA-256>.sqlite`): GitHub serves a replaced file's old
+   contents for some minutes, and a list and files that do not match fail their check on the phone. The files of the
+   list before are kept, older ones deleted; `DRY=1 tools/publish-packs.sh` says what it would do. The app reads the
+   list at launch, so a new city needs no new app version.
 
 ## How the app gets a city
 
@@ -198,7 +201,12 @@ the city knows first-hand (they play there) is fine.
 
   ```sh
   cd pipeline && uv run padelpack index --base-url http://localhost:8899
-  mkdir -p /tmp/packs && for c in ../build/*/; do n=$(basename $c); for f in pack.sqlite manifest.json basemap.pmtiles; do ln -sf $c$f /tmp/packs/$n-$f; done; done
+  mkdir -p /tmp/packs && python3 -c "
+import json, os
+for c in json.load(open('../build/cities.json'))['cities']:
+    for f in c['files']:
+        link = '/tmp/packs/' + f['url'].rsplit('/', 1)[-1]
+        os.path.lexists(link) or os.symlink(os.path.abspath(f\"../build/{c['id']}/{f['name']}\"), link)"
   cp ../build/cities.json /tmp/packs/ && python3 -m http.server 8899 -d /tmp/packs
   ```
 

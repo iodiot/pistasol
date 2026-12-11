@@ -1,7 +1,7 @@
 import hashlib
 import json
 
-from padelpack.index import RELEASE_URL, write_index
+from padelpack.index import RELEASE_URL, to_drop, to_upload, write_index
 
 
 def _pack(root, city, name, version):
@@ -28,7 +28,42 @@ def test_index_lists_every_built_city_with_its_files(tmp_path):
     assert sorted(files) == ["basemap.pmtiles", "manifest.json", "pack.sqlite"]
     assert files["pack.sqlite"]["bytes"] == len(b"sqlite valencia")
     assert files["pack.sqlite"]["sha256"] == hashlib.sha256(b"sqlite valencia").hexdigest()
-    assert files["pack.sqlite"]["url"] == f"{RELEASE_URL}/valencia-pack.sqlite"
+    sha = hashlib.sha256(b"sqlite valencia").hexdigest()
+    assert files["pack.sqlite"]["url"] == f"{RELEASE_URL}/valencia-pack-{sha[:12]}.sqlite"
+
+
+def test_a_changed_file_has_a_link_of_its_own_and_an_unchanged_one_keeps_its_link(tmp_path):
+    d = _pack(tmp_path, "porto", "Porto", "20261211.1")
+    def links():
+        return {f["name"]: f["url"] for f in json.loads(write_index(tmp_path).read_text())["cities"][0]["files"]}
+    before = links()
+    (d / "pack.sqlite").write_bytes(b"newer")
+    after = links()
+    assert after["pack.sqlite"] != before["pack.sqlite"]
+    assert after["basemap.pmtiles"] == before["basemap.pmtiles"]
+
+
+def test_only_files_the_release_lacks_are_uploaded(tmp_path):
+    d = _pack(tmp_path, "porto", "Porto", "20261211.1")
+    index = json.loads(write_index(tmp_path).read_text())
+    every = to_upload(index, tmp_path, have=[])
+    assert {path.name for path in every.values()} == {"pack.sqlite", "manifest.json", "basemap.pmtiles"}
+    (d / "pack.sqlite").write_bytes(b"newer")
+    newer = json.loads(write_index(tmp_path).read_text())
+    changed = to_upload(newer, tmp_path, have=list(every))
+    assert list(changed.values()) == [d / "pack.sqlite"]
+
+
+def test_files_of_the_list_before_stay_for_apps_that_still_read_it(tmp_path):
+    d = _pack(tmp_path, "porto", "Porto", "20261211.1")
+    lists = []
+    for body in (b"one", b"two", b"three"):
+        (d / "pack.sqlite").write_bytes(body)
+        lists.append(json.loads(write_index(tmp_path).read_text()))
+    names = [sorted(to_upload(i, tmp_path, have=[])) for i in lists]
+    have = sorted({n for some in names for n in some} | {"cities.json", "notes.txt"})
+    oldest = next(n for n in names[0] if n not in names[1])
+    assert to_drop(lists[2], lists[1], have) == [oldest]
 
 
 def test_index_says_which_country_a_city_is_in(tmp_path):

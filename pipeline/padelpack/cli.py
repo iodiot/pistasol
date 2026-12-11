@@ -204,17 +204,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-tiles", action="store_true")
     parser.add_argument("--base-url", help="index: where the pack files are served (default: the GitHub release)")
     parser.add_argument("--skip", help="index: cities whose files are not uploaded now, as they are published")
+    parser.add_argument("--published", type=Path, help="index: the list as it is published (needed with --skip)")
     parser.add_argument("--report", type=Path, help="fix: a file with the report (default: standard input)")
     parser.add_argument("--write", action="store_true", help="fix: write it into the city's overrides, not only show it")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     if args.command == "index":
         skip = (args.skip or "").split()
-        published = None
-        if skip:
-            r = requests.get(f"{RELEASE_URL}/cities.json", timeout=60)
-            r.raise_for_status()
-            published = r.json()
+        if skip and not args.published:
+            parser.error("--skip needs --published: the list says where the files of a skipped city are")
+        published = json.loads(args.published.read_text(encoding="utf-8")) if args.published else None
         out = write_index(args.root, args.base_url or RELEASE_URL, skip, published)
         log.info("index written to %s", out)
         return 0
