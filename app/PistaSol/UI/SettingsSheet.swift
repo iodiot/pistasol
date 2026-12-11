@@ -163,12 +163,10 @@ extension SettingsSheet {
 /// Small round button in the right-hand column that opens Settings.
 struct SettingsButton: View {
     let model: AppModel
-    /// Inside a group that draws the background.
-    var plain = false
 
     var body: some View {
         Button { model.showSettings = true } label: {
-            MapControlIcon(systemName: "gearshape", plain: plain)
+            MapControlIcon(systemName: "gearshape")
         }
         .accessibilityLabel("Settings")
     }

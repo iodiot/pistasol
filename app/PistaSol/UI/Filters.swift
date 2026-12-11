@@ -1,11 +1,9 @@
 import PistaSolKit
 import SwiftUI
 
-/// Map filters menu (ink button above the locate button).
+/// Map filters menu.
 struct FiltersButton: View {
     @Bindable var model: AppModel
-    /// Inside a group that draws the background.
-    var plain = false
 
     var body: some View {
         Menu {
@@ -13,20 +11,20 @@ struct FiltersButton: View {
             Toggle("Lit only", isOn: $model.litOnly)
             Toggle("Public only", isOn: $model.publicOnly)
         } label: {
-            MapControlIcon(systemName: model.filtersActive ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease",
-                           plain: plain)
+            MapControlIcon(systemName: model.filtersActive ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease")
         }
         .accessibilityLabel("Filters")
     }
 }
 
-/// How big every control over the map is: the search and city, the time, the tools, the locate button.
+/// How thick every control over the map is: the search and city, the time, the tools. Their ends are half circles of it.
 let mapControlSize: CGFloat = 44
+/// How far they keep from the screen's sides and the card.
+let mapControlMargin: CGFloat = 14
 
-/// A light round map button; plain inside a group that draws its own background.
+/// A control's icon, in a square as wide as the controls are thick.
 struct MapControlIcon: View {
     let systemName: String
-    var plain = false
 
     var body: some View {
         Image(systemName: systemName)
@@ -34,8 +32,13 @@ struct MapControlIcon: View {
             .foregroundStyle(Color(StyleE.sheetText))
             .frame(width: mapControlSize, height: mapControlSize)
             .contentShape(Rectangle())
-            .background(Circle().fill(Color(StyleE.sheet).opacity(plain ? 0 : 0.96)))
-            .shadow(color: .black.opacity(plain ? 0 : 0.08), radius: 4, y: 1)
+    }
+}
+
+extension View {
+    /// The one shape of the controls over the map, whatever they hold: half circles at the ends, the same shadow.
+    func mapControlBackground(_ fill: Color = Color(StyleE.sheet).opacity(0.96)) -> some View {
+        background { Capsule(style: .circular).fill(fill).shadow(color: .black.opacity(0.08), radius: 4, y: 1) }
     }
 }
 

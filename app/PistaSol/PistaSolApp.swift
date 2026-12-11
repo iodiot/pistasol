@@ -201,7 +201,7 @@ struct ContentView: View {
                             .padding(.leading, 14)
                         Spacer(minLength: 0)
                         if !model.hasVerticalBar {
-                            LocateButton(model: model).padding(.trailing, 24).padding(.bottom, 16)
+                            MapToolsGroup(model: model).padding(.trailing, 24).padding(.bottom, 16)
                         }
                     }
                 }
@@ -209,20 +209,22 @@ struct ContentView: View {
         } else {
             VStack {
                 TopBar(model: model, showSearch: $showSearch, showCities: $showCities,
-                       showDate: $showDate, tools: model.toolsPlacement, systemBar: model.hasVerticalBar)
+                       showDate: $showDate, systemBar: model.hasVerticalBar)
                     // devices whose safe area has no top inset (iPhone Duo) still need air under the rounded corner
                     .padding(.top, 10)
                 Spacer()
                 BottomPanel(model: model, barInset: barInset)
                     .padding(.trailing, -barInset)
-                    // the locate button floats just above the card's trailing corner, moving with it
+                    // the map tools float just above the card's trailing corner, moving with it
                     .overlay(alignment: .topTrailing) {
-                        if !model.hasVerticalBar, model.toolsPlacement == .hangingLocateFloats {
-                            // 10 pt clear of the card's top edge
-                            LocateButton(model: model)
-                                .padding(.trailing, 14)
-                                .offset(y: -mapControlSize - 10)
+                        // the guide sits on a container: SwiftUI drops it from a view inside an `if`
+                        VStack {
+                            if !model.hasVerticalBar, model.tools != .none {
+                                MapToolsGroup(model: model, locateOnly: model.tools == .locate)
+                            }
                         }
+                        .padding(.trailing, mapControlMargin)
+                        .alignmentGuide(.top) { $0[.bottom] + mapControlMargin }
                     }
             }
         }
@@ -345,11 +347,9 @@ extension BottomPanel {
     }
 }
 
-/// Round button over the bottom card's trailing corner, in reach of the thumb, that recentres the map on the user.
+/// Recentres the map on the user.
 struct LocateButton: View {
     @Bindable var model: AppModel
-    /// Inside a group that draws the background.
-    var plain = false
 
     var body: some View {
         Button {
@@ -359,8 +359,7 @@ struct LocateButton: View {
                 model.location.locate()
             }
         } label: {
-            MapControlIcon(systemName: model.location.location == nil ? "location" : "location.fill",
-                           plain: plain)
+            MapControlIcon(systemName: model.location.location == nil ? "location" : "location.fill")
         }
         .accessibilityLabel("Show my location")
     }

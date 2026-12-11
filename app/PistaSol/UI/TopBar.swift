@@ -6,9 +6,7 @@ struct TopBar: View {
     @Binding var showSearch: Bool
     @Binding var showCities: Bool
     @Binding var showDate: Bool
-    /// Where the map tools go; regular width keeps the locate button over the map's corner.
-    var tools: ToolsPlacement = .hangingLocateFloats
-    /// The tools (search included) live in the system's vertical bar, so the bar shows only the city and the time.
+    /// Search and the map tools live in the system's vertical bar, so the bar shows only the city and the time.
     var systemBar = false
     @Environment(CityStore.self) private var cities
 
@@ -23,13 +21,7 @@ struct TopBar: View {
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { model.topBarBottom = $0 }
-        // otherwise the map tools hang 10 pt under the row's trailing end, over the map, taking no room from the card
-        .overlay(alignment: .bottomTrailing) {
-            // the guide sits on a container: SwiftUI drops it from a view inside an `if`
-            VStack { if !systemBar, tools != .hidden { toolsGroup } }
-                .alignmentGuide(.bottom) { $0[.top] - 10 }
-        }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, mapControlMargin)
         // the largest text sizes would not leave the city and the time side by side, or even on the screen
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
@@ -42,18 +34,12 @@ struct TopBar: View {
         }
     }
 
-    private var toolsGroup: some View {
-        MapToolsGroup(model: model, withLocate: tools != .hangingLocateFloats)
-    }
-
     /// Search and the city in one capsule: the magnifier finds a court, the name opens the city.
     private func place(withCount: Bool) -> some View {
         HStack(spacing: 0) {
             if !systemBar {
                 Button { showSearch = true } label: {
-                    Image(systemName: "magnifyingglass").font(.system(size: 17, weight: .semibold))
-                        .frame(width: mapControlSize, height: mapControlSize)
-                        .contentShape(Rectangle())
+                    MapControlIcon(systemName: "magnifyingglass")
                 }
                 .accessibilityLabel("Find a court")
                 Rectangle().fill(Color(StyleE.secondaryText).opacity(0.3)).frame(width: 1, height: 20)
@@ -77,8 +63,7 @@ struct TopBar: View {
             }
         }
         .foregroundStyle(Color(StyleE.sheetText))
-        .background(Capsule().fill(Color(StyleE.sheet).opacity(0.96)))
-        .shadow(color: .black.opacity(0.08), radius: 4, y: 1)
+        .mapControlBackground()
     }
 
     private var dateButton: some View {
@@ -97,7 +82,7 @@ struct TopBar: View {
                 .foregroundStyle(Color(StyleE.sheet))
                 .padding(.horizontal, 14).padding(.vertical, 4)
                 .frame(minHeight: mapControlSize)
-                .background(Capsule().fill(Color(StyleE.ink)))
+                .mapControlBackground(Color(StyleE.ink))
             }
         }
 
@@ -128,24 +113,23 @@ struct TopBar: View {
     }
 }
 
-/// Filters and settings (and locate, when it has no room over the card) in one light capsule, stacked under
-/// the time.
+/// Settings, filters and, nearest the thumb, locate, in one capsule over the card's trailing corner; locate alone where
+/// there is no room for more.
 struct MapToolsGroup: View {
     @Bindable var model: AppModel
-    var withLocate = false
+    var locateOnly = false
 
     var body: some View {
         VStack(spacing: 0) {
-            if withLocate {
-                LocateButton(model: model, plain: true)
+            if !locateOnly {
+                SettingsButton(model: model)
+                divider
+                FiltersButton(model: model)
                 divider
             }
-            FiltersButton(model: model, plain: true)
-            divider
-            SettingsButton(model: model, plain: true)
+            LocateButton(model: model)
         }
-        .background(Capsule().fill(Color(StyleE.sheet).opacity(0.96)))
-        .shadow(color: .black.opacity(0.08), radius: 4, y: 1)
+        .mapControlBackground()
     }
 
     private var divider: some View {
