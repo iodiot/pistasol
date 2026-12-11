@@ -10,6 +10,8 @@ struct FixSheet: View {
     @State private var id = UUID().uuidString
     @State private var sending = false
     @State private var sent = false
+    @State private var canSend = true
+    @Environment(\.scenePhase) private var scenePhase
     @State private var trouble: FixTrouble?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -24,6 +26,7 @@ struct FixSheet: View {
     var body: some View {
         NavigationStack {
             List {
+                if !canSend { signedOut }
                 Section("The court") {
                     Toggle("There is no court here", isOn: $fix.notThere)
                     if !fix.notThere { courtRows }
@@ -72,7 +75,7 @@ struct FixSheet: View {
                         if sending {
                             ProgressView()
                         } else {
-                            Button("Send", systemImage: "paperplane.fill") { send() }.tint(Color(StyleE.ink)).disabled(!fix.isWorthSending)
+                            Button("Send", systemImage: "paperplane.fill") { send() }.tint(Color(StyleE.ink)).disabled(!fix.isWorthSending || !canSend)
                         }
                     }
                 }
@@ -81,6 +84,12 @@ struct FixSheet: View {
         .presentationBackground(Color(StyleE.sheet))
         .preferredColorScheme(.light)
         .interactiveDismissDisabled(sending)
+        // told before anything is filled in; and seen anew on the way back from Settings
+        .task(id: scenePhase) {
+            guard scenePhase == .active else { return }
+            let can = await FixBox.canSend()
+            withAnimation { canSend = can }
+        }
         .alert("Not sent", isPresented: Binding(get: { trouble != nil }, set: { if !$0 { trouble = nil } }), presenting: trouble) { _ in
             Button("Try again") { send() }
             Button("Close", role: .cancel) {}
@@ -200,6 +209,19 @@ struct FixSheet: View {
                 }
             }
             sending = false
+        }
+    }
+
+    private var signedOut: some View {
+        Section {
+            Label {
+                Text("To send corrections, sign in to iCloud in Settings.")
+            } icon: {
+                Image(systemName: "exclamationmark.icloud.fill").foregroundStyle(Color(StyleE.accent))
+            }
+            Button("Open Settings") {
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            }
         }
     }
 

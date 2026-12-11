@@ -4882,6 +4882,50 @@
           }
         }
       }
+    },
+    "To send corrections, sign in to iCloud in Settings.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para enviar correcciones, inicia sesión en iCloud en Ajustes."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per enviar correccions, inicia la sessió a iCloud a Configuració."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Щоб надсилати виправлення, увійдіть в iCloud у Параметрах."
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Ajustes"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obre Configuració"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрити Параметри"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

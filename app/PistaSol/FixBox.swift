@@ -1,11 +1,21 @@
 import CloudKit
 import Foundation
+import PistaSolKit
 
 /// Where the corrections go: the app's public database in iCloud. Anyone signed in to iCloud may put one in; only the
 /// developer may read them.
 enum FixBox {
     private static let container = "iCloud.io.github.iodiot.pistasol"
     private static let recordType = "Fix"
+
+    /// Whether the phone's iCloud account lets one be sent; yes, when there is no telling.
+    static func canSend() async -> Bool {
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "PSFakeSend") { return true }
+        #endif
+        guard let status = try? await CKContainer(identifier: container).accountStatus() else { return true }
+        return FixTrouble(status) == nil
+    }
 
     /// `id` stays the same when one is sent again, so that it never arrives twice.
     static func send(id: String, report: String, summary: String, city: String, court: String) async throws {

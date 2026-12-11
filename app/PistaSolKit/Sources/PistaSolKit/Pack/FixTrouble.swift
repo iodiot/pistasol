@@ -16,4 +16,12 @@ public enum FixTrouble: Sendable, Equatable {
         default: self = .other
         }
     }
+
+    /// What will keep the phone from sending one, as far as its account tells.
+    public init?(_ status: CKAccountStatus) {
+        switch status {
+        case .noAccount, .restricted, .temporarilyUnavailable: self = .signedOut
+        default: return nil
+        }
+    }
 }

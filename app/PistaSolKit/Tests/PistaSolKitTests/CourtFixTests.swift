@@ -108,3 +108,12 @@ private func theFix() -> CourtFix { CourtFix(court: theCourt(), club: theClub(),
     // a second try of one that did arrive
     #expect(trouble(.serverRecordChanged) == nil)
 }
+
+@Test func whoCannotSendIsToldBeforehand() {
+    #expect(FixTrouble(CKAccountStatus.noAccount) == .signedOut)
+    #expect(FixTrouble(CKAccountStatus.restricted) == .signedOut)
+    #expect(FixTrouble(CKAccountStatus.temporarilyUnavailable) == .signedOut)
+    // not sure: let them try
+    #expect(FixTrouble(CKAccountStatus.couldNotDetermine) == nil)
+    #expect(FixTrouble(CKAccountStatus.available) == nil)
+}
