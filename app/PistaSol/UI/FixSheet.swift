@@ -1,17 +1,16 @@
 import MapLibre
-import MessageUI
 import PistaSolKit
 import SwiftUI
 
-/// What is wrong about a court or its club: the person corrects it and sends it by email.
+/// What is wrong about a court or its club: the person corrects it and sends it.
 struct FixSheet: View {
     let model: AppModel
     let court: Court
     @State private var fix: CourtFix
-    @State private var mail: FixMail?
-    @State private var noMail = false
+    @State private var id = UUID().uuidString
+    @State private var sending = false
+    @State private var trouble: FixTrouble?
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.openURL) private var openURL
     @Environment(\.locale) private var locale
 
     init(model: AppModel, court: Court) {
@@ -49,10 +48,11 @@ struct FixSheet: View {
                 } header: {
                     Text("Anything else")
                 } footer: {
-                    Text("Next you see the email with your corrections. It goes only when you send it.")
+                    Text("Your corrections go straight to Pista Sol, without your name or email.")
                         .font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
                 }
             }
+            .disabled(sending)
             .font(StyleE.serif(15))
             .tint(Color(StyleE.ink))
             .scrollContentBackground(.hidden)
@@ -65,27 +65,26 @@ struct FixSheet: View {
                     Button("Close", systemImage: "xmark") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Send", systemImage: "paperplane.fill") { send() }.tint(Color(StyleE.ink)).disabled(!fix.isWorthSending)
+                    if sending {
+                        ProgressView()
+                    } else {
+                        Button("Send", systemImage: "paperplane.fill") { send() }.tint(Color(StyleE.ink)).disabled(!fix.isWorthSending)
+                    }
                 }
             }
         }
         .presentationBackground(Color(StyleE.sheet))
         .preferredColorScheme(.light)
-        .sheet(item: $mail) { letter in
-            MailView(letter: letter) { sent in
-                mail = nil
-                if sent { thank() }
-            }
-            .ignoresSafeArea()
-        }
-        .alert("No email app", isPresented: $noMail) {
-            Button("Copy") {
-                let l = letter
-                UIPasteboard.general.string = l.subject + "\n\n" + l.body
-            }
+        .interactiveDismissDisabled(sending)
+        .alert("Not sent", isPresented: Binding(get: { trouble != nil }, set: { if !$0 { trouble = nil } }), presenting: trouble) { _ in
+            Button("Try again") { send() }
             Button("Close", role: .cancel) {}
         } message: {
-            Text("Copy the corrections and send them to \(FixMail.address).")
+            switch $0 {
+            case .signedOut: Text("To send it, sign in to iCloud in Settings.")
+            case .offline: Text("Check the connection and try again.")
+            case .other: Text("Something went wrong. Try again later.")
+            }
         }
     }
 
@@ -168,77 +167,35 @@ struct FixSheet: View {
 
     // MARK: - Sending
 
-    private var letter: FixMail {
+    private var report: String {
         let info = Bundle.main.infoDictionary
         let version = info?["CFBundleShortVersionString"] as? String ?? "?", build = info?["CFBundleVersion"] as? String ?? "?"
         let manifest = model.pack.manifest
-        let name = model.club(for: court)?.name ?? "Padel court"
-        let title = [name, court.number.map { "court \($0)" }, court.id].compactMap { $0 }.joined(separator: ", ")
-        let report = fix.report(city: manifest.city, pack: manifest.version, app: "\(version) (\(build))",
-                                system: UIDevice.current.systemVersion, device: FixMail.device,
-                                language: AppLanguage.current.locale.language.languageCode?.identifier ?? "en")
-        let comment = fix.comment.trimmingCharacters(in: .whitespacesAndNewlines)
-        let about = "\(title)\n\(manifest.name), data \(manifest.version)\nPista Sol \(version) (\(build))"
-        return FixMail(subject: "Pista Sol fix: \(title) (\(manifest.name))",
-                       body: [comment, fix.summary, about, report].filter { !$0.isEmpty }.joined(separator: "\n\n") + "\n")
+        return fix.report(city: manifest.city, pack: manifest.version, app: "\(version) (\(build))",
+                          system: UIDevice.current.systemVersion, device: FixBox.device,
+                          language: AppLanguage.current.locale.language.languageCode?.identifier ?? "en")
     }
 
     private func send() {
-        let l = letter
-        if MFMailComposeViewController.canSendMail() { mail = l; return }
-        // no account in Mail: whatever app takes mail links, else the text to copy
-        guard let url = l.link else { noMail = true; return }
-        openURL(url) { opened in if opened { thank() } else { noMail = true } }
+        sending = true
+        let comment = fix.comment.trimmingCharacters(in: .whitespacesAndNewlines)
+        let summary = [comment, fix.summary].filter { !$0.isEmpty }.joined(separator: "\n")
+        let (id, report, city, court) = (id, report, model.pack.manifest.city, court.id)
+        Task {
+            do {
+                try await FixBox.send(id: id, report: report, summary: summary, city: city, court: court)
+                thank()
+            } catch {
+                trouble = FixTrouble(error)
+                if trouble == nil { thank() }
+            }
+            sending = false
+        }
     }
 
     private func thank() {
         model.toast = String(localized: "Thank you!", bundle: .app)
         dismiss()
-    }
-}
-
-/// The email with the corrections.
-struct FixMail: Identifiable {
-    static let address = "iodiot@gmail.com"
-    let id = UUID()
-    let subject: String
-    let body: String
-
-    var link: URL? { mailLink(to: Self.address, subject: subject, body: body) }
-
-    /// The phone's model, as "iPhone18,2".
-    static var device: String {
-        if let simulated = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] { return simulated }
-        var info = utsname()
-        uname(&info)
-        return withUnsafeBytes(of: &info.machine) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
-    }
-}
-
-private struct MailView: UIViewControllerRepresentable {
-    let letter: FixMail
-    let done: (Bool) -> Void
-
-    func makeCoordinator() -> Coordinator { Coordinator(done: done) }
-
-    func makeUIViewController(context: Context) -> MFMailComposeViewController {
-        let c = MFMailComposeViewController()
-        c.setToRecipients([FixMail.address])
-        c.setSubject(letter.subject)
-        c.setMessageBody(letter.body, isHTML: false)
-        c.mailComposeDelegate = context.coordinator
-        return c
-    }
-
-    func updateUIViewController(_ c: MFMailComposeViewController, context: Context) {}
-
-    final class Coordinator: NSObject, @preconcurrency MFMailComposeViewControllerDelegate {
-        let done: (Bool) -> Void
-        init(done: @escaping (Bool) -> Void) { self.done = done }
-
-        @MainActor func mailComposeController(_ c: MFMailComposeViewController, didFinishWith result: MFMailComposeResult, error: Error?) {
-            done(result == .sent)
-        }
     }
 }
 

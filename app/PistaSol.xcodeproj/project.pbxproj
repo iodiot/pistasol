@@ -11,6 +11,7 @@
 		0D2F5A1D51711244EFCBDA1C /* WeatherRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 977C5E8B53148263120B9844 /* WeatherRow.swift */; };
 		148D7C8A0A486BC4C7C2A550 /* WeatherStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115F82B05C421EB005C59012 /* WeatherStore.swift */; };
 		24413F18F0FFD13D7518960B /* AmenitiesSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D67ADE3AF0EB89539D22D967 /* AmenitiesSection.swift */; };
+		344763F1D7076237290E17DE /* FixBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2A0C063B9BD9AF52B34337D /* FixBox.swift */; };
 		36D3D9A05EBFD1EDCD9C45BD /* CityStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2985584A0EEB7413E9FCD4F4 /* CityStore.swift */; };
 		3745356F9494A9D0E9F852B3 /* SettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F89C24718C86B5C8D2CBA9DB /* SettingsSheet.swift */; };
 		3A297033C6062A0D73DF7522 /* StyleE.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FE15D773929AA708B2DE1DE /* StyleE.swift */; };
@@ -79,6 +80,7 @@
 		B74F70D5A4A7865F76D3F137 /* MapCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapCoordinator.swift; sourceTree = "<group>"; };
 		C09BD8E27F396B659437EF77 /* PistaSol.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PistaSol.entitlements; sourceTree = "<group>"; };
 		CFBF1EAA8875FE7B1AD46D82 /* MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapView.swift; sourceTree = "<group>"; };
+		D2A0C063B9BD9AF52B34337D /* FixBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FixBox.swift; sourceTree = "<group>"; };
 		D67ADE3AF0EB89539D22D967 /* AmenitiesSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmenitiesSection.swift; sourceTree = "<group>"; };
 		DA55D78EDDD8E2EE816049C1 /* PistaSolApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PistaSolApp.swift; sourceTree = "<group>"; };
 		DF1B8C90A9DA5049BC83F974 /* Rating.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Rating.swift; sourceTree = "<group>"; };
@@ -199,6 +201,7 @@
 			isa = PBXGroup;
 			children = (
 				9CC934E24AE98D4339A013BD /* AppModel.swift */,
+				D2A0C063B9BD9AF52B34337D /* FixBox.swift */,
 				C09BD8E27F396B659437EF77 /* PistaSol.entitlements */,
 				DA55D78EDDD8E2EE816049C1 /* PistaSolApp.swift */,
 				DF1B8C90A9DA5049BC83F974 /* Rating.swift */,
@@ -329,6 +332,7 @@
 				B88A039F0D7664E1DF2DBB84 /* CourtSheet.swift in Sources */,
 				F15F95D149612D8C77678674 /* Filters.swift in Sources */,
 				784332AA48D6C02AEDCEEF0C /* FirstCityView.swift in Sources */,
+				344763F1D7076237290E17DE /* FixBox.swift in Sources */,
 				DC8F528D9B1F9CA6D2AB4CB8 /* FixSheet.swift in Sources */,
 				6818BE69FEAC6E9BB9B49FBF /* Haptics.swift in Sources */,
 				7CD653FCB64F01BC790327D7 /* HourlyStrip.swift in Sources */,

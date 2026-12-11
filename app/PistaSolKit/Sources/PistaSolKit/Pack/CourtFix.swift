@@ -1,7 +1,7 @@
 import Foundation
 
-/// What a person says is wrong about a court or its club, starting as what the app knows. Sent by email with a block
-/// of data that `padelpack fix` turns into the city's overrides.
+/// What a person says is wrong about a court or its club, starting as what the app knows. Sent as a report that
+/// `padelpack fix` turns into the city's overrides.
 public struct CourtFix: Sendable, Equatable {
     public enum Place: String, CaseIterable, Sendable { case openAir, underRoof, inHall }
 
@@ -140,7 +140,7 @@ public struct CourtFix: Sendable, Equatable {
 
     // MARK: - The report
 
-    /// The changes a line each, for the person to see in the email.
+    /// The changes a line each, to read at a glance.
     public var summary: String {
         func word(_ v: Value) -> String {
             switch v {
@@ -154,10 +154,7 @@ public struct CourtFix: Sendable, Equatable {
             .joined(separator: "\n")
     }
 
-    public static let reportStart = "--- Pista Sol data, please leave as it is ---"
-    public static let reportEnd = "--- end ---"
-
-    /// The block of data that ends the email. Set out over many short lines: mail programs break long ones.
+    /// The whole of it, as JSON.
     public func report(city: String, pack: String, app: String, system: String, device: String, language: String,
                        sent: Date = .now) -> String {
         func table(_ about: Change.About) -> [String: Any] {
@@ -185,8 +182,6 @@ public struct CourtFix: Sendable, Equatable {
             "comment": comment.trimmingCharacters(in: .whitespacesAndNewlines),
         ]
         let data = (try? JSONSerialization.data(withJSONObject: d, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])) ?? Data()
-        // without the indents, which would triple in a link
-        let lines = String(decoding: data, as: UTF8.self).split(separator: "\n").map { $0.drop { $0 == " " } }
-        return Self.reportStart + "\n" + lines.joined(separator: "\n") + "\n" + Self.reportEnd
+        return String(decoding: data, as: UTF8.self)
     }
 }

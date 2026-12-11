@@ -4179,28 +4179,6 @@
         }
       }
     },
-    "Next you see the email with your corrections. It goes only when you send it.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A continuación verás el correo con tus correcciones. Solo sale cuando lo envías."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tot seguit veuràs el correu amb les teves correccions. Només surt quan l’envies."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Далі ви побачите лист із виправленнями. Він піде, лише коли ви його надішлете."
-          }
-        }
-      }
-    },
     "Send": {
       "localizations": {
         "es": {
@@ -4219,72 +4197,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Надіслати"
-          }
-        }
-      }
-    },
-    "No email app": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hay app de correo"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hi ha cap app de correu"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Немає поштової програми"
-          }
-        }
-      }
-    },
-    "Copy": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copiar"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copia"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Копіювати"
-          }
-        }
-      }
-    },
-    "Copy the corrections and send them to %@.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copia las correcciones y envíalas a %@."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copia les correccions i envia-les a %@."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопіюйте виправлення й надішліть їх на %@."
           }
         }
       }
@@ -4835,6 +4747,116 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прибрати"
+          }
+        }
+      }
+    },
+    "Not sent": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha enviado"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No s’ha enviat"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не надіслано"
+          }
+        }
+      }
+    },
+    "Your corrections go straight to Pista Sol, without your name or email.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus correcciones llegan directamente a Pista Sol, sin tu nombre ni tu correo."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les teves correccions arriben directament a Pista Sol, sense el teu nom ni el teu correu."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваші виправлення надходять одразу до Pista Sol — без вашого імені та пошти."
+          }
+        }
+      }
+    },
+    "To send it, sign in to iCloud in Settings.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para enviarlo, inicia sesión en iCloud en Ajustes."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per enviar-ho, inicia la sessió a iCloud a Configuració."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Щоб надіслати, увійдіть в iCloud у Параметрах."
+          }
+        }
+      }
+    },
+    "Check the connection and try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba la conexión e inténtalo de nuevo."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprova la connexió i torna-ho a provar."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірте з’єднання і спробуйте ще раз."
+          }
+        }
+      }
+    },
+    "Something went wrong. Try again later.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algo ha fallado. Inténtalo más tarde."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alguna cosa ha fallat. Torna-ho a provar més tard."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Щось пішло не так. Спробуйте пізніше."
           }
         }
       }

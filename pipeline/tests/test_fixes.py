@@ -103,3 +103,9 @@ def test_what_needs_a_person_is_said_rather_than_done():
                   "Mo-Fr 08:00-14:00,16:00-24:00; Sa,Su off"):      # as the app's editor writes them
         out, notes = apply_fix({}, fix(club_changes={"opening_hours": change(hours)}))
         assert out["clubs"]["way/1"]["opening_hours"] == hours and notes == []
+
+
+def test_a_report_from_icloud_is_the_data_alone():
+    assert parse_fix(json.dumps(FIX, indent=2)) == FIX
+    with pytest.raises(ValueError):
+        parse_fix("{ broken")

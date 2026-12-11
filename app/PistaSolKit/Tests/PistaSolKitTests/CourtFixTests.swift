@@ -1,3 +1,4 @@
+import CloudKit
 import Foundation
 import Testing
 @testable import PistaSolKit
@@ -43,7 +44,7 @@ private func theFix() -> CourtFix { CourtFix(court: theCourt(), club: theClub(),
     ])
 }
 
-@Test func theMailSaysInWordsWhatWasChanged() {
+@Test func aFixSaysInWordsWhatWasChanged() {
     var fix = theFix()
     fix.number = "5"
     fix.onSite["showers"] = true
@@ -78,9 +79,7 @@ private func theFix() -> CourtFix { CourtFix(court: theCourt(), club: theClub(),
     fix.comment = "Ask \"Pau\"\nat the desk"
     let text = fix.report(city: "barcelona", pack: "20261211.5", app: "1.0.1 (15)", system: "27.2", device: "iPhone16,2", language: "uk",
                           sent: Date(timeIntervalSince1970: 1_796_971_070))
-    let start = try #require(text.range(of: CourtFix.reportStart)), end = try #require(text.range(of: CourtFix.reportEnd))
-    let json = text[start.upperBound..<end.lowerBound]
-    let d = try #require(try JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any])
+    let d = try #require(try JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any])
     #expect(d["pista_sol_fix"] as? Int == 1 && d["city"] as? String == "barcelona" && d["pack"] as? String == "20261211.5")
     #expect(d["app"] as? String == "1.0.1 (15)" && d["ios"] as? String == "27.2" && d["language"] as? String == "uk")
     #expect(d["court"] as? String == "way/8" && d["court_number"] as? String == "8" && d["club"] as? String == "way/1")
@@ -97,18 +96,15 @@ private func theFix() -> CourtFix { CourtFix(court: theCourt(), club: theClub(),
     #expect(clubNow["phone"] as? String == "+34 932 00 00 00" && clubNow["opening_hours"] as? String == "Mo-Su 08:00-22:00")
     #expect(clubNow["courts_total"] as? Int == 11 && clubNow["cafe_on_site"] as? Bool == true && clubNow["showers"] is NSNull)
     // a place is not spelled out to the width of an atom
-    #expect(!json.contains("99999") && !json.contains("00000"))
-    // no line is long enough for a mail program to break it
-    #expect(json.split(separator: "\n").allSatisfy { $0.count < 200 })
+    #expect(!text.contains("99999") && !text.contains("00000"))
 }
 
-@Test func aMailLinkHoldsTheWholeMail() throws {
-    // Gmail cut a mail off at its first question mark
-    let body = "showers: ? → yes\n{ \"a\" : \"1&2=3#4+5;6%7\" }\nkeep me"
-    let url = try #require(mailLink(to: "someone@example.com", subject: "Club & co?", body: body))
-    let link = url.absoluteString
-    #expect(link.hasPrefix("mailto:someone@example.com?subject=Club%20%26%20co%3F&body=showers%3A%20%3F"))
-    #expect(link.filter { $0 == "?" }.count == 1 && link.filter { $0 == "&" }.count == 1)
-    let sent = try #require(link.components(separatedBy: "&body=").last?.removingPercentEncoding)
-    #expect(sent == body.replacingOccurrences(of: "\n", with: "\r\n"))
+@Test func whyAFixWasNotSent() {
+    func trouble(_ code: CKError.Code) -> FixTrouble? { FixTrouble(CKError(code)) }
+    #expect(trouble(.notAuthenticated) == .signedOut && trouble(.accountTemporarilyUnavailable) == .signedOut)
+    #expect(trouble(.networkUnavailable) == .offline && trouble(.networkFailure) == .offline)
+    #expect(trouble(.serviceUnavailable) == .other && trouble(.permissionFailure) == .other)
+    #expect(FixTrouble(URLError(.notConnectedToInternet)) == .other)
+    // a second try of one that did arrive
+    #expect(trouble(.serverRecordChanged) == nil)
 }

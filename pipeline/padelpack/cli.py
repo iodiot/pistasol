@@ -170,9 +170,9 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
     return 0
 
 
-def fix(root: Path, mail: str, write: bool) -> int:
+def fix(root: Path, report: str, write: bool) -> int:
     """A correction sent from the app: shown, and with `write` put into the city's overrides."""
-    data = parse_fix(mail)
+    data = parse_fix(report)
     path = city_dir(data["city"], root) / "overrides.json"
     if not path.exists():
         raise ValueError(f"no such city: {data['city']}")
@@ -195,7 +195,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--osm", type=Path, help="use this OSM file instead of fetching and clipping")
     parser.add_argument("--no-tiles", action="store_true")
     parser.add_argument("--base-url", help="index: where the pack files are served (default: the GitHub release)")
-    parser.add_argument("--mail", type=Path, help="fix: a file with the mail's text (default: standard input)")
+    parser.add_argument("--report", type=Path, help="fix: a file with the report (default: standard input)")
     parser.add_argument("--write", action="store_true", help="fix: write it into the city's overrides, not only show it")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -204,7 +204,7 @@ def main(argv: list[str] | None = None) -> int:
         log.info("index written to %s", out)
         return 0
     if args.command == "fix":
-        return fix(args.root, args.mail.read_text(encoding="utf-8") if args.mail else sys.stdin.read(), args.write)
+        return fix(args.root, args.report.read_text(encoding="utf-8") if args.report else sys.stdin.read(), args.write)
     if not args.city:
         parser.error("a city is needed")
     city = load_city(args.city, args.root)

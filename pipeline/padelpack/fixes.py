@@ -1,6 +1,6 @@
-"""Corrections people send from the app by email: read from the mail, checked, and turned into overrides.
+"""Corrections people send from the app: read, checked, and turned into overrides.
 
-A mail is somebody's word, not a fact: what it says is shown first and written only when asked to (`fix --write`)."""
+A correction is somebody's word, not a fact: what it says is shown first and written only when asked to (`fix --write`)."""
 from __future__ import annotations
 
 import copy
@@ -31,13 +31,19 @@ OPENING_HOURS = re.compile(rf"^(?:24/7|{_RULE}(?:; ?{_RULE})*)$")
 
 
 def parse_fix(text: str) -> dict[str, Any]:
-    """The data block of a mail, checked. Raises ValueError when there is none or it holds what a fix cannot."""
+    """The data, checked: alone, as the app sends it to iCloud, or in a mail, as it did until 1.0.2.
+    Raises ValueError when there is none or it holds what a fix cannot."""
+    if text.lstrip().startswith("{"):
+        return _read(text)
     text = "\n".join(re.sub(r"^(?:>\s?)+", "", line) for line in text.replace("\u00a0", " ").splitlines())
     start = text.find(START)
     end = text.find(END, start + 1)
     if start < 0 or end < 0:
         raise ValueError("no Pista Sol data in the mail")
-    body = text[text.find("\n", start) + 1:end].replace("\u201c", '"').replace("\u201d", '"')
+    return _read(text[text.find("\n", start) + 1:end].replace("\u201c", '"').replace("\u201d", '"'))
+
+
+def _read(body: str) -> dict[str, Any]:
     try:
         fix = json.loads(body, strict=False)   # a mail program may have broken a long line inside a string
     except json.JSONDecodeError as e:
