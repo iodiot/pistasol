@@ -2121,6 +2121,559 @@
       "lat": 40.4709826,
       "bearing_deg": 29.3,
       "covered": true
+    },
+    "photo/-3.61357,40.38377": {
+      "lon": -3.6135703,
+      "lat": 40.3837692,
+      "bearing_deg": 80.5,
+      "covered": true
+    },
+    "photo/-3.61360,40.38386": {
+      "lon": -3.6135995,
+      "lat": 40.3838629,
+      "bearing_deg": 80.5,
+      "covered": true
+    },
+    "photo/-3.61363,40.38395": {
+      "lon": -3.6136297,
+      "lat": 40.3839548,
+      "bearing_deg": 80.5,
+      "covered": true
+    },
+    "photo/-3.61366,40.38405": {
+      "lon": -3.6136589,
+      "lat": 40.3840485,
+      "bearing_deg": 80.5,
+      "covered": true
+    },
+    "photo/-3.71736,40.47764": {
+      "lon": -3.7173638,
+      "lat": 40.4776351,
+      "bearing_deg": 79.0,
+      "covered": true
+    },
+    "photo/-3.71715,40.47778": {
+      "lon": -3.7171502,
+      "lat": 40.4777843,
+      "bearing_deg": 79.0,
+      "covered": true
+    },
+    "photo/-3.71711,40.47768": {
+      "lon": -3.7171138,
+      "lat": 40.4776803,
+      "bearing_deg": 79.0,
+      "covered": true
+    },
+    "photo/-3.71694,40.47793": {
+      "lon": -3.71694,
+      "lat": 40.4779334,
+      "bearing_deg": 79.0,
+      "covered": true
+    },
+    "photo/-3.71691,40.47783": {
+      "lon": -3.7169051,
+      "lat": 40.4778319,
+      "bearing_deg": 79.0,
+      "covered": true
+    },
+    "photo/-3.71687,40.47773": {
+      "lon": -3.7168702,
+      "lat": 40.4777305,
+      "bearing_deg": 79.0,
+      "covered": true
+    },
+    "photo/-3.48638,40.37024": {
+      "club": "way/28331040",
+      "lon": -3.4863806,
+      "lat": 40.3702448,
+      "bearing_deg": 64.0
+    },
+    "photo/-3.48618,40.37034": {
+      "club": "way/28331040",
+      "lon": -3.4861781,
+      "lat": 40.3703417,
+      "bearing_deg": 64.0
+    },
+    "photo/-3.76271,40.32213": {
+      "lon": -3.7627109,
+      "lat": 40.3221255,
+      "bearing_deg": 130.0
+    },
+    "photo/-3.76264,40.32220": {
+      "lon": -3.7626399,
+      "lat": 40.3222026,
+      "bearing_deg": 130.0
+    },
+    "photo/-3.76257,40.32228": {
+      "lon": -3.7625687,
+      "lat": 40.3222788,
+      "bearing_deg": 130.0
+    },
+    "photo/-3.76822,40.47144": {
+      "lon": -3.7682185,
+      "lat": 40.4714391,
+      "bearing_deg": 28.0,
+      "access": "customers"
+    },
+    "photo/-3.76809,40.47140": {
+      "lon": -3.7680922,
+      "lat": 40.4714024,
+      "bearing_deg": 28.0,
+      "access": "customers"
+    },
+    "photo/-3.74646,40.40807": {
+      "lon": -3.7464599,
+      "lat": 40.4080734,
+      "bearing_deg": 173.0,
+      "access": "private"
+    },
+    "photo/-3.75175,40.47075": {
+      "lon": -3.7517528,
+      "lat": 40.4707534,
+      "bearing_deg": 170.0
+    },
+    "photo/-3.75163,40.47078": {
+      "lon": -3.7516328,
+      "lat": 40.4707785,
+      "bearing_deg": 170.0
+    },
+    "photo/-3.75170,40.47058": {
+      "lon": -3.7516961,
+      "lat": 40.4705759,
+      "bearing_deg": 170.0
+    },
+    "photo/-3.75157,40.47060": {
+      "lon": -3.7515748,
+      "lat": 40.4706001,
+      "bearing_deg": 170.0
+    },
+    "photo/-3.73324,40.30759": {
+      "lon": -3.7332418,
+      "lat": 40.3075933,
+      "bearing_deg": 100.0,
+      "access": "private"
+    },
+    "photo/-3.73325,40.30749": {
+      "lon": -3.7332488,
+      "lat": 40.3074867,
+      "bearing_deg": 100.0,
+      "access": "private"
+    },
+    "photo/-3.74267,40.45782": {
+      "club": "cluster/way/320689048",
+      "lon": -3.742671,
+      "lat": 40.4578176,
+      "bearing_deg": 172.0
+    },
+    "photo/-3.74254,40.45783": {
+      "club": "cluster/way/320689048",
+      "lon": -3.7425372,
+      "lat": 40.4578344,
+      "bearing_deg": 171.0
+    },
+    "photo/-3.73142,40.44596": {
+      "lon": -3.731418,
+      "lat": 40.4459583,
+      "bearing_deg": 64.0
+    },
+    "photo/-3.73135,40.44588": {
+      "lon": -3.7313532,
+      "lat": 40.4458757,
+      "bearing_deg": 64.0
+    },
+    "photo/-3.72598,40.43751": {
+      "lon": -3.7259849,
+      "lat": 40.4375072,
+      "bearing_deg": 158.0
+    },
+    "photo/-3.72220,40.45307": {
+      "lon": -3.7222022,
+      "lat": 40.4530675,
+      "bearing_deg": 43.0
+    },
+    "photo/-3.72211,40.45301": {
+      "lon": -3.7221095,
+      "lat": 40.4530118,
+      "bearing_deg": 43.0
+    },
+    "photo/-3.71063,40.50220": {
+      "club": "way/158536018",
+      "lon": -3.7106259,
+      "lat": 40.5022039,
+      "bearing_deg": 150.0
+    },
+    "photo/-3.70518,40.45541": {
+      "lon": -3.7051808,
+      "lat": 40.455409,
+      "bearing_deg": 25.0,
+      "access": "private"
+    },
+    "photo/-3.70504,40.45537": {
+      "lon": -3.7050442,
+      "lat": 40.4553737,
+      "bearing_deg": 25.0,
+      "access": "private"
+    },
+    "photo/-3.70282,40.49680": {
+      "lon": -3.7028182,
+      "lat": 40.4968028,
+      "bearing_deg": 19.0,
+      "access": "private"
+    },
+    "photo/-3.70288,40.49662": {
+      "lon": -3.7028838,
+      "lat": 40.4966217,
+      "bearing_deg": 18.0,
+      "access": "private"
+    },
+    "photo/-3.67840,40.46858": {
+      "lon": -3.6783991,
+      "lat": 40.468575,
+      "bearing_deg": 5.0,
+      "access": "private"
+    },
+    "photo/-3.67827,40.46857": {
+      "lon": -3.6782717,
+      "lat": 40.4685743,
+      "bearing_deg": 5.0,
+      "access": "private"
+    },
+    "photo/-3.67813,40.46857": {
+      "lon": -3.6781289,
+      "lat": 40.4685717,
+      "bearing_deg": 5.0,
+      "access": "private"
+    },
+    "photo/-3.67800,40.46857": {
+      "lon": -3.6779954,
+      "lat": 40.4685678,
+      "bearing_deg": 5.0,
+      "access": "private"
+    },
+    "photo/-3.59713,40.62053": {
+      "club": "way/28262482",
+      "lon": -3.5971346,
+      "lat": 40.6205265,
+      "bearing_deg": 2.0
+    },
+    "photo/-3.59713,40.62034": {
+      "club": "way/28262482",
+      "lon": -3.5971316,
+      "lat": 40.6203404,
+      "bearing_deg": 2.0
+    },
+    "photo/-3.68126,40.52461": {
+      "lon": -3.6812602,
+      "lat": 40.5246141,
+      "bearing_deg": 4.0,
+      "access": "private"
+    },
+    "photo/-3.68113,40.52462": {
+      "lon": -3.6811273,
+      "lat": 40.5246182,
+      "bearing_deg": 4.0,
+      "access": "private"
+    },
+    "photo/-3.67190,40.47336": {
+      "lon": -3.6719009,
+      "lat": 40.4733632,
+      "bearing_deg": 84.0,
+      "access": "customers"
+    },
+    "photo/-3.66507,40.41223": {
+      "lon": -3.6650672,
+      "lat": 40.4122299,
+      "bearing_deg": 146.0,
+      "access": "private"
+    },
+    "photo/-3.63775,40.50893": {
+      "lon": -3.6377509,
+      "lat": 40.5089289,
+      "bearing_deg": 8.0
+    },
+    "photo/-3.63763,40.50918": {
+      "lon": -3.6376263,
+      "lat": 40.5091827,
+      "bearing_deg": 177.0
+    },
+    "photo/-3.63779,40.50866": {
+      "lon": -3.6377918,
+      "lat": 40.5086638,
+      "bearing_deg": 8.0
+    },
+    "photo/-3.63761,40.50868": {
+      "lon": -3.6376112,
+      "lat": 40.508685,
+      "bearing_deg": 12.0
+    },
+    "photo/-3.63121,40.52645": {
+      "lon": -3.6312089,
+      "lat": 40.5264493,
+      "bearing_deg": 0.0,
+      "access": "private"
+    },
+    "photo/-3.63108,40.52646": {
+      "lon": -3.6310822,
+      "lat": 40.5264566,
+      "bearing_deg": 0.0,
+      "access": "private"
+    },
+    "photo/-3.63106,40.52619": {
+      "lon": -3.6310597,
+      "lat": 40.5261933,
+      "bearing_deg": 0.0,
+      "access": "private"
+    },
+    "photo/-3.61879,40.53674": {
+      "club": "way/28401481",
+      "lon": -3.6187933,
+      "lat": 40.5367401,
+      "bearing_deg": 92.0
+    },
+    "photo/-3.61855,40.53675": {
+      "club": "way/28401481",
+      "lon": -3.6185475,
+      "lat": 40.5367471,
+      "bearing_deg": 92.0
+    },
+    "photo/-3.61830,40.53675": {
+      "club": "way/28401481",
+      "lon": -3.6183026,
+      "lat": 40.5367522,
+      "bearing_deg": 92.0
+    },
+    "photo/-3.61879,40.53664": {
+      "club": "way/28401481",
+      "lon": -3.6187866,
+      "lat": 40.536637,
+      "bearing_deg": 92.0
+    },
+    "photo/-3.61854,40.53664": {
+      "club": "way/28401481",
+      "lon": -3.6185431,
+      "lat": 40.5366438,
+      "bearing_deg": 92.0
+    },
+    "photo/-3.59452,40.45440": {
+      "lon": -3.5945221,
+      "lat": 40.4544003,
+      "bearing_deg": 123.0,
+      "access": "private"
+    },
+    "photo/-3.59458,40.45432": {
+      "lon": -3.5945815,
+      "lat": 40.4543204,
+      "bearing_deg": 123.0,
+      "access": "private"
+    },
+    "photo/-3.55930,40.44895": {
+      "lon": -3.5592976,
+      "lat": 40.4489478,
+      "bearing_deg": 94.0,
+      "access": "customers"
+    },
+    "photo/-3.55905,40.44895": {
+      "lon": -3.5590503,
+      "lat": 40.4489484,
+      "bearing_deg": 94.0,
+      "access": "customers"
+    },
+    "photo/-3.53958,40.35425": {
+      "lon": -3.5395818,
+      "lat": 40.3542505,
+      "bearing_deg": 66.0
+    },
+    "photo/-3.51369,40.49830": {
+      "lon": -3.5136942,
+      "lat": 40.4982958,
+      "bearing_deg": 110.0,
+      "access": "private"
+    },
+    "photo/-3.51370,40.49814": {
+      "lon": -3.5136969,
+      "lat": 40.4981418,
+      "bearing_deg": 18.0,
+      "access": "private"
+    },
+    "photo/-3.66025,40.52748": {
+      "lon": -3.6602461,
+      "lat": 40.5274768,
+      "bearing_deg": 121.0
+    },
+    "photo/-3.66030,40.52739": {
+      "lon": -3.6603,
+      "lat": 40.52739,
+      "bearing_deg": 121.0
+    },
+    "photo/-3.66035,40.52730": {
+      "lon": -3.6603539,
+      "lat": 40.5273032,
+      "bearing_deg": 121.0
+    },
+    "photo/-3.88706,40.50060": {
+      "lon": -3.8870616,
+      "lat": 40.5006005,
+      "bearing_deg": 7.0
+    },
+    "photo/-3.88707,40.50042": {
+      "lon": -3.8870702,
+      "lat": 40.50042,
+      "bearing_deg": 7.0
+    },
+    "photo/-3.62803,40.41767": {
+      "lon": -3.6280286,
+      "lat": 40.417672,
+      "bearing_deg": 38.0
+    },
+    "photo/-3.62816,40.41752": {
+      "lon": -3.628155,
+      "lat": 40.4175207,
+      "bearing_deg": 38.0
+    },
+    "photo/-3.58721,40.40380": {
+      "lon": -3.5872073,
+      "lat": 40.4037985,
+      "bearing_deg": 58.0
+    },
+    "photo/-3.58712,40.40371": {
+      "lon": -3.5871178,
+      "lat": 40.4037136,
+      "bearing_deg": 58.0
+    },
+    "photo/-3.58701,40.40362": {
+      "lon": -3.5870096,
+      "lat": 40.4036181,
+      "bearing_deg": 58.0
+    },
+    "photo/-3.61074,40.56635": {
+      "lon": -3.610742,
+      "lat": 40.5663499,
+      "bearing_deg": 136.0
+    },
+    "photo/-3.61052,40.56638": {
+      "lon": -3.6105238,
+      "lat": 40.5663759,
+      "bearing_deg": 140.0
+    },
+    "hall/padelspirit": {
+      "lon": -3.59124,
+      "lat": 40.3966,
+      "indoor": true,
+      "name": "PadelSpirit Club"
+    },
+    "hall/vital-padel": {
+      "lon": -3.6974343,
+      "lat": 40.3361746,
+      "indoor": true,
+      "name": "Vital Pádel"
+    },
+    "hall/nexus-villaverde": {
+      "lon": -3.6985552,
+      "lat": 40.3487237,
+      "indoor": true,
+      "name": "Nexus Padel Villaverde"
+    },
+    "hall/pro-padel-coslada": {
+      "lon": -3.5482717,
+      "lat": 40.4354829,
+      "indoor": true,
+      "name": "Pro Padel Coslada"
+    },
+    "hall/padel-indoor-alcorcon": {
+      "lon": -3.8168807,
+      "lat": 40.3337539,
+      "indoor": true,
+      "name": "Padel Indoor Alcorcón"
+    },
+    "hall/bamvolea-rivas": {
+      "lon": -3.5457625,
+      "lat": 40.351912,
+      "indoor": true,
+      "name": "BamVolea Padel Training"
+    },
+    "hall/bamvolea-get-indoor": {
+      "lon": -3.6930112,
+      "lat": 40.3015478,
+      "indoor": true,
+      "name": "BamVolea Get Indoor"
+    },
+    "hall/mg-indoor": {
+      "lon": -3.6876829,
+      "lat": 40.3161752,
+      "indoor": true,
+      "name": "MG Indoor Pádel Club"
+    },
+    "hall/madriz-padelsur": {
+      "lon": -3.6893058,
+      "lat": 40.3141565,
+      "indoor": true,
+      "name": "Madriz PádelSur"
+    },
+    "hall/padel-sport-indoor-getafe": {
+      "lon": -3.7063763,
+      "lat": 40.3125274,
+      "indoor": true,
+      "name": "Padel Sport Indoor Getafe"
+    },
+    "hall/m3-padel-center": {
+      "lon": -3.7589421,
+      "lat": 40.3198576,
+      "indoor": true,
+      "name": "M3 Padel Center"
+    },
+    "hall/clipadel": {
+      "lon": -3.7464054,
+      "lat": 40.3203658,
+      "indoor": true,
+      "name": "CLIPadel"
+    },
+    "hall/r3-mejorada": {
+      "lon": -3.4821973,
+      "lat": 40.385489,
+      "indoor": true,
+      "name": "R3 Mejorada Pádel"
+    },
+    "hall/padel-norte": {
+      "lon": -3.66284,
+      "lat": 40.5222,
+      "indoor": true,
+      "name": "Pádel Norte"
+    },
+    "hall/la-vida-padel": {
+      "lon": -3.6152317,
+      "lat": 40.5368484,
+      "indoor": true,
+      "name": "La Vida Pádel"
+    },
+    "hall/padel-bularas": {
+      "lon": -3.8109594,
+      "lat": 40.4464992,
+      "indoor": true,
+      "name": "Pádel Bularas"
+    },
+    "hall/tizona": {
+      "lon": -3.838306,
+      "lat": 40.426346,
+      "indoor": true,
+      "name": "Tizona Sport Club"
+    },
+    "hall/republic-space": {
+      "lon": -3.8921,
+      "lat": 40.399,
+      "indoor": true,
+      "name": "Republic Space"
+    },
+    "hall/duin-las-rozas": {
+      "lon": -3.8697653,
+      "lat": 40.4851789,
+      "indoor": true,
+      "name": "Duin Las Rozas"
+    },
+    "manual/riber-padel": {
+      "lon": -3.6315622,
+      "lat": 40.5291926,
+      "indoor": true,
+      "name": "Riber Pádel Moraleja"
     }
   },
   "clubs": {
@@ -2206,7 +2759,15 @@
       "courts_under_roof": 4
     },
     "way/29063926": {
-      "changing_rooms": true
+      "changing_rooms": true,
+      "aliases": [
+        "CET Majadahonda",
+        "Club Escuela de Tenis y Pádel de Majadahonda"
+      ],
+      "address": "Avenida de Guadarrama",
+      "website": "https://cetmajadahonda.com/",
+      "phone": "+34 916 342 652",
+      "opening_hours": "Mo-Su 09:00-22:00"
     },
     "way/48238820": {
       "website": "https://www.comunidad.madrid/node/6448",
@@ -2263,7 +2824,8 @@
     "way/24553094": {
       "website": "https://www.davidlloyd.es/en/clubs/aravaca/",
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "address": "Calle Viñas de El Pardo 4"
     },
     "way/291179972": {
       "opening_hours": "Mo-Su,PH 09:00-22:00",
@@ -2301,7 +2863,8 @@
     "cluster/way/678262404": {
       "opening_hours": "Mo,Th 18:00-22:00; Tu,We 18:30-22:00; Fr 17:30-22:00; Sa,Su 09:00-14:00",
       "changing_rooms": false,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "name": "Brains La Moraleja"
     },
     "way/1046984010": {
       "phone": "+34918624993",
@@ -2358,7 +2921,8 @@
     },
     "way/28812900": {
       "phone": "+34 917 727 100",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=dc9942be9971c010VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=dc9942be9971c010VgnVCM1000000b205a0aRCRD",
+      "address": "Calle de Valdebernardo 2"
     },
     "way/32024903": {
       "website": "https://www.ctchamartin.es",
@@ -2366,7 +2930,8 @@
       "cafe_on_site": true,
       "parking_on_site": true,
       "changing_rooms": true,
-      "courts_total": 9
+      "courts_total": 9,
+      "address": "Calle de Federico Salmón 4"
     },
     "way/448191320": {
       "opening_hours": "Mo-Fr 07:00-24:00; Sa,Su,PH 08:30-23:00",
@@ -2393,7 +2958,10 @@
       "cafe_on_site": true,
       "parking_on_site": true,
       "racket_rental": true,
-      "address": "Carretera de El Pardo, km 3,400"
+      "address": "Carretera de El Pardo, km 3,400",
+      "website": "https://clubdeportivosomontes.com/",
+      "phone": "+34 913 163 434",
+      "courts_total": 23
     },
     "way/262634609": {
       "website": "https://clubbuenavista.es",
@@ -2487,9 +3055,18 @@
       "website": "https://www.rcphierro.com"
     },
     "way/558577018": {
-      "phone": "+34 911 190 202",
+      "phone": "+34 611 04 39 23",
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "name": "Río Arena Pádel",
+      "aliases": [
+        "GO fit Piscinas San Miguel"
+      ],
+      "address": "Calle de la Verdad 20",
+      "changing_rooms": true,
+      "racket_rental": true,
+      "website": "https://rioarenapadel.com/",
+      "opening_hours": null
     },
     "cluster/way/1151947508": {
       "opening_hours": "Mo-Su 09:00-22:00"
@@ -2502,7 +3079,8 @@
       "phone": "+34 913 205 028",
       "opening_hours": "Mo-Su 09:00-22:00; PH off",
       "courts_total": 3,
-      "name": "Centro deportivo Alcalá 525"
+      "name": "Centro deportivo Alcalá 525",
+      "address": "Calle de Iquitos 85"
     },
     "way/27493603": {
       "website": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Centro-Deportivo-Municipal-Blanca-Fernandez-Ochoa-La-Mina-/?vgnextfmt=default&vgnextoid=930942be9971c010VgnVCM1000000b205a0aRCRD&vgnextchannel=7911f073808fe410VgnVCM2000000c205a0aRCRD"
@@ -2513,7 +3091,11 @@
     "way/29054554": {
       "website": "https://www.lasrozas.es/deportes/instalaciones/navalcarbon",
       "phone": "+34 917 579 811",
-      "opening_hours": "Mo-Fr 08:00-22:00; Sa,Su 09:00-22:00"
+      "opening_hours": "Mo-Fr 08:00-22:00; Sa,Su 09:00-22:00",
+      "aliases": [
+        "Las Rozas Padel Center"
+      ],
+      "address": "Avenida de Nuestra Señora de Retamar 16"
     },
     "way/30727913": {
       "website": "https://www.comunidad.madrid/centros/parque-deportivo-puerta-hierro",
@@ -2524,19 +3106,23 @@
       "website": "https://ctlamoraleja.es/",
       "phone": "+34 916 507 161",
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "address": "Camino Nuevo 80"
     },
     "way/564090655": {
       "website": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Equipamientos-deportivos/Centros-deportivos-/Principales-unidades-deportivas/Pistas-de-padel/Centro-Deportivo-Municipal-Pepu-Hernandez/?vgnextfmt=default&vgnextoid=f86186e9a3624110VgnVCM1000000b205a0aRCRD&vgnextchannel=2ba230dcd6500410VgnVCM1000000b205a0aRCRD",
-      "phone": "+34 671 356 014"
+      "phone": "+34 671 356 014",
+      "address": "Avenida de Niza 8"
     },
     "way/54044804": {
       "phone": "+34 913 571 228",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=789fe8ae8d81c010VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=789fe8ae8d81c010VgnVCM1000000b205a0aRCRD",
+      "address": "Calle del Arroyo de Pozuelo 99"
     },
     "way/23288533": {
       "phone": "+34 913 290 602",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=b86c79262ef5d010VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=b86c79262ef5d010VgnVCM1000000b205a0aRCRD",
+      "address": "Avenida de Logroño 70"
     },
     "way/339411568": {
       "phone": "+34 913 314 047",
@@ -2552,18 +3138,21 @@
     },
     "way/285480164": {
       "phone": "+34 914 599 871",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=01d7b0c40971c010VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=01d7b0c40971c010VgnVCM1000000b205a0aRCRD",
+      "address": "Calle de Numancia 11"
     },
     "way/28815335": {
       "phone": "+34 917 854 214",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=1e57b0c40971c010VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=1e57b0c40971c010VgnVCM1000000b205a0aRCRD",
+      "address": "Ronda del Sur 4"
     },
     "way/31539825": {
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=a64f79262ef5d010VgnVCM1000000b205a0aRCRD"
     },
     "way/305430349": {
       "phone": "+34 914 507 344",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=baa7b0c40971c010VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=baa7b0c40971c010VgnVCM1000000b205a0aRCRD",
+      "address": "Avenida del Santo Ángel de la Guarda 6"
     },
     "way/28764886": {
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=aea1249dbda24110VgnVCM1000000b205a0aRCRD"
@@ -2574,14 +3163,16 @@
     },
     "way/85621300": {
       "phone": "+34 913 553 201",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=c7cee7510551c010VgnVCM2000000c205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=c7cee7510551c010VgnVCM2000000c205a0aRCRD",
+      "address": "Calle de Pilar de Zaragoza 93"
     },
     "relation/17906726": {
       "phone": "+34 913 818 260",
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=705d79262ef5d010VgnVCM1000000b205a0aRCRD"
     },
     "relation/18281055": {
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=177d79262ef5d010VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=177d79262ef5d010VgnVCM1000000b205a0aRCRD",
+      "address": "Calle de Santa Pola 22"
     },
     "way/139267083": {
       "phone": "+34 914 801 231",
@@ -2589,11 +3180,13 @@
     },
     "way/30642698": {
       "phone": "+34 917 588 677",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=5a6842be9971c010VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=5a6842be9971c010VgnVCM1000000b205a0aRCRD",
+      "address": "Senda del Rey 8"
     },
     "way/1030896834": {
       "phone": "+34 915 888 600",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=6a6952ff55b41110VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=6a6952ff55b41110VgnVCM1000000b205a0aRCRD",
+      "address": "Avenida de los Poblados 72"
     },
     "way/107957084": {
       "phone": "+34 917 432 001",
@@ -2601,11 +3194,13 @@
       "courts_total": 12,
       "courts_under_roof": 4,
       "opening_hours": "Mo-Th 07:00-22:15; Fr 07:00-22:00; Sa,Su,PH 09:00-15:00",
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "address": "Calle de Petunias 30"
     },
     "way/107983569": {
       "phone": "+34 913 003 612",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=64cd79262ef5d010VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=64cd79262ef5d010VgnVCM1000000b205a0aRCRD",
+      "address": "Calle de El Provencio 20"
     },
     "way/173057707": {
       "phone": "+34 917 769 874"
@@ -2623,25 +3218,30 @@
     },
     "way/28096273": {
       "phone": "+34 917 774 901",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=ee5e79262ef5d010VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=ee5e79262ef5d010VgnVCM1000000b205a0aRCRD",
+      "address": "Calle del Tranvía de Arganda 4"
     },
     "way/27929403": {
       "phone": "+34 915 051 532",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=858e79262ef5d010VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=858e79262ef5d010VgnVCM1000000b205a0aRCRD",
+      "address": "Paseo de Plata y Castañar 7"
     },
     "way/31467873": {
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=424b42be9971c010VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=424b42be9971c010VgnVCM1000000b205a0aRCRD",
+      "address": "Avenida de Hellín 47"
     },
     "way/270734948": {
       "phone": "+34 914 164 259",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=35bb42be9971c010VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=35bb42be9971c010VgnVCM1000000b205a0aRCRD",
+      "address": "Calle de Treviana 1"
     },
     "way/31055846": {
       "phone": "+34 915 902 959",
       "website": "https://go-fit.es/centros/go-fit-vallehermoso/",
       "opening_hours": "Mo-Fr 06:00-24:00; Sa,Su,PH 09:00-22:00",
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "address": "Avenida de Filipinas 7"
     },
     "relation/19848025": {
       "phone": "+34 917 854 751",
@@ -2662,15 +3262,18 @@
       "cafe_on_site": true
     },
     "way/408992586": {
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=75d200123edb2110VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=75d200123edb2110VgnVCM1000000b205a0aRCRD",
+      "address": "Calle de Carlos Solé 19"
     },
     "cluster/way/278400261": {
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=b541c4c4222f5310VgnVCM2000000c205a0aRCRD",
-      "name": "Pistas de pádel Cordel de Pavones"
+      "name": "Pistas de pádel Cordel de Pavones",
+      "address": "Calle del Cordel de Pavones 11"
     },
     "way/206858956": {
       "phone": "+34 917 266 381",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=015e0a47f441f010VgnVCM2000000c205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=015e0a47f441f010VgnVCM2000000c205a0aRCRD",
+      "address": "Calle del Doctor Gómez Ulla 13"
     },
     "way/505057932": {
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=93832246ce7e5310VgnVCM2000000c205a0aRCRD",
@@ -2685,10 +3288,12 @@
     },
     "cluster/way/289308197": {
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=a507007ddcb21410VgnVCM1000000b205a0aRCRD",
-      "opening_hours": "Mo-Fr 08:30-21:30; Sa,Su 08:30-14:30"
+      "opening_hours": "Mo-Fr 08:30-21:30; Sa,Su 08:30-14:30",
+      "address": "Paseo del Marqués de Monistrol"
     },
     "way/839885677": {
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=72360e45fe291110VgnVCM2000000c205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=72360e45fe291110VgnVCM2000000c205a0aRCRD",
+      "address": "Calle del Cerro Minguete 156"
     },
     "cluster/photo/-3.68570,40.45636": {
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=cbf5c8d56fd81110VgnVCM1000000b205a0aRCRD",
@@ -2702,7 +3307,8 @@
     },
     "cluster/way/359651864": {
       "phone": "+34 699 354 506",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=71041c7a2c61c010VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=71041c7a2c61c010VgnVCM1000000b205a0aRCRD",
+      "address": "Calle de Martínez Corrochano 26"
     },
     "cluster/way/329024174": {
       "phone": "+34 611 177 515",
@@ -2714,7 +3320,8 @@
       "name": "Pistas de pádel Parque Juan Carlos I"
     },
     "way/101233389": {
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=31edbd18e5b79610VgnVCM1000001d4a900aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=31edbd18e5b79610VgnVCM1000001d4a900aRCRD",
+      "address": "Avenida de las Píceas 13"
     },
     "way/249442777": {
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=c053959bdd984310VgnVCM1000000b205a0aRCRD"
@@ -2728,7 +3335,8 @@
       "changing_rooms": true,
       "racket_rental": true,
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "address": "Calle de la Masó 34"
     },
     "way/452964703": {
       "phone": "+34 915 456 972",
@@ -2740,7 +3348,11 @@
       "racket_rental": true,
       "cafe_on_site": true,
       "parking_on_site": true,
-      "website": null
+      "website": null,
+      "address": "Avenida del Camino de Santiago 25",
+      "aliases": [
+        "Las Tablas Sports Club"
+      ]
     },
     "way/1352524455": {
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=a42e130360391110VgnVCM2000000c205a0aRCRD",
@@ -2749,11 +3361,13 @@
       "courts_under_roof": 4,
       "opening_hours": "Mo-Th 10:00-23:00; Fr 10:00-22:00; Sa,Su,PH 09:30-21:00",
       "changing_rooms": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "address": "Calle de la Cueva de Montesinos 27"
     },
     "way/207617318": {
       "phone": "+34 917 654 330",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=ca93d9d0f9f33310VgnVCM2000000c205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=ca93d9d0f9f33310VgnVCM2000000c205a0aRCRD",
+      "address": "Calle del Alcalde Sainz de Baranda 94"
     },
     "way/173458091": {
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=e9375cb6b2971110VgnVCM1000000b205a0aRCRD",
@@ -2786,7 +3400,8 @@
       "parking_on_site": true,
       "name": "David Lloyd La Finca",
       "courts_total": 13,
-      "courts_under_roof": 6
+      "courts_under_roof": 6,
+      "address": "Paseo Club Deportivo 4"
     },
     "way/459042990": {
       "website": "https://www.ucm.es/deportesucm/complejo-deportivo-zona-sur",
@@ -2902,11 +3517,14 @@
       "phone": "+34 669 011 844",
       "changing_rooms": true,
       "parking_on_site": true,
-      "name": "Club de Tenis y Pádel Coslada"
+      "name": "Club de Tenis y Pádel Coslada",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa,Su 09:00-20:00",
+      "address": "Avenida de la Cañada 11"
     },
     "way/477023929": {
       "website": "https://www.pozuelodealarcon.org/deportes/instalaciones-deportivas/directorio-de-instalaciones-deportivas",
-      "phone": "+34 913 512 195"
+      "phone": "+34 913 512 195",
+      "address": "Avenida de Italia 3"
     },
     "cluster/way/1227812035": {
       "website": "https://go-fit.es/centros/go-fit-fisico/",
@@ -2929,7 +3547,8 @@
       "cafe_on_site": true,
       "name": "Club Mirasierra",
       "courts_total": 6,
-      "courts_under_roof": 3
+      "courts_under_roof": 3,
+      "address": "Calle de Costa Brava 8"
     },
     "cluster/way/1487549501": {
       "website": "https://bamvolea.com/ciudad-de-la-raqueta/",
@@ -2975,7 +3594,8 @@
     },
     "way/461485649": {
       "website": "https://www.pozuelodealarcon.org/deportes/instalaciones-deportivas/directorio-de-instalaciones-deportivas",
-      "phone": "+34 910 697 308"
+      "phone": "+34 910 697 308",
+      "address": "Camino de las Huertas"
     },
     "cluster/way/549756741": {
       "name": "Centro Deportivo Militar La Dehesa"
@@ -2997,6 +3617,465 @@
     "way/32030106": {
       "opening_hours": "Mo 10:00-14:00; Tu-Th 10:00-21:00; Fr 10:00-22:00; Sa 10:00-00:30; Su,PH 10:00-23:00",
       "cafe_on_site": true
+    },
+    "way/971989646": {
+      "name": "Instalación Deportiva Municipal Básica La Unión",
+      "address": "Calle Enrique García Álvarez 18"
+    },
+    "cluster/photo/-3.71687,40.47773": {
+      "name": "Centro Deportivo Municipal Peñagrande GO fit",
+      "aliases": [
+        "GO fit Peñagrande"
+      ],
+      "address": "Avenida Monforte de Lemos 184",
+      "phone": "+34 910 884 262"
+    },
+    "cluster/way/445471051": {
+      "name": "Instalación Deportiva Municipal Básica Los Caprichos",
+      "address": "Avenida de los Caprichos 1"
+    },
+    "cluster/way/479891174": {
+      "name": "Club Suanzes",
+      "aliases": [
+        "Club de Pádel y Tenis Suanzes"
+      ],
+      "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su,PH 10:00-23:00",
+      "address": "Plaza de las Olivas 5",
+      "showers": true,
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true,
+      "playtomic_url": "https://playtomic.com/clubs/club-suanzes-nuevo"
+    },
+    "way/4680952": {
+      "name": "Club Talent Team Montepríncipe",
+      "aliases": [
+        "Club Montepríncipe"
+      ],
+      "opening_hours": "Mo-Th 10:00-23:00; Fr 10:00-22:00; Sa,Su,PH 10:00-21:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/club-talent-team-monteprincipe",
+      "courts_total": 3
+    },
+    "cluster/way/543471787": {
+      "name": "Ciudad Deportiva Santo Domingo",
+      "website": "https://www.ayto-alcorcon.es/en/services/sports/santo-domingo-sports-city",
+      "phone": "+34 911 127 330",
+      "opening_hours": "Mo-Fr 08:00-23:00; Sa,Su 09:00-21:00",
+      "address": "Avenida de Esteban Márquez"
+    },
+    "cluster/photo/-3.68625,40.45855": {
+      "name": "NH Collection Madrid Eurobuilding",
+      "phone": "+34 913 537 300",
+      "address": "Calle del Padre Damián 23"
+    },
+    "cluster/photo/-3.76809,40.47140": {
+      "name": "Exe Zarzuela Park",
+      "website": "https://www.eurostarshotels.com/exe-zarzuela-park.html"
+    },
+    "cluster/photo/-3.67190,40.47336": {
+      "name": "Foxa M-30 Suites & Resort"
+    },
+    "cluster/photo/-3.55905,40.44895": {
+      "name": "Madrid Marriott Auditorium Hotel & Conference Center"
+    },
+    "cluster/photo/-3.62803,40.41767": {
+      "name": "Centro Deportivo Municipal La Almudena"
+    },
+    "cluster/photo/-3.74646,40.40807": {
+      "name": "Colegio San Buenaventura",
+      "website": "https://www.sanbuenaventura.org/"
+    },
+    "cluster/photo/-3.67800,40.46857": {
+      "name": "Colegio Nuestra Señora del Recuerdo"
+    },
+    "cluster/photo/-3.63106,40.52619": {
+      "name": "Colegio Aldovea",
+      "website": "https://www.fomento.edu/aldovea"
+    },
+    "cluster/photo/-3.59452,40.45440": {
+      "name": "Colegio Alameda de Osuna"
+    },
+    "way/29071314": {
+      "phone": "+34 914 303 511"
+    },
+    "way/24386253": {
+      "phone": "+34 915 701 841"
+    },
+    "way/31719975": {
+      "address": "Avenida de Monforte de Lemos 13"
+    },
+    "way/319017692": {
+      "address": "Calle de Antonio Pirala 6"
+    },
+    "way/27921628": {
+      "phone": "+34 917 062 868"
+    },
+    "cluster/photo/-3.71456,40.48659": {
+      "name": "Colegio Montealto"
+    },
+    "cluster/way/1459784011": {
+      "name": "The English Montessori School"
+    },
+    "cluster/way/362629356": {
+      "name": "Colegio Santa María de los Rosales"
+    },
+    "cluster/way/498572119": {
+      "name": "Agrupación Escolar Europa"
+    },
+    "cluster/way/683935423": {
+      "name": "Colegio San Jaime"
+    },
+    "cluster/hall/padelspirit": {
+      "name": "PadelSpirit Club",
+      "address": "Calle de la Pirotecnia 59",
+      "opening_hours": "Mo-Fr 09:00-24:00; Sa,Su 08:30-23:30",
+      "courts_total": 9,
+      "courts_under_roof": 9,
+      "playtomic_url": "https://playtomic.com/clubs/padelspirit",
+      "changing_rooms": true,
+      "lockers": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/vital-padel": {
+      "name": "Vital Pádel",
+      "address": "Calle de la Resina 12",
+      "website": "https://www.vitalpadel.es/",
+      "phone": "+34 639 204 848",
+      "opening_hours": "Mo-Su 09:00-24:00",
+      "courts_total": 8,
+      "courts_under_roof": 8,
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/pro-padel-coslada": {
+      "name": "Pro Padel Coslada",
+      "address": "Avenida de la Industria 3",
+      "website": "https://propadelcoslada.com/",
+      "phone": "+34 623 75 49 02",
+      "courts_total": 10,
+      "courts_under_roof": 10,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/padel-indoor-alcorcon": {
+      "name": "Padel Indoor Alcorcón",
+      "address": "Calle Electrónica 40",
+      "website": "https://padelindooralcorcon.com/",
+      "phone": "+34 917 52 85 05",
+      "courts_total": 4,
+      "courts_under_roof": 4,
+      "cafe_on_site": true
+    },
+    "cluster/hall/bamvolea-rivas": {
+      "name": "BamVolea Padel Training",
+      "address": "Avenida de la Técnica 3",
+      "website": "https://bamvolea.com/ptraining/",
+      "phone": "+34 652 79 78 63",
+      "opening_hours": "Mo-Fr 07:00-24:00; Sa,Su 07:30-23:30",
+      "courts_total": 9,
+      "courts_under_roof": 9,
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/bamvolea-get-indoor": {
+      "name": "BamVolea Get Indoor",
+      "address": "Calle Morse 57",
+      "website": "https://bamvolea.com/get-indoor-padel/",
+      "phone": "+34 609 61 48 47",
+      "opening_hours": "Mo-Su 09:00-23:00",
+      "courts_total": 14,
+      "courts_under_roof": 14,
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/mg-indoor": {
+      "name": "MG Indoor Pádel Club",
+      "address": "Calle Innovación 15",
+      "opening_hours": "Mo-Fr 09:30-23:30; Sa,Su,PH 09:00-23:30",
+      "courts_total": 6,
+      "courts_under_roof": 6,
+      "playtomic_url": "https://playtomic.com/clubs/mg-indoor-padel-club",
+      "changing_rooms": true,
+      "lockers": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/madriz-padelsur": {
+      "name": "Madriz PádelSur",
+      "address": "Calle Sindicalismo 12",
+      "website": "https://madrizpadelsur.com/",
+      "phone": "+34 681 87 57 98",
+      "courts_total": 4,
+      "courts_under_roof": 4,
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/padel-sport-indoor-getafe": {
+      "name": "Padel Sport Indoor Getafe",
+      "address": "Calle Fundidores 3",
+      "courts_total": 7,
+      "courts_under_roof": 7
+    },
+    "cluster/hall/m3-padel-center": {
+      "name": "M3 Padel Center",
+      "address": "Calle Delco 5",
+      "website": "https://m3padelcenter.com/",
+      "phone": "+34 619 60 44 20",
+      "opening_hours": "Mo-Su 08:00-24:00",
+      "courts_total": 20,
+      "changing_rooms": true,
+      "showers": true,
+      "lockers": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/clipadel": {
+      "name": "CLIPadel",
+      "aliases": [
+        "PadelPro Academy"
+      ],
+      "address": "Calle Isaac Peral 4",
+      "website": "https://padelpro.academy/es",
+      "phone": "+34 696 71 28 71",
+      "opening_hours": "Mo-Su 07:00-23:00",
+      "courts_total": 7,
+      "courts_under_roof": 7
+    },
+    "cluster/hall/r3-mejorada": {
+      "name": "R3 Mejorada Pádel",
+      "address": "Calle Tajo 35",
+      "opening_hours": "Mo-Fr 09:00-24:00; Sa 09:00-16:00; Su 09:00-20:30; PH 09:15-20:30",
+      "courts_total": 6,
+      "courts_under_roof": 6,
+      "playtomic_url": "https://playtomic.com/clubs/r3-mejorada-padel",
+      "changing_rooms": true,
+      "lockers": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/padel-norte": {
+      "name": "Pádel Norte",
+      "address": "Calle de los Aragoneses 8",
+      "website": "https://www.padelnorte.com/",
+      "phone": "+34 916 611 693",
+      "courts_total": 6,
+      "courts_under_roof": 6
+    },
+    "cluster/hall/la-vida-padel": {
+      "name": "La Vida Pádel",
+      "address": "Avenida de Fernando Alonso 7",
+      "website": "https://lavidapadel.com/",
+      "phone": "+34 919 532 516",
+      "courts_total": 12,
+      "courts_under_roof": 12
+    },
+    "cluster/hall/padel-bularas": {
+      "name": "Pádel Bularas",
+      "address": "Avenida de Bularas 1",
+      "website": "https://www.padelbularas.com/",
+      "phone": "+34 689 484 944",
+      "opening_hours": "Mo-Su 09:00-23:30",
+      "courts_total": 7,
+      "courts_under_roof": 7
+    },
+    "cluster/hall/tizona": {
+      "name": "Tizona Sport Club",
+      "address": "Cañada de las Carreras Oeste 2",
+      "website": "https://tizonasportclub.com/",
+      "phone": "+34 629 158 942",
+      "opening_hours": "Mo-Su 09:00-23:00; Dec 25 off; Jan 01 off",
+      "courts_total": 12,
+      "courts_under_roof": 11,
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/hall/duin-las-rozas": {
+      "name": "Duin Las Rozas",
+      "address": "Avenida de España 3",
+      "opening_hours": "Mo-Fr 07:00-23:00; Sa,Su,PH 09:00-21:00",
+      "courts_total": 13,
+      "courts_under_roof": 13,
+      "playtomic_url": "https://playtomic.com/clubs/duin-las-rozas",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true
+    },
+    "cluster/photo/-3.58701,40.40362": {
+      "name": "Madrid Central Pádel",
+      "address": "Calle de Boyer 20-28",
+      "website": "https://www.madridcentralpadel.es/",
+      "phone": "+34 608 88 47 08",
+      "opening_hours": "Mo-Su 09:00-24:00",
+      "courts_total": 17,
+      "cafe_on_site": true
+    },
+    "way/652411174": {
+      "name": "Rivapadel Sport Club",
+      "aliases": [
+        "Centro Deportivo Armando Rodríguez Vallina"
+      ],
+      "address": "Avenida de José Hierro 28",
+      "website": "https://www.rivapadelsportclub.com/",
+      "phone": "+34 916 66 21 97",
+      "opening_hours": "Mo-Su 08:00-23:30",
+      "changing_rooms": true
+    },
+    "cluster/photo/-3.66025,40.52748": {
+      "name": "Pádel M Team",
+      "aliases": [
+        "Padel M Team Box"
+      ],
+      "address": "Calle de la Granja 5",
+      "website": "https://padelmteam.com/",
+      "phone": "+34 647 537 068",
+      "opening_hours": "Mo-Fr 07:00-24:00; Sa,Su,PH 09:00-24:00",
+      "courts_total": 3
+    },
+    "cluster/way/1419004580": {
+      "name": "Padel Hangar",
+      "address": "Calle de la Metalurgia 8",
+      "website": "https://padelhangar.es/",
+      "phone": "+34 619 783 325",
+      "opening_hours": "Mo-Fr 08:00-23:30; Sa,Su,PH 09:00-22:00",
+      "courts_total": 11,
+      "courts_under_roof": 8
+    },
+    "way/349933726": {
+      "name": "White Flakes Padel Center",
+      "aliases": [
+        "Club Deportivo El Encinar"
+      ],
+      "address": "Camino del Cura 233",
+      "opening_hours": "Mo-Su 09:00-23:00",
+      "courts_total": 4,
+      "playtomic_url": "https://playtomic.com/clubs/white-flakes-padel-center",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/photo/-3.65406,40.52107": {
+      "name": "Club Pádel Suizo",
+      "aliases": [
+        "Colegio Suizo Madrid",
+        "Swiss International School"
+      ],
+      "address": "Carretera de Burgos km 14",
+      "website": "https://clubpadelsuizo.com/",
+      "phone": "+34 641 186 476",
+      "opening_hours": "Mo-Fr 09:30-22:00; Sa 09:00-14:30,16:30-21:00; Su 10:00-14:30,16:30-21:00",
+      "courts_total": 6
+    },
+    "cluster/photo/-3.72204,40.62100": {
+      "name": "Padel Sport Center Tres Cantos",
+      "address": "Avenida de Madrid 18",
+      "opening_hours": "Mo-Fr 07:00-22:30; Sa 09:00-20:30; Su,PH 09:00-14:30",
+      "courts_total": 15,
+      "courts_under_roof": 11,
+      "playtomic_url": "https://playtomic.com/clubs/padel-sport-center-tres-cantos",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "way/473027394": {
+      "name": "Pozuelo Padel Club",
+      "address": "Calle de Oporto 2",
+      "opening_hours": "Mo-Fr 08:00-23:30; Sa,Su,PH 09:00-22:00",
+      "courts_total": 11,
+      "courts_under_roof": 8,
+      "playtomic_url": "https://playtomic.com/clubs/pozuelo-padel-club",
+      "changing_rooms": true,
+      "showers": true,
+      "lockers": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/photo/-3.91604,40.54849": {
+      "name": "Rozas Club",
+      "address": "Calle Cabo Ortegal 40",
+      "website": "https://www.rozasclub.com/",
+      "phone": "+34 678 504 179",
+      "courts_total": 4
+    },
+    "cluster/photo/-3.88706,40.50060": {
+      "name": "TriRackets",
+      "address": "Calle Cabo Rufino Lázaro 3",
+      "playtomic_url": "https://playtomic.com/clubs/trirackets",
+      "courts_total": 2
+    },
+    "cluster/way/1353906103": {
+      "name": "Golf Santander & Sports",
+      "address": "Avenida de Cantabria",
+      "opening_hours": "Mo-Fr 06:30-22:00; Sa,Su,PH 09:00-15:00",
+      "courts_total": 13,
+      "courts_under_roof": 8,
+      "playtomic_url": "https://playtomic.com/clubs/golf-santander-sports",
+      "changing_rooms": true,
+      "lockers": true,
+      "parking_on_site": true
+    },
+    "way/30626306": {
+      "name": "Nexus Padel Villaverde",
+      "address": "Paseo de Talleres 1",
+      "opening_hours": "Mo-Su,PH 09:00-23:00",
+      "courts_total": 5,
+      "courts_under_roof": 5,
+      "playtomic_url": "https://playtomic.com/clubs/nexus-padel-villaverde",
+      "changing_rooms": true,
+      "parking_on_site": true,
+      "aliases": [
+        "Club Villaverde Boetticher"
+      ]
+    },
+    "way/25156536": {
+      "name": "Republic Space",
+      "address": "Avenida Condesa de Chinchón 107",
+      "website": "https://www.republicspace.com/",
+      "phone": "+34 911 299 062",
+      "opening_hours": "Mo-Fr 08:00-22:30; Sa,Su,PH 09:00-21:30",
+      "courts_total": 27,
+      "courts_under_roof": 16,
+      "cafe_on_site": true
+    },
+    "cluster/photo/-3.61052,40.56638": {
+      "name": "Dreamfit Sanse",
+      "address": "Calle de Salvador de Madariaga",
+      "opening_hours": "Mo-Fr 09:00-23:00; Sa 09:00-20:00; Su,PH 09:00-16:00",
+      "courts_total": 2,
+      "playtomic_url": "https://playtomic.com/clubs/dreamfit-sanse",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "split/riber-padel": {
+      "name": "Riber Pádel Moraleja",
+      "address": "Calle de la Salvia 44-46",
+      "opening_hours": "Mo-Th 08:30-24:00; Fr 08:30-23:00; Sa,Su,PH 08:30-22:30",
+      "courts_total": 5,
+      "courts_under_roof": 2,
+      "playtomic_url": "https://playtomic.com/clubs/riber-padel-moraleja",
+      "changing_rooms": true,
+      "lockers": true,
+      "parking_on_site": true
     }
   },
   "hide": [
@@ -3133,6 +4212,26 @@
     [
       "cluster/photo/-3.60045,40.62061",
       "way/28262482"
+    ],
+    [
+      "cluster/way/1136025852",
+      "cluster/way/445471051"
+    ],
+    [
+      "cluster/photo/-3.65439,40.52035",
+      "cluster/photo/-3.65406,40.52107"
+    ],
+    [
+      "cluster/photo/-3.72237,40.62245",
+      "cluster/photo/-3.72204,40.62100"
     ]
-  ]
+  ],
+  "split_clubs": {
+    "split/riber-padel": {
+      "from": "cluster/way/678262404",
+      "courts": [
+        "manual/riber-padel"
+      ]
+    }
+  }
 }
