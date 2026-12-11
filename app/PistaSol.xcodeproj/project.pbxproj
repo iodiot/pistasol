@@ -32,6 +32,7 @@
 		B88A039F0D7664E1DF2DBB84 /* CourtSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F749CD9BD8407B88D0DFF4E1 /* CourtSheet.swift */; };
 		C19B0E8462E7590D652B53F9 /* CourtDiagram.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DFA0910ADE3690D8A42EAFE /* CourtDiagram.swift */; };
 		CEA47722E735ACA8EC859411 /* ShadowFeatures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C61D7FD5E8267A26F78BF55 /* ShadowFeatures.swift */; };
+		D2CE7607B7F38409A75BFDEC /* Rating.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF1B8C90A9DA5049BC83F974 /* Rating.swift */; };
 		D354FFB947862E5635547D6F /* LocationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8443520832832F7F6233F14E /* LocationController.swift */; };
 		DBAFCBAAF0E1A76795BB9557 /* style-e.json in Resources */ = {isa = PBXBuildFile; fileRef = 34EFE49C172BF75948A0AC8D /* style-e.json */; };
 		DC93973C6955994F3672A0B4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2D7750E78559CB3B5CFCCF78 /* Assets.xcassets */; };
@@ -75,6 +76,7 @@
 		CFBF1EAA8875FE7B1AD46D82 /* MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapView.swift; sourceTree = "<group>"; };
 		D67ADE3AF0EB89539D22D967 /* AmenitiesSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmenitiesSection.swift; sourceTree = "<group>"; };
 		DA55D78EDDD8E2EE816049C1 /* PistaSolApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PistaSolApp.swift; sourceTree = "<group>"; };
+		DF1B8C90A9DA5049BC83F974 /* Rating.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Rating.swift; sourceTree = "<group>"; };
 		E6A79DEB186099A4FAD4A63A /* WeatherKitProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherKitProvider.swift; sourceTree = "<group>"; };
 		F749CD9BD8407B88D0DFF4E1 /* CourtSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourtSheet.swift; sourceTree = "<group>"; };
 		F89C24718C86B5C8D2CBA9DB /* SettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheet.swift; sourceTree = "<group>"; };
@@ -190,6 +192,7 @@
 				9CC934E24AE98D4339A013BD /* AppModel.swift */,
 				C09BD8E27F396B659437EF77 /* PistaSol.entitlements */,
 				DA55D78EDDD8E2EE816049C1 /* PistaSolApp.swift */,
+				DF1B8C90A9DA5049BC83F974 /* Rating.swift */,
 				B7CF904E9F2E597DC911A863 /* Cities */,
 				6A9F80BF3D87638291E3B858 /* Map */,
 				C395F67189E9361566FD7BC9 /* Resources */,
@@ -323,6 +326,7 @@
 				AD5732B1168E7EB805FA0830 /* MapCoordinator.swift in Sources */,
 				A2359628100002A844C12E80 /* MapView.swift in Sources */,
 				59872AAD596D789A83AE23ED /* PistaSolApp.swift in Sources */,
+				D2CE7607B7F38409A75BFDEC /* Rating.swift in Sources */,
 				83554839480531FC6374A77A /* SearchSheet.swift in Sources */,
 				3745356F9494A9D0E9F852B3 /* SettingsSheet.swift in Sources */,
 				CEA47722E735ACA8EC859411 /* ShadowFeatures.swift in Sources */,

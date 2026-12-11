@@ -12,7 +12,7 @@ struct MapView: UIViewRepresentable {
         MLNLoggingConfiguration.shared.handler = { level, path, line, message in
             NSLog("MLN[%ld] %@", level.rawValue, message)
         }
-        let map = MLNMapView(frame: .zero, styleURL: StyleLoader.styleURL(packDirectory: model.packDirectory))
+        let map = MLNMapView(frame: .zero, styleURL: StyleLoader.styleURL(packDirectory: model.packDirectory, version: model.pack.manifest.version))
         map.delegate = context.coordinator
         if let cam = model.initialCamera {
             map.setCenter(CLLocationCoordinate2D(latitude: cam.lat, longitude: cam.lon), zoomLevel: cam.zoom, animated: false)
@@ -48,14 +48,20 @@ struct MapView: UIViewRepresentable {
 
 enum StyleLoader {
     /// Writes the style with the pack path filled in to a temporary file and returns its URL.
-    static func styleURL(packDirectory: URL) -> URL {
+    ///
+    /// The map keeps what it read of a style and of a tile file for as long as the app runs, by their paths: a newer
+    /// pack under the same path came up blank, read with the old file's index. So each version has paths of its own,
+    /// the pack's being a link to its folder.
+    static func styleURL(packDirectory: URL, version: String) -> URL {
         let template = Bundle.main.url(forResource: "style-e", withExtension: "json")!
         let text = (try? String(contentsOf: template, encoding: .utf8)) ?? "{}"
-        var packPath = packDirectory.standardizedFileURL.path(percentEncoded: false)
-        while packPath.hasSuffix("/") { packPath.removeLast() }
-        let filled = text.replacingOccurrences(of: "{PACK}", with: packPath)
-        // one file per city: the map would otherwise keep the first city's style
-        let out = FileManager.default.temporaryDirectory.appending(path: "style-e-\(packDirectory.lastPathComponent).json")
+        let name = "\(packDirectory.lastPathComponent)-\(version)"
+        let fm = FileManager.default
+        let link = fm.temporaryDirectory.appending(path: "pack-\(name)", directoryHint: .notDirectory)
+        try? fm.removeItem(at: link)
+        try? fm.createSymbolicLink(at: link, withDestinationURL: packDirectory.standardizedFileURL)
+        let filled = text.replacingOccurrences(of: "{PACK}", with: link.path(percentEncoded: false))
+        let out = fm.temporaryDirectory.appending(path: "style-e-\(name).json")
         try? filled.write(to: out, atomically: true, encoding: .utf8)
         return out
     }

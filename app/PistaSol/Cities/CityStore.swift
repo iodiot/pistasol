@@ -28,6 +28,10 @@ final class CityStore {
     private(set) var indexIsFresh = false
     /// Fetching the list failed (no connection): the first launch says so and offers to try again.
     private(set) var indexFailed = false
+    /// The person asked for new data in Settings and the list is on its way.
+    private(set) var checking = false
+    /// They asked, and nothing newer was found.
+    private(set) var foundNothingNew = false
     private var lastCheck: Date?
     private var locationHandled = false
     /// Where the person was when their city came up or was offered: the map opens there.
@@ -71,6 +75,12 @@ final class CityStore {
     func hasUpdate(_ entry: CityEntry) -> Bool {
         guard let dir = directory(for: entry.id), let pack = try? CityPack(directory: dir) else { return false }
         return packVersion(pack.manifest.version, isOlderThan: entry.version)
+    }
+
+    /// A newer pack of the city on screen: on its way, or waiting when its download failed.
+    var currentUpdate: CityEntry? {
+        guard indexIsFresh, let manifest = model?.pack.manifest else { return nil }
+        return index.usable.first { $0.id == manifest.city && packVersion(manifest.version, isOlderThan: $0.version) }
     }
 
     // MARK: - Showing a city
@@ -140,6 +150,7 @@ final class CityStore {
                 // a newer pack of the city on screen: show it, on the same day and hour
                 if let next = AppModel.load(directory: final, launchArguments: false) {
                     if let old = model { next.date = old.date }
+                    next.toast = String(localized: "\(entry.name): new data is here", bundle: .app)
                     model = next
                 }
             } else if thenShow || model == nil {
@@ -219,6 +230,22 @@ final class CityStore {
         if !force, let last = lastCheck, Date().timeIntervalSince(last) < 6 * 3600 { return }
         lastCheck = Date()
         await refreshIndex()
+        await updateInstalled()
+    }
+
+    /// From Settings: looks for new data now, and downloads what there is.
+    func checkForNewData() async {
+        guard !checking else { return }
+        checking = true
+        foundNothingNew = false
+        lastCheck = Date()
+        await refreshIndex()
+        checking = false
+        foundNothingNew = !indexFailed && currentUpdate == nil
+        await updateInstalled()
+    }
+
+    private func updateInstalled() async {
         guard indexIsFresh else { return }
         var installed: [String: String] = [:]
         for entry in index.usable {

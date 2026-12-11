@@ -1,12 +1,14 @@
+import PistaSolKit
 import SwiftUI
 
-/// The language, where the data comes from, and About.
+/// The language, the city's data and where it comes from, and About.
 struct SettingsSheet: View {
     /// The language in use; picking another one closes Settings and hands it to `pick`.
     let language: AppLanguage
     let pick: (AppLanguage) -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(CityStore.self) private var cities
+    @Environment(\.openURL) private var openURL
 
     private static let website = URL(string: "https://iodiot.github.io/pistasol/")!
     private static let support = URL(string: "https://iodiot.github.io/pistasol/support/")!
@@ -43,6 +45,7 @@ struct SettingsSheet: View {
                         }
                     }
                 }
+                cityData
                 Section {
                     ForEach(cities.model?.pack.manifest.sources ?? [], id: \.self) { source in
                         LabeledContent(source.name, value: source.licence)
@@ -53,7 +56,13 @@ struct SettingsSheet: View {
                     Text("Map data © OpenStreetMap contributors. Weather: Apple Weather or Open-Meteo. Sun positions are calculated on the phone.")
                         .font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
                 }
-                Section("About") {
+                Section {
+                    Button {
+                        Rating.openedStore()
+                        openURL(Rating.storePage)
+                    } label: {
+                        Label("Rate Pista Sol", systemImage: "star")
+                    }
                     Link(destination: Self.website) { Label("Website", systemImage: "globe") }
                     Link(destination: Self.support) { Label("Support", systemImage: "questionmark.circle") }
                     LabeledContent {
@@ -61,6 +70,10 @@ struct SettingsSheet: View {
                     } label: {
                         Label("Version", systemImage: "info.circle")
                     }
+                } header: {
+                    Text("About")
+                } footer: {
+                    signature
                 }
             }
             .font(StyleE.serif(15))
@@ -76,6 +89,65 @@ struct SettingsSheet: View {
                 }
             }
         }
+    }
+}
+
+extension SettingsSheet {
+    /// How fresh the city's courts and map are, and a way to look for newer ones.
+    @ViewBuilder private var cityData: some View {
+        if let manifest = cities.model?.pack.manifest {
+            Section("City data") {
+                LabeledContent {
+                    if let day = packDay(manifest.version), let date = day.date {
+                        // the day as the pack's version names it, whatever the phone's calendar
+                        Text(date.formatted(.dateTime.day().month().year().locale(language.locale)))
+                    }
+                } label: {
+                    Text(manifest.name)
+                }
+                if let progress = cities.progress[manifest.city] {
+                    LabeledContent("Downloading new data") {
+                        ProgressView(value: progress).frame(width: 110)
+                    }
+                } else if let update = cities.currentUpdate {
+                    let size = update.sizeText
+                    Button {
+                        Task { await cities.download(update, thenShow: false) }
+                    } label: {
+                        Label(String(localized: "New data · \(size)", bundle: .app), systemImage: "arrow.down.circle.fill")
+                            .font(StyleE.serif(15, bold: true))
+                    }
+                } else {
+                    Button { Task { await cities.checkForNewData() } } label: {
+                        HStack {
+                            Text("Check for new data")
+                            Spacer()
+                            if cities.checking {
+                                ProgressView()
+                            } else if cities.indexFailed {
+                                Text("No connection").foregroundStyle(Color(StyleE.secondaryText))
+                            } else if cities.foundNothingNew {
+                                Label("Up to date", systemImage: "checkmark").foregroundStyle(Color(StyleE.secondaryText))
+                            }
+                        }
+                    }
+                    .disabled(cities.checking)
+                }
+            }
+        }
+    }
+
+    /// Who made it, under everything else.
+    private var signature: some View {
+        VStack(spacing: 3) {
+            Image(systemName: "sun.max.fill").font(.system(size: 20)).foregroundStyle(Color(StyleE.courtSun))
+                .padding(.bottom, 3)
+            Text("Mike Smahin").font(StyleE.serif(17, italic: true, bold: true)).foregroundStyle(Color(StyleE.ink))
+            Text(verbatim: "2026").font(StyleE.serif(13)).foregroundStyle(Color(StyleE.secondaryText))
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 26).padding(.bottom, 14)
+        .accessibilityElement(children: .combine)
     }
 }
 

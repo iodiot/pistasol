@@ -1,4 +1,5 @@
 import PistaSolKit
+import StoreKit
 import SwiftUI
 
 @main
@@ -29,8 +30,10 @@ struct PistaSolApp: App {
             .environment(cities)
             // the newest list of cities, and newer data for the ones on the phone (again after a few hours away)
             .task { await cities.start() }
-            .onChange(of: scenePhase) { _, phase in
-                if phase == .active { Task { await cities.start() } }
+            .onChange(of: scenePhase, initial: true) { _, phase in
+                guard phase == .active else { return }
+                Rating.used()
+                Task { await cities.start() }
             }
             // where the person is decides the city: a downloaded one comes up, another is offered
             .alert(cities.offer.map { String(localized: "You're in \($0.name)", bundle: .app) } ?? "",
@@ -53,6 +56,7 @@ struct ContentView: View {
     @Binding var language: AppLanguage
     @Environment(CityStore.self) private var cities
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.requestReview) private var requestReview
     // here, above the bar: folding or unfolding the iPhone Duo rebuilds the bar, and what it opened stays open
     @State private var showSearch = false
     @State private var showCities = false
@@ -109,6 +113,16 @@ struct ContentView: View {
                     .background(Capsule().fill(Color(StyleE.ink)))
                     .padding(.top, 70)
                     .task { try? await Task.sleep(for: .seconds(2.5)); model.toast = nil }
+            }
+        }
+        // a court looked at and its card closed: the one moment a rating is asked for, and rarely
+        .onChange(of: model.selectedCourtID) { old, new in
+            guard old != nil, new == nil, Rating.isDue else { return }
+            Task {
+                try? await Task.sleep(for: .seconds(1.5))
+                guard model.selectedCourtID == nil, !showSearch, !showCities, !showDate, !showSettings else { return }
+                Rating.asked()
+                requestReview()
             }
         }
         // the first fix often comes before this view: look at the one there is, too

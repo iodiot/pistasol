@@ -14,6 +14,7 @@ struct TopBar: View {
     var tools: ToolsPlacement = .hangingLocateFloats
     /// The tools (search included) live in the system's vertical bar, so the bar shows only the city and the time.
     var systemBar = false
+    @Environment(CityStore.self) private var cities
 
     var body: some View {
         // one row: the place (search and city) on the leading side, the time on the trailing side
@@ -68,6 +69,13 @@ struct TopBar: View {
                 HStack(spacing: 6) {
                     Text(model.pack.manifest.name).font(StyleE.serif(15, bold: true)).lineLimit(1).fixedSize()
                     Image(systemName: "chevron.down").font(.system(size: 10, weight: .bold))
+                        // new data for this city: a dot, and the city's card says more
+                        .overlay(alignment: .topTrailing) {
+                            if cities.currentUpdate != nil {
+                                Circle().fill(Color(StyleE.accent)).frame(width: 7, height: 7).offset(x: 5, y: -6)
+                                    .accessibilityLabel("New data")
+                            }
+                        }
                     if withCount {
                         Text("\(model.visibleCourts.count) courts").font(StyleE.serif(12))
                             .foregroundStyle(Color(StyleE.secondaryText)).lineLimit(1).fixedSize()
@@ -222,7 +230,12 @@ struct CityPicker: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(entry.name).font(StyleE.serif(17))
                         if let progress {
+                            if installed {
+                                Text("Downloading new data").font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
+                            }
                             ProgressView(value: progress).tint(Color(StyleE.ink)).frame(maxWidth: 180)
+                        } else if installed, cities.hasUpdate(entry) {
+                            Text("New data").font(StyleE.serif(12)).foregroundStyle(Color(StyleE.accent))
                         } else if !installed {
                             let s = entry.sizeText
                             Text(String(localized: "Download · \(s)", bundle: .app))

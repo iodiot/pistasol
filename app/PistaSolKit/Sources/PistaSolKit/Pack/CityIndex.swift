@@ -77,3 +77,10 @@ public func packVersion(_ a: String, isOlderThan b: String) -> Bool {
     }
     return false
 }
+
+/// The day a pack was made, read from its version ("20261211.5").
+public func packDay(_ version: String) -> DateComponents? {
+    guard let head = version.split(separator: ".").first, head.count == 8, let n = Int(head) else { return nil }
+    let day = DateComponents(calendar: Calendar(identifier: .gregorian), year: n / 10_000, month: n / 100 % 100, day: n % 100)
+    return day.isValidDate ? day : nil
+}

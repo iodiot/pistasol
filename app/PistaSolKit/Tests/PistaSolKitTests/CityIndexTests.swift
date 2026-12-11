@@ -67,3 +67,9 @@ let indexJSON = """
     let fetch = index.cities[0].filesToFetch(have: ["basemap.pmtiles": "CC", "pack.sqlite": "old"])
     #expect(fetch.map(\.name) == ["pack.sqlite", "manifest.json"])
 }
+
+@Test func aPacksVersionTellsTheDayItWasMade() {
+    let day = packDay("20261211.5")
+    #expect(day.map { [$0.year, $0.month, $0.day] } == [2026, 12, 11])
+    #expect(packDay("1.0") == nil && packDay("20261341.1") == nil && packDay("") == nil)
+}
