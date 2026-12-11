@@ -43,12 +43,16 @@ enum AmenityStyle {
 /// Compact row of amenity icons for the card.
 struct AmenityIconsRow: View {
     let amenities: [Amenity]
+    /// The club's icons and then the ones nearby on one line with no captions: their colours tell them apart.
+    var oneLine = false
 
     var body: some View {
         let items = AmenityStyle.ordered(amenities)
         let onSite = items.filter { AmenityStyle.all[$0.kind]!.group == .atClub }
         let near = items.filter { AmenityStyle.all[$0.kind]!.group != .atClub }
-        if !items.isEmpty {
+        if oneLine {
+            if !items.isEmpty { HStack(spacing: 5) { ForEach(Array((onSite + near).prefix(12)), id: \.kind) { icon($0) } } }
+        } else if !items.isEmpty {
             // one line per group, the icons starting just after the longest caption shown, so both lines line up
             // without a wide gap after a short caption; a group with nothing in it is left out
             Grid(alignment: .topLeading, horizontalSpacing: 10, verticalSpacing: 6) {

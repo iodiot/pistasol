@@ -37,57 +37,84 @@ struct CourtSheet: View {
     let court: Court
     /// The header sits outside, pinned, when the card scrolls.
     var showHeader = true
-    var diagramHeight: CGFloat = 170
+    /// The closed iPhone Duo: its screen is wide and short, so the court lies beside the time instead of over it and
+    /// the icons share one line, and the map keeps the height this saves.
+    var compact = false
 
     var body: some View {
-        let state = model.courtStates[court.id]
-        let club = model.club(for: court)
-        let sun = sunPosition(at: model.date, lat: court.center.lat, lon: court.center.lon)
         VStack(alignment: .leading, spacing: 8) {
             if showHeader { CourtHeader(model: model, court: court) }
-            // the court diagram is the main thing: full width, the sun circling around it
-            CourtDiagramView(diagram: model.selectedDiagram, exposure: state?.exposure, windRelativeDeg: windRelative,
-                             windKmh: currentHour?.windKmh, calmKmh: calmWind)
-                .aspectRatio(2.0, contentMode: .fit)
-                .frame(maxWidth: .infinity, maxHeight: diagramHeight)
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    Text(clockLabel(model.date, timeZone: model.timeZone)).font(StyleE.serif(24, bold: true))
-                    Text(exposureText(state?.exposure)).font(StyleE.serif(15, bold: true))
-                    if !sun.isUp {
-                        Text("sun is down").font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
-                    }
+            if compact {
+                HStack(spacing: 16) {
+                    diagram.frame(width: 216, height: 108)
+                    moment
+                    Spacer(minLength: 0)
                 }
-                if let end = state?.sunInEyes {
-                    HStack(spacing: 4) {
-                        Image(systemName: "sun.max.fill").foregroundStyle(Color(StyleE.accent))
-                        Text("\(end.rawValue): sun in eyes").font(StyleE.serif(13, bold: true)).foregroundStyle(Color(StyleE.accent))
-                        if let until = state?.sunInEyesUntil {
-                            Text("until \(clockLabel(until, timeZone: model.timeZone))").font(StyleE.serif(12))
-                                .foregroundStyle(Color(StyleE.secondaryText))
-                        }
-                    }
-                }
+            } else {
+                // the court diagram is the main thing: full width, the sun circling around it
+                diagram.frame(maxWidth: .infinity, maxHeight: 170)
+                moment
             }
             WeatherRow(court: court,
                        state: model.weatherStore.state(place: model.weatherPlace(for: court), day: model.date, timeZone: model.timeZone),
                        date: model.date, attribution: model.weatherStore.attribution,
                        openMeteo: model.weatherStore.isOpenMeteo(place: model.weatherPlace(for: court), day: model.date, timeZone: model.timeZone))
-            AmenityIconsRow(amenities: model.amenities(for: court))
-            HStack(spacing: 8) {
-                DirectionsMenu(lat: court.center.lat, lon: court.center.lon, name: model.club(for: court)?.name)
-                if let site = club?.website, let url = URL(string: site) {
-                    ActionButton(title: "Website", icon: "globe", url: url)
+            AmenityIconsRow(amenities: model.amenities(for: court), oneLine: compact)
+            links
+        }
+        .foregroundStyle(Color(StyleE.sheetText))
+    }
+
+    private var diagram: some View {
+        CourtDiagramView(diagram: model.selectedDiagram, exposure: model.courtStates[court.id]?.exposure,
+                         windRelativeDeg: windRelative, windKmh: currentHour?.windKmh, calmKmh: calmWind)
+            .aspectRatio(2.0, contentMode: .fit)
+    }
+
+    /// The time on the slider and what the sun does to the court then.
+    private var moment: some View {
+        let state = model.courtStates[court.id]
+        let sun = sunPosition(at: model.date, lat: court.center.lat, lon: court.center.lon)
+        let line = compact ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+                           : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 10))
+        return VStack(alignment: .leading, spacing: 2) {
+            line {
+                Text(clockLabel(model.date, timeZone: model.timeZone)).font(StyleE.serif(24, bold: true))
+                Text(exposureText(state?.exposure)).font(StyleE.serif(15, bold: true))
+                if !sun.isUp {
+                    Text("sun is down").font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
                 }
-                if let phone = club?.phone?.filter({ "+0123456789".contains($0) }), !phone.isEmpty, let url = URL(string: "tel:\(phone)") {
-                    ActionButton(title: "Call", icon: "phone.fill", url: url)
-                }
-                if let link = club?.playtomicURL, let url = URL(string: link) {
-                    ActionButton(title: "Playtomic", icon: "calendar.badge.plus", url: url)
+            }
+            if let end = state?.sunInEyes {
+                let eyes = compact ? AnyLayout(VStackLayout(alignment: .leading, spacing: 1)) : AnyLayout(HStackLayout(spacing: 4))
+                eyes {
+                    HStack(spacing: 4) {
+                        Image(systemName: "sun.max.fill").foregroundStyle(Color(StyleE.accent))
+                        Text("\(end.rawValue): sun in eyes").font(StyleE.serif(13, bold: true)).foregroundStyle(Color(StyleE.accent))
+                    }
+                    if let until = state?.sunInEyesUntil {
+                        Text("until \(clockLabel(until, timeZone: model.timeZone))").font(StyleE.serif(12))
+                            .foregroundStyle(Color(StyleE.secondaryText))
+                    }
                 }
             }
         }
-        .foregroundStyle(Color(StyleE.sheetText))
+    }
+
+    private var links: some View {
+        let club = model.club(for: court)
+        return HStack(spacing: 8) {
+            DirectionsMenu(lat: court.center.lat, lon: court.center.lon, name: club?.name)
+            if let site = club?.website, let url = URL(string: site) {
+                ActionButton(title: "Website", icon: "globe", url: url)
+            }
+            if let phone = club?.phone?.filter({ "+0123456789".contains($0) }), !phone.isEmpty, let url = URL(string: "tel:\(phone)") {
+                ActionButton(title: "Call", icon: "phone.fill", url: url)
+            }
+            if let link = club?.playtomicURL, let url = URL(string: link) {
+                ActionButton(title: "Playtomic", icon: "calendar.badge.plus", url: url)
+            }
+        }
     }
 
     private var currentHour: HourlyWeather? {

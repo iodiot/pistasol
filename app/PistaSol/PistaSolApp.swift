@@ -203,7 +203,7 @@ struct BottomPanel: View {
     @Bindable var model: AppModel
     /// A side panel on wide screens: always shows the whole card, scrolling only when it does not fit.
     var side = false
-    /// The card runs to the screen's edge under a vertical bar; what is beside the bar's button keeps clear of it.
+    /// The card runs to the screen's edge, and an open one rises under the vertical bar: its header keeps clear of it.
     var barInset: CGFloat = 0
     private var expanded: Bool {
         get { model.cardExpanded }
@@ -255,13 +255,13 @@ struct BottomPanel: View {
                     }
                     .gesture(pull)
                     .accessibilityLabel(expanded ? Text("Collapse") : Text("Expand"))
-                Group {
                 if expanded {
                     // the club and the close button stay at the top; the rest scrolls under them
                     CourtHeader(model: model, court: court, showClose: !model.hasVerticalBar)
+                        .padding(.trailing, barInset)
                     ScrollView {
                         VStack(alignment: .leading, spacing: 10) {
-                            CourtSheet(model: model, court: court, showHeader: false)
+                            CourtSheet(model: model, court: court, showHeader: false, compact: model.hasVerticalBar)
                             CourtDetail(model: model, court: court)
                         }
                         .padding(.horizontal, 20)
@@ -273,15 +273,10 @@ struct BottomPanel: View {
                 } else {
                     VStack(alignment: .leading, spacing: 8) {
                         CourtHeader(model: model, court: court, showClose: !model.hasVerticalBar)
-                            .padding(.trailing, barInset)
-                        CourtSheet(model: model, court: court, showHeader: false, diagramHeight: model.hasVerticalBar ? 213 : 170)
+                        CourtSheet(model: model, court: court, showHeader: false, compact: model.hasVerticalBar)
                     }
-                    // under the vertical bar, tall enough to hold its button whole rather than cut it with the top edge
-                    .frame(minHeight: model.hasVerticalBar ? 400 : nil, alignment: .top)
                     .gesture(pull)
                 }
-                }
-                .padding(.trailing, expanded ? barInset : 0)
             }
             TimeControls(model: model)
         }
