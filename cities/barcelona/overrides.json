@@ -2584,15 +2584,150 @@
       "indoor": true,
       "name": "Centre Esportiu Joan Miró"
     },
-    "hall/dir-diagonal": {
-      "lon": 2.1386337,
-      "lat": 41.3935207,
-      "name": "DiR Diagonal"
-    },
     "hall/metropolitan-gran-via": {
       "lon": 2.109,
       "lat": 41.3467,
       "name": "Metropolitan Gran Via"
+    },
+    "photo/2.11265,41.38227": {
+      "lon": 2.1126493,
+      "lat": 41.3822655,
+      "bearing_deg": 48
+    },
+    "photo/2.11275,41.38219": {
+      "lon": 2.1127508,
+      "lat": 41.3821933,
+      "bearing_deg": 48
+    },
+    "photo/2.11285,41.38213": {
+      "lon": 2.1128521,
+      "lat": 41.3821274,
+      "bearing_deg": 48
+    },
+    "photo/2.11296,41.38206": {
+      "lon": 2.1129559,
+      "lat": 41.3820589,
+      "bearing_deg": 48
+    },
+    "photo/2.13669,41.39377": {
+      "lon": 2.136689,
+      "lat": 41.3937735,
+      "bearing_deg": 48
+    },
+    "photo/2.13686,41.39389": {
+      "lon": 2.1368632,
+      "lat": 41.3938946,
+      "bearing_deg": 48
+    },
+    "photo/2.13704,41.39402": {
+      "lon": 2.1370362,
+      "lat": 41.3940157,
+      "bearing_deg": 48
+    },
+    "photo/2.13697,41.39354": {
+      "lon": 2.1369683,
+      "lat": 41.3935423,
+      "bearing_deg": 47
+    },
+    "photo/2.13714,41.39367": {
+      "lon": 2.1371413,
+      "lat": 41.3936652,
+      "bearing_deg": 47
+    },
+    "photo/2.13731,41.39379": {
+      "lon": 2.1373132,
+      "lat": 41.3937881,
+      "bearing_deg": 47
+    },
+    "photo/2.14916,41.43048": {
+      "lon": 2.149161,
+      "lat": 41.430479,
+      "bearing_deg": 37
+    },
+    "photo/2.17365,41.49242": {
+      "lon": 2.1736535,
+      "lat": 41.4924231,
+      "bearing_deg": 94
+    },
+    "photo/2.17362,41.49227": {
+      "lon": 2.1736195,
+      "lat": 41.4922733,
+      "bearing_deg": 95
+    },
+    "photo/2.19963,41.49538": {
+      "lon": 2.1996254,
+      "lat": 41.4953756,
+      "bearing_deg": 17
+    },
+    "photo/1.99930,41.42012": {
+      "lon": 1.9993033,
+      "lat": 41.4201225,
+      "bearing_deg": 350
+    },
+    "photo/1.99945,41.42016": {
+      "lon": 1.9994464,
+      "lat": 41.4201597,
+      "bearing_deg": 350
+    },
+    "photo/1.99965,41.42022": {
+      "lon": 1.9996549,
+      "lat": 41.4202156,
+      "bearing_deg": 350
+    },
+    "photo/1.99981,41.42023": {
+      "lon": 1.9998102,
+      "lat": 41.420235,
+      "bearing_deg": 350
+    },
+    "photo/2.09803,41.47904": {
+      "lon": 2.0980285,
+      "lat": 41.4790392,
+      "bearing_deg": 26
+    },
+    "photo/2.09788,41.47887": {
+      "lon": 2.0978811,
+      "lat": 41.4788714,
+      "bearing_deg": 28
+    },
+    "photo/2.09773,41.47870": {
+      "lon": 2.0977337,
+      "lat": 41.4786992,
+      "bearing_deg": 28
+    },
+    "photo/2.09828,41.47887": {
+      "lon": 2.0982847,
+      "lat": 41.4788701,
+      "bearing_deg": 108
+    },
+    "photo/2.09767,41.47853": {
+      "lon": 2.0976702,
+      "lat": 41.4785284,
+      "bearing_deg": 118.0
+    },
+    "photo/2.09804,41.47871": {
+      "lon": 2.0980354,
+      "lat": 41.4787087,
+      "bearing_deg": 115.0
+    },
+    "photo/2.05764,41.46972": {
+      "lon": 2.0576418,
+      "lat": 41.4697171,
+      "bearing_deg": 14.0
+    },
+    "photo/2.05776,41.46969": {
+      "lon": 2.0577571,
+      "lat": 41.4696919,
+      "bearing_deg": 14.0
+    },
+    "photo/2.05790,41.46966": {
+      "lon": 2.0579024,
+      "lat": 41.4696643,
+      "bearing_deg": 14.0
+    },
+    "photo/2.05803,41.46964": {
+      "lon": 2.058025,
+      "lat": 41.4696374,
+      "bearing_deg": 14.0
     }
   },
   "clubs": {
@@ -3353,15 +3488,6 @@
       "address": "Carrer de la Diputació 17",
       "opening_hours": "Mo-Th 06:20-22:30; Fr 07:00-22:30; Sa 08:00-14:30,17:30-21:00; Su,PH 09:00-15:30"
     },
-    "cluster/hall/dir-diagonal": {
-      "name": "DiR Diagonal",
-      "courts_total": 6,
-      "website": "https://www.dir.cat/en/gyms-barcelona/diagonal",
-      "phone": "+34 932 02 22 02",
-      "address": "Carrer de Ganduxer 25-27",
-      "opening_hours": "Mo-Fr 06:00-22:45; Sa 07:30-20:45; Su,PH 08:00-20:30",
-      "cafe_on_site": true
-    },
     "cluster/hall/metropolitan-gran-via": {
       "name": "Metropolitan Gran Via",
       "courts_total": 2,
@@ -3382,9 +3508,6 @@
       "cafe_on_site": true,
       "parking_on_site": true,
       "racket_rental": true
-    },
-    "cluster/photo/2.19982,41.49532": {
-      "name": "Club Tennis Reixac"
     },
     "cluster/photo/2.05031,41.39491": {
       "name": "Tennis Sant Jordi",
@@ -3440,6 +3563,18 @@
       "courts_total": 14,
       "courts_under_roof": 9,
       "cafe_on_site": true
+    },
+    "way/685129062": {
+      "name": "DiR Diagonal",
+      "courts_total": 6,
+      "website": "https://www.dir.cat/en/gyms-barcelona/diagonal",
+      "phone": "+34 932 02 22 02",
+      "address": "Carrer de Ganduxer 25-27",
+      "opening_hours": "Mo-Fr 06:00-22:45; Sa 07:30-20:45; Su,PH 08:00-20:30",
+      "cafe_on_site": true
+    },
+    "cluster/photo/2.19963,41.49538": {
+      "name": "Club Tennis Reixac"
     }
   },
   "hide": [

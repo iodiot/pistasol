@@ -5,7 +5,7 @@
 1. The search area: sports places, pitches of any sport, schools and universities from OSM, 40 m around them.
 2. The photo over it, in tiles of 1024 px at 0.3 m (cached under data/<city>/photo.../, tile i,j covering EPSG:25831
    x from i*307.2 m and y from j*307.2 m).
-3. Sheets of 3 x 3 tiles at half resolution with the pack's courts outlined in red and each tile labelled i,j
+3. Sheets of nine tiles at half resolution with the pack's courts outlined in red and each tile labelled i,j
    (build/<city>/photo-review/). Courts on them without a red outline are the ones the map lacks; place them with
    tools/court_photo.py and add them to the city's overrides (add_courts).
 Colour and shape detection was tried and missed most courts (many stand under pale translucent roofs), so the
@@ -39,6 +39,7 @@ PX = 1024
 M_PER_PX = 0.3
 TILE_M = PX * M_PER_PX
 SEARCH_BUFFER_M = 40
+MIN_M2 = 1500   # a tile with less of the search area than this is not worth a look
 
 
 def search_area(city: str, bbox) -> shapely.Geometry:
@@ -70,7 +71,7 @@ def photo_dir(city: str) -> Path:
     return ROOT / "data" / city / (f"photo-{layer}" if layer else "photo")
 
 
-def fetch(city: str, cfg: dict, i: int, j: int) -> Path:
+def fetch(city: str, cfg: dict, i: int, j: int) -> Path | None:
     path = photo_dir(city) / f"{i}_{j}.jpg"
     if path.exists():
         return path
@@ -86,52 +87,45 @@ def fetch(city: str, cfg: dict, i: int, j: int) -> Path:
             return path
         except Exception:
             time.sleep(2 * (attempt + 1))
-    raise RuntimeError(f"tile {i},{j} failed")
+    print(f"tile {i},{j} failed: left out", flush=True)
+    return None
 
 
 def sheets(city: str, tiles: list[tuple[int, int]], out_dir: Path) -> list[dict]:
-    """Review sheets: 3 x 3 tiles at half resolution (0.6 m a pixel), the pack's courts outlined in red, each tile
-    labelled with its i,j. Unmapped courts are found by eye on these."""
+    """Review sheets: nine tiles at half resolution (0.6 m a pixel) in three rows, in the tiles' order and so mostly
+    neighbours from south to north, the pack's courts outlined in red, each tile labelled with its i,j. Unmapped
+    courts are found by eye on these."""
     db = sqlite3.connect(ROOT / "build" / city / "pack.sqlite")
     known = [to_metric(shape(json.loads(g))) for (g,) in db.execute(
         "SELECT polygon_geojson FROM courts WHERE polygon_geojson IS NOT NULL")]
     tree = shapely.STRtree(known)
     font = ImageFont.load_default(size=20)
-    have = set(tiles)
-    groups = sorted({(i // 3, j // 3) for i, j in tiles})
     out_dir.mkdir(parents=True, exist_ok=True)
+    for old in out_dir.glob("sheet-*.jpg"):
+        old.unlink()
+    have = sorted(t for t in tiles if (photo_dir(city) / f"{t[0]}_{t[1]}.jpg").exists())
     index = []
     half = PX // 2
-    for n, (gi, gj) in enumerate(groups):
+    for n in range(0, len(have), 9):
+        cells = have[n:n + 9]
         sheet = Image.new("RGB", (3 * half, 3 * half), (40, 40, 40))
         d = ImageDraw.Draw(sheet)
-        x0, y1 = gi * 3 * TILE_M, (gj * 3 + 3) * TILE_M
-        cells = []
-        for di in range(3):
-            for dj in range(3):
-                i, j = gi * 3 + di, gj * 3 + dj
-                if (i, j) not in have:
-                    continue
-                path = photo_dir(city) / f"{i}_{j}.jpg"
-                if not path.exists():
-                    continue
-                sheet.paste(Image.open(path).resize((half, half)), (di * half, (2 - dj) * half))
-                cells.append([i, j])
-        def px(x, y):
-            return ((x - x0) / (2 * M_PER_PX), (y1 - y) / (2 * M_PER_PX))
-        frame = box(x0, y1 - 3 * TILE_M, x0 + 3 * TILE_M, y1)
-        for k in tree.query(frame):
-            d.line([px(*c) for c in known[k].exterior.coords], fill=(255, 0, 0), width=2)
-        for i, j in cells:
-            di, dj = i - gi * 3, j - gj * 3
-            d.rectangle([di * half, (2 - dj) * half, di * half + half - 1, (2 - dj) * half + half - 1], outline=(255, 255, 0))
-            d.text((di * half + 4, (2 - dj) * half + 2), f"{i},{j}", fill=(255, 255, 0), font=font, stroke_width=2,
-                   stroke_fill=(0, 0, 0))
-        if not cells:
-            continue
-        name = f"sheet-{n:04d}.jpg"
-        sheet.save(out_dir / name, quality=82)
-        index.append({"sheet": name, "tiles": cells})
+        for k, (i, j) in enumerate(cells):
+            ox, oy = k % 3 * half, k // 3 * half
+            sheet.paste(Image.open(photo_dir(city) / f"{i}_{j}.jpg").resize((half, half)), (ox, oy))
+            x0, y1 = i * TILE_M, (j + 1) * TILE_M
+            frame = box(x0, y1 - TILE_M, x0 + TILE_M, y1)
+            for at in tree.query(frame):
+                inside = known[at].exterior.intersection(frame)
+                for line in getattr(inside, "geoms", [inside]):
+                    if line.geom_type == "LineString":
+                        d.line([(ox + (x - x0) / (2 * M_PER_PX), oy + (y1 - y) / (2 * M_PER_PX)) for x, y in line.coords],
+                               fill=(255, 0, 0), width=2)
+            d.rectangle([ox, oy, ox + half - 1, oy + half - 1], outline=(255, 255, 0))
+            d.text((ox + 4, oy + 2), f"{i},{j}", fill=(255, 255, 0), font=font, stroke_width=2, stroke_fill=(0, 0, 0))
+        name = f"sheet-{n // 9:04d}.jpg"
+        sheet.save(out_dir / name, quality=85)
+        index.append({"sheet": name, "tiles": [list(c) for c in cells]})
     (out_dir / "index.json").write_text(json.dumps(index))
     return index
 
@@ -152,7 +146,7 @@ def main() -> None:
         x0, y0, x1, y1 = area.bounds
         tiles = [(i, j) for i in range(int(x0 // TILE_M), int(x1 // TILE_M) + 1)
                  for j in range(int(y0 // TILE_M), int(y1 // TILE_M) + 1)
-                 if box(i * TILE_M, j * TILE_M, (i + 1) * TILE_M, (j + 1) * TILE_M).intersects(area)]
+                 if box(i * TILE_M, j * TILE_M, (i + 1) * TILE_M, (j + 1) * TILE_M).intersection(area).area > MIN_M2]
         if args.tiles:
             tiles = tiles[: args.tiles]
     print(f"{len(tiles)} tiles", flush=True)
