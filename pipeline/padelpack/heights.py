@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Literal
 
 from pyproj import Transformer
-from shapely.geometry import Polygon
+from shapely.geometry import MultiPolygon, Polygon, box
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
@@ -23,6 +23,9 @@ from .osm import RawFeature
 LEVEL_HEIGHT_M = 3.2
 DEFAULT_HEIGHT_M = 12.0
 ROOF_DEFAULT_HEIGHT_M = 4.0
+# What is left of a building once the parts drawn inside it are cut out: less than this share of it is drawing error.
+REST_MIN_SHARE = 0.1
+REST_MIN_WIDTH_M = 1.0
 CATASTRO_INSIDE_SHARE = 0.5  # a part belongs to an outline when at least this share of it lies inside
 
 HeightSource = Literal["osm_height", "osm_levels", "catastro_floors", "default"]
@@ -90,6 +93,9 @@ def _osm_height(tags: dict[str, str]) -> tuple[float, HeightSource] | None:
 
 def resolve_buildings(buildings: list[RawFeature], catastro: list[CatastroBuilding] | None) -> list[Building]:
     cat_tree = STRtree([c.footprint for c in catastro]) if catastro else None
+    part_features = [f for f in buildings if _is_part(f)]
+    parts_m = [p if (p := to_metric(f.geom)).is_valid else p.buffer(0) for f in part_features]
+    part_tree = STRtree(parts_m)
     result = []
     for f in buildings:
         is_roof = f.tags.get("building") == "roof"
@@ -110,8 +116,48 @@ def resolve_buildings(buildings: list[RawFeature], catastro: list[CatastroBuildi
                                                "catastro_floors", False))
                 continue
         height, source = found or (DEFAULT_HEIGHT_M, "default")
-        result.append(Building(f.osm_id, f.geom, height, source, is_roof))
+        footprint = f.geom
+        if not is_roof and not _is_part(f):
+            footprint = _outside_its_parts(f.geom, parts_m, part_tree)
+        if footprint is not None:
+            result.append(Building(f.osm_id, footprint, height, source, is_roof))
     return result
+
+
+def _is_part(f: RawFeature) -> bool:
+    """A part of a building drawn on its own, with its own height."""
+    return f.tags.get("building:part", "no") not in ("no", "roof") and _osm_height(f.tags) is not None
+
+
+def _outside_its_parts(outline: BaseGeometry, parts: list[BaseGeometry], tree: STRtree) -> BaseGeometry | None:
+    """The piece of a building not drawn as parts of it, None when the parts are the whole building.
+
+    A building's outline carries the height of its highest part: where its low parts are drawn, theirs counts."""
+    whole = to_metric(outline)
+    if not whole.is_valid:
+        whole = whole.buffer(0)
+    inside = [parts[int(i)] for i in tree.query(whole, predicate="intersects")]
+    inside = [p for p in inside if p.intersection(whole).area >= CATASTRO_INSIDE_SHARE * p.area]
+    if not inside:
+        return outline
+    rest = whole.difference(unary_union(inside)).buffer(-REST_MIN_WIDTH_M / 2).buffer(REST_MIN_WIDTH_M / 2, join_style="mitre")
+    if rest.area < REST_MIN_SHARE * whole.area:
+        return None
+    pieces = [piece for poly in getattr(rest, "geoms", [rest]) for piece in _without_holes(poly)]
+    return to_wgs84(pieces[0] if len(pieces) == 1 else MultiPolygon(pieces))
+
+
+def _without_holes(poly: Polygon) -> list[Polygon]:
+    """A polygon cut into pieces that have no holes: the app reads outer rings only."""
+    if not poly.interiors:
+        return [poly]
+    x = Polygon(poly.interiors[0]).centroid.x
+    x0, y0, x1, y1 = poly.bounds
+    pieces = []
+    for half in (box(x0, y0, x, y1), box(x, y0, x1, y1)):
+        cut = poly.intersection(half)
+        pieces += [p for g in getattr(cut, "geoms", [cut]) if g.geom_type == "Polygon" for p in _without_holes(g)]
+    return pieces
 
 
 def _merge_without_holes(footprints: list[BaseGeometry]) -> list[BaseGeometry]:

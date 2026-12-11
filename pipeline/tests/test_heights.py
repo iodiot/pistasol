@@ -131,3 +131,41 @@ def test_catastro_in_another_utm_zone_is_moved_into_ours(tmp_path):
     c = to_wgs84(parts[0].footprint).centroid
     assert abs(c.x - -0.3762) < 0.001 and abs(c.y - 39.4700) < 0.001
     assert abs(parts[0].footprint.area - 400) < 5
+
+
+def _square(osm_id, x0, y0, x1, y1, **tags):
+    return RawFeature(osm_id, to_wgs84(box(430000 + x0, 4582000 + y0, 430000 + x1, 4582000 + y1)),
+                      {k.replace("__", ":"): v for k, v in tags.items()})
+
+
+def test_a_building_drawn_in_parts_is_its_parts():
+    # The outline carries the height of its tower; the low podium around the tower is a part of its own.
+    outline = _square("way/1", 0, 0, 100, 50, building="yes", building__levels="20")
+    tower = _square("way/2", 0, 0, 20, 50, building__part="yes", building__levels="20")
+    podium = _square("way/3", 20, 0, 100, 50, building__part="yes", building__levels="4")
+    heights = {b.id: b.height_m for b in resolve_buildings([outline, tower, podium], None)}
+    assert heights == {"way/2": pytest.approx(64), "way/3": pytest.approx(12.8)}
+
+
+def test_the_rest_of_a_building_with_one_part_drawn_keeps_its_height():
+    outline = _square("way/1", 0, 0, 100, 50, building="yes", building__levels="6")
+    annex = _square("way/2", 60, 0, 100, 50, building__part="yes", building__levels="1")
+    out = {b.id: b for b in resolve_buildings([outline, annex], None)}
+    assert out["way/1"].height_m == pytest.approx(19.2) and out["way/2"].height_m == pytest.approx(3.2)
+    assert to_metric(out["way/1"].footprint).area == pytest.approx(60 * 50, rel=0.01)
+
+
+def test_a_part_without_a_height_says_nothing_about_its_building():
+    outline = _square("way/1", 0, 0, 100, 50, building="yes", building__levels="6")
+    part = _square("way/2", 0, 0, 100, 50, building__part="yes")
+    assert "way/1" in {b.id for b in resolve_buildings([outline, part], None)}
+
+
+def test_a_tower_in_the_middle_leaves_no_hole_in_the_rest():
+    # the app reads outer rings only: a hole would be filled at the rest's height
+    outline = _square("way/1", 0, 0, 100, 50, building="yes", building__levels="20")
+    patio = _square("way/2", 40, 10, 60, 40, building__part="yes", building__levels="1")
+    out = {b.id: b for b in resolve_buildings([outline, patio], None)}
+    rest = out["way/1"].footprint
+    assert all(not p.interiors for p in getattr(rest, "geoms", [rest]))
+    assert to_metric(rest).area == pytest.approx(100 * 50 - 20 * 30, rel=0.01)

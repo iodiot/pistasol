@@ -14,7 +14,14 @@
     "trees_csv": "https://opendata-ajuntament.barcelona.cat/data/dataset/27b3f8a7-e536-4eea-b025-ce094817b2bd/resource/23124fd5-521f-40f8-85b8-efb1e71c2ec8/download",
     "catastro_buildings_atom": "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/08/ES.SDGC.BU.atom_08.xml",
     "trees_name": "Ajuntament de Barcelona — Open Data BCN",
-    "trees_licence": "CC BY 4.0"
+    "trees_licence": "CC BY 4.0",
+    "others": [
+      {
+        "name": "Generalitat de Catalunya — Cens d'Equipaments Esportius de Catalunya",
+        "licence": "Llicència oberta d'ús d'informació - Catalunya",
+        "date": "2026-03-17"
+      }
+    ]
   },
   "area_buffer_m": 5000,
   "basemap_margin_deg": 0.05

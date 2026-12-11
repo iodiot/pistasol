@@ -32,6 +32,15 @@
     },
     "way/653722832#1": {
       "number": "7"
+    },
+    "way/346913329#court": {
+      "indoor": true
+    },
+    "way/1562517318#1": {
+      "access": "customers"
+    },
+    "way/1562517318#2": {
+      "access": "customers"
     }
   },
   "add_courts": {
@@ -345,28 +354,28 @@
       "bearing_deg": 145
     },
     "photo/2.15516,41.49351": {
-      "lon": 2.1551569,
-      "lat": 41.4935092,
-      "bearing_deg": 55
+      "lon": 2.1551387,
+      "lat": 41.4935289,
+      "bearing_deg": 38
     },
     "photo/2.15523,41.49344": {
-      "lon": 2.1552333,
-      "lat": 41.4934404,
-      "bearing_deg": 55
+      "lon": 2.1552426,
+      "lat": 41.4934639,
+      "bearing_deg": 38
     },
     "photo/2.15531,41.49369": {
-      "lon": 2.1553115,
-      "lat": 41.4936887,
-      "bearing_deg": 55
+      "lon": 2.1552998,
+      "lat": 41.4936715,
+      "bearing_deg": 38
     },
     "photo/2.15540,41.49360": {
-      "lon": 2.1553978,
-      "lat": 41.4935983,
-      "bearing_deg": 55
+      "lon": 2.1554024,
+      "lat": 41.4936092,
+      "bearing_deg": 38
     },
     "photo/2.15504,41.49336": {
-      "lon": 2.1550355,
-      "lat": 41.4933624,
+      "lon": 2.1550341,
+      "lat": 41.493375,
       "bearing_deg": 145
     },
     "photo/2.26117,41.49056": {
@@ -519,19 +528,19 @@
       "bearing_deg": 150
     },
     "photo/2.06541,41.31682": {
-      "lon": 2.0654056,
-      "lat": 41.3168165,
+      "lon": 2.0654318,
+      "lat": 41.3168194,
       "bearing_deg": 150
     },
     "photo/2.06545,41.31661": {
-      "lon": 2.0654468,
-      "lat": 41.3166061,
+      "lon": 2.0654255,
+      "lat": 41.3165969,
       "bearing_deg": 150,
       "covered": true
     },
     "photo/2.06555,41.31665": {
-      "lon": 2.0655489,
-      "lat": 41.316651,
+      "lon": 2.0655898,
+      "lat": 41.3166342,
       "bearing_deg": 150,
       "covered": true
     },
@@ -948,17 +957,20 @@
     "photo/2.16972,41.43551": {
       "lon": 2.1697173,
       "lat": 41.435514,
-      "bearing_deg": 0
+      "bearing_deg": 0,
+      "access": "private"
     },
     "photo/2.16994,41.43562": {
       "lon": 2.1699434,
       "lat": 41.4356218,
-      "bearing_deg": 90
+      "bearing_deg": 90,
+      "access": "private"
     },
     "photo/2.16992,41.43551": {
       "lon": 2.1699233,
       "lat": 41.4355064,
-      "bearing_deg": 90
+      "bearing_deg": 90,
+      "access": "private"
     },
     "photo/2.20438,41.42449": {
       "lon": 2.2043847,
@@ -2035,6 +2047,552 @@
       "lon": 2.1567744,
       "lat": 41.4126967,
       "bearing_deg": 150.0
+    },
+    "photo/2.17063,41.41287": {
+      "lon": 2.1706339,
+      "lat": 41.4128686,
+      "bearing_deg": 131
+    },
+    "photo/2.17076,41.41296": {
+      "lon": 2.1707608,
+      "lat": 41.4129578,
+      "bearing_deg": 131
+    },
+    "photo/2.17085,41.41302": {
+      "lon": 2.1708521,
+      "lat": 41.4130224,
+      "bearing_deg": 131
+    },
+    "photo/2.17094,41.41309": {
+      "lon": 2.1709446,
+      "lat": 41.4130862,
+      "bearing_deg": 131
+    },
+    "photo/2.17080,41.41258": {
+      "lon": 2.1708015,
+      "lat": 41.4125825,
+      "bearing_deg": 133
+    },
+    "photo/2.16809,41.46019": {
+      "lon": 2.1680938,
+      "lat": 41.4601925,
+      "bearing_deg": 83
+    },
+    "photo/2.16812,41.46010": {
+      "lon": 2.1681189,
+      "lat": 41.4601044,
+      "bearing_deg": 83
+    },
+    "photo/2.08073,41.47806": {
+      "lon": 2.0807254,
+      "lat": 41.4780619,
+      "bearing_deg": 132
+    },
+    "photo/2.08063,41.47798": {
+      "lon": 2.0806307,
+      "lat": 41.4779827,
+      "bearing_deg": 132
+    },
+    "photo/2.22162,41.42603": {
+      "lon": 2.2216185,
+      "lat": 41.4260317,
+      "bearing_deg": 128
+    },
+    "photo/2.10204,41.38583": {
+      "lon": 2.1020412,
+      "lat": 41.3858321,
+      "bearing_deg": 49,
+      "access": "customers"
+    },
+    "photo/2.14206,41.39740": {
+      "lon": 2.1420635,
+      "lat": 41.3974014,
+      "bearing_deg": 135
+    },
+    "photo/2.12122,41.40636": {
+      "lon": 2.1212181,
+      "lat": 41.4063551,
+      "bearing_deg": 50
+    },
+    "photo/2.12104,41.40624": {
+      "lon": 2.1210402,
+      "lat": 41.4062366,
+      "bearing_deg": 50
+    },
+    "photo/2.12133,41.40625": {
+      "lon": 2.1213272,
+      "lat": 41.4062478,
+      "bearing_deg": 50
+    },
+    "photo/2.12113,41.40612": {
+      "lon": 2.1211255,
+      "lat": 41.4061247,
+      "bearing_deg": 50
+    },
+    "photo/2.12142,41.40615": {
+      "lon": 2.1214242,
+      "lat": 41.406154,
+      "bearing_deg": 50
+    },
+    "photo/2.12123,41.40604": {
+      "lon": 2.1212283,
+      "lat": 41.4060399,
+      "bearing_deg": 50
+    },
+    "photo/2.12639,41.40499": {
+      "lon": 2.1263868,
+      "lat": 41.4049938,
+      "bearing_deg": 136
+    },
+    "photo/2.12618,41.40493": {
+      "lon": 2.1261842,
+      "lat": 41.4049337,
+      "bearing_deg": 52
+    },
+    "photo/2.21580,41.40824": {
+      "lon": 2.2158033,
+      "lat": 41.4082367,
+      "bearing_deg": 135,
+      "access": "private"
+    },
+    "photo/2.21571,41.40817": {
+      "lon": 2.2157119,
+      "lat": 41.4081712,
+      "bearing_deg": 135,
+      "access": "private"
+    },
+    "photo/2.07054,41.46605": {
+      "lon": 2.0705368,
+      "lat": 41.4660497,
+      "bearing_deg": 178,
+      "access": "private"
+    },
+    "photo/2.11529,41.39757": {
+      "lon": 2.1152895,
+      "lat": 41.3975652,
+      "bearing_deg": 89,
+      "access": "private"
+    },
+    "photo/2.14013,41.49919": {
+      "lon": 2.1401343,
+      "lat": 41.4991905,
+      "bearing_deg": 74,
+      "access": "private"
+    },
+    "photo/2.05325,41.36451": {
+      "lon": 2.0532478,
+      "lat": 41.3645076,
+      "bearing_deg": 49,
+      "access": "private"
+    },
+    "photo/2.05445,41.36561": {
+      "lon": 2.0544455,
+      "lat": 41.3656073,
+      "bearing_deg": 23,
+      "access": "private"
+    },
+    "photo/2.05522,41.36488": {
+      "lon": 2.0552212,
+      "lat": 41.3648796,
+      "bearing_deg": 53,
+      "access": "private"
+    },
+    "photo/2.05375,41.36397": {
+      "lon": 2.0537518,
+      "lat": 41.3639668,
+      "bearing_deg": 52,
+      "access": "private"
+    },
+    "photo/2.05410,41.38840": {
+      "lon": 2.0541033,
+      "lat": 41.3884025,
+      "bearing_deg": 153,
+      "access": "private"
+    },
+    "photo/2.06961,41.46451": {
+      "lon": 2.0696068,
+      "lat": 41.464511,
+      "bearing_deg": 114,
+      "access": "private"
+    },
+    "photo/2.09544,41.47122": {
+      "lon": 2.0954446,
+      "lat": 41.4712249,
+      "bearing_deg": 15,
+      "access": "private"
+    },
+    "photo/2.10859,41.38303": {
+      "lon": 2.1085894,
+      "lat": 41.3830322,
+      "bearing_deg": 172
+    },
+    "photo/2.10871,41.38304": {
+      "lon": 2.1087112,
+      "lat": 41.3830421,
+      "bearing_deg": 172
+    },
+    "photo/2.10864,41.38285": {
+      "lon": 2.1086421,
+      "lat": 41.3828524,
+      "bearing_deg": 172
+    },
+    "photo/2.10876,41.38286": {
+      "lon": 2.1087616,
+      "lat": 41.3828579,
+      "bearing_deg": 172
+    },
+    "photo/2.10885,41.38264": {
+      "lon": 2.1088542,
+      "lat": 41.3826406,
+      "bearing_deg": 138
+    },
+    "photo/2.10877,41.38255": {
+      "lon": 2.1087718,
+      "lat": 41.3825499,
+      "bearing_deg": 138
+    },
+    "photo/2.10864,41.38240": {
+      "lon": 2.1086399,
+      "lat": 41.3824002,
+      "bearing_deg": 50
+    },
+    "photo/2.10871,41.38233": {
+      "lon": 2.1087114,
+      "lat": 41.3823305,
+      "bearing_deg": 50
+    },
+    "photo/2.10869,41.38211": {
+      "lon": 2.1086941,
+      "lat": 41.3821052,
+      "bearing_deg": 144
+    },
+    "photo/2.10880,41.38217": {
+      "lon": 2.1087985,
+      "lat": 41.3821655,
+      "bearing_deg": 144
+    },
+    "photo/2.10890,41.38223": {
+      "lon": 2.1089017,
+      "lat": 41.3822284,
+      "bearing_deg": 144
+    },
+    "photo/2.10852,41.38227": {
+      "lon": 2.1085184,
+      "lat": 41.3822705,
+      "bearing_deg": 143
+    },
+    "photo/2.14927,41.43107": {
+      "lon": 2.1492659,
+      "lat": 41.4310662,
+      "bearing_deg": 37
+    },
+    "photo/2.14937,41.43101": {
+      "lon": 2.1493684,
+      "lat": 41.4310084,
+      "bearing_deg": 37
+    },
+    "photo/2.14948,41.43096": {
+      "lon": 2.1494767,
+      "lat": 41.4309597,
+      "bearing_deg": 37
+    },
+    "photo/2.14961,41.43110": {
+      "lon": 2.1496149,
+      "lat": 41.4311003,
+      "bearing_deg": 37
+    },
+    "photo/2.14944,41.43114": {
+      "lon": 2.1494372,
+      "lat": 41.431144,
+      "bearing_deg": 131
+    },
+    "photo/2.11444,41.38099": {
+      "lon": 2.1144439,
+      "lat": 41.3809876,
+      "bearing_deg": 75
+    },
+    "photo/2.11450,41.38077": {
+      "lon": 2.1145007,
+      "lat": 41.3807656,
+      "bearing_deg": 74
+    },
+    "photo/2.11453,41.38068": {
+      "lon": 2.1145342,
+      "lat": 41.3806758,
+      "bearing_deg": 75
+    },
+    "photo/2.04983,41.39440": {
+      "club": "cluster/photo/2.05031,41.39491",
+      "lon": 2.0498297,
+      "lat": 41.3944023,
+      "bearing_deg": 30
+    },
+    "photo/2.05001,41.39435": {
+      "club": "cluster/photo/2.05031,41.39491",
+      "lon": 2.0500099,
+      "lat": 41.3943479,
+      "bearing_deg": 121
+    },
+    "photo/2.04995,41.39427": {
+      "club": "cluster/photo/2.05031,41.39491",
+      "lon": 2.0499512,
+      "lat": 41.39427,
+      "bearing_deg": 121
+    },
+    "photo/2.11468,41.37906": {
+      "club": "cluster/photo/2.11449,41.37929",
+      "lon": 2.1146793,
+      "lat": 41.3790636,
+      "bearing_deg": 40
+    },
+    "photo/2.11478,41.37900": {
+      "club": "cluster/photo/2.11449,41.37929",
+      "lon": 2.1147817,
+      "lat": 41.3790023,
+      "bearing_deg": 38
+    },
+    "photo/2.11490,41.37894": {
+      "club": "cluster/photo/2.11449,41.37929",
+      "lon": 2.1149022,
+      "lat": 41.3789419,
+      "bearing_deg": 38
+    },
+    "photo/2.15008,41.43016": {
+      "club": "way/741261198",
+      "lon": 2.150076,
+      "lat": 41.4301624,
+      "bearing_deg": 17
+    },
+    "photo/2.15022,41.43013": {
+      "club": "way/741261198",
+      "lon": 2.1502176,
+      "lat": 41.430132,
+      "bearing_deg": 17
+    },
+    "photo/2.15007,41.43001": {
+      "club": "way/741261198",
+      "lon": 2.1500659,
+      "lat": 41.4300137,
+      "bearing_deg": 107
+    },
+    "photo/2.12914,41.41091": {
+      "club": "way/450577882",
+      "lon": 2.1291408,
+      "lat": 41.4109146,
+      "bearing_deg": 144
+    },
+    "photo/2.14232,41.37705": {
+      "lon": 2.1423215,
+      "lat": 41.3770463,
+      "bearing_deg": 179
+    },
+    "photo/2.14252,41.37709": {
+      "lon": 2.1425158,
+      "lat": 41.3770928,
+      "bearing_deg": 57
+    },
+    "photo/2.21768,41.43461": {
+      "club": "cluster/node/5108495831",
+      "lon": 2.2176775,
+      "lat": 41.4346062,
+      "bearing_deg": 56
+    },
+    "photo/2.21775,41.43452": {
+      "club": "cluster/node/5108495831",
+      "lon": 2.2177504,
+      "lat": 41.4345184,
+      "bearing_deg": 56
+    },
+    "photo/2.18335,41.43733": {
+      "club": "relation/8908424",
+      "lon": 2.183354,
+      "lat": 41.4373257,
+      "bearing_deg": 105
+    },
+    "photo/2.18333,41.43723": {
+      "club": "relation/8908424",
+      "lon": 2.1833253,
+      "lat": 41.4372336,
+      "bearing_deg": 105
+    },
+    "photo/2.18358,41.43727": {
+      "club": "relation/8908424",
+      "lon": 2.1835833,
+      "lat": 41.4372715,
+      "bearing_deg": 106
+    },
+    "photo/2.18356,41.43718": {
+      "club": "relation/8908424",
+      "lon": 2.1835557,
+      "lat": 41.4371812,
+      "bearing_deg": 106
+    },
+    "photo/2.18374,41.43719": {
+      "club": "relation/8908424",
+      "lon": 2.1837448,
+      "lat": 41.437187,
+      "bearing_deg": 15
+    },
+    "photo/2.18386,41.43717": {
+      "club": "relation/8908424",
+      "lon": 2.1838551,
+      "lat": 41.437168,
+      "bearing_deg": 15
+    },
+    "photo/2.18398,41.43714": {
+      "club": "relation/8908424",
+      "lon": 2.1839787,
+      "lat": 41.4371428,
+      "bearing_deg": 15
+    },
+    "photo/2.19326,41.40003": {
+      "club": "node/14056971801",
+      "lon": 2.1932598,
+      "lat": 41.4000299,
+      "bearing_deg": 46
+    },
+    "photo/2.19334,41.39996": {
+      "club": "node/14056971801",
+      "lon": 2.1933384,
+      "lat": 41.3999611,
+      "bearing_deg": 46
+    },
+    "photo/2.19308,41.39990": {
+      "club": "node/14056971801",
+      "lon": 2.193082,
+      "lat": 41.3998962,
+      "bearing_deg": 46
+    },
+    "photo/2.19317,41.39983": {
+      "club": "node/14056971801",
+      "lon": 2.1931665,
+      "lat": 41.3998338,
+      "bearing_deg": 46
+    },
+    "photo/2.19341,41.39988": {
+      "club": "node/14056971801",
+      "lon": 2.1934089,
+      "lat": 41.399876,
+      "bearing_deg": 46
+    },
+    "photo/2.19325,41.39974": {
+      "club": "node/14056971801",
+      "lon": 2.193249,
+      "lat": 41.3997425,
+      "bearing_deg": 46
+    },
+    "photo/2.20862,41.43823": {
+      "lon": 2.208617,
+      "lat": 41.4382346,
+      "bearing_deg": 172
+    },
+    "photo/2.20866,41.43804": {
+      "lon": 2.2086636,
+      "lat": 41.438043,
+      "bearing_deg": 172
+    },
+    "photo/2.20845,41.43881": {
+      "lon": 2.2084485,
+      "lat": 41.4388072,
+      "bearing_deg": 172
+    },
+    "photo/2.20854,41.43850": {
+      "lon": 2.208536,
+      "lat": 41.438497,
+      "bearing_deg": 172
+    },
+    "place/relation/7339960": {
+      "club": "relation/7339960",
+      "lon": 2.2012,
+      "lat": 41.4129
+    },
+    "photo/2.09358,41.38158": {
+      "lon": 2.0935845,
+      "lat": 41.3815818,
+      "bearing_deg": 178,
+      "access": "private"
+    },
+    "photo/2.09373,41.38158": {
+      "lon": 2.0937316,
+      "lat": 41.381583,
+      "bearing_deg": 178,
+      "access": "private"
+    },
+    "photo/2.09376,41.38144": {
+      "lon": 2.0937575,
+      "lat": 41.3814391,
+      "bearing_deg": 93,
+      "access": "private"
+    },
+    "hall/padel-7-poblenou": {
+      "lon": 2.1976477,
+      "lat": 41.3943699,
+      "indoor": true,
+      "name": "Pàdel 7 Poblenou"
+    },
+    "hall/plus-padel-indoor": {
+      "lon": 2.1103624,
+      "lat": 41.3606083,
+      "indoor": true,
+      "name": "Plus Padel Indoor"
+    },
+    "hall/padel-indoor-badalona": {
+      "lon": 2.2620613,
+      "lat": 41.4573677,
+      "indoor": true,
+      "name": "Pàdel Indoor Badalona"
+    },
+    "hall/wow-padel-cornella": {
+      "lon": 2.068048,
+      "lat": 41.3575081,
+      "indoor": true,
+      "name": "WOW Padel Indoor Cornellà"
+    },
+    "hall/badalona-indoor-padel": {
+      "lon": 2.2539777,
+      "lat": 41.4658546,
+      "indoor": true,
+      "name": "Badalona Indoor Padel Club"
+    },
+    "hall/indoor-padel-barcelona": {
+      "lon": 2.2091355,
+      "lat": 41.4112942,
+      "indoor": true,
+      "name": "Indoor Padel Barcelona"
+    },
+    "hall/frontair-congress": {
+      "lon": 2.0499408,
+      "lat": 41.3300491,
+      "indoor": true,
+      "name": "Alexandre Hotel FrontAir Congress"
+    },
+    "hall/cem-la-plana": {
+      "lon": 2.0882244,
+      "lat": 41.3749011,
+      "indoor": true,
+      "name": "DUIN CEM La Plana"
+    },
+    "hall/play-padel-pro": {
+      "lon": 2.1009419,
+      "lat": 41.3527526,
+      "indoor": true,
+      "name": "NEW Play Padel Pro"
+    },
+    "hall/joan-miro": {
+      "lon": 2.1513166,
+      "lat": 41.3785273,
+      "indoor": true,
+      "name": "Centre Esportiu Joan Miró"
+    },
+    "hall/dir-diagonal": {
+      "lon": 2.1386337,
+      "lat": 41.3935207,
+      "name": "DiR Diagonal"
+    },
+    "hall/metropolitan-gran-via": {
+      "lon": 2.109,
+      "lat": 41.3467,
+      "name": "Metropolitan Gran Via"
     }
   },
   "clubs": {
@@ -2157,7 +2715,9 @@
       "opening_hours": "Mo-Fr 08:00-23:00; Sa 08:00-21:00; Su,PH 09:00-21:00",
       "changing_rooms": true,
       "cafe_on_site": true,
-      "racket_rental": true
+      "racket_rental": true,
+      "courts_total": 5,
+      "courts_under_roof": 0
     },
     "way/36942168": {
       "website": "https://torribera.com",
@@ -2198,7 +2758,9 @@
       "phone": "+34 625 67 97 76",
       "opening_hours": "Mo-Fr 09:30-00:30; Sa,Su,PH 09:00-21:00",
       "changing_rooms": true,
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "courts_total": 5,
+      "courts_under_roof": 5
     },
     "relation/8347627": {
       "website": "https://picornell.forus.es/",
@@ -2222,12 +2784,16 @@
       "changing_rooms": true,
       "cafe_on_site": true,
       "racket_rental": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "courts_total": 10,
+      "courts_under_roof": 4
     },
     "node/10600119168": {
       "website": "https://www.padelindoorhospitalet.com/",
       "phone": "+34 635 721 728",
-      "opening_hours": "Mo-Fr 09:00-23:30; Sa-Su 08:00-22:30"
+      "opening_hours": "Mo-Fr 09:00-23:30; Sa-Su 08:00-22:30",
+      "courts_total": 6,
+      "courts_under_roof": 6
     },
     "way/198347641": {
       "website": "https://novaicaria.com/",
@@ -2323,7 +2889,8 @@
     "cluster/way/693542586": {
       "aliases": [
         "Pàdel 7 Sant Andreu"
-      ]
+      ],
+      "name": "Camp de futbol Can Sabadell"
     },
     "relation/22792337": {
       "aliases": [
@@ -2420,7 +2987,12 @@
       "courts_total": 16,
       "courts_under_roof": 16,
       "racket_rental": true,
-      "playtomic_url": "https://playtomic.com/clubs/go-go-padel-indoor"
+      "playtomic_url": "https://playtomic.com/clubs/go-go-padel-indoor",
+      "website": "https://bamvolea.com/bamvoleahospitalet/",
+      "phone": "+34 608 69 77 99",
+      "aliases": [
+        "BamVolea Hospitalet"
+      ]
     },
     "way/112452003": {
       "website": "https://www.ripollet.cat/serveis/esports/instal-lacions-esportives/poliesportiu-municipal",
@@ -2504,7 +3076,12 @@
     },
     "way/741261198": {
       "phone": "+34 934 281 453",
-      "opening_hours": "Mo-Fr 08:00-22:00"
+      "opening_hours": "Mo-Fr 08:00-22:00",
+      "aliases": [
+        "DiR Hispà",
+        "DiR Club Hispà"
+      ],
+      "address": "Carrer de Jorge Manrique 15-19"
     },
     "cluster/photo/2.06749,41.37134": {
       "website": "https://tennisdespi.com",
@@ -2569,7 +3146,10 @@
       "showers": true,
       "changing_rooms": true,
       "lockers": true,
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "name": "DiR Sant Cugat",
+      "courts_total": 16,
+      "courts_under_roof": 12
     },
     "way/1290247828": {
       "website": "https://www.cevalldoreix.com",
@@ -2582,6 +3162,284 @@
       "playtomic_url": "https://playtomic.com/clubs/complex-esportiu-emd-valldoreix-manager",
       "courts_total": 5,
       "courts_under_roof": 0
+    },
+    "way/643951770": {
+      "website": "https://www.davidlloyd.es/en/clubs/turo/",
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "address": "Avinguda Diagonal 673-685",
+      "name": "David Lloyd Club Turó"
+    },
+    "cluster/photo/2.17063,41.41287": {
+      "website": "https://www.dir.cat/en/gyms-barcelona/castillejos",
+      "phone": "+34 933 47 66 44",
+      "opening_hours": "Mo-Fr 06:00-22:45; Sa 08:00-20:30; Su,PH 08:00-20:00",
+      "showers": true,
+      "changing_rooms": true,
+      "lockers": true,
+      "address": "Carrer dels Castillejos 388",
+      "name": "DiR Castillejos",
+      "courts_total": 6
+    },
+    "way/377816192": {
+      "website": "https://www.dir.cat/en/gyms-barcelona/campus",
+      "phone": "+34 934 48 41 41",
+      "opening_hours": "Mo-Fr 06:45-22:45; Sa 08:30-13:45; Su 09:00-13:30",
+      "showers": true,
+      "changing_rooms": true,
+      "lockers": true,
+      "address": "Avinguda del Doctor Marañón 17",
+      "name": "DiR Campus"
+    },
+    "cluster/photo/2.12618,41.40493": {
+      "website": "https://clubmetropolitan.com/club/barcelona/metropolitan-iradier/",
+      "phone": "+34 932 541 717",
+      "opening_hours": "Mo-Fr 07:00-22:30; Sa 09:00-21:30; Su,PH 09:00-21:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "name": "Metropolitan Iradier"
+    },
+    "way/269863315": {
+      "website": "http://www.arsenalmasculino.com",
+      "phone": "+34 932 128 400",
+      "opening_hours": "Mo-Fr 06:00-22:30; Sa 07:00-21:00; Su,PH 08:00-21:00; Dec 25 off; Jan 1 off",
+      "address": "Carrer de Pomaret 49-53",
+      "name": "Arsenal Masculino"
+    },
+    "cluster/photo/2.14206,41.39740": {
+      "name": "Arsenal Femenino"
+    },
+    "cluster/photo/2.16809,41.46019": {
+      "website": "https://www.eurofitness.com/cancuyas",
+      "phone": "+34 931 860 518",
+      "opening_hours": "Mo-Fr 08:00-21:45; Sa,Su,PH 09:00-13:45",
+      "address": "Avinguda dels Rasos de Peguera 242",
+      "name": "Centre Esportiu Municipal Can Cuyàs"
+    },
+    "cluster/photo/2.08063,41.47798": {
+      "name": "Zona Esportiva Municipal Jaume Tubau",
+      "aliases": [
+        "ZEM Jaume Tubau"
+      ]
+    },
+    "cluster/photo/2.10204,41.38583": {
+      "website": "https://www.abbahoteles.com/en/abba-garden-hotel/hotel",
+      "phone": "+34 935 035 454",
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "address": "Carrer de Santa Rosa 33",
+      "name": "Abba Garden Hotel"
+    },
+    "way/240149349": {
+      "website": "https://atlesesports.cat/cem-espanya-industrial/",
+      "phone": "+34 934 267 973",
+      "opening_hours": "Mo-Fr 06:00-23:00; Sa 08:00-21:00; Su,PH 08:00-14:30",
+      "address": "Carrer de Muntadas 33"
+    },
+    "cluster/photo/2.20845,41.43881": {
+      "website": "https://cembonpastor.cat/",
+      "phone": "+34 933 120 702",
+      "address": "Carrer d'Arbeca 1",
+      "name": "CEM Bon Pastor",
+      "aliases": [
+        "Pistes de tennis i pàdel Bon Pastor"
+      ]
+    },
+    "cluster/photo/2.09358,41.38158": {
+      "name": "Highlands School Barcelona"
+    },
+    "cluster/hall/padel-7-poblenou": {
+      "name": "Pàdel 7 Poblenou",
+      "courts_total": 7,
+      "courts_under_roof": 7,
+      "website": "https://padel7santmarti.com/",
+      "phone": "+34 622 34 53 05",
+      "address": "Carrer del Doctor Trueta 111",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "aliases": [
+        "Padel 7 Sant Martí"
+      ]
+    },
+    "cluster/hall/plus-padel-indoor": {
+      "name": "Plus Padel Indoor",
+      "courts_total": 9,
+      "courts_under_roof": 9,
+      "website": "https://pluspadelindoor.com/",
+      "phone": "+34 679 82 68 90",
+      "address": "Avinguda del Carrilet 219-221",
+      "opening_hours": "Mo-Fr 08:30-23:30; Sa,Su 09:00-21:30",
+      "changing_rooms": true,
+      "cafe_on_site": true
+    },
+    "cluster/hall/padel-indoor-badalona": {
+      "name": "Pàdel Indoor Badalona",
+      "courts_total": 7,
+      "courts_under_roof": 7,
+      "website": "https://padelindoorbadalona.com/",
+      "phone": "+34 619 15 86 65",
+      "address": "Carretera de Mataró 7",
+      "cafe_on_site": true
+    },
+    "cluster/hall/wow-padel-cornella": {
+      "name": "WOW Padel Indoor Cornellà",
+      "courts_total": 7,
+      "courts_under_roof": 7
+    },
+    "cluster/hall/badalona-indoor-padel": {
+      "name": "Badalona Indoor Padel Club",
+      "courts_total": 4,
+      "courts_under_roof": 4,
+      "playtomic_url": "https://playtomic.com/clubs/badalona-indoor-padel-club",
+      "address": "Carrer del Masnou 6",
+      "aliases": [
+        "Badalona Pàdel Club"
+      ],
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true
+    },
+    "cluster/hall/indoor-padel-barcelona": {
+      "name": "Indoor Padel Barcelona",
+      "courts_total": 5,
+      "courts_under_roof": 5,
+      "website": "https://ipadelbarcelona.com/",
+      "phone": "+34 932 66 35 12",
+      "address": "Carrer de Veneçuela 78-80",
+      "opening_hours": "Mo-Fr 08:00-23:00; Sa,Su,PH 09:00-21:30",
+      "changing_rooms": true,
+      "lockers": true
+    },
+    "cluster/hall/frontair-congress": {
+      "name": "Alexandre Hotel FrontAir Congress",
+      "courts_total": 4,
+      "courts_under_roof": 4,
+      "website": "https://www.alexandrehotels.com/alexandre-frontair-congress.html",
+      "phone": "+34 936 36 94 80",
+      "address": "Carrer de les Alberedes 16"
+    },
+    "cluster/hall/cem-la-plana": {
+      "name": "DUIN CEM La Plana",
+      "courts_total": 3,
+      "courts_under_roof": 3,
+      "website": "https://www.duinclub.com/en/servicio/padel-cem-la-plana/?club=2788",
+      "phone": "+34 934 80 27 18",
+      "address": "Plaça de Catalunya",
+      "aliases": [
+        "Complex Esportiu Municipal La Plana"
+      ],
+      "opening_hours": "Mo-Fr 07:00-23:00; Sa 08:00-20:00; Su,PH 09:00-14:00"
+    },
+    "cluster/hall/play-padel-pro": {
+      "name": "NEW Play Padel Pro",
+      "courts_total": 5,
+      "courts_under_roof": 5,
+      "playtomic_url": "https://playtomic.com/clubs/new-play-padel-pro-hospitalet",
+      "address": "Carretera del Mig 178",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true
+    },
+    "cluster/hall/joan-miro": {
+      "name": "Centre Esportiu Joan Miró",
+      "website": "http://www.cejoanmiro.cat/",
+      "phone": "+34 934 23 43 50",
+      "address": "Carrer de la Diputació 17",
+      "opening_hours": "Mo-Th 06:20-22:30; Fr 07:00-22:30; Sa 08:00-14:30,17:30-21:00; Su,PH 09:00-15:30"
+    },
+    "cluster/hall/dir-diagonal": {
+      "name": "DiR Diagonal",
+      "courts_total": 6,
+      "website": "https://www.dir.cat/en/gyms-barcelona/diagonal",
+      "phone": "+34 932 02 22 02",
+      "address": "Carrer de Ganduxer 25-27",
+      "opening_hours": "Mo-Fr 06:00-22:45; Sa 07:30-20:45; Su,PH 08:00-20:30",
+      "cafe_on_site": true
+    },
+    "cluster/hall/metropolitan-gran-via": {
+      "name": "Metropolitan Gran Via",
+      "courts_total": 2,
+      "website": "https://clubmetropolitan.com/club/l-hospitalet-de-llobregat/gran-via/",
+      "phone": "+34 933 36 97 86",
+      "address": "Avinguda de la Gran Via de l'Hospitalet 142",
+      "opening_hours": "Mo-Fr 06:30-22:30; Sa 09:00-22:00; Su,PH 09:00-21:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true
+    },
+    "cluster/photo/2.24541,41.46591": {
+      "name": "Tennis Club Badalona",
+      "address": "Avinguda de Joan d'Àustria 58",
+      "opening_hours": "Mo-Th 08:00-22:30; Fr 08:00-23:00; Sa,Su,PH 08:00-21:30",
+      "playtomic_url": "https://playtomic.com/clubs/tennis-club-badalona",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "racket_rental": true
+    },
+    "cluster/photo/2.19982,41.49532": {
+      "name": "Club Tennis Reixac"
+    },
+    "cluster/photo/2.05031,41.39491": {
+      "name": "Tennis Sant Jordi",
+      "website": "https://tennissantjordi.brancam.com/ca",
+      "phone": "+34 936 66 10 36",
+      "address": "Carretera Sansón s/n",
+      "opening_hours": "Mo-Fr 08:00-24:00; Sa 08:00-21:00; Su 08:00-14:00",
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/way/1543086123": {
+      "name": "Village Padel Club",
+      "note": {
+        "en": "Listed as temporarily out of service in the Catalan register of sports facilities. Check before you go.",
+        "es": "Figura como temporalmente fuera de servicio en el censo catalán de equipamientos deportivos. Compruébalo antes de ir.",
+        "ca": "Consta com a temporalment fora de servei al cens d'equipaments esportius de Catalunya. Comprova-ho abans d'anar-hi.",
+        "uk": "У каталонському реєстрі спортивних об'єктів позначений як тимчасово зачинений. Перевірте, перш ніж їхати."
+      }
+    },
+    "cluster/photo/2.01591,41.43631": {
+      "name": "Pistes municipals de tennis i pàdel del Papiol",
+      "aliases": [
+        "CEM El Papiol"
+      ],
+      "website": "https://cempapiol.cat",
+      "phone": "+34 936 73 27 54",
+      "address": "Carrer de Pau Casals"
+    },
+    "cluster/way/125667238": {
+      "name": "Club Tennis Natació Sant Cugat"
+    },
+    "cluster/way/1562517318": {
+      "name": "BAH Barcelona Airport Hotel",
+      "website": "https://barcelonairporthotel.com/en/",
+      "phone": "+34 933 78 32 00",
+      "address": "Plaça de la Volateria 3"
+    },
+    "cluster/photo/2.16972,41.43551": {
+      "name": "Zona Recreativa Barcinova"
+    },
+    "cluster/photo/2.22890,41.44235": {
+      "name": "DUIN Màgic Badalona",
+      "website": "https://www.duinclub.com/en/servicio/padel-magic-badalona/?club=2782",
+      "phone": "+34 935 18 20 76",
+      "address": "Avinguda del Caritg",
+      "opening_hours": "Mo-Fr 07:00-23:00; Sa 08:00-21:00; Su,PH 09:00-14:00"
+    },
+    "way/346913329": {
+      "website": "https://www.padelcpr.com",
+      "phone": "+34 935 94 95 51",
+      "address": "Avinguda del Riu Ripoll 39-41",
+      "opening_hours": "Mo-Fr 09:00-23:00; Sa 09:00-20:00; Su 09:00-14:00",
+      "courts_total": 14,
+      "courts_under_roof": 9,
+      "cafe_on_site": true
     }
   },
   "hide": [
@@ -2632,7 +3490,18 @@
     "way/1442745319#14",
     "way/1442745319#15",
     "node/7171921059#court",
-    "way/1346389090#court"
+    "way/1346389090#court",
+    "way/316544487",
+    "way/316544488",
+    "node/14056971801#court",
+    "relation/7339952",
+    "relation/7339953",
+    "relation/7339954",
+    "relation/7339955",
+    "relation/7339956",
+    "relation/7339957",
+    "relation/7339958",
+    "relation/7339959"
   ],
   "merge_clubs": [
     [
@@ -2646,6 +3515,10 @@
     [
       "cluster/photo/2.13851,41.41015",
       "way/1039560877"
+    ],
+    [
+      "cluster/photo/2.11449,41.37929",
+      "cluster/photo/2.11597,41.37964"
     ]
   ]
 }
