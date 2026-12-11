@@ -4860,6 +4860,28 @@
           }
         }
       }
+    },
+    "We will check your correction and put the map right.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisaremos tu corrección y arreglaremos el mapa."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisarem la teva correcció i arreglarem el mapa."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ми перевіримо виправлення й оновимо карту."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

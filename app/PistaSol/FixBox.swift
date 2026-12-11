@@ -9,6 +9,10 @@ enum FixBox {
 
     /// `id` stays the same when one is sent again, so that it never arrives twice.
     static func send(id: String, report: String, summary: String, city: String, court: String) async throws {
+        #if DEBUG
+        // -PSFakeSend YES: as if it was sent, for a simulator without iCloud
+        if UserDefaults.standard.bool(forKey: "PSFakeSend") { try await Task.sleep(for: .seconds(1)); return }
+        #endif
         let record = CKRecord(recordType: recordType, recordID: CKRecord.ID(recordName: id))
         record["report"] = report
         record["summary"] = summary

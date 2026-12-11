@@ -9,6 +9,7 @@ struct FixSheet: View {
     @State private var fix: CourtFix
     @State private var id = UUID().uuidString
     @State private var sending = false
+    @State private var sent = false
     @State private var trouble: FixTrouble?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -58,17 +59,21 @@ struct FixSheet: View {
             .scrollContentBackground(.hidden)
             .scrollDismissesKeyboard(.interactively)
             .background(Color(StyleE.sheet).ignoresSafeArea())
+            .overlay { if sent { thanks } }
+            .sensoryFeedback(.success, trigger: sent)
             .navigationTitle("Fix a mistake")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Close", systemImage: "xmark") { dismiss() }
                 }
-                ToolbarItem(placement: .confirmationAction) {
-                    if sending {
-                        ProgressView()
-                    } else {
-                        Button("Send", systemImage: "paperplane.fill") { send() }.tint(Color(StyleE.ink)).disabled(!fix.isWorthSending)
+                if !sent {
+                    ToolbarItem(placement: .confirmationAction) {
+                        if sending {
+                            ProgressView()
+                        } else {
+                            Button("Send", systemImage: "paperplane.fill") { send() }.tint(Color(StyleE.ink)).disabled(!fix.isWorthSending)
+                        }
                     }
                 }
             }
@@ -198,9 +203,25 @@ struct FixSheet: View {
         }
     }
 
+    private var thanks: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "checkmark.circle.fill").font(.system(size: 64)).foregroundStyle(Color(StyleE.ink))
+            Text("Thank you!").font(StyleE.serif(24, bold: true)).foregroundStyle(Color(StyleE.sheetText))
+            Text("We will check your correction and put the map right.")
+                .font(StyleE.serif(15)).foregroundStyle(Color(StyleE.secondaryText)).multilineTextAlignment(.center)
+        }
+        .padding(.horizontal, 40)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(StyleE.sheet).ignoresSafeArea())
+        .accessibilityElement(children: .combine)
+    }
+
     private func thank() {
-        model.toast = String(localized: "Thank you!", bundle: .app)
-        dismiss()
+        withAnimation { sent = true }
+        Task {
+            try? await Task.sleep(for: .seconds(2.5))
+            dismiss()
+        }
     }
 }
 
