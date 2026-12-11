@@ -144,9 +144,9 @@ struct CardHeader<Accessory: View>: View {
                     ToolbarItem(placement: .principal) { Text(title).font(StyleE.serif(18, bold: true)).foregroundStyle(Color(StyleE.sheetText)) }
                     ToolbarItem(placement: .cancellationAction) {
                         if let back {
-                            Button(action: back) { Image(systemName: "chevron.left") }.accessibilityLabel("Back")
+                            Button("Back", systemImage: "chevron.left", action: back)
                         } else {
-                            Button { control.close() } label: { Image(systemName: "xmark") }.accessibilityLabel("Close")
+                            Button("Close", systemImage: "xmark") { control.close() }
                         }
                     }
                     ToolbarItem(placement: .primaryAction) { accessory }

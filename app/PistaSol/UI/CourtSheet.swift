@@ -15,12 +15,13 @@ struct CourtHeader: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(club?.name ?? String(localized: "Padel court", bundle: .app)).font(StyleE.serif(18, bold: true)).lineLimit(1)
                 Text(numberedFactsLine(court)).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
+                    .lineLimit(1).minimumScaleFactor(0.8)
                 if let line = clubCourtsLine(club, onMap: model.courts.lazy.filter { $0.clubID == court.clubID }.count) {
                     Text(line).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
                 }
             }
-            Spacer()
-            Button { model.fixing = court } label: { icon("wrench.adjustable.fill") }.accessibilityLabel("Fix a mistake")
+            Spacer(minLength: 0)
+            Button { model.fixing = true } label: { icon("wrench.adjustable.fill") }.accessibilityLabel("Fix a mistake")
             if showClose {
                 Button { model.selectedCourtID = nil } label: { icon("xmark") }.accessibilityLabel("Close")
             }

@@ -54,7 +54,7 @@ struct SearchSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Image(systemName: "xmark") }.accessibilityLabel("Close")
+                    Button("Close", systemImage: "xmark") { dismiss() }
                 }
             }
         }

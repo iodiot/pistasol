@@ -61,11 +61,10 @@ struct FixSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Image(systemName: "xmark") }.accessibilityLabel("Close")
+                    Button("Close", systemImage: "xmark") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button { send() } label: { Image(systemName: "paperplane.fill") }
-                        .accessibilityLabel("Send").disabled(!fix.isWorthSending)
+                    Button("Send", systemImage: "paperplane.fill") { send() }.disabled(!fix.isWorthSending)
                 }
             }
         }
@@ -356,7 +355,9 @@ private struct CourtPlacePage: View {
 
 extension View {
     /// The corrections over the whole screen, like Settings: a sheet on the closed iPhone Duo stands off its edges.
-    func fixCover(court: Binding<Court?>, model: AppModel) -> some View {
-        fullScreenCover(item: court) { FixSheet(model: model, court: $0) }
+    func fixCover(isPresented: Binding<Bool>, model: AppModel) -> some View {
+        fullScreenCover(isPresented: isPresented) {
+            if let court = model.selectedCourt { FixSheet(model: model, court: court) }
+        }
     }
 }

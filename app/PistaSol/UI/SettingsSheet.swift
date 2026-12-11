@@ -87,9 +87,10 @@ struct SettingsSheet: View {
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                // a symbol, which the system can put in the iPhone Duo's vertical bar; a word stays above the list
+                // a title with a symbol, which the system can put in the iPhone Duo's vertical bar. A label of one's own
+                // (`Image` alone) goes blank there, and takes no taps, when the Duo unfolds.
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Image(systemName: "xmark") }.accessibilityLabel("Close")
+                    Button("Close", systemImage: "xmark") { dismiss() }
                 }
             }
         }

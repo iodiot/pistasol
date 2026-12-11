@@ -93,7 +93,7 @@ struct ContentView: View {
                 // a closed Duo's card comes up under the bar: there it holds only what closes the card, as a sheet's does
                 if horizontalSizeClass == .compact, model.selectedCourtID != nil {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { model.selectedCourtID = nil } label: { Image(systemName: "xmark") }.accessibilityLabel("Close")
+                        Button("Close", systemImage: "xmark") { model.selectedCourtID = nil }
                     }
                 } else {
                     VerticalBarTools(model: model, showSearch: $showSearch, showSettings: $showSettings)
@@ -106,7 +106,7 @@ struct ContentView: View {
         .bottomCard(isPresented: $showCities, system: isDuo) { CityPicker(model: model) }
         .bottomCard(isPresented: $showDate, system: isDuo) { DateSheet(model: model) }
         .settingsCover(isPresented: $showSettings, language: $language)
-        .fixCover(court: $model.fixing, model: model)
+        .fixCover(isPresented: $model.fixing, model: model)
         .overlay(alignment: .top) {
             if let toast = model.toast {
                 Text(LocalizedStringKey(toast)).font(StyleE.serif(14, bold: true)).foregroundStyle(Color(StyleE.sheet))
