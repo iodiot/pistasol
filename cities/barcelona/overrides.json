@@ -1400,22 +1400,26 @@
     "photo/2.08197,41.48381": {
       "lon": 2.0819666,
       "lat": 41.4838085,
-      "bearing_deg": 90
+      "bearing_deg": 90,
+      "access": "private"
     },
     "photo/2.08191,41.48332": {
       "lon": 2.0819137,
       "lat": 41.4833163,
-      "bearing_deg": 90
+      "bearing_deg": 90,
+      "access": "private"
     },
     "photo/2.08157,41.48326": {
       "lon": 2.0815683,
       "lat": 41.4832613,
-      "bearing_deg": 0
+      "bearing_deg": 0,
+      "access": "private"
     },
     "photo/2.08170,41.48326": {
       "lon": 2.0817025,
       "lat": 41.4832588,
-      "bearing_deg": 0
+      "bearing_deg": 0,
+      "access": "private"
     },
     "photo/2.14897,41.43029": {
       "lon": 2.148966,
@@ -3077,6 +3081,18 @@
       "lon": 2.0365747,
       "lat": 41.3390655,
       "bearing_deg": 53
+    },
+    "hall/empire-padel": {
+      "lon": 2.109506,
+      "lat": 41.357346,
+      "indoor": true,
+      "name": "Empire Padel Hospitalet"
+    },
+    "hall/padeland-papiol": {
+      "lon": 2.0050472,
+      "lat": 41.4333787,
+      "indoor": true,
+      "name": "PADELAND Indoor Papiol"
     }
   },
   "clubs": {
@@ -3102,7 +3118,8 @@
       "changing_rooms": true,
       "cafe_on_site": true,
       "parking_on_site": true,
-      "racket_rental": true
+      "racket_rental": true,
+      "address": "Carrer de la Granja Vella, 10, 08035 Barcelona"
     },
     "relation/8908424": {
       "website": "https://eurofitness.com/centres/eurofitness-can-drago-cem-can-drago/",
@@ -3115,7 +3132,8 @@
       "phone": "+34 932 037 874",
       "opening_hours": "Mo-Fr 06:45-22:30; Sa 08:00-20:30; Su,PH 08:30-15:30",
       "lockers": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "address": "Carrer dels Esports, 2-8, Barcelona"
     },
     "way/71213725": {
       "website": "https://guia.barcelona.cat/es/detall/centre-esportiu-municipal-can-toda_92086003375.html",
@@ -3127,7 +3145,8 @@
       "phone": "+34 933 054 959",
       "opening_hours": "Mo-Fr 07:00-22:30; Sa 07:00-19:30; Su,PH 08:00-15:30",
       "playtomic_url": "https://playtomic.com/clubs/new-padel-viu",
-      "changing_rooms": true
+      "changing_rooms": true,
+      "address": "Carrer de Binèfar, 10-14, Barcelona"
     },
     "way/450577882": {
       "website": "https://bonasport.com/ca/",
@@ -3135,7 +3154,8 @@
       "changing_rooms": true,
       "lockers": true,
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "address": "Carrer de Vista Bella, 11, Barcelona"
     },
     "way/1080498639": {
       "website": "https://www.cnab.cat/",
@@ -3143,7 +3163,8 @@
       "opening_hours": "Mo-Sa 07:30-21:00; Su,PH 08:30-16:30",
       "lockers": true,
       "cafe_on_site": true,
-      "racket_rental": true
+      "racket_rental": true,
+      "address": "Plaça del Mar, 1, Barcelona"
     },
     "way/1064909060": {
       "website": "https://www.cnb.cat/",
@@ -3152,7 +3173,8 @@
       "changing_rooms": true,
       "lockers": true,
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "address": "Passeig de Joan de Borbó, 93, Barcelona"
     },
     "way/1066729727": {
       "website": "https://www.cnmontjuic.cat/",
@@ -3172,7 +3194,10 @@
       "phone": "+34 931 162 118",
       "opening_hours": "Mo-Fr 08:00-23:30; Sa,Su,PH 08:30-14:30,16:30-21:30",
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "address": "Carrer dels Vergós, 67, 08017 Barcelona",
+      "courts_total": 11,
+      "courts_under_roof": 0
     },
     "way/120310737": {
       "website": "https://ctlasalut.com/",
@@ -3191,7 +3216,8 @@
       "changing_rooms": true,
       "name": "Complex Esportiu Municipal Maresme",
       "courts_total": 5,
-      "courts_under_roof": 0
+      "courts_under_roof": 0,
+      "address": "Carrer de Pallars, 484, 08019 Barcelona"
     },
     "relation/7339960": {
       "website": "https://cemolimpia.com/",
@@ -3201,7 +3227,8 @@
       "cafe_on_site": true,
       "racket_rental": true,
       "courts_total": 5,
-      "courts_under_roof": 0
+      "courts_under_roof": 0,
+      "address": "Carrer del Perú, 215, 08020 Barcelona"
     },
     "way/36942168": {
       "website": "https://torribera.com",
@@ -3220,7 +3247,9 @@
       "cafe_on_site": true,
       "racket_rental": true,
       "parking_on_site": false,
-      "address": "Carrer del Foc 2"
+      "address": "Carrer del Foc 2",
+      "courts_total": 9,
+      "courts_under_roof": 0
     },
     "way/1346389090": {
       "website": "https://www.nickpadel.com/",
@@ -3264,7 +3293,8 @@
       "phone": "+34 934 77 27 09",
       "opening_hours": "Mo-Fr 06:30-22:30; Sa 08:00-21:00; Su 09:00-14:30",
       "changing_rooms": true,
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "address": "Avinguda de Barcelona, 45, 08970 Sant Joan Despí"
     },
     "node/14056971801": {
       "website": "https://padel7santmarti.com/",
@@ -3292,7 +3322,8 @@
     "way/556744932": {
       "website": "https://rcpolo.com",
       "phone": "+34 93 448 0400",
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "courts_total": 20
     },
     "way/17217451": {
       "website": "https://rstpompeya.com/",
@@ -3307,7 +3338,12 @@
       "phone": "+34 934 636 200",
       "opening_hours": "Mo-Su 08:00-24:00",
       "playtomic_url": "https://playtomic.com/es/clubs/sant-just-padel-club",
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "address": "Carrer de Maria Montessori, 4, 08960 Sant Just Desvern",
+      "name": "BamVolea Sant Just",
+      "aliases": [
+        "Sant Just Padel Club"
+      ]
     },
     "cluster/node/13982794861": {
       "website": "https://thepadelbox.es",
@@ -3328,7 +3364,8 @@
       "website": "https://www.elmoli.com/",
       "phone": "+34 933 731 750",
       "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su,PH 09:00-20:30",
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "address": "Carrer de Josep Bastús i Planes, 1, 08970 Sant Joan Despí"
     },
     "cluster/way/1546924090": {
       "name": "Can Cuyàs",
@@ -3398,7 +3435,8 @@
       "phone": "+34 931 575 872",
       "playtomic_url": "https://playtomic.com/clubs/up-padel-tennis-cornella",
       "courts_total": 14,
-      "courts_under_roof": 3
+      "courts_under_roof": 3,
+      "address": "Carrer de la Verge de Montserrat, 08940 Cornellà de Llobregat"
     },
     "cluster/way/1308630492": {
       "name": "Padel Gran Via",
@@ -3490,8 +3528,9 @@
       "website": "https://bamvolea.com/bamvoleahospitalet/",
       "phone": "+34 608 69 77 99",
       "aliases": [
-        "BamVolea Hospitalet"
-      ]
+        "GO! GO! Padel indoor"
+      ],
+      "name": "BamVolea Hospitalet"
     },
     "way/112452003": {
       "website": "https://www.ripollet.cat/serveis/esports/instal-lacions-esportives/poliesportiu-municipal",
@@ -3543,7 +3582,9 @@
     "cluster/way/265313974": {
       "cafe_on_site": true,
       "parking_on_site": true,
-      "address": "Carrer Claverol 2"
+      "address": "Carrer Claverol 2",
+      "courts_total": 2,
+      "courts_under_roof": 0
     },
     "cluster/photo/2.08090,41.35538": {
       "changing_rooms": true,
@@ -3562,7 +3603,8 @@
       "opening_hours": "Mo-Sa 07:00-24:00; Su,PH 07:00-22:30",
       "cafe_on_site": true,
       "parking_on_site": true,
-      "courts_total": 13
+      "courts_total": 13,
+      "address": "Carrer del Pintor Ribalta, 2-8, Barcelona"
     },
     "way/448931463": {
       "website": "https://www.davidlloyd.es/es-es/clubs/sant-just/",
@@ -3572,7 +3614,12 @@
       "lockers": true,
       "cafe_on_site": true,
       "parking_on_site": true,
-      "playtomic_url": "https://playtomic.com/clubs/melich-sportsclub-sant-just-desvern"
+      "playtomic_url": "https://playtomic.com/clubs/melich-sportsclub-sant-just-desvern",
+      "address": "Carrer Onze de Setembre, 7, Sant Just Desvern",
+      "name": "David Lloyd Sant Just",
+      "aliases": [
+        "Mèlich Sportsclub"
+      ]
     },
     "way/741261198": {
       "phone": "+34 934 281 453",
@@ -3587,7 +3634,13 @@
       "website": "https://tennisdespi.com",
       "phone": "+34 934 771 200",
       "opening_hours": "Mo-Fr 08:00-23:00; Sa 08:00-21:00; Su 08:00-19:00; PH 08:00-19:00",
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "address": "Carrer de Sant Martí de l'Erm, 30, 08970 Sant Joan Despí",
+      "courts_total": 13,
+      "name": "Tennis Despí",
+      "aliases": [
+        "Tennis Sant Joan Despi"
+      ]
     },
     "relation/1603929": {
       "opening_hours": "Mo-Sa 08:00-22:30; Su,PH 08:00-20:30",
@@ -3598,17 +3651,38 @@
       "address": "Rambla de Fabra i Puig 47"
     },
     "way/1090710626": {
-      "phone": "+34 657 289 188",
-      "cafe_on_site": true
+      "phone": "+34 629 464 612",
+      "cafe_on_site": true,
+      "name": "Santcu Padel",
+      "aliases": [
+        "Barcelona Sports Academy",
+        "SantCu Paddle"
+      ],
+      "website": null,
+      "address": "Avinguda de Cerdanyola 115",
+      "opening_hours": "Mo 10:00-23:30; Tu-Fr 09:00-23:30; Sa,Su,PH 09:00-22:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "racket_rental": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/santcu-padel"
     },
     "way/449189701": {
       "website": "https://putxetsport.cat",
       "phone": "+34 931 151 990",
       "opening_hours": "Mo-Fr 07:00-22:30; Sa 08:00-20:00; Su,PH 09:00-14:30",
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "address": "Carrer de Marmellà, 23, Barcelona"
     },
     "cluster/photo/2.13745,41.38886": {
-      "phone": "+34 934 396 700"
+      "phone": "+34 934 396 700",
+      "website": "https://padelmanyanet.com/",
+      "courts_total": 2,
+      "courts_under_roof": 0,
+      "name": "Club Pàdel Manyanet",
+      "aliases": [
+        "Col·legi Pare Manyanet"
+      ]
     },
     "relation/22787098": {
       "phone": "+34 932 126 789",
@@ -3620,14 +3694,17 @@
       "racket_rental": true,
       "playtomic_url": "https://playtomic.com/clubs/vall-parc",
       "courts_total": 19,
-      "courts_under_roof": 5
+      "courts_under_roof": 5,
+      "address": "Carrer de l'Arrabassada, 107-127, 08035 Barcelona",
+      "website": "https://www.vallparc.com/"
     },
     "way/163689481": {
       "website": "https://eurofitness.com/centres/eurofitness-vall-hebron-cem-vall-hebron/",
       "phone": "+34 934 276 500",
       "opening_hours": "Mo-Fr 08:00-23:00; Sa,Su,PH 08:00-20:00",
       "changing_rooms": true,
-      "playtomic_url": "https://playtomic.com/clubs/eurofitness-vall-dhebron"
+      "playtomic_url": "https://playtomic.com/clubs/eurofitness-vall-dhebron",
+      "address": "Passeig de la Vall d'Hebron, 178-196, Barcelona"
     },
     "way/122814557": {
       "website": "https://www.duinclub.com/en/servicio/padel-can-zam/?club=2793",
@@ -3666,14 +3743,17 @@
       "parking_on_site": true,
       "playtomic_url": "https://playtomic.com/clubs/complex-esportiu-emd-valldoreix-manager",
       "courts_total": 5,
-      "courts_under_roof": 0
+      "courts_under_roof": 0,
+      "address": "Carrer del Brollador, s/n (cantonada Passeig de la Guineu), 08197 Valldoreix"
     },
     "way/643951770": {
       "website": "https://www.davidlloyd.es/en/clubs/turo/",
       "cafe_on_site": true,
       "parking_on_site": true,
       "address": "Avinguda Diagonal 673-685",
-      "name": "David Lloyd Club Turó"
+      "name": "David Lloyd Club Turó",
+      "courts_total": 12,
+      "courts_under_roof": 0
     },
     "cluster/photo/2.17063,41.41287": {
       "website": "https://www.dir.cat/en/gyms-barcelona/castillejos",
@@ -3727,7 +3807,10 @@
       "name": "Zona Esportiva Municipal Jaume Tubau",
       "aliases": [
         "ZEM Jaume Tubau"
-      ]
+      ],
+      "address": "Carrer de Ventura Gassol, 2, 08173 Sant Cugat del Vallès",
+      "website": "https://www.santcugat.cat/directori/zona-esportiva-municipal-jaume-tubau",
+      "opening_hours": "Mo-Fr 13:00-22:45; Sa 08:00-22:30; Su 08:00-15:00"
     },
     "cluster/photo/2.10204,41.38583": {
       "website": "https://www.abbahoteles.com/en/abba-garden-hotel/hotel",
@@ -3735,7 +3818,9 @@
       "cafe_on_site": true,
       "parking_on_site": true,
       "address": "Carrer de Santa Rosa 33",
-      "name": "Abba Garden Hotel"
+      "name": "Abba Garden Hotel",
+      "courts_total": 1,
+      "courts_under_roof": 0
     },
     "way/240149349": {
       "website": "https://atlesesports.cat/cem-espanya-industrial/",
@@ -3750,7 +3835,8 @@
       "name": "CEM Bon Pastor",
       "aliases": [
         "Pistes de tennis i pàdel Bon Pastor"
-      ]
+      ],
+      "courts_total": 4
     },
     "cluster/photo/2.09358,41.38158": {
       "name": "Highlands School Barcelona"
@@ -3899,10 +3985,19 @@
       ],
       "website": "https://cempapiol.cat",
       "phone": "+34 936 73 27 54",
-      "address": "Carrer de Pau Casals"
+      "address": "Carrer de Pau Casals",
+      "courts_total": 2,
+      "courts_under_roof": 0
     },
     "cluster/way/125667238": {
-      "name": "Club Tennis Natació Sant Cugat"
+      "name": "Club Tennis Natació Sant Cugat",
+      "address": "Camí del Crist Treballador, s/n, 08173 Sant Cugat del Vallès",
+      "website": "https://ctnsc.org/",
+      "phone": "+34 936 741 453",
+      "courts_total": 10,
+      "opening_hours": "Mo-Su 07:00-22:00",
+      "cafe_on_site": true,
+      "parking_on_site": true
     },
     "cluster/way/1562517318": {
       "name": "BAH Barcelona Airport Hotel",
@@ -4001,7 +4096,9 @@
       "courts_under_roof": 4,
       "changing_rooms": true,
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "address": "Carrer de la Química, 16, 08755 Castellbisbal",
+      "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su 08:30-23:00"
     },
     "cluster/hall/air-club": {
       "name": "Air Club Pàdel",
@@ -4046,14 +4143,16 @@
     },
     "way/1393526072": {
       "aliases": [
-        "Aurial Augusta Sant Cugat"
+        "Aurial Augusta Sant Cugat",
+        "Augusta Pádel"
       ],
       "website": "https://aurialpadel.com/club/aurial-padel-augusta/",
       "phone": "+34 628 60 46 90",
       "courts_total": 14,
       "courts_under_roof": 4,
       "changing_rooms": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "name": "Aurial Padel Augusta"
     },
     "way/463719839": {
       "address": "Carrer de Baldiri Aleu 1-7",
@@ -4199,7 +4298,8 @@
       "name": "Club Esportiu Valldoreix",
       "website": "https://www.clubesportiuvalldoreix.com",
       "phone": "+34 936 741 117",
-      "address": "Carrer del Pintor Goya"
+      "address": "Carrer del Pintor Goya",
+      "opening_hours": "Mo-Fr 09:00-21:00; Sa 08:30-21:00; Su 08:30-20:30"
     },
     "way/120291810": {
       "changing_rooms": true,
@@ -4217,7 +4317,9 @@
       "website": "https://emiliosanchezacademy.com/barcelona",
       "phone": "+34 934 791 616",
       "address": "Autovia de Castelldefels (C-31), km 191",
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "courts_total": 8,
+      "parking_on_site": true
     },
     "way/1583625110": {
       "opening_hours": "Mo-Fr 06:45-23:00; Sa,Su,PH 08:00-21:00; Jan 1,Dec 25 off",
@@ -4250,6 +4352,50 @@
       "website": "https://agoramsp.com/lasagrera/cat",
       "opening_hours": "Mo-Fr 06:30-23:00; Sa 08:00-21:00; Su 08:00-15:00",
       "address": "Carrer de Bonaventura Gispert 37-47"
+    },
+    "way/205729774": {
+      "courts_under_roof": 0,
+      "opening_hours": "Mo-Fr 09:00-22:30; Sa,Su 08:00-21:00; PH 08:00-19:30",
+      "racket_rental": true,
+      "parking_on_site": true,
+      "cafe_on_site": true,
+      "changing_rooms": true,
+      "lockers": true
+    },
+    "cluster/photo/2.08157,41.48326": {
+      "address": "Avinguda de l'Alcalde Barnils, 2, 08174 Sant Cugat del Vallès",
+      "website": "https://viaro.org/reserva-de-instalaciones/"
+    },
+    "cluster/photo/2.11082,41.49996": {},
+    "cluster/hall/empire-padel": {
+      "address": "Avinguda de la Fabregada 20",
+      "website": "https://www.empirepadelhospitalet.com",
+      "phone": "+34 667 98 68 18",
+      "opening_hours": "Mo-Su 08:30-23:30",
+      "courts_total": 4,
+      "courts_under_roof": 4,
+      "changing_rooms": true,
+      "cafe_on_site": true
+    },
+    "cluster/hall/padeland-papiol": {
+      "address": "Carrer Perú 1",
+      "phone": "+34 626 918 663",
+      "opening_hours": "Mo,Tu,Th,Sa 08:00-23:30; We,Fr 07:00-23:30; Su 08:00-21:30; PH 08:00-23:30",
+      "courts_total": 6,
+      "courts_under_roof": 6,
+      "changing_rooms": true,
+      "lockers": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/padeland"
+    },
+    "cluster/photo/2.10273,41.35168": {
+      "name": "Gaiper Extreme Padel",
+      "address": "Carrer del Crom 49",
+      "playtomic_url": "https://playtomic.com/clubs/gaiper-extreme-padel",
+      "courts_total": 4,
+      "courts_under_roof": 0
     }
   },
   "hide": [
