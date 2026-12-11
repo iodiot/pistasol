@@ -47,7 +47,7 @@ struct SearchSheet: View {
             }
             .scrollContentBackground(.hidden)
             .listRowBackground(Color.white)
-            .background(Color(StyleE.sheet))
+            .background(Color(StyleE.sheet).ignoresSafeArea())
             .foregroundStyle(Color(StyleE.sheetText))
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Club or address")
             .navigationTitle("Find a court")
@@ -84,5 +84,18 @@ struct SearchSheet: View {
         model.flyTo = court.center
         model.selectedCourtID = court.id
         dismiss()
+    }
+}
+
+extension View {
+    /// Search over the whole screen, its cream filling every corner; on the iPhone Duo (`system`) a system sheet, which
+    /// the system places clear of the fold. (Elsewhere a sheet's round bottom corners cut the list.)
+    func searchCover(isPresented: Binding<Bool>, system: Bool, model: AppModel) -> some View {
+        sheet(isPresented: Binding(get: { isPresented.wrappedValue && system }, set: { isPresented.wrappedValue = $0 })) {
+            SearchSheet(model: model)
+        }
+        .fullScreenCover(isPresented: Binding(get: { isPresented.wrappedValue && !system }, set: { isPresented.wrappedValue = $0 })) {
+            SearchSheet(model: model)
+        }
     }
 }

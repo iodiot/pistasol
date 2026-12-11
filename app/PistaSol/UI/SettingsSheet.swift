@@ -9,6 +9,7 @@ struct SettingsSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(CityStore.self) private var cities
     @Environment(\.openURL) private var openURL
+    @State private var showSources = false
 
     private static let website = URL(string: "https://iodiot.github.io/pistasol/")!
     private static let support = URL(string: "https://iodiot.github.io/pistasol/support/")!
@@ -47,11 +48,14 @@ struct SettingsSheet: View {
                 }
                 cityData
                 Section {
-                    ForEach(cities.model?.pack.manifest.sources ?? [], id: \.self) { source in
-                        LabeledContent(source.name, value: source.licence)
+                    let sources = cities.model?.pack.manifest.sources ?? []
+                    DisclosureGroup(isExpanded: $showSources) {
+                        ForEach(sources, id: \.self) { source in
+                            LabeledContent(source.name, value: source.licence)
+                        }
+                    } label: {
+                        LabeledContent("Data sources") { if !showSources { Text(sources.count, format: .number) } }
                     }
-                } header: {
-                    Text("Data sources")
                 } footer: {
                     Text("Map data © OpenStreetMap contributors. Weather: Apple Weather or Open-Meteo. Sun positions are calculated on the phone.")
                         .font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))

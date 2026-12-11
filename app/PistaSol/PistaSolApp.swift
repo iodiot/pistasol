@@ -102,7 +102,7 @@ struct ContentView: View {
         }
         .toolbar(model.hasVerticalBar ? .visible : .hidden, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $showSearch) { SearchSheet(model: model) }
+        .searchCover(isPresented: $showSearch, system: isDuo, model: model)
         .bottomCard(isPresented: $showCities, system: isDuo) { CityPicker(model: model) }
         .bottomCard(isPresented: $showDate, system: isDuo) { DateSheet(model: model) }
         .settingsCover(isPresented: $showSettings, language: $language)

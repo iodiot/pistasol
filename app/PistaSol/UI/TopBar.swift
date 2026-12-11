@@ -68,14 +68,11 @@ struct TopBar: View {
             Button { showCities = true } label: {
                 HStack(spacing: 6) {
                     Text(model.pack.manifest.name).font(StyleE.serif(15, bold: true)).lineLimit(1).fixedSize()
+                    // new data for this city: a dot of its own after the name, and the city's card says more
+                    if cities.currentUpdate != nil {
+                        Circle().fill(Color(StyleE.accent)).frame(width: 8, height: 8).accessibilityLabel("New data")
+                    }
                     Image(systemName: "chevron.down").font(.system(size: 10, weight: .bold))
-                        // new data for this city: a dot, and the city's card says more
-                        .overlay(alignment: .topTrailing) {
-                            if cities.currentUpdate != nil {
-                                Circle().fill(Color(StyleE.accent)).frame(width: 7, height: 7).offset(x: 5, y: -6)
-                                    .accessibilityLabel("New data")
-                            }
-                        }
                     if withCount {
                         Text("\(model.visibleCourts.count) courts").font(StyleE.serif(12))
                             .foregroundStyle(Color(StyleE.secondaryText)).lineLimit(1).fixedSize()
