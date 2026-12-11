@@ -50,6 +50,12 @@ public struct CityEntry: Codable, Sendable, Identifiable, Equatable {
         case packFormat = "pack_format"
     }
 
+    public init(id: String, name: String, country: String? = nil, version: String, packFormat: Int, center: [Double],
+                bbox: [Double], files: [PackFile]) {
+        self.id = id; self.name = name; self.country = country; self.version = version
+        self.packFormat = packFormat; self.center = center; self.bbox = bbox; self.files = files
+    }
+
     public var totalBytes: Int { files.reduce(0) { $0 + $1.bytes } }
 
     /// The files to download when the phone already has some (file name → its SHA-256): those that changed.

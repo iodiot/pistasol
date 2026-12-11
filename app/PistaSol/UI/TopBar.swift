@@ -82,8 +82,10 @@ struct TopBar: View {
                 .foregroundStyle(Color(StyleE.sheet))
                 .padding(.horizontal, 14).padding(.vertical, 4)
                 .frame(minHeight: mapControlSize)
-                .mapControlBackground(Color(StyleE.ink))
+                .mapControlBackground(Color(StyleE.ink), edge: false)
             }
+            .accessibilityLabel(Text("Time of day"))
+            .accessibilityValue(Text(verbatim: day + clockLabel(model.date, timeZone: model.timeZone)))
         }
 
     private func timeLabel(_ time: String, icon: String) -> some View {

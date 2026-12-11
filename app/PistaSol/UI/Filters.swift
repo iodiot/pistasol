@@ -37,8 +37,14 @@ struct MapControlIcon: View {
 
 extension View {
     /// The one shape of the controls over the map, whatever they hold: half circles at the ends, the same shadow.
-    func mapControlBackground(_ fill: Color = Color(StyleE.sheet).opacity(0.96)) -> some View {
-        background { Capsule(style: .circular).fill(fill).shadow(color: .black.opacity(0.08), radius: 4, y: 1) }
+    /// A light control gets a thin edge of the ink: on the pale map its own edge melted away, and it looked smaller
+    /// than the dark one beside it at the same size.
+    func mapControlBackground(_ fill: Color = Color(StyleE.sheet).opacity(0.96), edge: Bool = true) -> some View {
+        background {
+            Capsule(style: .circular).fill(fill)
+                .overlay { if edge { Capsule(style: .circular).strokeBorder(Color(StyleE.ink).opacity(0.16), lineWidth: 1) } }
+                .shadow(color: .black.opacity(0.12), radius: 5, y: 1.5)
+        }
     }
 }
 

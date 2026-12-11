@@ -201,7 +201,7 @@ struct ContentView: View {
                             .padding(.leading, 14)
                         Spacer(minLength: 0)
                         if !model.hasVerticalBar {
-                            MapToolsGroup(model: model).padding(.trailing, 24).padding(.bottom, 16)
+                            MapToolsGroup(model: model).padding(.trailing, mapControlMargin).padding(.bottom, mapControlMargin)
                         }
                     }
                 }
@@ -212,9 +212,11 @@ struct ContentView: View {
                        showDate: $showDate, systemBar: model.hasVerticalBar)
                     // devices whose safe area has no top inset (iPhone Duo) still need air under the rounded corner
                     .padding(.top, 10)
-                Spacer()
+                Spacer(minLength: mapControlMargin)
                 BottomPanel(model: model, barInset: barInset)
                     .padding(.trailing, -barInset)
+                    // open, the card takes all the height under the top bar
+                    .layoutPriority(model.cardExpanded ? 1 : 0)
                     // the map tools float just above the card's trailing corner, moving with it
                     .overlay(alignment: .topTrailing) {
                         // the guide sits on a container: SwiftUI drops it from a view inside an `if`
@@ -247,28 +249,39 @@ struct BottomPanel: View {
     /// A finger drags it. The system clears it even when it takes the touch away, where a gesture's end never comes.
     @GestureState private var pulling = false
 
-    /// Pulled down by its top edge, an open card folds and a folded one closes; pulled up, it opens.
+    /// The card answers a finger anywhere on it: pushed up, a folded card opens to its full height at once, without
+    /// waiting for the finger to lift; pulled down, it follows the finger, and let go far enough an open card folds
+    /// and a folded one closes.
     private var pull: some Gesture {
-        DragGesture(minimumDistance: 6, coordinateSpace: .global)
+        DragGesture(minimumDistance: 8, coordinateSpace: .global)
             .updating($pulling) { _, pulling, _ in pulling = true }
             .onChanged { g in
                 if dragDown == 0 { Haptics.prepare() }
+                if !expanded, g.translation.height < -24, abs(g.translation.height) > abs(g.translation.width) {
+                    Haptics.snap()
+                    withAnimation(.snappy) { dragDown = 0; expanded = true }
+                    return
+                }
                 dragDown = max(0, g.translation.height)
             }
             .onEnded { g in
                 let down = max(g.translation.height, g.predictedEndTranslation.height * 0.5)
-                let opens = g.translation.height < -30 && !expanded, lowers = !opens && down > 70
-                // the card snapping to its new place is felt
-                if opens || lowers { Haptics.snap() }
+                let lowers = dragDown > 0 && down > 70
+                if lowers { Haptics.snap() }
                 withAnimation(.snappy) {
                     dragDown = 0
-                    if opens {
-                        expanded = true
-                    } else if lowers {
+                    if lowers {
                         if expanded { expanded = false } else { model.selectedCourtID = nil }
                     }
                 }
             }
+    }
+
+    /// An open card scrolled to its top and pulled further down folds, as a sheet does.
+    private func pulledPastTop(_ overscroll: CGFloat) {
+        guard expanded, overscroll < -70 else { return }
+        Haptics.snap()
+        withAnimation(.snappy) { expanded = false }
     }
 
     var body: some View {
@@ -295,6 +308,8 @@ struct BottomPanel: View {
                     // the club and the close button stay at the top; the rest scrolls under them
                     CourtHeader(model: model, court: court, showClose: !model.hasVerticalBar)
                         .padding(.trailing, barInset)
+                        .contentShape(Rectangle())
+                        .simultaneousGesture(pull)
                     ScrollView {
                         VStack(alignment: .leading, spacing: 10) {
                             CourtSheet(model: model, court: court, showHeader: false, compact: model.hasVerticalBar)
@@ -304,14 +319,19 @@ struct BottomPanel: View {
                     }
                     // the scroll is as wide as the card, so the hours run to its edges and are not cut short of them
                     .padding(.horizontal, -20)
-                    // open, the card rises to a fixed line, like a sheet, and scrolls inside
-                    .containerRelativeFrame(.vertical) { height, _ in height * 0.6 }
+                    // open, the card rises to just under the top bar and scrolls inside
+                    .frame(maxHeight: .infinity, alignment: .top)
+                    .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in
+                        pulledPastTop(y)
+                    }
                 } else {
                     VStack(alignment: .leading, spacing: 8) {
                         CourtHeader(model: model, court: court, showClose: !model.hasVerticalBar)
                         CourtSheet(model: model, court: court, showHeader: false, compact: model.hasVerticalBar)
                     }
-                    .gesture(pull)
+                    .contentShape(Rectangle())
+                    // with the buttons inside still pressed by a tap: a finger that moves drags the card
+                    .simultaneousGesture(pull)
                 }
             }
             TimeControls(model: model)

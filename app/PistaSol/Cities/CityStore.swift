@@ -27,6 +27,8 @@ final class CityStore {
     private let packsRoot: URL
     /// The cities whose packs are on the phone.
     private var installed: Set<String> = []
+    /// The last place the phone reported, for a list that arrives after it.
+    @ObservationIgnored private var lastPoint: GeoPoint?
     private static let stagingPrefix = ".staging-"
     /// The list was fetched from the release at this launch (until then downloads wait: an old list's hashes fail).
     private(set) var indexIsFresh = false
@@ -98,8 +100,18 @@ final class CityStore {
     var currentCity: String? { model?.pack.manifest.city }
 
     /// Cities to list: those this app can read, the one shown first.
+    /// A city on the phone that the list no longer has keeps its row, from its own manifest: it can still be shown
+    /// and deleted (with no files listed, it is never downloaded again).
     var cities: [CityEntry] {
-        index.usable.sorted { ($0.id == currentCity ? 0 : 1, $0.name) < ($1.id == currentCity ? 0 : 1, $1.name) }
+        var list = index.usable
+        for id in installed.sorted() where !list.contains(where: { $0.id == id }) {
+            guard let dir = directory(for: id),
+                  let data = try? Data(contentsOf: dir.appending(path: "manifest.json")),
+                  let m = try? JSONDecoder().decode(PackManifest.self, from: data) else { continue }
+            list.append(CityEntry(id: m.city, name: m.name, version: m.version, packFormat: CityIndex.supportedPackFormat,
+                                  center: m.center, bbox: m.bbox, files: []))
+        }
+        return list.sorted { ($0.id == currentCity ? 0 : 1, $0.name) < ($1.id == currentCity ? 0 : 1, $1.name) }
     }
 
     /// The pack folder of a downloaded city.
@@ -163,6 +175,7 @@ final class CityStore {
     /// Where the person is: the city they are in comes up by itself when it is downloaded, and is offered when it
     /// is not. Once a visit to the app, and not after they picked a city themselves or while they are busy with something.
     func locationChanged(_ p: GeoPoint) {
+        lastPoint = p
         guard !locationHandled, !chosen, model?.isBusy != true, let here = index.city(at: p) else { return }
         locationHandled = true
         guard here.id != currentCity else { return }
@@ -348,6 +361,8 @@ final class CityStore {
         lastCheck = Date()
         index = fresh
         indexIsFresh = true
+        // a city new on the list may be the one the person stands in: the fix that came before the list is looked at again
+        if let p = lastPoint { locationChanged(p) }
         try? data.write(to: packsRoot.appending(path: "cities.json"))
     }
 
