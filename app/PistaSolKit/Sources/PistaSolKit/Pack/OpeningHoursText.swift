@@ -60,7 +60,7 @@ struct OpeningHoursRule {
     var timesSpec: String
     var weekdays: Set<Int>              // Monday = 0; empty for a rule on dates or holidays only
     var dates: [(month: Int, day: Int)] // a rule on dates ("Dec 25") wins over the weekday rules that day
-    var minutes: [(Int, Int)]           // opening ranges in minutes from midnight; empty when closed
+    var minutes: [(Int, Int)]           // opening ranges in minutes from midnight, past 24:00 into the night; empty when closed
 
     func applies(on day: Date, calendar: Calendar) -> Bool {
         if !dates.isEmpty {
@@ -125,7 +125,7 @@ func openingHoursRules(_ text: String) -> [OpeningHoursRule]? {
                 guard ends.count == 2, ends.allSatisfy({ $0.count == 2 && (0...24).contains($0[0]) && (0..<60).contains($0[1]) })
                 else { return nil }
                 let a = ends[0][0] * 60 + ends[0][1], b = ends[1][0] * 60 + ends[1][1]
-                minutes.append((a, b <= a ? 24 * 60 : b))
+                minutes.append((a, b <= a ? b + 24 * 60 : b))
             }
         }
         let rule = OpeningHoursRule(daysSpec: daysSpec, timesSpec: times, weekdays: weekdays, dates: dates, minutes: minutes)
@@ -181,6 +181,12 @@ public enum OpenStatus: Sendable, Equatable {
 
 public func openStatus(_ openingHours: String?, at moment: Date, timeZone: TimeZone) -> OpenStatus? {
     guard let intervals = openIntervals(openingHours, on: moment, timeZone: timeZone) else { return nil }
+    // the night of the day before: open until one in the morning
+    let midnight = localDayRange(containing: moment, timeZone: timeZone).start
+    if let night = openIntervals(openingHours, on: midnight.addingTimeInterval(-3600), timeZone: timeZone)?
+        .first(where: { $0.end > moment && $0.start < midnight }) {
+        return .open(until: night.end)
+    }
     if intervals.isEmpty { return .closedAllDay }
     if let now = intervals.first(where: { moment >= $0.start && moment < $0.end }) {
         // two ranges that meet ("08:00-14:00,14:00-22:00") read as one

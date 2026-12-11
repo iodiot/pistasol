@@ -67,7 +67,8 @@ struct CourtDetail: View {
     private func best(weather: ForecastDay?, club: Club?) -> BestTime? {
         guard let profile = model.selectedProfile else { return nil }
         let dayStart = localDayRange(containing: model.date, timeZone: model.timeZone).start
-        let from = Calendar.current.isDate(dayStart, equalTo: .now, toGranularity: .day) ? Date.now : dayStart
+        // today is the city's, whatever the phone's time zone
+        let from = dayStart == localDayRange(containing: .now, timeZone: model.timeZone).start ? Date.now : dayStart
         return bestTime(court: court, profile: profile, weather: weather, openingHours: club?.openingHours,
                         from: from, timeZone: model.timeZone)
     }

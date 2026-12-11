@@ -24,7 +24,12 @@ final class AppModel {
     let sceneCache: ShadowSceneCache
     let courtScenes: CourtSceneCache
     let weatherStore: WeatherStore
-    var date: Date
+    private var shown: ShownTime
+    /// The moment shown. Setting it is the person picking one; otherwise it runs with the clock.
+    var date: Date {
+        get { shown.date }
+        set { shown.pick(newValue) }
+    }
     var selectedCourtID: String?
     /// The card's frame on screen (a bottom card, or a side panel on wide screens); the map keeps the selected court clear of it.
     var panelFrame: CGRect = .zero
@@ -55,9 +60,15 @@ final class AppModel {
     var flyZoom: Double = 16.5
     /// Updated by the map on every camera change.
     var mapCentre: GeoPoint = GeoPoint(lon: 2.17, lat: 41.39)
+    /// The map's zoom, once it has moved.
+    var mapZoom: Double?
     var toast: String?
     /// The person is correcting the selected court's mistakes.
     var fixing = false
+    /// Something is open over the map, or the time slider is held: no moment to change the data under it.
+    var isBusy = false
+    /// Settings are open (from the map's tools, or the iPhone Duo's vertical bar).
+    var showSettings = false
     var outdoorOnly = false
     var litOnly = false
     var publicOnly = false
@@ -110,10 +121,37 @@ final class AppModel {
             : defaults.string(forKey: "PSFakeWeather").map { FakeWeatherProvider(kind: $0) } ?? WeatherKitProvider()
         weatherStore = WeatherStore(provider: provider, fallback: offline ? nil : OpenMeteoProvider(),
                                     airClient: AirClient(offline: offline))
-        date = (launchArguments ? Self.launchDate(defaults.string(forKey: "PSDate"), timeZone: pack.timeZone) : nil) ?? .now
+        shown = (launchArguments ? Self.launchDate(defaults.string(forKey: "PSDate"), timeZone: pack.timeZone) : nil)
+            .map(ShownTime.init(fixed:)) ?? ShownTime(now: .now)
         let camera = launchArguments ? defaults.string(forKey: "PSCamera")?.split(separator: ",").compactMap { Double($0) } : nil
         initialCamera = camera?.count == 3 ? (camera![0], camera![1], camera![2]) : nil
         selectedCourtID = launchArguments ? defaults.string(forKey: "PSCourt") : nil
+    }
+
+    // MARK: - The time
+
+    func showNow() { shown.showNow(.now) }
+
+    /// The clock moved on.
+    func tick() { if !isScrubbing { shown.tick(now: .now) } }
+
+    func left() { shown.left(at: .now) }
+    func cameBack() { shown.cameBack(at: .now) }
+
+    /// Another city: the same day and hour.
+    func takeTime(from old: AppModel) { shown = old.shown }
+
+    /// A newer pack of the same city: everything stays as the person has it.
+    func takePlace(of old: AppModel) {
+        takeTime(from: old)
+        outdoorOnly = old.outdoorOnly
+        litOnly = old.litOnly
+        publicOnly = old.publicOnly
+        if let id = old.selectedCourtID, courts.contains(where: { $0.id == id }) {
+            selectedCourtID = id
+            cardExpanded = old.cardExpanded
+        }
+        if let zoom = old.mapZoom { initialCamera = (old.mapCentre.lon, old.mapCentre.lat, zoom) }
     }
 
     /// Parses "2026-12-21T10:00" as local time in the city's time zone.

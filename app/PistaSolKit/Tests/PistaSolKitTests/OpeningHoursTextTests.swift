@@ -65,3 +65,22 @@ let pompeia = "Mo-Fr 08:00-22:30; Sa,Su,PH 08:00-22:00; Jan 01,Dec 25 off"
     #expect(at("2026-12-25T12:00") == .closedAllDay)
     #expect(openStatus("by appointment", at: AppLike.local("2026-12-10T12:00"), timeZone: madrid) == nil)
 }
+
+@Test func openPastMidnight() {
+    let hours = "Mo-Fr 07:00-00:30; Sa 08:00-21:00"
+    func at(_ s: String) -> OpenStatus? { openStatus(hours, at: AppLike.local(s), timeZone: madrid) }
+    #expect(at("2026-12-14T23:50") == .open(until: AppLike.local("2026-12-15T00:30")))   // a Monday
+    #expect(at("2026-12-15T00:10") == .open(until: AppLike.local("2026-12-15T00:30")))
+    #expect(at("2026-12-15T00:40") == .closed(opensAt: AppLike.local("2026-12-15T07:00")))
+    #expect(at("2026-12-19T00:10") == .open(until: AppLike.local("2026-12-19T00:30")))   // Friday's night, on Saturday
+    #expect(at("2026-12-20T12:00") == .closedAllDay)                                     // Sunday
+    #expect(at("2026-12-14T00:10") == .closed(opensAt: AppLike.local("2026-12-14T07:00")))   // Sunday had no night
+}
+
+@Test func theFirstOfSeveralPhones() {
+    #expect(callablePhone("+34917388100;+34917388121") == "+34917388100")
+    #expect(callablePhone("+34 918602199;+34 630 866834") == "+34918602199")
+    #expect(callablePhone("917 388 100 / 917 388 121") == "917388100")
+    #expect(callablePhone("+34 (93) 123-45-67") == "+34931234567")
+    #expect(callablePhone("ask at the bar") == nil)
+}

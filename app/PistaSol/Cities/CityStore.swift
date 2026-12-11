@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import Network
 import Observation
 import PistaSolKit
 
@@ -8,7 +9,7 @@ import PistaSolKit
 /// No city ships inside the app: every city's pack is downloaded from the project's GitHub release into
 /// Application Support and checked against the list's SHA-256 before it is used, so the data can change without a
 /// new app version. At launch the list is fetched again and installed cities with a newer pack update themselves,
-/// downloading only the files that changed.
+/// downloading only the files that changed, on Wi-Fi: over a mobile network the person is told and decides.
 @Observable @MainActor
 final class CityStore {
     static let remoteIndexURL = URL(string: "https://github.com/iodiot/pistasol/releases/download/city-packs/cities.json")!
@@ -32,7 +33,16 @@ final class CityStore {
     private(set) var checking = false
     /// They asked, and nothing newer was found.
     private(set) var foundNothingNew = false
+    /// When the list was last fetched.
     private var lastCheck: Date?
+    private var starting = false
+    private let network = NWPathMonitor()
+    /// Wi-Fi or a cable, and not in Low Data Mode: a city's new data may be downloaded unasked.
+    private var networkIsFree = false
+    /// Cities whose update failed by itself, and when to try again.
+    private var retryAt: [String: Date] = [:]
+    /// A newer pack of the city on screen is on the phone; it shows once nothing is open over the map.
+    private var newDataWaits: String?
     private var locationHandled = false
     /// Where the person was when their city came up or was offered: the map opens there.
     private var here: GeoPoint?
@@ -44,12 +54,27 @@ final class CityStore {
                                                      appropriateFor: nil, create: true)) ?? FileManager.default.temporaryDirectory
         packsRoot = support.appending(path: "Packs", directoryHint: .isDirectory)
         try? FileManager.default.createDirectory(at: packsRoot, withIntermediateDirectories: true)
+        // what can be downloaded again has no place in the iPhone's backup
+        var root = packsRoot, values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try? root.setResourceValues(values)
         index = Self.cachedIndex(packsRoot) ?? Self.bundledIndex() ?? CityIndex(format: 1, cities: [])
 
         // the city shown last time, else any city on the phone; with none, the first launch asks for one
         let saved = UserDefaults.standard.string(forKey: "PSCity")
         let first = saved.flatMap { directory(for: $0) } ?? index.cities.lazy.compactMap { self.directory(for: $0.id) }.first
         if let first { model = AppModel.load(directory: first, launchArguments: true) }
+
+        network.pathUpdateHandler = { [weak self] path in
+            let on = path.status == .satisfied, free = on && !path.isExpensive && !path.isConstrained
+            Task { @MainActor in
+                guard let self else { return }
+                self.networkIsFree = free
+                // the connection is back: what could not be done without it
+                if on { await self.start() }
+            }
+        }
+        network.start(queue: .main)
     }
 
     // MARK: - What is where
@@ -79,7 +104,7 @@ final class CityStore {
 
     /// A newer pack of the city on screen: on its way, or waiting when its download failed.
     var currentUpdate: CityEntry? {
-        guard indexIsFresh, let manifest = model?.pack.manifest else { return nil }
+        guard indexIsFresh, let manifest = model?.pack.manifest, newDataWaits != manifest.city else { return nil }
         return index.usable.first { $0.id == manifest.city && packVersion(manifest.version, isOlderThan: $0.version) }
     }
 
@@ -90,13 +115,25 @@ final class CityStore {
         if chosenByPerson { chosen = true }
         guard id != currentCity, let dir = directory(for: id),
               let next = AppModel.load(directory: dir, launchArguments: false) else { return }
-        if let old = model { next.date = old.date }
+        if let old = model { next.takeTime(from: old) }
         // the person is in this city: the map opens on them
         if let p = here, index.usable.first(where: { $0.id == id })?.contains(p) == true {
             next.initialCamera = (p.lon, p.lat, 15)
         }
+        newDataWaits = nil
         model = next
         UserDefaults.standard.set(id, forKey: "PSCity")
+    }
+
+    /// The newer data of the city on screen, once there is nothing open that it would close: with the same court, place
+    /// on the map, time and filters.
+    func showNewData() {
+        guard let id = newDataWaits, id == currentCity, let old = model, !old.isBusy, let dir = directory(for: id),
+              let next = AppModel.load(directory: dir, launchArguments: false) else { return }
+        newDataWaits = nil
+        next.takePlace(of: old)
+        next.toast = String(localized: "\(next.pack.manifest.name): new data is here", bundle: .app)
+        model = next
     }
 
     /// Where the person is: the city they are in comes up by itself when it is downloaded, and is offered when it
@@ -116,11 +153,15 @@ final class CityStore {
 
     // MARK: - Downloads
 
-    /// Downloads a city's pack and shows it when `thenShow`.
-    func download(_ entry: CityEntry, thenShow: Bool) async {
-        guard progress[entry.id] == nil else { return }
-        progress[entry.id] = 0
+    /// Downloads a city's pack and shows it when `thenShow`. `unasked`: an update by itself, which keeps off a mobile
+    /// network and says nothing when it fails.
+    func download(_ listed: CityEntry, thenShow: Bool, unasked: Bool = false) async {
+        guard progress[listed.id] == nil else { return }
+        progress[listed.id] = 0
         failed = nil
+        // an old list's files are not there any more
+        if !indexIsFresh { await refreshIndex() }
+        let entry = index.usable.first { $0.id == listed.id } ?? listed
         let staging = packsRoot.appending(path: ".staging-\(entry.id)", directoryHint: .isDirectory)
         let final = packsRoot.appending(path: entry.id, directoryHint: .isDirectory)
         let fm = FileManager.default
@@ -137,7 +178,7 @@ final class CityStore {
             var done = 0
             for file in fetch {
                 let base = done
-                try await Self.fetch(file, to: staging.appending(path: file.name)) { [weak self] written in
+                try await Self.fetch(file, to: staging.appending(path: file.name), anyNetwork: !unasked) { [weak self] written in
                     await MainActor.run { self?.progress[entry.id] = Double(base + written) / total }
                 }
                 done += file.bytes
@@ -146,20 +187,23 @@ final class CityStore {
             try? fm.removeItem(at: final)
             try fm.moveItem(at: staging, to: final)
             progress[entry.id] = nil
+            retryAt[entry.id] = nil
             if entry.id == currentCity {
-                // a newer pack of the city on screen: show it, on the same day and hour
-                if let next = AppModel.load(directory: final, launchArguments: false) {
-                    if let old = model { next.date = old.date }
-                    next.toast = String(localized: "\(entry.name): new data is here", bundle: .app)
-                    model = next
-                }
+                newDataWaits = entry.id
+                showNewData()
             } else if thenShow || model == nil {
                 show(entry.id)
             }
         } catch {
             try? fm.removeItem(at: staging)
             progress[entry.id] = nil
-            failed = entry.id
+            if unasked { retryAt[entry.id] = Date().addingTimeInterval(15 * 60) } else { failed = entry.id }
+            // not the file on the list: the data changed since, and the next try needs the new list
+            if (error as? URLError)?.code == .cannotDecodeContentData {
+                lastCheck = nil
+                indexIsFresh = false
+                if model == nil { await refreshIndex() }
+            }
         }
     }
 
@@ -188,9 +232,12 @@ final class CityStore {
     }
 
     /// Streams a file to disk, hashing it on the way, and fails when the hash is not the list's.
-    nonisolated private static func fetch(_ file: PackFile, to dest: URL,
+    nonisolated private static func fetch(_ file: PackFile, to dest: URL, anyNetwork: Bool,
                                           progress: @Sendable (Int) async -> Void) async throws {
-        let (bytes, response) = try await URLSession.shared.bytes(from: file.url)
+        var request = URLRequest(url: file.url)
+        request.allowsExpensiveNetworkAccess = anyNetwork
+        request.allowsConstrainedNetworkAccess = anyNetwork
+        let (bytes, response) = try await URLSession.shared.bytes(for: request)
         if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
             throw URLError(.badServerResponse)
         }
@@ -224,21 +271,21 @@ final class CityStore {
 
     // MARK: - The list of cities
 
-    /// At launch and when the app comes back after a while: the newest list, then installed cities that have a
-    /// newer pack update themselves.
+    /// At launch, when the app comes back and when the connection does: the newest list, unless it was fetched a short
+    /// while ago, then installed cities that have a newer pack update themselves.
     func start(force: Bool = false) async {
-        if !force, let last = lastCheck, Date().timeIntervalSince(last) < 6 * 3600 { return }
-        lastCheck = Date()
-        await refreshIndex()
+        guard !starting else { return }
+        starting = true
+        defer { starting = false }
+        if force || lastCheck.map({ Date().timeIntervalSince($0) > 6 * 3600 }) ?? true { await refreshIndex() }
         await updateInstalled()
     }
 
-    /// From Settings: looks for new data now, and downloads what there is.
+    /// From Settings: looks for new data now, and on Wi-Fi downloads what there is.
     func checkForNewData() async {
         guard !checking else { return }
         checking = true
         foundNothingNew = false
-        lastCheck = Date()
         await refreshIndex()
         checking = false
         foundNothingNew = !indexFailed && currentUpdate == nil
@@ -246,7 +293,7 @@ final class CityStore {
     }
 
     private func updateInstalled() async {
-        guard indexIsFresh else { return }
+        guard indexIsFresh, networkIsFree else { return }
         var installed: [String: String] = [:]
         for entry in index.usable {
             if let dir = directory(for: entry.id), let pack = try? CityPack(directory: dir) {
@@ -254,7 +301,8 @@ final class CityStore {
             }
         }
         for entry in index.updates(installed: installed) where progress[entry.id] == nil {
-            await download(entry, thenShow: false)
+            if let wait = retryAt[entry.id], wait > Date() { continue }
+            await download(entry, thenShow: false, unasked: true)
         }
     }
 
@@ -273,6 +321,7 @@ final class CityStore {
             return
         }
         indexFailed = false
+        lastCheck = Date()
         index = fresh
         indexIsFresh = true
         try? data.write(to: packsRoot.appending(path: "cities.json"))

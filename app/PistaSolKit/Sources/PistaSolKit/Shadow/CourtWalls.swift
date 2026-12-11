@@ -33,7 +33,7 @@ public func courtWallSegments(court: Court, projection: LocalProjection) -> [Wal
     guard court.hasReliableOrientation, let bearing = court.bearingDeg else { return [] }
     let (u, v) = courtAxes(bearingDeg: bearing)
     let centre = courtCentre(court, projection: projection)
-    let halfL = nominalCourtLengthM / 2, halfW = nominalCourtWidthM / 2
+    let halfL = (court.lengthM ?? nominalCourtLengthM) / 2, halfW = (court.widthM ?? nominalCourtWidthM) / 2
     var walls: [WallSegment] = []
     for sign in [-1.0, 1.0] {                       // end A (-1) and end B (+1)
         let end = centre + u * (sign * halfL)

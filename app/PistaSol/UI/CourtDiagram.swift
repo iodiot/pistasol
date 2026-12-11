@@ -11,15 +11,19 @@ struct CourtDiagramView: View {
     var calmKmh: Double? = nil
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    /// A single court is narrower: 6 m to 10.
+    private var isSingle: Bool { diagram.map { $0.widthM < 8 } ?? false }
+
     /// The court's rectangle inside a diagram of this size.
-    private static func courtRect(_ size: CGSize) -> CGRect {
-        CGRect(origin: .zero, size: size).insetBy(dx: size.width * 0.09, dy: size.height * 0.13)
+    private static func courtRect(_ size: CGSize, single: Bool) -> CGRect {
+        let court = CGRect(origin: .zero, size: size).insetBy(dx: size.width * 0.09, dy: size.height * 0.13)
+        return single ? court.insetBy(dx: 0, dy: court.height * 0.2) : court
     }
 
     /// The wind arrow across the court centre, in the direction the wind blows, kept inside the court at any angle
     /// (the margin leaves room for the arrowhead and its halo). `d` is the unit direction.
-    private static func windArrow(_ size: CGSize, deg: Double) -> (tail: CGPoint, tip: CGPoint, d: CGPoint, len: CGFloat) {
-        let court = courtRect(size)
+    private static func windArrow(_ size: CGSize, deg: Double, single: Bool) -> (tail: CGPoint, tip: CGPoint, d: CGPoint, len: CGFloat) {
+        let court = courtRect(size, single: single)
         let a = deg * .pi / 180
         let d = CGPoint(x: cos(a), y: sin(a))
         let margin: CGFloat = 12
@@ -38,7 +42,7 @@ struct CourtDiagramView: View {
                 if let w = windRelativeDeg, !reduceMotion {
                     TimelineView(.animation(minimumInterval: 1.0 / 30)) { timeline in
                         Canvas { ctx, size in
-                            let arrow = Self.windArrow(size, deg: w)
+                            let arrow = Self.windArrow(size, deg: w, single: isSingle)
                             let back = CGPoint(x: arrow.tip.x - arrow.d.x * 9, y: arrow.tip.y - arrow.d.y * 9)
                             var shaft = Path()
                             shaft.move(to: arrow.tail); shaft.addLine(to: back)
@@ -60,9 +64,11 @@ struct CourtDiagramView: View {
         Canvas { ctx, size in
             // the court sits inside a margin; the sun travels on an ellipse in that margin, never outside the frame
             let sunR: CGFloat = max(6, size.height * 0.05)
-            let court = Self.courtRect(size)
-            let sx = court.width / 20, sy = court.height / 10
-            func pt(_ p: LocalPoint) -> CGPoint { CGPoint(x: court.midX + p.x * sx, y: court.midY + p.y * sy) }
+            let court = Self.courtRect(size, single: isSingle)
+            // the court's own metres to the drawing's points, and the lines at their places on a 20 m court
+            let mx = court.width / (diagram?.lengthM ?? nominalCourtLengthM), my = court.height / (diagram?.widthM ?? nominalCourtWidthM)
+            let sx = court.width / 20
+            func pt(_ p: LocalPoint) -> CGPoint { CGPoint(x: court.midX + p.x * mx, y: court.midY + p.y * my) }
             func path(_ ring: [LocalPoint]) -> Path {
                 var path = Path()
                 path.addLines(ring.map(pt))
@@ -105,7 +111,7 @@ struct CourtDiagramView: View {
             ctx.draw(Text("A").font(StyleE.serif(letter, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.minX + backZone, y: court.midY))
             ctx.draw(Text("B").font(StyleE.serif(letter, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.maxX - backZone, y: court.midY))
             if let w = windRelativeDeg {
-                let (tail, tip, d, len) = Self.windArrow(size, deg: w)
+                let (tail, tip, d, len) = Self.windArrow(size, deg: w, single: isSingle)
                 var arrow = Path()
                 arrow.move(to: tail); arrow.addLine(to: tip)
                 let back = CGPoint(x: tip.x - d.x * 9, y: tip.y - d.y * 9)

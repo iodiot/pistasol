@@ -217,9 +217,17 @@ func labels(_ iv: [(start: Date, end: Date)]?) -> [String]? {
     #expect(labels(openIntervals("Mo-Su 08:00-23:00; Sa 09:00-14:00", on: sat, timeZone: madrid)) == ["09:00-14:00"])
 }
 
-@Test func closingAfterMidnightRunsToTheEndOfTheDay() {
+@Test func closingAfterMidnightRunsIntoTheNextDay() throws {
     let mon = AppLike.local("2026-06-15T12:00")
-    #expect(labels(openIntervals("Mo-Su 07:00-01:00", on: mon, timeZone: madrid)) == ["07:00-00:00"])
+    let late = try #require(openIntervals("Mo-Su 07:00-01:00", on: mon, timeZone: madrid))
+    #expect(labels(late) == ["07:00-01:00"])
+    #expect(late[0].end == AppLike.local("2026-06-16T01:00"))
+}
+
+@Test func hoursFollowTheClockOnTheDayItChanges() {
+    // 28 March 2027: the clocks go forward at 02:00
+    let day = AppLike.local("2027-03-28T12:00")
+    #expect(labels(openIntervals("Mo-Su 08:00-22:00", on: day, timeZone: madrid)) == ["08:00-22:00"])
 }
 
 @Test func offMeansClosedAndUnknownSyntaxMeansUnknown() {

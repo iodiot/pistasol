@@ -27,6 +27,9 @@ public struct CourtDiagram: Sendable {
     /// Sun azimuth relative to the court axis A→B, 0…360 (0 = sun beyond end B).
     public var sunRelativeDeg: Double
     public var sunAltitudeDeg: Double
+    /// The court's size: 20 by 10, a single court 6 wide.
+    public var lengthM: Double
+    public var widthM: Double
 }
 
 public func courtDiagram(court: Court, scene: ShadowScene, shadowSet: ShadowSet, sun: SunPosition) -> CourtDiagram? {
@@ -39,14 +42,7 @@ public func courtDiagram(court: Court, scene: ShadowScene, shadowSet: ShadowSet,
     }
     let reach = 40.0
     let near = LocalBox([centre - LocalPoint(x: reach, y: reach), centre + LocalPoint(x: reach, y: reach)])
-    let falls = shadowFallsOnCourt(court, scene: scene, shadowSet: shadowSet)
-    var city: [[LocalPoint]] = []
-    for i in shadowSet.polygons.indices {
-        let b = shadowSet.boxes[i]
-        guard b.maxX >= near.minX, b.minX <= near.maxX, b.maxY >= near.minY, b.minY <= near.maxY else { continue }
-        guard falls(i) else { continue }
-        city.append(shadowSet.polygons[i].map(toCourt))
-    }
+    let city = shadowsFalling(on: court, within: near, scene: scene, shadowSet: shadowSet, sun: sun).map { $0.map(toCourt) }
     let walls = courtWallSegments(court: court, projection: scene.projection)
         .compactMap { wallShadowPolygon($0, sun: sun) }.map { $0.map(toCourt) }
     var rel = (sun.azimuthDeg - bearing).truncatingRemainder(dividingBy: 360)
@@ -54,5 +50,6 @@ public func courtDiagram(court: Court, scene: ShadowScene, shadowSet: ShadowSet,
     let shade = courtShade(court: court, scene: scene, shadowSet: shadowSet, sun: sun).map { shape in
         SoftShadeShape(outer: shape.outer.map(toCourt), holes: shape.holes.map { $0.map(toCourt) })
     }
-    return CourtDiagram(cityShadows: city, wallShadows: walls, shade: shade, sunRelativeDeg: rel, sunAltitudeDeg: sun.altitudeDeg)
+    return CourtDiagram(cityShadows: city, wallShadows: walls, shade: shade, sunRelativeDeg: rel, sunAltitudeDeg: sun.altitudeDeg,
+                        lengthM: court.lengthM ?? nominalCourtLengthM, widthM: court.widthM ?? nominalCourtWidthM)
 }

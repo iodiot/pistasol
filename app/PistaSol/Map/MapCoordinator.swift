@@ -92,6 +92,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         if lastDate != model.date || lastSelection != model.selectedCourtID || lastFilters != filterKey {
             lastDate = model.date
             lastSelection = model.selectedCourtID
+            if lastFilters != filterKey { updatePlaceLabels() }   // the numbers of the courts that come and go
             lastFilters = filterKey
             scheduleRefresh()
         }
@@ -138,7 +139,10 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
 
     nonisolated func mapView(_ mapView: MLNMapView, regionDidChangeAnimated animated: Bool) {
         MainActor.assumeIsolated {
-            if let c = self.mapView?.centerCoordinate { model.mapCentre = GeoPoint(lon: c.longitude, lat: c.latitude) }
+            if let map = self.mapView {
+                model.mapCentre = GeoPoint(lon: map.centerCoordinate.longitude, lat: map.centerCoordinate.latitude)
+                model.mapZoom = map.zoomLevel
+            }
             updatePlaceLabels()
             scheduleRefresh()
         }
@@ -674,7 +678,7 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         var numbers: [CourtNumberLabel] = []
         if map.zoomLevel >= Self.courtNumberZoom {
             let b = map.visibleCoordinateBounds
-            for court in model.courts {
+            for court in model.visibleCourts {
                 guard let number = court.number,
                       court.center.lat >= b.sw.latitude, court.center.lat <= b.ne.latitude,
                       court.center.lon >= b.sw.longitude, court.center.lon <= b.ne.longitude else { continue }

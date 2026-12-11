@@ -112,7 +112,7 @@ struct CourtSheet: View {
             if let site = club?.website, let url = URL(string: site) {
                 ActionButton(title: "Website", icon: "globe", url: url)
             }
-            if let phone = club?.phone?.filter({ "+0123456789".contains($0) }), !phone.isEmpty, let url = URL(string: "tel:\(phone)") {
+            if let phone = club?.phone.flatMap(callablePhone), let url = URL(string: "tel:\(phone)") {
                 ActionButton(title: "Call", icon: "phone.fill", url: url)
             }
             if let link = club?.playtomicURL, let url = URL(string: link) {

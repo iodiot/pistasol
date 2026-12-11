@@ -60,6 +60,7 @@ public struct LocalBox: Sendable {
         }
         minX = lo.x; maxX = hi.x; minY = lo.y; maxY = hi.y
     }
+    public func meets(_ b: LocalBox) -> Bool { maxX >= b.minX && minX <= b.maxX && maxY >= b.minY && minY <= b.maxY }
     public func contains(_ p: LocalPoint) -> Bool { p.x >= minX && p.x <= maxX && p.y >= minY && p.y <= maxY }
 }
 

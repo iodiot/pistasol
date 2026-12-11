@@ -280,3 +280,56 @@ let podium = [building("podium-north", x0: -15, y0: -2, x1: 15, y1: 15, height: 
     let s = courtSunState(court: openCourt(bearing: 0), scene: low, sun: sun, at: .now, sunset: nil)
     #expect(s.shadedShare > 0.3 && s.sunInEyes == .a)
 }
+
+// MARK: courts on roofs, and single courts
+
+/// A court on a 16 m roof that reaches 20 m around it.
+let highRoof = building("roof", x0: -20, y0: -20, x1: 20, y1: 20, height: 16)
+
+@Test func aNeighbourShadesARooftopCourtOnlyByWhatRisesAboveIt() throws {
+    // 3 m higher, 10 m south of the court: at 30° its shade is 5 m long and stops short of the court
+    let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 30)
+    let scene = ShadowScene(buildings: [highRoof, building("b", x0: -20, y0: -40, x1: 20, y1: -20, height: 19)], trees: [], origin: origin)
+    let set = scene.shadowSet(sun: sun)
+    #expect(courtSunState(court: openCourt(), scene: scene, sun: sun, at: .now, sunset: nil).shadedShare == 0)
+    #expect(courtSunState(court: openCourt(), scene: scene, shadowSet: set, sun: sun, at: .now, sunset: nil).shadedShare == 0)
+    #expect(courtShadePolygons(court: openCourt(), scene: scene, shadowSet: set, sun: sun).isEmpty)
+    let diagram = try #require(courtDiagram(court: openCourt(), scene: scene, shadowSet: set, sun: sun))
+    #expect(!diagram.cityShadows.contains { contains($0, LocalPoint(x: -9, y: 0)) })
+    // 14 m higher: 24 m of shade, over the whole court
+    let tall = ShadowScene(buildings: [highRoof, building("b", x0: -20, y0: -40, x1: 20, y1: -20, height: 30 + 10)], trees: [], origin: origin)
+    #expect(courtSunState(court: openCourt(), scene: tall, sun: sun, at: .now, sunset: nil).exposure == .shade)
+}
+
+@Test func aTreeInTheStreetDoesNotShadeARooftopCourt() {
+    let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 30)
+    let tree = TreeCanopy(id: "t", center: proj.unproject(LocalPoint(x: 0, y: -14)), heightM: 9, canopyRadiusM: 4)
+    let onTheRoof = ShadowScene(buildings: [highRoof], trees: [tree], origin: origin)
+    #expect(courtSunState(court: openCourt(), scene: onTheRoof, sun: sun, at: .now, sunset: nil).shadedShare == 0)
+    let onTheGround = ShadowScene(buildings: [], trees: [tree], origin: origin)
+    #expect(courtSunState(court: openCourt(), scene: onTheGround, sun: sun, at: .now, sunset: nil).shadedShare > 0)
+}
+
+/// A single court: as long as any, 6 m wide.
+func singleCourt() -> Court {
+    let ring = [LocalPoint(x: -3, y: -10), LocalPoint(x: 3, y: -10), LocalPoint(x: 3, y: 10), LocalPoint(x: -3, y: 10)]
+    var c = openCourt()
+    c.polygon = ring.map(proj.unproject)
+    c.lengthM = 20; c.widthM = 6
+    return c
+}
+
+@Test func aSingleCourtsWallsStandOnItsEdges() {
+    let walls = courtWallSegments(court: singleCourt(), projection: proj)
+    #expect(walls.allSatisfy { abs($0.a.x) <= 3.001 && abs($0.b.x) <= 3.001 })
+    #expect(walls.contains { abs(abs($0.a.x) - 3) < 0.01 && $0.heightM == sideGlassHeightM })
+}
+
+@Test func theDiagramSaysHowBigTheCourtIs() throws {
+    let sun = SunPosition(azimuthDeg: 180, altitudeDeg: 30)
+    let set = emptyScene.shadowSet(sun: sun)
+    let single = try #require(courtDiagram(court: singleCourt(), scene: emptyScene, shadowSet: set, sun: sun))
+    #expect(single.lengthM == 20 && single.widthM == 6)
+    let double = try #require(courtDiagram(court: openCourt(), scene: emptyScene, shadowSet: set, sun: sun))
+    #expect(double.lengthM == 20 && double.widthM == 10)
+}

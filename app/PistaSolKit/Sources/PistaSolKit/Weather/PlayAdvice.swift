@@ -84,7 +84,7 @@ public struct BestTime: Sendable, Equatable {
 
 /// Opening intervals on the local day of `day` for common OSM `opening_hours` values:
 /// "Mo-Fr 08:00-23:00; Sa-Su 09:00-14:30, 16:30-21:30", "Sa,Su off", "24/7", "08:00-22:00".
-/// Later rules override earlier ones for the same weekday; a closing time past midnight runs to the end of the day.
+/// Later rules override earlier ones for the same weekday; a closing time past midnight is on the next day.
 /// Returns [] when closed that day and nil when the value cannot be read (callers treat it as always open).
 public func openIntervals(_ openingHours: String?, on day: Date, timeZone: TimeZone) -> [(start: Date, end: Date)]? {
     guard let text = openingHours?.trimmingCharacters(in: .whitespaces), !text.isEmpty,
@@ -94,8 +94,12 @@ public func openIntervals(_ openingHours: String?, on day: Date, timeZone: TimeZ
     let dayStart = cal.startOfDay(for: day)
     let dayEnd = cal.date(byAdding: .day, value: 1, to: dayStart)!
     guard let today = rules.last(where: { $0.applies(on: day, calendar: cal) }) else { return [] }
-    return today.minutes.map { (dayStart.addingTimeInterval(Double($0.0) * 60),
-                                min(dayEnd, dayStart.addingTimeInterval(Double($0.1) * 60))) }
+    // by the clock, not by minutes run since midnight: the two differ on the days the clocks change
+    func clock(_ minutes: Int) -> Date {
+        let of = minutes < 24 * 60 ? dayStart : dayEnd, m = minutes % (24 * 60)
+        return cal.date(bySettingHour: m / 60, minute: m % 60, second: 0, of: of) ?? of.addingTimeInterval(Double(m) * 60)
+    }
+    return today.minutes.map { (clock($0.0), clock($0.1)) }
 }
 
 /// The best time to play from max(from, 08:00) to 22:00 local, while the club is open (when known) and there is light

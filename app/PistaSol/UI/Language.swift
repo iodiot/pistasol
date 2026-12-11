@@ -25,6 +25,23 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         AppLanguage(rawValue: UserDefaults.standard.string(forKey: storageKey) ?? "") ?? .system
     }
 
+    /// The language to start in. The iPhone's Settings have a choice of language for the app too, which the system
+    /// keeps where the app keeps its own: whichever was made last holds.
+    static func atLaunch() -> AppLanguage {
+        let defaults = UserDefaults.standard
+        let stored = Bundle.main.bundleIdentifier.flatMap(defaults.persistentDomain(forName:)) ?? [:]
+        let inSettings = (stored["AppleLanguages"] as? [String])?.first.map { String($0.prefix(2)) }
+        var language = current
+        // an app's own choice is written to both: when the two differ, the iPhone's is the newer
+        if language != .system, language.rawValue == stored[storageKey] as? String, inSettings != language.rawValue {
+            language = .system
+            defaults.set(language.rawValue, forKey: storageKey)
+        }
+        // following the iPhone, the app has started in the right language already
+        if language != .system { language.apply() }
+        return language
+    }
+
     /// Locale for formatting dates and numbers in the chosen language.
     var locale: Locale { self == .system ? .autoupdatingCurrent : Locale(identifier: rawValue) }
 

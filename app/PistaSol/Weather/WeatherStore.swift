@@ -19,6 +19,12 @@ final class WeatherStore {
     /// Keys whose weather came from the Open-Meteo fallback (shown with Open-Meteo credit instead of Apple Weather).
     private(set) var fromOpenMeteo: Set<String> = []
     private var failedAt: [String: Date] = [:]
+    private var loadedAt: [String: Date] = [:]
+    private var underWay: Set<String> = []
+    /// A forecast this old is fetched again, the old one showing meanwhile.
+    private static let freshFor: TimeInterval = 3600
+    /// After a failure, not before this.
+    private static let retryAfter: TimeInterval = 120
     private let provider: any WeatherProvider
     private let fallback: (any WeatherProvider)?
     private let airClient: AirClient
@@ -38,26 +44,38 @@ final class WeatherStore {
     func isOpenMeteo(place: String, day: Date, timeZone: TimeZone) -> Bool { fromOpenMeteo.contains(Self.key(place, day, timeZone)) }
     func airQuality(place: String, day: Date, timeZone: TimeZone) -> [AirQuality] { air[Self.key(place, day, timeZone)] ?? [] }
 
-    /// Loads once per place and day; call freely from views.
+    /// Loads a place's day, and loads it again once the forecast is old or did not come; call freely.
     func load(place: String, at location: GeoPoint, day: Date, timeZone: TimeZone) {
         let key = Self.key(place, day, timeZone)
-        if let s = weather[key], s != .failed { return }
-        if let failed = failedAt[key], Date().timeIntervalSince(failed) < 600 { return }
-        weather[key] = .loading
+        guard !underWay.contains(key) else { return }
+        if let failed = failedAt[key], Date().timeIntervalSince(failed) < Self.retryAfter { return }
+        if case .loaded? = weather[key] {
+            if let at = loadedAt[key], Date().timeIntervalSince(at) < Self.freshFor { return }
+        } else {
+            weather[key] = .loading
+        }
+        underWay.insert(key)
         let provider = provider, fallback = fallback, airClient = airClient
         Task {
+            defer { underWay.remove(key) }
             do {
                 let w = try await provider.day(for: location, day: day, timeZone: timeZone)
                 weather[key] = .loaded(w)
+                loadedAt[key] = Date()
+                failedAt[key] = nil
+                fromOpenMeteo.remove(key)
                 log.notice("weather loaded \(place, privacy: .public) hours=\(w?.hours.count ?? 0)")
             } catch {
                 log.error("weather failed \(place, privacy: .public): \(String(describing: error), privacy: .public)")
                 if let fallback, let w = try? await fallback.day(for: location, day: day, timeZone: timeZone) {
                     fromOpenMeteo.insert(key)
                     weather[key] = .loaded(w)
+                    loadedAt[key] = Date()
+                    failedAt[key] = nil
                     log.notice("weather from Open-Meteo \(place, privacy: .public)")
                 } else {
-                    weather[key] = .failed
+                    // a forecast an hour or two old is better than none
+                    if case .loaded? = weather[key] {} else { weather[key] = .failed }
                     failedAt[key] = Date()
                 }
             }

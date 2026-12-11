@@ -3,7 +3,6 @@ import SwiftUI
 
 struct TopBar: View {
     @Bindable var model: AppModel
-    @Binding var language: AppLanguage
     @Binding var showSearch: Bool
     @Binding var showCities: Bool
     @Binding var showDate: Bool
@@ -44,7 +43,7 @@ struct TopBar: View {
     }
 
     private var toolsGroup: some View {
-        MapToolsGroup(model: model, language: $language, withLocate: tools != .hangingLocateFloats)
+        MapToolsGroup(model: model, withLocate: tools != .hangingLocateFloats)
     }
 
     /// Search and the city in one capsule: the magnifier finds a court, the name opens the city.
@@ -133,7 +132,6 @@ struct TopBar: View {
 /// the time.
 struct MapToolsGroup: View {
     @Bindable var model: AppModel
-    @Binding var language: AppLanguage
     var withLocate = false
 
     var body: some View {
@@ -144,7 +142,7 @@ struct MapToolsGroup: View {
             }
             FiltersButton(model: model, plain: true)
             divider
-            SettingsButton(language: $language, plain: true)
+            SettingsButton(model: model, plain: true)
         }
         .background(Capsule().fill(Color(StyleE.sheet).opacity(0.96)))
         .shadow(color: .black.opacity(0.08), radius: 4, y: 1)
@@ -266,7 +264,7 @@ struct DateSheet: View {
 
     var body: some View {
         CardHeader("Day", accessory: {
-            Button("Now") { model.date = .now; card.close() }.font(StyleE.serif(16, bold: true))
+            Button("Now") { model.showNow(); card.close() }.font(StyleE.serif(16, bold: true))
         })
         CardScroll {
             DatePicker("Day", selection: dayBinding, displayedComponents: .date)

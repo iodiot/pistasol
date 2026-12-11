@@ -326,7 +326,7 @@ private struct CourtPlacePage: View {
     private var metres: Double { 78_271.517 * cos(fix.center.lat * .pi / 180) / pow(2, zoom) }
 
     private func courtAndHandle(_ middle: CGPoint) -> some View {
-        let w = 10 / metres, h = 20 / metres
+        let w = (court.widthM.map { $0 < 8 ? $0 : 10 } ?? 10) / metres, h = 20 / metres   // a single court is narrower
         let a = turn * .pi / 180, reach = h / 2 + 46
         let knob = CGPoint(x: middle.x + sin(a) * reach, y: middle.y - cos(a) * reach)
         let home = LocalProjection(origin: fix.center).project(court.center)

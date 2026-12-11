@@ -7,9 +7,7 @@ struct PistaSolApp: App {
     @State private var cities = CityStore()
     @Environment(\.scenePhase) private var scenePhase
     @State private var language: AppLanguage = {
-        let lang = AppLanguage.current
-        lang.apply()
-        return lang
+        AppLanguage.atLaunch()
     }()
 
     var body: some Scene {
@@ -56,12 +54,12 @@ struct ContentView: View {
     @Binding var language: AppLanguage
     @Environment(CityStore.self) private var cities
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.requestReview) private var requestReview
     // here, above the bar: folding or unfolding the iPhone Duo rebuilds the bar, and what it opened stays open
     @State private var showSearch = false
     @State private var showCities = false
     @State private var showDate = false
-    @State private var showSettings = false
     /// The room the iPhone Duo's vertical bar takes on the trailing side.
     @State private var barInset: CGFloat = 0
 
@@ -96,7 +94,7 @@ struct ContentView: View {
                         Button("Close", systemImage: "xmark") { model.selectedCourtID = nil }
                     }
                 } else {
-                    VerticalBarTools(model: model, showSearch: $showSearch, showSettings: $showSettings)
+                    VerticalBarTools(model: model, showSearch: $showSearch, showSettings: $model.showSettings)
                 }
             }
         }
@@ -105,7 +103,7 @@ struct ContentView: View {
         .searchCover(isPresented: $showSearch, model: model)
         .bottomCard(isPresented: $showCities, system: isDuo) { CityPicker(model: model) }
         .bottomCard(isPresented: $showDate, system: isDuo) { DateSheet(model: model) }
-        .settingsCover(isPresented: $showSettings, language: $language)
+        .settingsCover(isPresented: $model.showSettings, language: $language)
         .fixCover(isPresented: $model.fixing, model: model)
         .overlay(alignment: .top) {
             if let toast = model.toast {
@@ -121,7 +119,7 @@ struct ContentView: View {
             guard old != nil, new == nil, Rating.isDue else { return }
             Task {
                 try? await Task.sleep(for: .seconds(1.5))
-                guard model.selectedCourtID == nil, !showSearch, !showCities, !showDate, !showSettings else { return }
+                guard model.selectedCourtID == nil, !showSearch, !showCities, !showDate, !model.showSettings else { return }
                 Rating.asked()
                 requestReview()
             }
@@ -143,10 +141,38 @@ struct ContentView: View {
                 model.toast = String(localized: "You're outside \(city)", bundle: .app)
             }
         }
-        .task(id: weatherKey) {
-            guard let court = model.selectedCourt else { return }
-            model.weatherStore.load(place: model.weatherPlace(for: court), at: court.center, day: model.date, timeZone: model.timeZone)
+        .task(id: weatherKey) { loadWeather() }
+        // the app comes back: to now after a while away, else to where it was
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { model.left() } else if phase == .active { model.cameBack() }
         }
+        // each minute the time shown moves on with the clock, and a forecast that is old or did not come is fetched
+        .task(id: scenePhase) {
+            guard scenePhase == .active else { return }
+            while !Task.isCancelled {
+                model.tick()
+                loadWeather()
+                let past = Date().timeIntervalSince1970.truncatingRemainder(dividingBy: 60)
+                try? await Task.sleep(for: .seconds(60.1 - past))
+            }
+        }
+        // new data for the city waits while something is open over the map
+        .onChange(of: isBusy, initial: true) { _, busy in
+            model.isBusy = busy
+            guard !busy else { return }
+            Task {
+                // what was open has to be off the screen first
+                try? await Task.sleep(for: .seconds(0.8))
+                cities.showNewData()
+            }
+        }
+    }
+
+    private var isBusy: Bool { showSearch || showCities || showDate || model.showSettings || model.fixing || model.isScrubbing }
+
+    private func loadWeather() {
+        guard let court = model.selectedCourt else { return }
+        model.weatherStore.load(place: model.weatherPlace(for: court), at: court.center, day: model.date, timeZone: model.timeZone)
     }
 
     /// The iPhone Duo, open or closed.
@@ -160,7 +186,7 @@ struct ContentView: View {
             GeometryReader { geo in
                 VStack(spacing: 8) {
                     // the unfolded screen has no top inset and a large rounded corner: keep the bar clear of it
-                    TopBar(model: model, language: $language, showSearch: $showSearch, showCities: $showCities,
+                    TopBar(model: model, showSearch: $showSearch, showCities: $showCities,
                            showDate: $showDate, systemBar: model.hasVerticalBar)
                         .padding(.top, 16).padding(.leading, 10)
                     Spacer(minLength: 0)
@@ -178,7 +204,7 @@ struct ContentView: View {
             }
         } else {
             VStack {
-                TopBar(model: model, language: $language, showSearch: $showSearch, showCities: $showCities,
+                TopBar(model: model, showSearch: $showSearch, showCities: $showCities,
                        showDate: $showDate, tools: model.toolsPlacement, systemBar: model.hasVerticalBar)
                     // devices whose safe area has no top inset (iPhone Duo) still need air under the rounded corner
                     .padding(.top, 10)

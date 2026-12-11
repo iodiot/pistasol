@@ -83,8 +83,9 @@ public struct ShadowScene: Sendable {
         shadowSet(sun: sun, reaching: nil)
     }
 
-    /// Shadows that can reach `target` (a box on this scene's plane); all shadows when `target` is nil.
-    public func shadowSet(sun: SunPosition, reaching target: LocalBox?) -> ShadowSet {
+    /// Shadows that can reach `target` (a box on this scene's plane); all shadows when `target` is nil. On a roof
+    /// `levelM` high, only what rises above it casts any there, and only by as much as it rises.
+    public func shadowSet(sun: SunPosition, reaching target: LocalBox?, levelM: Double = 0) -> ShadowSet {
         guard sun.isUp else { return ShadowSet(polygons: [], boxes: [], casterIndex: []) }
         var polygons: [[LocalPoint]] = []
         var index: [Int?] = []
@@ -96,15 +97,17 @@ public struct ShadowScene: Sendable {
             return maxX >= target.minX && minX <= target.maxX && maxY >= target.minY && minY <= target.maxY
         }
         for (i, c) in casters.enumerated() {
-            guard reaches(c.box, height: c.heightM, pad: 0) else { continue }
-            for piece in exactShadowPolygons(footprint: c.footprint, heightM: c.heightM, sun: sun) {
+            let height = c.heightM - levelM
+            guard levelM == 0 || height > courtLevelToleranceM, reaches(c.box, height: height, pad: 0) else { continue }
+            for piece in exactShadowPolygons(footprint: c.footprint, heightM: height, sun: sun) {
                 polygons.append(piece)
                 index.append(i)
             }
         }
         for t in trees {
-            guard reaches(LocalBox([t.center]), height: t.heightM, pad: t.radiusM) else { continue }
-            if let s = treeShadowPolygon(center: t.center, heightM: t.heightM, radiusM: t.radiusM, sun: sun) {
+            let height = t.heightM - levelM
+            guard height > 0, reaches(LocalBox([t.center]), height: height, pad: t.radiusM) else { continue }
+            if let s = treeShadowPolygon(center: t.center, heightM: height, radiusM: t.radiusM, sun: sun) {
                 polygons.append(s)
                 index.append(nil)
             }
@@ -162,19 +165,19 @@ public func courtSunState(court: Court, scene: ShadowScene, sun: SunPosition, at
                          sun: sun, at: date, sunset: sunset)
 }
 
-/// Whether shadow i of the set can fall on the court. The court stands on whatever building lies under its
-/// centre (a rooftop, or a podium that the data may cut into several parts): nothing that tall or lower
-/// rises above the court, so those buildings cast no shade on it. Trees always count.
-func shadowFallsOnCourt(_ court: Court, scene: ShadowScene, shadowSet: ShadowSet) -> (Int) -> Bool {
+/// How high the court stands: on whatever building lies under its centre (a rooftop, or a podium that the data may cut
+/// into several parts), or on the ground.
+func courtLevelM(_ court: Court, scene: ShadowScene) -> Double {
     let centre = courtCentre(court, projection: scene.projection)
-    let standsOnM = scene.casters.lazy
-        .filter { $0.box.contains(centre) && contains($0.footprint, centre) }
-        .map(\.heightM).max()
-    guard let standsOnM else { return { _ in true } }
-    return { i in
-        guard let c = shadowSet.casterIndex[i] else { return true }
-        return scene.casters[c].heightM > standsOnM + courtLevelToleranceM
-    }
+    return scene.casters.lazy.filter { $0.box.contains(centre) && contains($0.footprint, centre) }.map(\.heightM).max() ?? 0
+}
+
+/// The shadows over `area`, a box around the court, as they fall on it: the set's own for a court on the ground; on a
+/// roof, those of what rises above the roof, cast from the roof's level.
+func shadowsFalling(on court: Court, within area: LocalBox, scene: ShadowScene, shadowSet: ShadowSet, sun: SunPosition) -> [[LocalPoint]] {
+    let level = courtLevelM(court, scene: scene)
+    let set = level > 0 ? scene.shadowSet(sun: sun, reaching: area, levelM: level) : shadowSet
+    return set.polygons.indices.filter { set.boxes[$0].meets(area) }.map { set.polygons[$0] }
 }
 
 /// Buildings within this height of the one under the court count as level with it.
@@ -191,13 +194,7 @@ public func courtSunState(court: Court, scene: ShadowScene, shadowSet: ShadowSet
         return state
     }
 
-    let courtBox = LocalBox(samples)
-    let falls = shadowFallsOnCourt(court, scene: scene, shadowSet: shadowSet)
-    let cityShadows = shadowSet.polygons.indices.filter { i in
-        let b = shadowSet.boxes[i]
-        guard b.maxX >= courtBox.minX, b.minX <= courtBox.maxX, b.maxY >= courtBox.minY, b.minY <= courtBox.maxY else { return false }
-        return falls(i)
-    }.map { shadowSet.polygons[$0] }
+    let cityShadows = shadowsFalling(on: court, within: LocalBox(samples), scene: scene, shadowSet: shadowSet, sun: sun)
     let wallShadows = courtWallSegments(court: court, projection: scene.projection).compactMap { wallShadowPolygon($0, sun: sun) }
     func shaded(by polygons: [[LocalPoint]]) -> [Bool] {
         let boxes = polygons.map(LocalBox.init)
@@ -269,16 +266,10 @@ public func courtShadeCells(court: Court, scene: ShadowScene, shadowSet: ShadowS
         du = LocalPoint(x: max(0.5, (box.maxX - box.minX) / 19), y: 0)
         dv = LocalPoint(x: 0, y: max(0.5, (box.maxY - box.minY) / 9))
     }
-    let courtBox = LocalBox(samples)
-    let falls = shadowFallsOnCourt(court, scene: scene, shadowSet: shadowSet)
-    let polys = shadowSet.polygons.indices.filter { i in
-        let b = shadowSet.boxes[i]
-        guard b.maxX >= courtBox.minX, b.minX <= courtBox.maxX, b.maxY >= courtBox.minY, b.minY <= courtBox.maxY else { return false }
-        return falls(i)
-    }
+    let polys = shadowsFalling(on: court, within: LocalBox(samples), scene: scene, shadowSet: shadowSet, sun: sun)
     let half = (du + dv) * 0.5
     return samples.compactMap { s in
-        guard polys.contains(where: { shadowSet.boxes[$0].contains(s) && contains(shadowSet.polygons[$0], s) }) else { return nil }
+        guard polys.contains(where: { contains($0, s) }) else { return nil }
         let a = s - half
         return [a, a + du, a + du + dv, a + dv].map(scene.projection.unproject)
     }
@@ -302,17 +293,10 @@ func courtOutline(_ court: Court, projection: LocalProjection) -> [LocalPoint]? 
 /// Shade on the court itself, exact: every building/tree shadow piece clipped to the court outline.
 public func courtShadePolygons(court: Court, scene: ShadowScene, shadowSet: ShadowSet, sun: SunPosition) -> [[GeoPoint]] {
     guard sun.isUp, !court.isUnderRoof, let outline = courtOutline(court, projection: scene.projection) else { return [] }
-    let box = LocalBox(outline)
-    let falls = shadowFallsOnCourt(court, scene: scene, shadowSet: shadowSet)
-    var out: [[GeoPoint]] = []
-    for i in shadowSet.polygons.indices {
-        let b = shadowSet.boxes[i]
-        guard b.maxX >= box.minX, b.minX <= box.maxX, b.maxY >= box.minY, b.minY <= box.maxY else { continue }
-        guard falls(i) else { continue }
-        let piece = clip(shadowSet.polygons[i], to: outline)
-        if !piece.isEmpty { out.append(piece.map(scene.projection.unproject)) }
+    return shadowsFalling(on: court, within: LocalBox(outline), scene: scene, shadowSet: shadowSet, sun: sun).compactMap {
+        let piece = clip($0, to: outline)
+        return piece.isEmpty ? nil : piece.map(scene.projection.unproject)
     }
-    return out
 }
 
 /// Distance from the scene origin for every shadow piece: the caster's centre for buildings (so a building's pieces
@@ -360,13 +344,7 @@ public let courtShadeSoftnessM = 0.5
 public func courtShade(court: Court, scene: ShadowScene, shadowSet: ShadowSet, sun: SunPosition) -> [SoftShadeShape] {
     guard sun.isUp, !court.isUnderRoof, let outline = courtOutline(court, projection: scene.projection) else { return [] }
     let box = LocalBox(outline)
-    let falls = shadowFallsOnCourt(court, scene: scene, shadowSet: shadowSet)
-    var pieces: [[LocalPoint]] = []
-    for i in shadowSet.polygons.indices {
-        let b = shadowSet.boxes[i]
-        guard b.maxX >= box.minX, b.minX <= box.maxX, b.maxY >= box.minY, b.minY <= box.maxY, falls(i) else { continue }
-        pieces.append(shadowSet.polygons[i])
-    }
+    var pieces = shadowsFalling(on: court, within: box, scene: scene, shadowSet: shadowSet, sun: sun)
     // a wall's shade starts at the wall, on the court's edge: drawn a little past the wall and its ends before
     // smoothing (and cut back to the court after), so the smoothing rounds the shade's inner edge but not the court's
     let margin = 3 * courtShadeSoftnessM
