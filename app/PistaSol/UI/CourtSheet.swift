@@ -6,6 +6,8 @@ import SwiftUI
 struct CourtHeader: View {
     @Bindable var model: AppModel
     let court: Court
+    /// On a closed iPhone Duo the button is in the vertical bar instead.
+    var showClose = true
 
     var body: some View {
         let club = model.club(for: court)
@@ -18,11 +20,13 @@ struct CourtHeader: View {
                 }
             }
             Spacer()
-            Button { model.selectedCourtID = nil } label: {
-                Image(systemName: "xmark").font(.system(size: 13, weight: .bold))
-                    .padding(8).background(Circle().fill(Color(StyleE.land)))
+            if showClose {
+                Button { model.selectedCourtID = nil } label: {
+                    Image(systemName: "xmark").font(.system(size: 13, weight: .bold))
+                        .padding(8).background(Circle().fill(Color(StyleE.land)))
+                }
+                .accessibilityLabel("Close")
             }
-            .accessibilityLabel("Close")
         }
         .foregroundStyle(Color(StyleE.sheetText))
     }
@@ -33,6 +37,7 @@ struct CourtSheet: View {
     let court: Court
     /// The header sits outside, pinned, when the card scrolls.
     var showHeader = true
+    var diagramHeight: CGFloat = 170
 
     var body: some View {
         let state = model.courtStates[court.id]
@@ -44,7 +49,7 @@ struct CourtSheet: View {
             CourtDiagramView(diagram: model.selectedDiagram, exposure: state?.exposure, windRelativeDeg: windRelative,
                              windKmh: currentHour?.windKmh, calmKmh: calmWind)
                 .aspectRatio(2.0, contentMode: .fit)
-                .frame(maxWidth: .infinity, maxHeight: 170)
+                .frame(maxWidth: .infinity, maxHeight: diagramHeight)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                     Text(clockLabel(model.date, timeZone: model.timeZone)).font(StyleE.serif(24, bold: true))

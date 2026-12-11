@@ -86,7 +86,14 @@ struct ContentView: View {
         }
         .toolbar {
             if model.hasVerticalBar {
-                VerticalBarTools(model: model, showSearch: $showSearch, showSettings: $showSettings)
+                // a closed Duo's card comes up under the bar: there it holds only what closes the card, as a sheet's does
+                if horizontalSizeClass == .compact, model.selectedCourtID != nil {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button { model.selectedCourtID = nil } label: { Image(systemName: "xmark") }.accessibilityLabel("Close")
+                    }
+                } else {
+                    VerticalBarTools(model: model, showSearch: $showSearch, showSettings: $showSettings)
+                }
             }
         }
         .toolbar(model.hasVerticalBar ? .visible : .hidden, for: .navigationBar)
@@ -182,7 +189,7 @@ struct BottomPanel: View {
     @Bindable var model: AppModel
     /// A side panel on wide screens: always shows the whole card, scrolling only when it does not fit.
     var side = false
-    /// The card runs to the screen's edge under a vertical bar; what can be as high as the bar keeps clear of it.
+    /// The card runs to the screen's edge under a vertical bar; what is beside the bar's button keeps clear of it.
     var barInset: CGFloat = 0
     private var expanded: Bool {
         get { model.cardExpanded }
@@ -228,7 +235,7 @@ struct BottomPanel: View {
                 Group {
                 if expanded {
                     // the club and the close button stay at the top; the rest scrolls under them
-                    CourtHeader(model: model, court: court)
+                    CourtHeader(model: model, court: court, showClose: !model.hasVerticalBar)
                     ScrollView {
                         VStack(alignment: .leading, spacing: 10) {
                             CourtSheet(model: model, court: court, showHeader: false)
@@ -238,11 +245,17 @@ struct BottomPanel: View {
                     // open, the card rises to a fixed line, like a sheet, and scrolls inside
                     .containerRelativeFrame(.vertical) { height, _ in height * 0.6 }
                 } else {
-                    CourtSheet(model: model, court: court)
-                        .gesture(pull)
+                    VStack(alignment: .leading, spacing: 8) {
+                        CourtHeader(model: model, court: court, showClose: !model.hasVerticalBar)
+                            .padding(.trailing, barInset)
+                        CourtSheet(model: model, court: court, showHeader: false, diagramHeight: model.hasVerticalBar ? 213 : 170)
+                    }
+                    // under the vertical bar, tall enough to hold its button whole rather than cut it with the top edge
+                    .frame(minHeight: model.hasVerticalBar ? 400 : nil, alignment: .top)
+                    .gesture(pull)
                 }
                 }
-                .padding(.trailing, barInset)
+                .padding(.trailing, expanded ? barInset : 0)
             }
             TimeControls(model: model)
         }
