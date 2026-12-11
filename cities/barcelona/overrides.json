@@ -50,6 +50,9 @@
     },
     "way/1291239567": {
       "indoor": true
+    },
+    "way/1274688872": {
+      "lit": true
     }
   },
   "add_courts": {
@@ -3638,6 +3641,16 @@
       "changing_rooms": true,
       "cafe_on_site": true,
       "parking_on_site": true
+    },
+    "cluster/way/1274688872": {
+      "cafe_on_site": false,
+      "changing_rooms": false,
+      "courts_total": 1,
+      "lockers": false,
+      "opening_hours": "Mo-Su 09:00-22:00",
+      "parking_on_site": false,
+      "racket_rental": false,
+      "showers": true
     }
   },
   "hide": [
