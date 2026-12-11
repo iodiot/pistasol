@@ -13,7 +13,7 @@ from shapely.geometry import Point, box, mapping
 from .city import CityConfig
 from .amenities import Amenity
 from .clubs import Club
-from .geo import to_metric, to_wgs84
+from .geo import to_metric, to_wgs84, true_bearing
 from .courts import Court
 from .heights import Building
 from .transit import TransitPoint
@@ -77,7 +77,8 @@ def write_pack(out_dir: Path, city: CityConfig, courts: list[Court], clubs: list
     db.executemany("INSERT INTO courts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", [
         (c.id, club_of.get(c.id),
          json.dumps(mapping(shapely.set_precision(c.polygon, 1e-7))) if c.polygon is not None else None,
-         _r(c.centroid.x), _r(c.centroid.y), c.bearing_deg, c.length_m, c.width_m, int(c.plausible), c.surface,
+         _r(c.centroid.x), _r(c.centroid.y),
+         None if c.bearing_deg is None else round(true_bearing(c.bearing_deg, c.centroid), 2), c.length_m, c.width_m, int(c.plausible), c.surface,
          _b(c.lit), _b(c.indoor), _b(c.covered), c.access, _b(c.fee), int(c.verified), c.number,
          int(c.number_estimated)) for c in courts])
     db.executemany("INSERT INTO clubs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", [

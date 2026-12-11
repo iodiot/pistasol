@@ -62,7 +62,7 @@ def test_changes_go_to_the_court_and_the_club():
 def test_a_court_added_by_hand_is_changed_where_it_was_added():
     overrides = {"add_courts": {"way/8": {"lon": 2.1, "lat": 41.4, "bearing_deg": 139}}}
     out, _ = apply_fix(overrides, fix(court_changes={"bearing_deg": change(50, 139), "lon": change(2.2, 2.1)}))
-    assert out["add_courts"]["way/8"] == {"lon": 2.2, "lat": 41.4, "bearing_deg": 50}
+    assert out["add_courts"]["way/8"] == {"lon": 2.2, "lat": 41.4, "bearing_deg": 50.6}   # from true north to the grid's
     assert "courts" not in out
 
 
@@ -70,7 +70,7 @@ def test_a_mapped_court_that_was_moved_is_replaced():
     # its shape is the map's: the map's court is hidden and one is placed by hand
     out, _ = apply_fix({}, fix(court_changes={"lon": change(2.2, 2.1), "number": change("5", "8")}))
     assert out["hide"] == ["way/8"]
-    assert out["add_courts"] == {"fix/way/8": {"club": "way/1", "lon": 2.2, "lat": 41.4, "bearing_deg": 139, "number": "5"}}
+    assert out["add_courts"] == {"fix/way/8": {"club": "way/1", "lon": 2.2, "lat": 41.4, "bearing_deg": 139.6, "number": "5"}}
 
 
 def test_a_moved_court_keeps_what_was_known_of_it():

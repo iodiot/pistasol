@@ -25,10 +25,9 @@ from shapely.geometry import Point, box, shape
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
+from aerial import photo_url  # noqa: E402
 from padelpack.geo import to_metric, to_wgs84  # noqa: E402
 
-WMS = ("https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=OI.OrthoimageCoverage"
-       "&STYLES=&CRS=EPSG:25831&BBOX={x0},{y0},{x1},{y1}&WIDTH={w}&HEIGHT={h}&FORMAT=image/jpeg")
 M_PER_PX = 0.15
 MARGIN_M = 30
 
@@ -85,7 +84,8 @@ def main() -> None:
     x1 = math.ceil(max(p.x for p in pts) + args.margin)
     y1 = math.ceil(max(p.y for p in pts) + args.margin)
     w, h = round((x1 - x0) / M_PER_PX), round((y1 - y0) / M_PER_PX)
-    req = urllib.request.Request(WMS.format(x0=x0, y0=y0, x1=x1, y1=y1, w=w, h=h),
+    cfg = json.loads((ROOT / "cities" / args.city / "city.json").read_text())
+    req = urllib.request.Request(photo_url(cfg, x0, y0, x1, y1, w, h),
                                  headers={"User-Agent": "padelpack-court-photo"})
     with urllib.request.urlopen(req, timeout=60) as resp:
         img = Image.open(io.BytesIO(resp.read())).convert("RGB")

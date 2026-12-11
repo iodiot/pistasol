@@ -8,6 +8,10 @@ import json
 import re
 from typing import Any
 
+from shapely.geometry import Point
+
+from .geo import grid_bearing
+
 START = "--- Pista Sol data"
 END = "--- end ---"
 FORMAT = 1
@@ -137,7 +141,8 @@ def _apply_court(out: dict, fix: dict, court: str, changes: dict, notes: list[st
             out.setdefault("hide", []).append(court)
         return
     if "bearing_deg" in changes and changes["bearing_deg"] is not None:
-        changes["bearing_deg"] %= 180
+        # the app's bearings are from true north, the overrides' from the grid's (as read off the photo)
+        changes["bearing_deg"] = round(grid_bearing(changes["bearing_deg"], Point(fix["lon"], fix["lat"])), 1)
     for field in [f for f, v in changes.items() if v is None]:
         del changes[field]
         notes.append(f"the court's {field} is said to be wrong, with nothing in its place")
@@ -151,7 +156,7 @@ def _apply_court(out: dict, fix: dict, court: str, changes: dict, notes: list[st
         entry = {"club": fix["club"]} if fix.get("club") else {}
         entry |= {"lon": fix["lon"], "lat": fix["lat"]}
         if fix.get("bearing_deg") is not None:
-            entry["bearing_deg"] = fix["bearing_deg"]
+            entry["bearing_deg"] = round(grid_bearing(fix["bearing_deg"], Point(fix["lon"], fix["lat"])), 1)
         now = fix.get("court_now", {})
         entry |= {f: now[f] for f in sorted(NOW & now.keys()) if now[f] not in (None, False)}
         if fix.get("court_number") and now and not now.get("number_estimated"):

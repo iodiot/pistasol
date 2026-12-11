@@ -1,4 +1,5 @@
-"""Geometry helpers. All measuring happens in EPSG:25831 (ETRS89 / UTM 31N)."""
+"""Geometry helpers. All measuring happens in EPSG:25831 (ETRS89 / UTM 31N), whose north is not true north: in Madrid,
+well west of its zone, the two are more than four degrees apart. Bearings are the grid's until a pack is written."""
 from __future__ import annotations
 
 import math
@@ -31,11 +32,27 @@ def to_wgs84(geom: BaseGeometry) -> BaseGeometry:
     return shapely.transform(geom, lambda xy: _xy(_TO_WGS84, xy))
 
 
+def _north_on_grid(at: Point) -> float:
+    """The grid bearing of true north at a place (lon, lat)."""
+    a, b = to_metric(at), to_metric(Point(at.x, at.y + 1e-4))
+    return math.degrees(math.atan2(b.x - a.x, b.y - a.y))
+
+
+def true_bearing(grid_deg: float, at: Point) -> float:
+    """A long side's bearing from true north, [0, 180), of one measured on the grid at a place (lon, lat)."""
+    return (grid_deg - _north_on_grid(at)) % 180.0
+
+
+def grid_bearing(true_deg: float, at: Point) -> float:
+    """The other way round: a bearing from true north, such as the app's, as one on the grid."""
+    return (true_deg + _north_on_grid(at)) % 180.0
+
+
 @dataclass(frozen=True)
 class CourtFit:
     length_m: float
     width_m: float
-    bearing_deg: float  # [0, 180): compass azimuth of the long axis, from end A towards end B
+    bearing_deg: float  # [0, 180): grid azimuth of the long axis, from end A towards end B
     end_a: Point
     end_b: Point
 

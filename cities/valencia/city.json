@@ -14,8 +14,19 @@
     "trees_arcgis": "https://geoportal.valencia.es/server/rest/services/OPENDATA/MedioAmbiente/MapServer/151",
     "trees_name": "Ajuntament de València — Open Data",
     "trees_licence": "CC BY 4.0",
-    "catastro_buildings_atom": "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/46/ES.SDGC.BU.atom_46.xml"
+    "catastro_buildings_atom": "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/46/ES.SDGC.BU.atom_46.xml",
+    "others": [
+      {
+        "name": "Institut Cartogràfic Valencià, Generalitat — ortofoto 2025",
+        "licence": "CC BY 4.0",
+        "date": "2026-12-11"
+      }
+    ]
   },
   "area_buffer_m": 5000,
-  "basemap_margin_deg": 0.05
+  "basemap_margin_deg": 0.05,
+  "photo": {
+    "wms": "https://terramapas.icv.gva.es/0202_2025PVAL0015",
+    "layer": "2025PVAL0015_RGB"
+  }
 }

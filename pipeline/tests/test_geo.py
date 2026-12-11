@@ -47,3 +47,20 @@ def test_plausibility():
 def test_roundtrip_wgs84():
     p = Point(2.17, 41.39)
     assert to_wgs84(to_metric(p)).distance(p) < 1e-7
+
+
+def test_bearings_are_turned_from_the_grids_north_to_true_north():
+    from pyproj import Geod
+    from padelpack.geo import grid_bearing, true_bearing
+    geod = Geod(ellps="WGS84")
+    # Barcelona, València, Madrid: ever further west of the grid's zone
+    for lon, lat, apart in ((2.15, 41.39, 0.56), (-0.37, 39.47, 2.14), (-3.70, 40.42, 4.35)):
+        at = Point(lon, lat)
+        assert true_bearing(90, at) == pytest.approx(90 - apart, abs=0.05)
+        # a wall built due north-east on the ground
+        lon2, lat2, _ = geod.fwd(lon, lat, 45, 20)
+        a, b = to_metric(at), to_metric(Point(lon2, lat2))
+        grid = math.degrees(math.atan2(b.x - a.x, b.y - a.y))
+        assert true_bearing(grid, at) == pytest.approx(45, abs=0.05)
+        assert grid_bearing(45, at) == pytest.approx(grid, abs=0.05)
+    assert true_bearing(1, Point(-3.70, 40.42)) == pytest.approx(176.65, abs=0.05)

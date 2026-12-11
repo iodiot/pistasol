@@ -20,9 +20,18 @@
         "name": "Generalitat de Catalunya — Cens d'Equipaments Esportius de Catalunya",
         "licence": "Llicència oberta d'ús d'informació - Catalunya",
         "date": "2026-03-17"
+      },
+      {
+        "name": "Institut Cartogràfic i Geològic de Catalunya — ortofoto",
+        "licence": "CC BY 4.0",
+        "date": "2026-12-11"
       }
     ]
   },
   "area_buffer_m": 5000,
-  "basemap_margin_deg": 0.05
+  "basemap_margin_deg": 0.05,
+  "photo": {
+    "wms": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms",
+    "layer": "ortofoto_color_provisional"
+  }
 }
