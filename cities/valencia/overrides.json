@@ -1,6 +1,301 @@
 {
   "courts": {},
-  "clubs": {},
+  "clubs": {
+    "way/1255373454": {
+      "opening_hours": "Mo-Fr 07:00-22:00; Sa 08:30-13:00"
+    },
+    "way/151261002": {
+      "website": "https://www.silla.es/pagina/serveis-i-espais-municipals",
+      "phone": "+34 961 210 530",
+      "opening_hours": "Mo 09:30-22:00; Tu-Fr 09:30-23:00; Sa 09:00-21:00; Su 09:00-19:00; PH off",
+      "name": "Poliesportiu Municipal de Silla"
+    },
+    "way/468867550": {
+      "website": "https://albal.es/arees-i-servicis/educacio-cultura-i-esports/esports/",
+      "opening_hours": "Mo-Fr 08:00-22:30; Sa 08:00-20:30; Su 08:00-13:30",
+      "parking_on_site": true
+    },
+    "cluster/node/14334072847": {
+      "website": "https://espacio-padel.com",
+      "phone": "+34 671 185 879",
+      "opening_hours": "Mo-Su 08:30-24:00",
+      "courts_total": 3,
+      "courts_under_roof": 3
+    },
+    "way/42195012": {
+      "website": "https://www.benetusser.es/es/pagina/deportes",
+      "phone": "+34 620 825 198",
+      "opening_hours": "Mo-Th 09:00-13:00,17:00-23:00; Fr 09:00-13:00,16:00-23:00; Sa 08:00-22:30; Su 08:00-14:30,16:00-20:00"
+    },
+    "way/165839383": {
+      "website": "https://www.rcnv.es/padel/",
+      "phone": "+34 963 679 011"
+    },
+    "cluster/node/12593875439": {
+      "website": "https://www.tupadelvalencia.com/",
+      "phone": "+34 623 118 025",
+      "opening_hours": "Mo-Su 08:00-24:00",
+      "courts_total": 5
+    },
+    "way/197668230": {
+      "website": "https://www.fdmvalencia.es/instalaciones/polideportivo-malilla/",
+      "phone": "+34 960 018 776",
+      "changing_rooms": true
+    },
+    "way/118695434": {
+      "website": "https://www.fdmvalencia.es/instalaciones/poliesportiu-quatre-carreres/"
+    },
+    "way/118695392": {
+      "website": "https://www.fdmvalencia.es/instalaciones/poliesportiu-juan-antonio-samaranch/",
+      "opening_hours": "Mo-Fr 07:00-23:00; Sa 09:00-22:00; Su 09:00-20:00",
+      "courts_total": 9,
+      "courts_under_roof": 7
+    },
+    "way/1018563300": {
+      "website": "https://www.7padel.com/",
+      "phone": "+34 615 071 010",
+      "opening_hours": "Mo-Su 08:00-24:00"
+    },
+    "way/156164356": {
+      "website": "https://www.sportingclubdetenis.com/",
+      "phone": "+34 963 372 625",
+      "opening_hours": "Mo-Su 07:30-22:00",
+      "cafe_on_site": true
+    },
+    "way/905761023": {
+      "website": "https://www.fdmvalencia.es/instalaciones/polideportivo-asturias/",
+      "phone": "+34 963 372 625",
+      "opening_hours": "Mo-Su 08:00-22:30"
+    },
+    "way/23502235": {
+      "website": "https://www.fdmvalencia.es/instalaciones/poliesportiu-dr-lluch/",
+      "phone": "+34 960 915 250",
+      "opening_hours": "Mo-Fr 09:00-22:30; Sa 09:00-20:00; Su 10:00-15:00"
+    },
+    "way/23396728": {
+      "changing_rooms": true,
+      "cafe_on_site": true
+    },
+    "way/1018568554": {
+      "phone": "+34 650 047 962",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "changing_rooms": true,
+      "cafe_on_site": true
+    },
+    "cluster/photo/-0.35760,39.48304": {
+      "opening_hours": "Mo-Fr 06:45-23:00; Sa 08:30-20:30; Su 08:30-15:00",
+      "lockers": true,
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "courts_total": 7
+    },
+    "way/32935382": {
+      "website": "https://www.clubdetenisvalencia.es/",
+      "phone": "+34 963 690 658",
+      "cafe_on_site": true
+    },
+    "way/144840960": {
+      "website": "https://www.escuelassj.com/escuela-instalaciones/",
+      "phone": "+34 963 499 011",
+      "opening_hours": "Mo-Fr 17:00-23:00; Sa 08:00-21:00; Su 08:00-14:00"
+    },
+    "cluster/way/1117446487": {
+      "website": "https://www.escuelassj.com/escuela-instalaciones/",
+      "opening_hours": "Mo-Fr 17:00-23:00; Sa 08:00-21:00; Su 08:00-14:00"
+    },
+    "way/1018558316": {
+      "opening_hours": "Mo-Fr 08:30-23:00; Sa,Su 08:00-14:00,16:00-22:00"
+    },
+    "way/367461949": {
+      "phone": "+34 693 699 256",
+      "opening_hours": "Mo-Fr 08:30-22:00; Sa,Su 09:00-14:30,16:30-22:00",
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "way/463215574": {
+      "phone": "+34 619 966 196",
+      "opening_hours": "Mo-Fr 08:00-24:00"
+    },
+    "relation/7240807": {
+      "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su,PH 09:00-21:00",
+      "racket_rental": false
+    },
+    "cluster/way/1112743920": {
+      "website": "https://www.padelspinout.com/valencia",
+      "phone": "+34 625 302 040",
+      "opening_hours": "Mo-Fr 08:30-24:00; Sa,Su,PH 09:00-23:00",
+      "showers": true,
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "name": "Padel Spin Out"
+    },
+    "way/69214207": {
+      "website": "https://www.meliana.es/va/node/1403",
+      "phone": "+34 961 493 873",
+      "changing_rooms": true
+    },
+    "way/38208190": {
+      "phone": "+34 961 461 612",
+      "opening_hours": "Mo-Sa 09:00-22:30; Su 09:00-19:00"
+    },
+    "cluster/way/1148432405": {
+      "website": "https://www.padelmas.es/",
+      "phone": "+34 647 544 313",
+      "opening_hours": "Mo-Su 08:00-24:00",
+      "changing_rooms": true,
+      "name": "Padelmas",
+      "courts_total": 5,
+      "courts_under_roof": 2
+    },
+    "way/468894535": {
+      "website": "https://albal.es/arees-i-servicis/educacio-cultura-i-esports/esports/",
+      "phone": "+34 634 481 474",
+      "cafe_on_site": true
+    },
+    "way/188626146": {
+      "website": "https://www.catarroja.es/va/pagina/esports",
+      "phone": "+34 609 988 901",
+      "opening_hours": "Mo-Su 08:30-22:00",
+      "changing_rooms": true,
+      "name": "Poliesportiu Municipal de Catarroja"
+    },
+    "cluster/way/1546121462": {
+      "website": "https://www.aquaval.es/ver/431/Alquiler-pistas.html",
+      "phone": "+34 665 135 659",
+      "opening_hours": "Mo-Su 08:00-23:00",
+      "name": "Piscina Castellar-l'Oliveral"
+    },
+    "way/28562114": {
+      "website": "https://www.fdmtorrent.com/es/Instalaciones/Instalaciones-deportivas/Parc-Central",
+      "phone": "+34 606 754 075",
+      "opening_hours": "Mo-Fr 07:00-22:00; Sa,Su 09:00-14:00"
+    },
+    "way/243726480": {
+      "website": "https://www.alaquas.org/web/documento.asp?id_do=16628&i=0",
+      "phone": "+34 961 509 973",
+      "opening_hours": "Mo-Fr 08:00-22:30; Sa 08:00-21:30; Su 08:00-14:30"
+    },
+    "way/44643597": {
+      "website": "https://www.xirivella.es/es/pagina/instalaciones-deportivas",
+      "phone": "+34 963 831 286",
+      "opening_hours": "Mo-Fr 08:00-23:00; Sa 08:00-22:00; Su 08:00-21:00",
+      "changing_rooms": true
+    },
+    "way/15578727": {
+      "website": "https://aldaia.es/es/deportes/instalaciones/",
+      "phone": "+34 961 500 702",
+      "changing_rooms": true,
+      "cafe_on_site": true
+    },
+    "way/15679612": {
+      "website": "https://www.barriodelcristo.es/pagina/instalaciones-deportivas",
+      "phone": "+34 961 514 743"
+    },
+    "way/23700934": {
+      "website": "https://www.mislata.es/es/ayuntamiento/edificios-y-dependencias-municipales/complejo-deportivo-la-canaleta",
+      "phone": "+34 962 110 054",
+      "opening_hours": "Mo-Fr 09:00-13:00,16:00-23:00; Sa 09:00-14:00,16:00-22:00; Su 09:00-15:00,16:00-20:00"
+    },
+    "way/40583169": {
+      "website": "https://www.manises.es/es/esports/pagina/polideportivo-municipal",
+      "phone": "+34 610 739 513"
+    },
+    "way/168966810": {
+      "website": "https://clubvalencianodenatacion.es/",
+      "phone": "+34 639 835 142",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "courts_total": 6
+    },
+    "way/555056802": {
+      "website": "https://esport.paterna.es/es/centros/polideportivo-valterna-nord.html",
+      "phone": "+34 961 370 227",
+      "opening_hours": "Mo-Fr 09:15-12:00,17:00-22:30; Sa 10:00-14:00,17:00-21:30; Su 09:00-14:00",
+      "name": "Polideportivo Valterna Nord",
+      "courts_total": 5
+    },
+    "way/899578627": {
+      "website": "https://www.bonreposimirambell.es/es/pagina/polideportivo-municipal",
+      "phone": "+34 961 859 117",
+      "opening_hours": "Mo-Fr 17:00-24:00; Sa 09:00-22:00; Su 09:00-14:00",
+      "name": "Poliesportiu Municipal de Bonrepòs i Mirambell"
+    },
+    "way/351727131": {
+      "website": "https://www.cngestiondeportiva.com/club-deportivo-campo-olivar.html",
+      "phone": "+34 963 640 942",
+      "name": "Club Deportivo Campo Olivar"
+    },
+    "way/884431576": {
+      "website": "https://www.vinalesa.es/es/polideportivo-municipal",
+      "phone": "+34 961 499 798",
+      "opening_hours": "Mo-Fr 16:00-22:00; Sa 08:00-22:00; Su 09:00-14:00,17:00-20:00",
+      "name": "Poliesportiu Municipal de Vinalesa"
+    },
+    "way/486949488": {
+      "website": "https://www.santabarbaraclubdecampo.com/",
+      "phone": "+34 961 310 228",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "cafe_on_site": true
+    },
+    "way/231613704": {
+      "website": "http://www.albalatdelssorells.net/es/mapa/polideportivo-municipal-jose-munoz"
+    },
+    "way/240990166": {
+      "website": "https://www.cettenis.com/",
+      "phone": "+34 961 310 000",
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "way/77951916": {
+      "website": "https://www.elpuig.es/es/seccion/esports",
+      "phone": "+34 961 472 000",
+      "opening_hours": "Mo-Fr 07:15-22:00; Sa 08:15-21:00; Su 08:30-14:30"
+    },
+    "way/1415913710": {
+      "website": "https://www.betera.es/es/poliesportiu",
+      "phone": "+34 961 601 812"
+    },
+    "way/220935632": {
+      "name": "Poliesportiu Municipal de Picanya"
+    },
+    "way/164943632": {
+      "name": "CDM Moncada"
+    },
+    "way/685784402": {
+      "website": null
+    },
+    "way/220181550": {
+      "name": "Aspresso K7",
+      "website": "https://www.aspresso.com/es/valencia/k7-paterna",
+      "phone": "+34 961 387 400",
+      "opening_hours": "Mo-Fr 06:30-22:30; Sa 09:00-21:30; Su,PH 09:00-20:30",
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "way/42968361": {
+      "website": "https://www.massanassa.es/va/pagina/installacions-esportives"
+    },
+    "split/sportcity": {
+      "name": "BamVolea Sportcity",
+      "aliases": [
+        "Sportcity Valencia"
+      ],
+      "website": "https://bamvolea.com/sportcity/",
+      "phone": "+34 961 130 350",
+      "address": "Carrer del Poliesportiu 2",
+      "opening_hours": "Mo-Fr 07:00-00:30; Sa 08:00-21:00; Su 08:00-15:00",
+      "courts_total": 30,
+      "courts_under_roof": 20,
+      "cafe_on_site": true,
+      "changing_rooms": true,
+      "showers": true,
+      "lockers": true
+    },
+    "way/1416784006": {
+      "opening_hours": "Mo-Fr 08:00-22:00; Sa 09:00-14:00"
+    }
+  },
   "merge_clubs": [],
   "hide": [
     "way/1108124216",
@@ -788,6 +1083,23 @@
       "lon": -0.3301347,
       "lat": 39.4803663,
       "bearing_deg": 13.2
+    }
+  },
+  "split_clubs": {
+    "split/sportcity": {
+      "from": "way/42968361",
+      "courts": [
+        "way/1335927461",
+        "way/1335927462",
+        "way/1335927463",
+        "way/1335927464",
+        "way/1335927465",
+        "way/1335927466",
+        "way/1335927467",
+        "way/1335927468",
+        "way/1335927469",
+        "way/1335927470"
+      ]
     }
   }
 }

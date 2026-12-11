@@ -1,5 +1,108 @@
 {
-  "courts": {},
+  "courts": {
+    "way/1106608695#1": {
+      "covered": true
+    },
+    "way/1106608695#2": {
+      "covered": true
+    },
+    "way/1106608695#3": {
+      "covered": true
+    },
+    "way/307177445#1": {
+      "covered": true
+    },
+    "way/307177445#2": {
+      "covered": true
+    },
+    "way/307177445#3": {
+      "covered": true
+    },
+    "way/307177445#4": {
+      "covered": true
+    },
+    "way/307177445#5": {
+      "covered": true
+    },
+    "way/307177445#6": {
+      "covered": true
+    },
+    "way/307177445#7": {
+      "covered": true
+    },
+    "way/307177445#8": {
+      "covered": true
+    },
+    "way/307177445#9": {
+      "covered": true
+    },
+    "way/307177445#10": {
+      "covered": true
+    },
+    "way/254692733#1": {
+      "covered": true
+    },
+    "way/254692733#2": {
+      "covered": true
+    },
+    "way/549756741": {
+      "access": "private"
+    },
+    "way/549756747": {
+      "access": "private"
+    },
+    "photo/-3.79710,40.38413": {
+      "access": "private"
+    },
+    "photo/-3.79721,40.38433": {
+      "access": "private"
+    },
+    "photo/-3.79708,40.38432": {
+      "access": "private"
+    },
+    "photo/-3.79681,40.38407": {
+      "access": "private"
+    },
+    "photo/-3.79693,40.38426": {
+      "access": "private"
+    },
+    "photo/-3.79679,40.38425": {
+      "access": "private"
+    },
+    "photo/-3.79691,40.38445": {
+      "access": "private"
+    },
+    "photo/-3.79678,40.38444": {
+      "access": "private"
+    },
+    "way/461609371": {
+      "access": "private"
+    },
+    "way/461609372": {
+      "access": "private"
+    },
+    "way/362629356": {
+      "access": "private"
+    },
+    "way/362629358": {
+      "access": "private"
+    },
+    "way/362629365": {
+      "access": "private"
+    },
+    "photo/-3.90174,40.53757": {
+      "access": "private"
+    },
+    "photo/-3.90158,40.53759": {
+      "access": "private"
+    },
+    "photo/-3.90146,40.53761": {
+      "access": "private"
+    },
+    "photo/-3.90130,40.53764": {
+      "access": "private"
+    }
+  },
   "add_courts": {
     "photo/-3.89310,40.39932": {
       "lon": -3.8930957,
@@ -1500,6 +1603,12 @@
       "lon": -3.7577644,
       "lat": 40.4923891,
       "bearing_deg": 15.0
+    },
+    "photo/-3.53241,40.36354": {
+      "lon": -3.5324078,
+      "lat": 40.3635394,
+      "bearing_deg": 63,
+      "access": "private"
     }
   },
   "clubs": {
@@ -1557,8 +1666,9 @@
       "racket_rental": true
     },
     "way/131178767": {
-      "website": "https://www.ucm.es/complejo-deportivo-zona-norte",
-      "phone": "+34 913 946 095"
+      "website": "https://www.ucm.es/deportesucm/complejo-deportivo-zona-norte-paraninfo",
+      "phone": "+34 913 946 093",
+      "opening_hours": "Mo-Sa 09:00-21:00; Su 09:00-14:00"
     },
     "way/27867028": {
       "opening_hours": "Mo-Th 09:00-21:30; Fr 08:30-21:30; Sa,Su 09:30-15:00",
@@ -1608,7 +1718,8 @@
     },
     "way/24553094": {
       "website": "https://www.davidlloyd.es/en/clubs/aravaca/",
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "parking_on_site": true
     },
     "way/291179972": {
       "opening_hours": "Mo-Su,PH 09:00-22:00",
@@ -1680,10 +1791,22 @@
     "way/150469128": {
       "website": "https://ccvm.es",
       "phone": "+34 915 502 010",
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "opening_hours": "Mo-Su 10:00-22:00",
+      "changing_rooms": true,
+      "name": "Club de Campo Villa de Madrid",
+      "courts_total": 12,
+      "courts_under_roof": 4
     },
     "way/28307416": {
-      "phone": "+34 916 637 663"
+      "phone": "+34 916 637 663",
+      "opening_hours": "Mo-Fr 08:00-23:30; Sa,Su,PH 08:00-21:30",
+      "lockers": true,
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "courts_total": 22,
+      "courts_under_roof": 19
     },
     "way/28812900": {
       "phone": "+34 917 727 100",
@@ -1693,7 +1816,9 @@
       "website": "https://www.ctchamartin.es",
       "phone": "+34 913 452 500",
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "changing_rooms": true,
+      "courts_total": 9
     },
     "way/448191320": {
       "opening_hours": "Mo-Fr 07:00-24:00; Sa,Su,PH 08:30-23:00",
@@ -1720,7 +1845,9 @@
       "racket_rental": true
     },
     "way/262634609": {
-      "website": "https://clubbuenavista.es"
+      "website": "https://clubbuenavista.es",
+      "opening_hours": "Mo-Su 09:00-22:00",
+      "name": "Club Buenavista"
     },
     "way/28344769": {
       "website": "https://todoenrivas.rivasciudad.es/en/shops/polideportivo-municipal-cerro-del-telegrafo"
@@ -1756,7 +1883,9 @@
       "changing_rooms": true,
       "lockers": true,
       "cafe_on_site": true,
-      "parking_on_site": true
+      "parking_on_site": true,
+      "opening_hours": "Mo,Tu 09:00-24:00; We-Fr 10:00-24:00; Sa,Su,PH 09:00-22:00",
+      "racket_rental": true
     },
     "cluster/way/964013810": {
       "opening_hours": "Mo-Su,PH 09:00-22:00",
@@ -1812,7 +1941,8 @@
     "way/242538505": {
       "phone": "+34 913 205 028",
       "opening_hours": "Mo-Su 09:00-22:00; PH off",
-      "courts_total": 3
+      "courts_total": 3,
+      "name": "Centro deportivo Alcalá 525"
     },
     "way/27493603": {
       "website": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Centro-Deportivo-Municipal-Blanca-Fernandez-Ochoa-La-Mina-/?vgnextfmt=default&vgnextoid=930942be9971c010VgnVCM1000000b205a0aRCRD&vgnextchannel=7911f073808fe410VgnVCM2000000c205a0aRCRD"
@@ -1907,9 +2037,11 @@
     },
     "way/107957084": {
       "phone": "+34 917 432 001",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=e705dfa167204110VgnVCM1000000b205a0aRCRD",
+      "website": "https://www.aqalosprunos.com/",
       "courts_total": 12,
-      "courts_under_roof": 4
+      "courts_under_roof": 4,
+      "opening_hours": "Mo-Th 07:00-22:15; Fr 07:00-22:00; Sa,Su,PH 09:00-15:00",
+      "cafe_on_site": true
     },
     "way/107983569": {
       "phone": "+34 913 003 612",
@@ -1946,11 +2078,15 @@
     },
     "way/31055846": {
       "phone": "+34 915 902 959",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=28906e8a84805410VgnVCM2000000c205a0aRCRD"
+      "website": "https://go-fit.es/centros/go-fit-vallehermoso/",
+      "opening_hours": "Mo-Fr 06:00-24:00; Sa,Su,PH 09:00-22:00",
+      "cafe_on_site": true,
+      "parking_on_site": true
     },
     "relation/19848025": {
       "phone": "+34 917 854 751",
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=2b7ee7510551c010VgnVCM2000000c205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=2b7ee7510551c010VgnVCM2000000c205a0aRCRD",
+      "opening_hours": "Mo-Fr 09:00-20:30; Sa,Su 09:00-14:30; PH off; Dec 24,Dec 31 off"
     },
     "cluster/way/258337281": {
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=4b781021e8d81110VgnVCM1000000b205a0aRCRD",
@@ -1971,7 +2107,8 @@
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=93832246ce7e5310VgnVCM2000000c205a0aRCRD"
     },
     "cluster/way/289308197": {
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=a507007ddcb21410VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=a507007ddcb21410VgnVCM1000000b205a0aRCRD",
+      "opening_hours": "Mo-Fr 08:30-21:30; Sa,Su 08:30-14:30"
     },
     "way/839885677": {
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=72360e45fe291110VgnVCM2000000c205a0aRCRD"
@@ -2002,25 +2139,266 @@
     "way/23499592": {
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=32fe94a5989e0110VgnVCM1000000b205a0aRCRD",
       "courts_total": 15,
-      "courts_under_roof": 8
+      "courts_under_roof": 8,
+      "opening_hours": "Mo-Fr 09:00-23:30; Sa,Su,PH 09:00-23:00",
+      "lockers": true,
+      "changing_rooms": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
     },
     "way/452964703": {
       "phone": "+34 915 456 972",
       "courts_total": 14,
-      "courts_under_roof": 10
+      "courts_under_roof": 10,
+      "opening_hours": "Mo-Fr 08:00-23:30; Sa 08:30-23:30; Su,PH 08:30-23:00",
+      "lockers": true,
+      "changing_rooms": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "website": null
     },
     "way/1352524455": {
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=a42e130360391110VgnVCM2000000c205a0aRCRD",
       "name": "Pádel Tres Olivos",
       "courts_total": 7,
-      "courts_under_roof": 4
+      "courts_under_roof": 4,
+      "opening_hours": "Mo-Th 10:00-23:00; Fr 10:00-22:00; Sa,Su,PH 09:30-21:00",
+      "changing_rooms": true,
+      "parking_on_site": true
     },
     "way/207617318": {
       "phone": "+34 917 654 330",
       "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=ca93d9d0f9f33310VgnVCM2000000c205a0aRCRD"
     },
     "way/173458091": {
-      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=e9375cb6b2971110VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=e9375cb6b2971110VgnVCM1000000b205a0aRCRD",
+      "opening_hours": "Mo-Fr 09:00-14:00,16:00-23:30; Sa,Su,PH 08:30-23:00"
+    },
+    "way/390962280": {
+      "phone": "+34 916 249 554",
+      "opening_hours": "Mo-Fr 07:15-23:00; Sa 09:00-21:00; Su 09:00-15:00; PH off"
+    },
+    "way/1095415226": {
+      "opening_hours": "Mo-Fr 08:00-22:30; Sa 09:00-21:30; Su,PH 09:00-19:30",
+      "parking_on_site": true
+    },
+    "cluster/photo/-3.88496,40.40386": {
+      "opening_hours": "Mo-Fr 07:30-22:30; Sa 09:30-20:00; Su,PH 09:00-14:00",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "name": "BeOne Boadilla"
+    },
+    "way/29322752": {
+      "website": "https://deportes.aytoboadilla.org/complejo-deportivo-municipal-angel-nieto/",
+      "opening_hours": "Mo-Fr 08:00-23:30; Sa,Su 08:00-23:00; Jan 1,Jan 6,Jun 1,Dec 25 off",
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "way/43619291": {
+      "website": "https://www.davidlloyd.es/es-es/clubs/la-finca/",
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "name": "David Lloyd La Finca",
+      "courts_total": 13,
+      "courts_under_roof": 6
+    },
+    "way/459042990": {
+      "website": "https://www.ucm.es/deportesucm/complejo-deportivo-zona-sur",
+      "phone": "+34 913 941 169",
+      "opening_hours": "Mo-Su 09:00-21:00"
+    },
+    "way/23901578": {
+      "phone": "+34 913 169 128",
+      "opening_hours": "Su-Th 08:00-21:00; Fr,Sa 08:00-22:00",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "name": "Club El Tejar de Somontes",
+      "website": "https://www.eltejardesomontes.com/"
+    },
+    "way/158536018": {
+      "phone": "+34 917 355 796",
+      "opening_hours": "Mo-Fr 09:00-23:30; Sa,Su 09:00-22:30; PH 10:00-22:30",
+      "courts_total": 13,
+      "courts_under_roof": 11,
+      "website": "https://www.clubfuencarral.com/"
+    },
+    "way/384068189": {
+      "website": "https://zagrossports.com/gimnasio-alcobendas/",
+      "phone": "+34 916 624 012",
+      "opening_hours": "Mo-Fr 06:30-22:00; Sa 09:00-21:00; Su,PH 09:00-16:00",
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "way/199979163": {
+      "website": "https://trescantosdeporte.es/instalaciones/",
+      "phone": "+34 647 322 799",
+      "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su,PH 09:00-22:00",
+      "cafe_on_site": true
+    },
+    "way/199979162": {
+      "website": "https://trescantosdeporte.es/instalaciones/",
+      "phone": "+34 722 894 350",
+      "opening_hours": "Mo-Su,PH 09:00-23:00",
+      "courts_total": 5,
+      "courts_under_roof": 3
+    },
+    "cluster/photo/-3.70512,40.60546": {
+      "website": "https://trescantosdeporte.es/instalaciones/",
+      "phone": "+34 912 938 070",
+      "opening_hours": "Mo-Su,PH 08:30-23:00"
+    },
+    "way/28262482": {
+      "website": "https://complejodeportivo.race.es/",
+      "phone": "+34 916 570 011",
+      "opening_hours": "Mo-Su,PH 09:00-22:00",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "courts_total": 18,
+      "courts_under_roof": 4
+    },
+    "way/86066805": {
+      "website": "https://colmenarviejo.com/ayuntamiento/concejalias/deportes-y-consumo/deportes/instalaciones-deportivas-municipales/ciudad-deportiva-municipal-juan-antonio-samaranch",
+      "phone": "+34 911 381 436",
+      "opening_hours": "Mo-Fr 07:00-23:00; Sa 08:30-21:00; Su 08:30-15:00; PH 09:00-14:00",
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "courts_total": 12,
+      "courts_under_roof": 4
+    },
+    "relation/3560825": {
+      "website": "https://getafe.es/placemarks/parque-deportivo-municipal-juan-de-la-cierva-las-margaritas/",
+      "phone": "+34 912 080 452",
+      "opening_hours": "Mo-Fr 08:00-23:00; Sa 08:00-22:00; Su 08:00-21:00"
+    },
+    "way/32030499": {
+      "website": "https://www.leganes.org/w/polideportivo-la-fortuna",
+      "phone": "+34 912 489 601",
+      "opening_hours": "Mo 16:00-23:00; Tu-Fr 09:00-23:00; Sa 08:00-22:00; Su,PH 08:00-15:00"
+    },
+    "way/32218373": {
+      "website": "https://www.ayto-alcorcon.es/en/services/sports/la-canaleja-sport-center",
+      "phone": "+34 911 127 341",
+      "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su,PH 09:00-21:00; Dec 24,Dec 31 off",
+      "name": "Centro Deportivo La Canaleja"
+    },
+    "way/28331040": {
+      "website": "https://ayto-velilla.es/concejalia/deportes/",
+      "phone": "+34 916 705 000",
+      "opening_hours": "Mo-Sa 09:00-22:00; Su,PH 09:00-20:00",
+      "changing_rooms": true,
+      "name": "Instalaciones Deportivas Municipales La Cantera"
+    },
+    "cluster/way/1106608695": {
+      "opening_hours": "Mo-Fr 17:00-23:00; Sa,Su 09:30-14:00",
+      "changing_rooms": true,
+      "name": "Don Bosco Pádel"
+    },
+    "way/33567939": {
+      "website": "https://www.mejoradadelcampo.es/concejal%C3%ADa-de-deportes",
+      "phone": "+34 916 793 848"
+    },
+    "way/268522434": {
+      "phone": "+34 914 009 737",
+      "opening_hours": "Mo-Fr 07:00-22:00; Sa,Su 09:30-22:00; PH off",
+      "showers": true,
+      "lockers": true,
+      "changing_rooms": true,
+      "parking_on_site": true,
+      "name": "Centro Deportivo SMP"
+    },
+    "way/25984584": {
+      "website": "https://www.ayto-sanfernando.com/instalaciones/",
+      "phone": "+34 916 719 911"
+    },
+    "cluster/way/197792231": {
+      "website": "https://ctpcoslada.com/",
+      "phone": "+34 669 011 844",
+      "changing_rooms": true,
+      "parking_on_site": true,
+      "name": "Club de Tenis y Pádel Coslada"
+    },
+    "way/477023929": {
+      "website": "https://www.pozuelodealarcon.org/deportes/instalaciones-deportivas/directorio-de-instalaciones-deportivas",
+      "phone": "+34 913 512 195"
+    },
+    "cluster/way/1227812035": {
+      "website": "https://go-fit.es/centros/go-fit-fisico/",
+      "phone": "+34 911 190 202",
+      "opening_hours": "Mo-Fr 07:00-23:00; Sa,Su,PH 09:00-22:00",
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "name": "GOfit Físico"
+    },
+    "way/29021549": {
+      "opening_hours": "Mo-Su,PH 09:00-22:00",
+      "lockers": true,
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "way/23502516": {
+      "website": "https://www.clubmirasierra.com/",
+      "phone": "+34 917 349 777",
+      "cafe_on_site": true,
+      "name": "Club Mirasierra",
+      "courts_total": 6,
+      "courts_under_roof": 3
+    },
+    "cluster/way/1487549501": {
+      "website": "https://bamvolea.com/ciudad-de-la-raqueta/",
+      "phone": "+34 917 297 922",
+      "opening_hours": "Mo-Su 08:00-24:00",
+      "showers": true,
+      "lockers": true,
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "name": "BamVolea Ciudad de la Raqueta",
+      "courts_total": 30,
+      "courts_under_roof": 18
+    },
+    "cluster/way/1527265656": {
+      "opening_hours": "Mo-Fr 14:00-23:00; Sa,Su 10:00-20:00",
+      "changing_rooms": true,
+      "parking_on_site": true,
+      "name": "Padel Academy El Valle"
+    },
+    "cluster/way/372607420": {
+      "opening_hours": "Mo-Su,PH 07:00-24:00",
+      "courts_total": 11,
+      "courts_under_roof": 4,
+      "website": "https://www.golfpark.es/"
+    },
+    "way/24252263": {
+      "website": "https://clubelestudiante.com/",
+      "phone": "+34 916 531 673",
+      "opening_hours": "Mo-Th 09:30-23:00; Fr 09:30-22:00; Sa,Su,PH 09:00-21:00; Dec 25,Jan 1 off",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "name": "Club El Estudiante"
+    },
+    "way/23911698": {
+      "website": "https://sanagustindelguadalix.net/deportes/",
+      "phone": "+34 918 487 116",
+      "name": "Polideportivo Municipal de San Agustín del Guadalix"
+    },
+    "way/28125882": {
+      "name": "Polideportivo Municipal de Paracuellos de Jarama"
+    },
+    "way/461485649": {
+      "website": "https://www.pozuelodealarcon.org/deportes/instalaciones-deportivas/directorio-de-instalaciones-deportivas",
+      "phone": "+34 910 697 308"
+    },
+    "cluster/way/549756741": {
+      "name": "Centro Deportivo Militar La Dehesa"
+    },
+    "way/297616229": {
+      "opening_hours": "Mo-Sa 09:00-23:00; Su,PH 09:00-22:00"
     }
   },
   "hide": [
@@ -2047,7 +2425,41 @@
     "way/27884653#court",
     "way/30474360#court",
     "way/268522434#court",
-    "way/576033832#court"
+    "way/576033832#court",
+    "way/1254373880#1",
+    "way/1254373880#2",
+    "way/1254373880#3",
+    "way/1254373881#1",
+    "way/1254373881#2",
+    "way/1254373881#3",
+    "way/1254373882#1",
+    "way/1254373882#2",
+    "way/1254373882#3",
+    "way/1254373883#1",
+    "way/1254373883#2",
+    "way/1254373883#3",
+    "way/1254373884#1",
+    "way/1254373884#2",
+    "way/1254373884#3",
+    "way/1254373885#1",
+    "way/1254373885#2",
+    "way/1254373885#3",
+    "way/1254373886#1",
+    "way/1254373886#2",
+    "way/1254373886#3",
+    "way/1254373887#1",
+    "way/1254373887#2",
+    "way/1254373887#3",
+    "way/1254373888#1",
+    "way/1254373888#2",
+    "way/1254373888#3",
+    "way/1254373889#1",
+    "way/1254373889#2",
+    "way/1254373889#3",
+    "way/1155234985#1",
+    "way/1155234985#2",
+    "way/1155234985#3",
+    "way/1106608695#4"
   ],
   "merge_clubs": [
     [
@@ -2057,6 +2469,14 @@
     [
       "cluster/photo/-3.71486,40.48949",
       "way/23499592"
+    ],
+    [
+      "cluster/way/202754876",
+      "cluster/way/202754873"
+    ],
+    [
+      "cluster/way/1492204909",
+      "way/23911698"
     ]
   ]
 }
