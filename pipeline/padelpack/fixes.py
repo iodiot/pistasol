@@ -17,6 +17,7 @@ ON_SITE = {"showers", "lockers", "changing_rooms", "racket_rental", "cafe_on_sit
 TEXTS = {"name", "phone", "website", "opening_hours"}
 COURT_FLAGS = {"covered", "indoor", "lit", "hide"}
 PLACE = {"lon", "lat"}
+NOW = {"covered", "indoor", "lit", "access"}
 ID = re.compile(r"^[A-Za-z0-9_./,#:-]{1,120}$")
 CITY = re.compile(r"^[a-z][a-z0-9-]{1,40}$")
 _DAYS = r"(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)"
@@ -63,6 +64,18 @@ def _check(fix: Any) -> None:
                 raise ValueError(f"{field}: no new value")
             if not _fits(field, change["to"]):
                 raise ValueError(f"{field}: {change['to']!r} does not fit")
+
+
+    now = fix.get("court_now", {})
+    if not isinstance(now, dict):
+        raise ValueError("court_now: not a table")
+    for field in NOW & now.keys():
+        as_mapped = field == "access" and isinstance(now[field], str) and re.fullmatch(r"[a-z]{1,20}", now[field])
+        if not as_mapped and not _fits(field, now[field]):
+            raise ValueError(f"court_now: {field}: {now[field]!r} does not fit")
+    for field in ("lon", "lat", "bearing_deg"):
+        if not _fits(field, fix.get(field)):
+            raise ValueError(f"{field}: {fix[field]!r} does not fit")
 
 
 def _fits(field: str, v: Any) -> bool:
@@ -138,6 +151,10 @@ def _apply_court(out: dict, fix: dict, court: str, changes: dict, notes: list[st
         entry |= {"lon": fix["lon"], "lat": fix["lat"]}
         if fix.get("bearing_deg") is not None:
             entry["bearing_deg"] = fix["bearing_deg"]
+        now = fix.get("court_now", {})
+        entry |= {f: now[f] for f in sorted(NOW & now.keys()) if now[f] not in (None, False)}
+        if fix.get("court_number") and now and not now.get("number_estimated"):
+            entry["number"] = fix["court_number"]
         out.setdefault("add_courts", {})[f"fix/{court}"] = entry | changes
     else:
         out.setdefault("courts", {}).setdefault(court, {}).update(changes)
@@ -146,7 +163,8 @@ def _apply_court(out: dict, fix: dict, court: str, changes: dict, notes: list[st
 def describe(fix: dict) -> list[str]:
     """What the fix says, a line each."""
     lines = [f"{fix.get('club_name') or 'unnamed club'}, court {fix.get('court_number') or '?'} "
-             f"({fix['city']} {fix.get('pack')}, app {fix.get('app')}): {fix['court']}",
+             f"({fix['city']} {fix.get('pack')}): {fix['court']}, club {fix.get('club')}",
+             f"app {fix.get('app')}, iOS {fix.get('ios')}, {fix.get('device')}, {fix.get('language')}, sent {fix.get('sent')}",
              f"https://www.openstreetmap.org/?mlat={fix.get('lat')}&mlon={fix.get('lon')}#map=19/{fix.get('lat')}/{fix.get('lon')}"]
     for group in ("court_changes", "club_changes"):
         lines += [f"  {field}: {c.get('from')!r} -> {c['to']!r}" for field, c in fix.get(group, {}).items()]

@@ -91,7 +91,7 @@ struct FixSheet: View {
     @ViewBuilder private var courtRows: some View {
         field("Number", $fix.number).keyboardType(.numberPad)
         NavigationLink {
-            CourtPlacePage(model: model, start: court.center, fix: $fix)
+            CourtPlacePage(model: model, court: court, fix: $fix)
         } label: {
             LabeledContent("Direction and place") {
                 if let b = fix.bearingDeg { Text(verbatim: "\(Int(b.rounded()))° \(compassName(b))") }
@@ -133,12 +133,14 @@ struct FixSheet: View {
         let version = info?["CFBundleShortVersionString"] as? String ?? "?", build = info?["CFBundleVersion"] as? String ?? "?"
         let manifest = model.pack.manifest
         let name = model.club(for: court)?.name ?? "Padel court"
+        let title = [name, court.number.map { "court \($0)" }, court.id].compactMap { $0 }.joined(separator: ", ")
         let report = fix.report(city: manifest.city, pack: manifest.version, app: "\(version) (\(build))",
-                                system: UIDevice.current.systemVersion,
+                                system: UIDevice.current.systemVersion, device: FixMail.device,
                                 language: AppLanguage.current.locale.language.languageCode?.identifier ?? "en")
         let comment = fix.comment.trimmingCharacters(in: .whitespacesAndNewlines)
-        return FixMail(subject: "Pista Sol fix: \(name)\(court.number.map { ", court \($0)" } ?? "") (\(manifest.name))",
-                       body: [comment, fix.summary, report].filter { !$0.isEmpty }.joined(separator: "\n\n") + "\n")
+        let about = "\(title)\n\(manifest.name), data \(manifest.version)\nPista Sol \(version) (\(build))"
+        return FixMail(subject: "Pista Sol fix: \(title) (\(manifest.name))",
+                       body: [comment, fix.summary, about, report].filter { !$0.isEmpty }.joined(separator: "\n\n") + "\n")
     }
 
     private func send() {
@@ -162,12 +164,14 @@ struct FixMail: Identifiable {
     let subject: String
     let body: String
 
-    var link: URL? {
-        var c = URLComponents()
-        c.scheme = "mailto"
-        c.path = Self.address
-        c.queryItems = [URLQueryItem(name: "subject", value: subject), URLQueryItem(name: "body", value: body)]
-        return c.url
+    var link: URL? { mailLink(to: Self.address, subject: subject, body: body) }
+
+    /// The phone's model, as "iPhone18,2".
+    static var device: String {
+        if let simulated = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] { return simulated }
+        var info = utsname()
+        uname(&info)
+        return withUnsafeBytes(of: &info.machine) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
     }
 }
 
@@ -238,117 +242,222 @@ private struct AnswerRow<Title: View>: View {
     }
 }
 
-/// The court on a still map: dragged to its place, turned by its knob.
+/// The court in the middle of a map: the map moves under it, and a handle, or the buttons below, turn it.
 private struct CourtPlacePage: View {
     let model: AppModel
-    /// Where the app has it, the middle of the map.
-    let start: GeoPoint
+    /// As the app has it.
+    let court: Court
     @Binding var fix: CourtFix
-    @State private var map: UIImage?
-    @State private var dragFrom: GeoPoint?
+    /// Where the handle points; the court's bearing is this, half a turn being no turn at all.
+    @State private var turn: Double
+    @State private var turning = false
+    @State private var zoom = PlaceMap.startZoom
+    @State private var resets = 0
 
-    private static let zoom = 18.4
-    /// How far the knob is from the court's middle.
-    private static let knobAt: CGFloat = 84
-
-    /// Metres to a point of the map.
-    private var metres: Double { 78_271.517 * cos(start.lat * .pi / 180) / pow(2, Self.zoom) }
+    init(model: AppModel, court: Court, fix: Binding<CourtFix>) {
+        self.model = model
+        self.court = court
+        _fix = fix
+        _turn = State(initialValue: fix.wrappedValue.bearingDeg ?? 0)
+    }
 
     var body: some View {
-        GeometryReader { geo in
-            let side = min(geo.size.width - 32, geo.size.height - 130, 460)
-            VStack(spacing: 18) {
-                picture(side)
-                    .frame(width: side, height: side)
-                    .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                Text("Drag the court to its place and turn it by the round handle. North is up.")
-                    .font(StyleE.serif(14)).foregroundStyle(Color(StyleE.secondaryText))
-                    .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
-                Text(verbatim: "\(Int(bearing.rounded()))° \(compassName(bearing))").font(StyleE.serif(20, bold: true))
-                    .foregroundStyle(Color(StyleE.ink))
+        VStack(spacing: -22) {
+            GeometryReader { geo in
+                ZStack {
+                    PlaceMap(model: model, start: fix.center, home: court.center, resets: resets,
+                             moved: { fix.center = $0 }, zoomed: { zoom = $0 })
+                    courtAndHandle(CGPoint(x: geo.size.width / 2, y: geo.size.height / 2))
+                }
+                .coordinateSpace(.named("map"))
             }
-            .frame(maxWidth: .infinity).padding(.top, 8).padding(.horizontal, 16)
+            panel
         }
+        // the iPhone Duo's vertical bar stands over the map and ends above the panel
+        .ignoresSafeArea(.container, edges: .horizontal)
         .background(Color(StyleE.sheet).ignoresSafeArea())
         .navigationTitle("Direction and place")
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private var bearing: Double { fix.bearingDeg ?? 0 }
+    // MARK: - The court
 
-    private func picture(_ side: CGFloat) -> some View {
-        let projection = LocalProjection(origin: start)
-        let at = projection.project(fix.center)
-        let middle = CGPoint(x: side / 2 + at.x / metres, y: side / 2 - at.y / metres)
-        let a = bearing * .pi / 180
-        let knob = CGPoint(x: middle.x + sin(a) * Self.knobAt, y: middle.y - cos(a) * Self.knobAt)
-        return ZStack {
-            Color(StyleE.land)
-            if let map { Image(uiImage: map).resizable() }
-            Path { p in p.move(to: middle); p.addLine(to: knob) }
-                .stroke(Color(StyleE.ink), style: StrokeStyle(lineWidth: 2, dash: [4, 4]))
-            courtShape
-                .rotationEffect(.degrees(bearing))
-                .position(middle)
-                .gesture(DragGesture(minimumDistance: 1, coordinateSpace: .named("picture"))
-                    .onChanged { g in
-                        let from = dragFrom ?? fix.center
-                        dragFrom = from
-                        let p = projection.project(from)
-                        let reach = side / 2 * metres
-                        fix.center = projection.unproject(LocalPoint(
-                            x: min(max(p.x + g.translation.width * metres, -reach), reach),
-                            y: min(max(p.y - g.translation.height * metres, -reach), reach)))
-                    }
-                    .onEnded { _ in dragFrom = nil })
-            Circle().fill(Color(StyleE.sheet)).overlay(Circle().stroke(Color(StyleE.ink), lineWidth: 2.5))
-                .overlay(Image(systemName: "arrow.trianglehead.2.clockwise.rotate.90").font(.system(size: 13, weight: .bold)).foregroundStyle(Color(StyleE.ink)))
-                .frame(width: 32, height: 32)
-                .contentShape(Circle().inset(by: -12))
-                .position(knob)
-                .gesture(DragGesture(minimumDistance: 0, coordinateSpace: .named("picture"))
-                    .onChanged { g in
-                        let turn = atan2(g.location.x - middle.x, middle.y - g.location.y) * 180 / .pi
-                        fix.bearingDeg = turn < 0 ? turn + 360 : turn
-                    }
-                    // a court and the same one turned right round are one: half a turn says it all
-                    .onEnded { _ in fix.bearingDeg = fix.bearingDeg.map { $0.truncatingRemainder(dividingBy: 180) } })
-        }
-        .coordinateSpace(.named("picture"))
-        .task { await draw(side) }
-    }
+    /// Metres to a point of the map.
+    private var metres: Double { 78_271.517 * cos(fix.center.lat * .pi / 180) / pow(2, zoom) }
 
-    /// A padel court at the map's scale, its long side up.
-    private var courtShape: some View {
+    private func courtAndHandle(_ middle: CGPoint) -> some View {
         let w = 10 / metres, h = 20 / metres
-        return Rectangle().fill(Color(StyleE.courtSun).opacity(0.85))
-            .overlay {
-                Path { p in
-                    p.move(to: CGPoint(x: 0, y: h / 2)); p.addLine(to: CGPoint(x: w, y: h / 2))
-                    for y in [h * 0.15, h * 0.85] { p.move(to: CGPoint(x: 0, y: y)); p.addLine(to: CGPoint(x: w, y: y)) }
-                    p.move(to: CGPoint(x: w / 2, y: h * 0.15)); p.addLine(to: CGPoint(x: w / 2, y: h * 0.85))
+        let a = turn * .pi / 180, reach = h / 2 + 46
+        let knob = CGPoint(x: middle.x + sin(a) * reach, y: middle.y - cos(a) * reach)
+        let home = LocalProjection(origin: fix.center).project(court.center)
+        return ZStack {
+            // where the app has it now
+            Rectangle().stroke(Color(StyleE.ink).opacity(0.5), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                .frame(width: w, height: h)
+                .rotationEffect(.degrees(court.bearingDeg ?? 0))
+                .position(x: middle.x + home.x / metres, y: middle.y - home.y / metres)
+                .opacity(isChanged ? 1 : 0)
+            Path { p in p.move(to: middle); p.addLine(to: knob) }
+                .stroke(Color(StyleE.ink), lineWidth: 2.5)
+            Rectangle().fill(Color(StyleE.courtSun).opacity(0.85))
+                .overlay {
+                    Path { p in
+                        p.move(to: CGPoint(x: 0, y: h / 2)); p.addLine(to: CGPoint(x: w, y: h / 2))
+                        for y in [h * 0.15, h * 0.85] { p.move(to: CGPoint(x: 0, y: y)); p.addLine(to: CGPoint(x: w, y: y)) }
+                        p.move(to: CGPoint(x: w / 2, y: h * 0.15)); p.addLine(to: CGPoint(x: w / 2, y: h * 0.85))
+                    }
+                    .stroke(.white, lineWidth: 1.5)
                 }
-                .stroke(.white, lineWidth: 1.5)
-            }
-            .overlay(Rectangle().stroke(Color(StyleE.ink), lineWidth: 2.5))
-            .frame(width: w, height: h)
-            .contentShape(Rectangle().inset(by: -8))
+                .overlay(Rectangle().stroke(Color(StyleE.ink), lineWidth: 2.5))
+                .frame(width: w, height: h)
+                .rotationEffect(.degrees(turn))
+                .position(middle)
+        }
+        .allowsHitTesting(false)
+        .overlay {
+            Circle().fill(Color(turning ? StyleE.courtSun : StyleE.sheet)).overlay(Circle().stroke(Color(StyleE.ink), lineWidth: 2.5))
+                .overlay(Image(systemName: "arrow.trianglehead.2.clockwise.rotate.90").font(.system(size: 17, weight: .bold)).foregroundStyle(Color(StyleE.ink)))
+                .frame(width: 44, height: 44)
+                .contentShape(Circle().inset(by: -14))
+                .position(knob)
+                .highPriorityGesture(DragGesture(minimumDistance: 0, coordinateSpace: .named("map"))
+                    .onChanged { g in
+                        if !turning { turning = true; Haptics.prepare() }
+                        let d = atan2(g.location.x - middle.x, middle.y - g.location.y) * 180 / .pi
+                        face(d, every: 5)
+                    }
+                    .onEnded { _ in turning = false })
+                .accessibilityHidden(true)   // the buttons below turn it too
+        }
     }
 
-    private func draw(_ side: CGFloat) async {
-        guard map == nil else { return }
-        let camera = MLNMapCamera(lookingAtCenter: CLLocationCoordinate2D(latitude: start.lat, longitude: start.lon),
-                                  altitude: 0, pitch: 0, heading: 0)
-        let options = MLNMapSnapshotOptions(styleURL: StyleLoader.styleURL(packDirectory: model.packDirectory, version: model.pack.manifest.version),
-                                            camera: camera, size: CGSize(width: side, height: side))
-        options.zoomLevel = Self.zoom
-        options.showsLogo = false
-        let snapshotter = MLNMapSnapshotter(options: options)
-        map = await withCheckedContinuation { done in
-            snapshotter.start { snapshot, _ in
-                _ = snapshotter   // it draws only while it is held
-                done.resume(returning: snapshot?.image)
+    /// Turns the court to a whole degree; the hand feels each step of so many, and more firmly the quarters of the
+    /// compass, their halves, and the way the app had it.
+    private func face(_ degrees: Double, every step: Int) {
+        let new = (Int(degrees.rounded()) % 360 + 360) % 360, old = Int(turn.rounded())
+        guard new != old else { return }
+        turn = Double(new)
+        fix.bearingDeg = Double(new % 180)
+        let home = court.bearingDeg.map { Int($0.rounded()) % 180 }
+        if new % 45 == 0 || new % 180 == home {
+            Haptics.tick(firm: true)
+        } else if new / step != old / step {
+            Haptics.tick(firm: false)
+        }
+    }
+
+    private var isChanged: Bool {
+        fix.changes.contains { ["bearing_deg", "lon", "lat"].contains($0.field) }
+    }
+
+    private func reset() {
+        Haptics.snap()
+        fix.bearingDeg = court.bearingDeg
+        fix.center = court.center
+        withAnimation(.snappy) { turn = court.bearingDeg ?? 0 }
+        resets += 1
+    }
+
+    // MARK: - The panel
+
+    private var panel: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Move the map to put the court in its place. Turn it by the round handle or with the buttons.")
+                .font(StyleE.serif(14)).foregroundStyle(Color(StyleE.secondaryText)).fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 10) {
+                stepButton("minus", "Turn left", -1)
+                Text(verbatim: fix.bearingDeg.map { "\(Int($0.rounded()))° \(compassName($0))" } ?? "–")
+                    .font(StyleE.serif(20, bold: true)).monospacedDigit().lineLimit(1).frame(minWidth: 96)
+                stepButton("plus", "Turn right", 1)
+                Spacer(minLength: 0)
+                Button { reset() } label: {
+                    Label("Reset", systemImage: "arrow.counterclockwise").font(StyleE.serif(15, bold: true)).lineLimit(1).minimumScaleFactor(0.75)
+                        .padding(.horizontal, 14).frame(height: 44)
+                        .background(Capsule().fill(Color(StyleE.land)))
+                }
+                .disabled(!isChanged).opacity(isChanged ? 1 : 0.4)
             }
+        }
+        .foregroundStyle(Color(StyleE.sheetText))
+        .padding(.horizontal, 20).padding(.top, 18).padding(.bottom, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background { CardShape() }
+    }
+
+    private func stepButton(_ icon: String, _ name: LocalizedStringKey, _ by: Double) -> some View {
+        Button { face(turn + by, every: 1) } label: {
+            Image(systemName: icon).font(.system(size: 16, weight: .bold))
+                .frame(width: 44, height: 44).background(Circle().fill(Color(StyleE.land)))
+        }
+        .buttonRepeatBehavior(.enabled)
+        .accessibilityLabel(name)
+    }
+}
+
+/// The map under the court being placed, north up.
+private struct PlaceMap: UIViewRepresentable {
+    static let startZoom = 18.8
+
+    let model: AppModel
+    let start: GeoPoint
+    /// Where it goes back to when `resets` counts up.
+    let home: GeoPoint
+    let resets: Int
+    let moved: (GeoPoint) -> Void
+    let zoomed: (Double) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    func makeUIView(context: Context) -> MLNMapView {
+        let map = MLNMapView(frame: .zero, styleURL: StyleLoader.styleURL(packDirectory: model.packDirectory, version: model.pack.manifest.version))
+        map.delegate = context.coordinator
+        map.automaticallyAdjustsContentInset = false
+        map.isRotateEnabled = false
+        map.isPitchEnabled = false
+        map.anchorRotateOrZoomGesturesToCenterCoordinate = true
+        map.attributionButton.isHidden = true
+        map.logoView.isHidden = true
+        map.minimumZoomLevel = 16.5
+        map.maximumZoomLevel = 20
+        map.setCenter(CLLocationCoordinate2D(latitude: start.lat, longitude: start.lon), zoomLevel: Self.startZoom, animated: false)
+        context.coordinator.resets = resets
+        return map
+    }
+
+    func updateUIView(_ map: MLNMapView, context: Context) {
+        let c = context.coordinator
+        c.moved = moved
+        c.zoomed = zoomed
+        if c.resets != resets {
+            c.resets = resets
+            c.byHand = false
+            map.setCenter(CLLocationCoordinate2D(latitude: home.lat, longitude: home.lon), zoomLevel: Self.startZoom, animated: true)
+        }
+    }
+
+    @MainActor final class Coordinator: NSObject, MLNMapViewDelegate {
+        var resets = 0
+        var byHand = false
+        var moved: (GeoPoint) -> Void = { _ in }
+        var zoomed: (Double) -> Void = { _ in }
+
+        nonisolated func mapView(_ map: MLNMapView, regionWillChangeWith reason: MLNCameraChangeReason, animated: Bool) {
+            MainActor.assumeIsolated { byHand = reason.contains(.gesturePan) || reason.contains(.gesturePinch) }
+        }
+
+        nonisolated func mapView(_ map: MLNMapView, regionIsChangingWith reason: MLNCameraChangeReason) {
+            MainActor.assumeIsolated { look(map, reason) }
+        }
+
+        nonisolated func mapView(_ map: MLNMapView, regionDidChangeWith reason: MLNCameraChangeReason, animated: Bool) {
+            MainActor.assumeIsolated { look(map, reason) }
+        }
+
+        private func look(_ map: MLNMapView, _ reason: MLNCameraChangeReason) {
+            zoomed(map.zoomLevel)
+            // the map moving by itself, back to where it was, does not move the court
+            guard reason.contains(.gesturePan) || reason.contains(.gesturePinch) || byHand else { return }
+            moved(GeoPoint(lon: map.centerCoordinate.longitude, lat: map.centerCoordinate.latitude))
         }
     }
 }

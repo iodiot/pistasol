@@ -47,7 +47,7 @@ private func theFix() -> CourtFix { CourtFix(court: theCourt(), club: theClub(),
     var fix = theFix()
     fix.number = "5"
     fix.onSite["showers"] = true
-    #expect(fix.summary == "number: 8 → 5\nshowers: ? → yes")
+    #expect(fix.summary == "number: 8 → 5\nshowers: not known → yes")
 }
 
 @Test func typingSomethingAndTakingItBackIsNoChange() {
@@ -76,7 +76,8 @@ private func theFix() -> CourtFix { CourtFix(court: theCourt(), club: theClub(),
     fix.number = "5"
     fix.onSite["showers"] = true
     fix.comment = "Ask \"Pau\"\nat the desk"
-    let text = fix.report(city: "barcelona", pack: "20261211.5", app: "1.0.1 (15)", system: "27.2", language: "uk")
+    let text = fix.report(city: "barcelona", pack: "20261211.5", app: "1.0.1 (15)", system: "27.2", device: "iPhone16,2", language: "uk",
+                          sent: Date(timeIntervalSince1970: 1_796_971_070))
     let start = try #require(text.range(of: CourtFix.reportStart)), end = try #require(text.range(of: CourtFix.reportEnd))
     let json = text[start.upperBound..<end.lowerBound]
     let d = try #require(try JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any])
@@ -88,6 +89,26 @@ private func theFix() -> CourtFix { CourtFix(court: theCourt(), club: theClub(),
     let court = try #require(d["court_changes"] as? [String: [String: Any]]), club = try #require(d["club_changes"] as? [String: [String: Any]])
     #expect(court["number"]?["from"] as? String == "8" && court["number"]?["to"] as? String == "5")
     #expect(club["showers"]?["from"] is NSNull && club["showers"]?["to"] as? Bool == true)
+    // all the app knew, so a fix can be judged and put in without the phone
+    #expect(d["sent"] as? String == "2026-12-11T06:37:50Z" && d["device"] as? String == "iPhone16,2")
+    let courtNow = try #require(d["court_now"] as? [String: Any]), clubNow = try #require(d["club_now"] as? [String: Any])
+    #expect(Set(courtNow.keys) == ["number_estimated", "covered", "indoor", "lit", "access"])
+    #expect(courtNow["covered"] as? Bool == false && courtNow["access"] is NSNull)
+    #expect(clubNow["phone"] as? String == "+34 932 00 00 00" && clubNow["opening_hours"] as? String == "Mo-Su 08:00-22:00")
+    #expect(clubNow["courts_total"] as? Int == 11 && clubNow["cafe_on_site"] as? Bool == true && clubNow["showers"] is NSNull)
+    // a place is not spelled out to the width of an atom
+    #expect(!json.contains("99999") && !json.contains("00000"))
     // no line is long enough for a mail program to break it
     #expect(json.split(separator: "\n").allSatisfy { $0.count < 200 })
+}
+
+@Test func aMailLinkHoldsTheWholeMail() throws {
+    // Gmail cut a mail off at its first question mark
+    let body = "showers: ? → yes\n{ \"a\" : \"1&2=3#4+5;6%7\" }\nkeep me"
+    let url = try #require(mailLink(to: "someone@example.com", subject: "Club & co?", body: body))
+    let link = url.absoluteString
+    #expect(link.hasPrefix("mailto:someone@example.com?subject=Club%20%26%20co%3F&body=showers%3A%20%3F"))
+    #expect(link.filter { $0 == "?" }.count == 1 && link.filter { $0 == "&" }.count == 1)
+    let sent = try #require(link.components(separatedBy: "&body=").last?.removingPercentEncoding)
+    #expect(sent == body.replacingOccurrences(of: "\n", with: "\r\n"))
 }

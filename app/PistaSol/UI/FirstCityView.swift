@@ -7,8 +7,21 @@ struct FirstCityView: View {
     @Environment(CityStore.self) private var cities
 
     var body: some View {
+        ViewThatFits(in: .vertical) {
+            content
+            ScrollView { content.padding(.vertical, 20) }
+        }
+        .frame(maxWidth: .infinity)
+        .background(Color(StyleE.sheet).ignoresSafeArea())
+    }
+
+    private var content: some View {
         VStack(alignment: .leading, spacing: 18) {
             Spacer()
+            Image("Logo").resizable().frame(width: 84, height: 84)
+                .clipShape(RoundedRectangle(cornerRadius: 19, style: .continuous))
+                .shadow(color: .black.opacity(0.12), radius: 8, y: 3)
+                .accessibilityHidden(true)
             Text(verbatim: "Pista Sol").font(StyleE.serif(40, bold: true)).foregroundStyle(Color(StyleE.ink))
             Text("Choose a city. Its courts and map download once and then keep themselves up to date.")
                 .font(StyleE.serif(17)).foregroundStyle(Color(StyleE.sheetText))
@@ -35,11 +48,24 @@ struct FirstCityView: View {
             }
             Spacer()
             Spacer()
+            help
         }
+        .padding(.bottom, 12)
         .padding(.horizontal, 28)
         .frame(maxWidth: 520, maxHeight: .infinity)
-        .frame(maxWidth: .infinity)
-        .background(Color(StyleE.sheet).ignoresSafeArea())
+    }
+
+    /// The courts are only as right as what people tell.
+    private var help: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "wrench.adjustable.fill").font(.system(size: 13, weight: .bold))
+                .foregroundStyle(Color(StyleE.sheetText))
+                .frame(width: 32, height: 32).background(Circle().fill(Color(StyleE.land)))
+            Text("You can always help: tap the wrench on a court and tell what is wrong.")
+                .font(StyleE.serif(14)).foregroundStyle(Color(StyleE.secondaryText))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private func row(_ entry: CityEntry) -> some View {

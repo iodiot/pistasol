@@ -33,6 +33,7 @@ public struct CourtFix: Sendable, Equatable {
     /// What the app knew, to compare with.
     private struct Before: Sendable, Equatable {
         var number: String, bearingDeg: Double?, center: GeoPoint, place: Place, lit: Bool?, isPrivate: Bool, access: String?
+        var numberEstimated: Bool
         var name: String, phone: String, website: String, openingHours: String, courtsTotal: String, onSite: [String: Bool]
     }
 
@@ -52,7 +53,7 @@ public struct CourtFix: Sendable, Equatable {
         courtsTotal = club?.courtsTotal.map(String.init) ?? ""
         self.onSite = Dictionary(uniqueKeysWithValues: onSite.filter(Self.onSiteKinds.contains).map { ($0, true) })
         before = Before(number: number, bearingDeg: bearingDeg, center: center, place: place, lit: lit, isPrivate: isPrivate,
-                        access: court.access, name: name, phone: phone, website: website, openingHours: openingHours,
+                        access: court.access, numberEstimated: court.numberEstimated, name: name, phone: phone, website: website, openingHours: openingHours,
                         courtsTotal: courtsTotal, onSite: self.onSite)
     }
 
@@ -65,7 +66,7 @@ public struct CourtFix: Sendable, Equatable {
             switch self {
             case .none: NSNull()
             case .text(let s): s
-            case .number(let n): n == n.rounded() && abs(n) < 1e9 ? Int(n) as Any : n as Any
+            case .number(let n): NSDecimalNumber(string: String(n))   // a Double is written out to its last bit
             case .flag(let b): b
             }
         }
@@ -132,7 +133,7 @@ public struct CourtFix: Sendable, Equatable {
     public var summary: String {
         func word(_ v: Value) -> String {
             switch v {
-            case .none: "?"
+            case .none: "not known"
             case .text(let s): s
             case .number(let n): n == n.rounded() ? String(Int(n)) : String(n)
             case .flag(let b): b ? "yes" : "no"
@@ -146,19 +147,35 @@ public struct CourtFix: Sendable, Equatable {
     public static let reportEnd = "--- end ---"
 
     /// The block of data that ends the email. Set out over many short lines: mail programs break long ones.
-    public func report(city: String, pack: String, app: String, system: String, language: String) -> String {
+    public func report(city: String, pack: String, app: String, system: String, device: String, language: String,
+                       sent: Date = .now) -> String {
         func table(_ about: Change.About) -> [String: Any] {
             Dictionary(uniqueKeysWithValues: changes.filter { $0.about == about }
                 .map { ($0.field, ["from": $0.from.json, "to": $0.to.json] as [String: Any]) })
         }
+        func known(_ v: Any?) -> Any { v ?? NSNull() }
+        func text(_ s: String) -> Any { s.isEmpty ? NSNull() : s }
+        func number(_ d: Double, _ places: Double) -> Any { Value.number((d * places).rounded() / places).json }
+        var clubNow: [String: Any] = [
+            "phone": text(before.phone), "website": text(before.website), "opening_hours": text(before.openingHours),
+            "courts_total": known(Int(before.courtsTotal)),
+        ]
+        for kind in Self.onSiteKinds { clubNow[kind] = known(before.onSite[kind]) }
         let d: [String: Any] = [
-            "pista_sol_fix": 1, "app": app, "ios": system, "language": language, "city": city, "pack": pack,
-            "court": court, "court_number": before.number, "club": club as Any? ?? NSNull(), "club_name": before.name,
-            "lon": before.center.lon, "lat": before.center.lat, "bearing_deg": before.bearingDeg as Any? ?? NSNull(),
+            "pista_sol_fix": 1, "app": app, "ios": system, "device": device, "language": language, "city": city, "pack": pack,
+            "sent": sent.formatted(.iso8601),
+            "court": court, "court_number": before.number, "club": known(club), "club_name": before.name,
+            "lon": number(before.center.lon, 1e7), "lat": number(before.center.lat, 1e7),
+            "bearing_deg": known(before.bearingDeg.map { number($0, 10) }),
+            "court_now": ["number_estimated": before.numberEstimated, "covered": before.place == .underRoof,
+                          "indoor": before.place == .inHall, "lit": known(before.lit), "access": known(before.access)] as [String: Any],
+            "club_now": clubNow,
             "court_changes": table(.court), "club_changes": table(.club),
             "comment": comment.trimmingCharacters(in: .whitespacesAndNewlines),
         ]
         let data = (try? JSONSerialization.data(withJSONObject: d, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])) ?? Data()
-        return Self.reportStart + "\n" + String(decoding: data, as: UTF8.self) + "\n" + Self.reportEnd
+        // without the indents, which would triple in a link
+        let lines = String(decoding: data, as: UTF8.self).split(separator: "\n").map { $0.drop { $0 == " " } }
+        return Self.reportStart + "\n" + lines.joined(separator: "\n") + "\n" + Self.reportEnd
     }
 }

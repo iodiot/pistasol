@@ -4443,28 +4443,6 @@
         }
       }
     },
-    "Drag the court to its place and turn it by the round handle. North is up.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arrastra la pista a su sitio y gírala con el tirador redondo. El norte está arriba."
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arrossega la pista al seu lloc i gira-la amb el tirador rodó. El nord és a dalt."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Перетягніть корт на місце й поверніть його за круглу ручку. Північ угорі."
-          }
-        }
-      }
-    },
     "Roof": {
       "localizations": {
         "es": {
@@ -4483,6 +4461,116 @@
           "stringUnit": {
             "state": "translated",
             "value": "Дах"
+          }
+        }
+      }
+    },
+    "Move the map to put the court in its place. Turn it by the round handle or with the buttons.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mueve el mapa para poner la pista en su sitio. Gírala con el tirador redondo o con los botones."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mou el mapa per posar la pista al seu lloc. Gira-la amb el tirador rodó o amb els botons."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рухайте карту, щоб поставити корт на місце. Повертайте його круглою ручкою або кнопками."
+          }
+        }
+      }
+    },
+    "Reset": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restablecer"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restableix"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скинути"
+          }
+        }
+      }
+    },
+    "Turn left": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Girar a la izquierda"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gira a l’esquerra"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повернути ліворуч"
+          }
+        }
+      }
+    },
+    "Turn right": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Girar a la derecha"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gira a la dreta"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повернути праворуч"
+          }
+        }
+      }
+    },
+    "You can always help: tap the wrench on a court and tell what is wrong.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siempre puedes ayudar: toca la llave inglesa en una pista y cuéntanos qué está mal."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sempre pots ajudar: toca la clau anglesa en una pista i explica’ns què està malament."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ви завжди можете допомогти: торкніться ключика на корті й напишіть, що не так."
           }
         }
       }

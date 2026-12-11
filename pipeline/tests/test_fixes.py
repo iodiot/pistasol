@@ -73,6 +73,20 @@ def test_a_mapped_court_that_was_moved_is_replaced():
     assert out["add_courts"] == {"fix/way/8": {"club": "way/1", "lon": 2.2, "lat": 41.4, "bearing_deg": 139, "number": "5"}}
 
 
+def test_a_moved_court_keeps_what_was_known_of_it():
+    now = {"covered": True, "indoor": False, "lit": True, "access": None, "number_estimated": True}
+    moved = {"lon": change(2.2, 2.1), "lit": change(False, True)}
+    out, _ = apply_fix({}, fix(court_changes=moved, court_now=now))
+    entry = out["add_courts"]["fix/way/8"]
+    assert entry["covered"] is True and entry["lit"] is False and "access" not in entry
+    assert "number" not in entry                              # a guessed number stays a guess
+    out, _ = apply_fix({}, fix(court_changes=moved, court_now=now | {"number_estimated": False}))
+    assert out["add_courts"]["fix/way/8"]["number"] == "8"
+    assert parse_fix(mail(fix(court_now={"access": "customers"})))
+    with pytest.raises(ValueError, match="lit"):
+        parse_fix(mail(fix(court_now={"lit": "yes"})))
+
+
 def test_a_court_that_is_not_there_is_hidden():
     out, _ = apply_fix({"hide": ["a"]}, fix(court_changes={"hide": change(True, False)}))
     assert out["hide"] == ["a", "way/8"]
