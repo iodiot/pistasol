@@ -415,6 +415,1091 @@
       "lon": -3.5809862,
       "lat": 40.5888292,
       "bearing_deg": 0.0
+    },
+    "photo/-3.71157,40.46170": {
+      "lon": -3.7115709,
+      "lat": 40.4616994,
+      "bearing_deg": 2.0
+    },
+    "photo/-3.71144,40.46170": {
+      "lon": -3.7114353,
+      "lat": 40.4616983,
+      "bearing_deg": 4.0
+    },
+    "photo/-3.71160,40.46150": {
+      "lon": -3.7116,
+      "lat": 40.4614952,
+      "bearing_deg": 6.0
+    },
+    "photo/-3.71147,40.46150": {
+      "lon": -3.7114705,
+      "lat": 40.4614965,
+      "bearing_deg": 5.0
+    },
+    "photo/-3.71456,40.48659": {
+      "lon": -3.7145618,
+      "lat": 40.4865882,
+      "bearing_deg": 111.0
+    },
+    "photo/-3.71470,40.49025": {
+      "lon": -3.7146979,
+      "lat": 40.4902547,
+      "bearing_deg": 175.0
+    },
+    "photo/-3.71466,40.49007": {
+      "lon": -3.7146605,
+      "lat": 40.4900697,
+      "bearing_deg": 175.0
+    },
+    "photo/-3.71455,40.49027": {
+      "lon": -3.7145531,
+      "lat": 40.4902676,
+      "bearing_deg": 175.0
+    },
+    "photo/-3.71452,40.49008": {
+      "lon": -3.7145152,
+      "lat": 40.4900782,
+      "bearing_deg": 175.0
+    },
+    "photo/-3.71459,40.48969": {
+      "lon": -3.7145899,
+      "lat": 40.489694,
+      "bearing_deg": 178.0
+    },
+    "photo/-3.71463,40.48988": {
+      "lon": -3.7146295,
+      "lat": 40.4898771,
+      "bearing_deg": 177.0
+    },
+    "photo/-3.71486,40.48949": {
+      "lon": -3.7148604,
+      "lat": 40.4894875,
+      "bearing_deg": 92.0
+    },
+    "photo/-3.71027,40.50323": {
+      "lon": -3.7102749,
+      "lat": 40.5032298,
+      "bearing_deg": 123.0
+    },
+    "photo/-3.71014,40.50302": {
+      "lon": -3.7101386,
+      "lat": 40.5030227,
+      "bearing_deg": 174.0
+    },
+    "photo/-3.72237,40.62245": {
+      "lon": -3.7223724,
+      "lat": 40.6224479,
+      "bearing_deg": 8.0
+    },
+    "photo/-3.72217,40.62164": {
+      "lon": -3.7221671,
+      "lat": 40.621641,
+      "bearing_deg": 9.0
+    },
+    "photo/-3.72219,40.62144": {
+      "lon": -3.7221919,
+      "lat": 40.6214415,
+      "bearing_deg": 9.0
+    },
+    "photo/-3.72204,40.62100": {
+      "lon": -3.7220407,
+      "lat": 40.6209959,
+      "bearing_deg": 177.0
+    },
+    "photo/-3.70524,40.49825": {
+      "lon": -3.70524,
+      "lat": 40.4982488,
+      "bearing_deg": 40.0
+    },
+    "photo/-3.70546,40.49829": {
+      "lon": -3.7054582,
+      "lat": 40.4982856,
+      "bearing_deg": 137.0
+    },
+    "photo/-3.70551,40.49747": {
+      "lon": -3.705508,
+      "lat": 40.4974746,
+      "bearing_deg": 141.0
+    },
+    "photo/-3.68628,40.37106": {
+      "lon": -3.6862834,
+      "lat": 40.3710588,
+      "bearing_deg": 153.0
+    },
+    "photo/-3.68616,40.37111": {
+      "lon": -3.6861552,
+      "lat": 40.3711077,
+      "bearing_deg": 153.0
+    },
+    "photo/-3.69240,40.47858": {
+      "lon": -3.6923979,
+      "lat": 40.4785769,
+      "bearing_deg": 10.0
+    },
+    "photo/-3.69225,40.47856": {
+      "lon": -3.6922482,
+      "lat": 40.478564,
+      "bearing_deg": 9.0
+    },
+    "photo/-3.70543,40.60514": {
+      "lon": -3.705426,
+      "lat": 40.605138,
+      "bearing_deg": 49.0
+    },
+    "photo/-3.70528,40.60529": {
+      "lon": -3.7052787,
+      "lat": 40.6052942,
+      "bearing_deg": 49.0
+    },
+    "photo/-3.70512,40.60546": {
+      "lon": -3.7051154,
+      "lat": 40.6054558,
+      "bearing_deg": 49.0
+    },
+    "photo/-3.69126,40.49848": {
+      "lon": -3.6912618,
+      "lat": 40.4984832,
+      "bearing_deg": 20.0
+    },
+    "photo/-3.69114,40.49845": {
+      "lon": -3.6911384,
+      "lat": 40.4984516,
+      "bearing_deg": 20.0
+    },
+    "photo/-3.69099,40.49842": {
+      "lon": -3.6909929,
+      "lat": 40.4984232,
+      "bearing_deg": 20.0
+    },
+    "photo/-3.69948,40.60193": {
+      "lon": -3.6994751,
+      "lat": 40.6019274,
+      "bearing_deg": 177.0
+    },
+    "photo/-3.69937,40.60194": {
+      "lon": -3.6993652,
+      "lat": 40.6019383,
+      "bearing_deg": 177.0
+    },
+    "photo/-3.68625,40.45855": {
+      "lon": -3.6862495,
+      "lat": 40.4585524,
+      "bearing_deg": 6.0
+    },
+    "photo/-3.68627,40.45836": {
+      "lon": -3.6862718,
+      "lat": 40.4583621,
+      "bearing_deg": 6.0
+    },
+    "photo/-3.68628,40.45817": {
+      "lon": -3.6862765,
+      "lat": 40.4581728,
+      "bearing_deg": 6.0
+    },
+    "photo/-3.67539,40.47668": {
+      "lon": -3.6753927,
+      "lat": 40.4766804,
+      "bearing_deg": 11.0
+    },
+    "photo/-3.67526,40.47667": {
+      "lon": -3.6752644,
+      "lat": 40.4766699,
+      "bearing_deg": 11.0
+    },
+    "photo/-3.67530,40.47648": {
+      "lon": -3.6753005,
+      "lat": 40.4764761,
+      "bearing_deg": 11.0
+    },
+    "photo/-3.67544,40.47649": {
+      "lon": -3.6754365,
+      "lat": 40.4764925,
+      "bearing_deg": 11.0
+    },
+    "photo/-3.67517,40.47647": {
+      "lon": -3.6751707,
+      "lat": 40.4764746,
+      "bearing_deg": 11.0
+    },
+    "photo/-3.67503,40.47681": {
+      "lon": -3.6750328,
+      "lat": 40.4768057,
+      "bearing_deg": 2.0
+    },
+    "photo/-3.67502,40.47661": {
+      "lon": -3.6750229,
+      "lat": 40.4766119,
+      "bearing_deg": 2.0
+    },
+    "photo/-3.65987,40.44049": {
+      "lon": -3.6598697,
+      "lat": 40.4404929,
+      "bearing_deg": 0.0
+    },
+    "photo/-3.65986,40.44032": {
+      "lon": -3.6598581,
+      "lat": 40.4403163,
+      "bearing_deg": 0.0
+    },
+    "photo/-3.64632,40.43911": {
+      "lon": -3.6463167,
+      "lat": 40.4391075,
+      "bearing_deg": 20.0
+    },
+    "photo/-3.64640,40.43892": {
+      "lon": -3.6463991,
+      "lat": 40.4389165,
+      "bearing_deg": 20.0
+    },
+    "photo/-3.65406,40.52107": {
+      "lon": -3.6540601,
+      "lat": 40.5210654,
+      "bearing_deg": 48.0
+    },
+    "photo/-3.65414,40.52113": {
+      "lon": -3.6541441,
+      "lat": 40.5211272,
+      "bearing_deg": 48.0
+    },
+    "photo/-3.65422,40.52094": {
+      "lon": -3.6542218,
+      "lat": 40.5209355,
+      "bearing_deg": 48.0
+    },
+    "photo/-3.65431,40.52100": {
+      "lon": -3.6543057,
+      "lat": 40.5209972,
+      "bearing_deg": 48.0
+    },
+    "photo/-3.65448,40.52041": {
+      "lon": -3.6544782,
+      "lat": 40.5204068,
+      "bearing_deg": 45.0
+    },
+    "photo/-3.65439,40.52035": {
+      "lon": -3.6543938,
+      "lat": 40.5203523,
+      "bearing_deg": 45.0
+    },
+    "photo/-3.63778,40.52033": {
+      "lon": -3.637777,
+      "lat": 40.5203349,
+      "bearing_deg": 94.0
+    },
+    "photo/-3.63777,40.52025": {
+      "lon": -3.6377718,
+      "lat": 40.5202462,
+      "bearing_deg": 94.0
+    },
+    "photo/-3.62801,40.44099": {
+      "lon": -3.6280098,
+      "lat": 40.4409868,
+      "bearing_deg": 73.0
+    },
+    "photo/-3.63058,40.47319": {
+      "lon": -3.6305808,
+      "lat": 40.4731851,
+      "bearing_deg": 57.0
+    },
+    "photo/-3.63030,40.47336": {
+      "lon": -3.6302986,
+      "lat": 40.473358,
+      "bearing_deg": 57.0
+    },
+    "photo/-3.61801,40.45397": {
+      "lon": -3.6180113,
+      "lat": 40.4539655,
+      "bearing_deg": 159.0
+    },
+    "photo/-3.61813,40.45392": {
+      "lon": -3.6181296,
+      "lat": 40.4539227,
+      "bearing_deg": 159.0
+    },
+    "photo/-3.61825,40.45387": {
+      "lon": -3.6182545,
+      "lat": 40.453875,
+      "bearing_deg": 159.0
+    },
+    "photo/-3.61836,40.45383": {
+      "lon": -3.6183586,
+      "lat": 40.4538312,
+      "bearing_deg": 159.0
+    },
+    "photo/-3.61774,40.45352": {
+      "lon": -3.6177361,
+      "lat": 40.453516,
+      "bearing_deg": 159.0
+    },
+    "photo/-3.61784,40.45348": {
+      "lon": -3.6178441,
+      "lat": 40.4534756,
+      "bearing_deg": 159.0
+    },
+    "photo/-3.61798,40.45343": {
+      "lon": -3.6179772,
+      "lat": 40.4534275,
+      "bearing_deg": 159.0
+    },
+    "photo/-3.61809,40.45339": {
+      "lon": -3.6180864,
+      "lat": 40.4533879,
+      "bearing_deg": 159.0
+    },
+    "photo/-3.61783,40.68091": {
+      "lon": -3.6178259,
+      "lat": 40.6809145,
+      "bearing_deg": 174.0
+    },
+    "photo/-3.59980,40.62004": {
+      "lon": -3.5997996,
+      "lat": 40.6200386,
+      "bearing_deg": 153.0
+    },
+    "photo/-3.59970,40.62009": {
+      "lon": -3.5997004,
+      "lat": 40.6200857,
+      "bearing_deg": 153.0
+    },
+    "photo/-3.59967,40.61988": {
+      "lon": -3.599673,
+      "lat": 40.6198803,
+      "bearing_deg": 153.0
+    },
+    "photo/-3.59957,40.61993": {
+      "lon": -3.5995725,
+      "lat": 40.6199275,
+      "bearing_deg": 153.0
+    },
+    "photo/-3.59967,40.62080": {
+      "lon": -3.599672,
+      "lat": 40.620802,
+      "bearing_deg": 8.0
+    },
+    "photo/-3.59955,40.62080": {
+      "lon": -3.5995513,
+      "lat": 40.6207999,
+      "bearing_deg": 8.0
+    },
+    "photo/-3.59939,40.62078": {
+      "lon": -3.5993854,
+      "lat": 40.6207824,
+      "bearing_deg": 8.0
+    },
+    "photo/-3.59970,40.62058": {
+      "lon": -3.5996996,
+      "lat": 40.6205799,
+      "bearing_deg": 8.0
+    },
+    "photo/-3.59958,40.62058": {
+      "lon": -3.599581,
+      "lat": 40.620575,
+      "bearing_deg": 8.0
+    },
+    "photo/-3.59941,40.62057": {
+      "lon": -3.5994124,
+      "lat": 40.6205658,
+      "bearing_deg": 8.0
+    },
+    "photo/-3.60007,40.62085": {
+      "lon": -3.6000743,
+      "lat": 40.6208455,
+      "bearing_deg": 145.0
+    },
+    "photo/-3.60024,40.62074": {
+      "lon": -3.6002437,
+      "lat": 40.620743,
+      "bearing_deg": 147.0
+    },
+    "photo/-3.60035,40.62067": {
+      "lon": -3.6003468,
+      "lat": 40.620675,
+      "bearing_deg": 147.0
+    },
+    "photo/-3.60045,40.62061": {
+      "lon": -3.6004516,
+      "lat": 40.6206123,
+      "bearing_deg": 147.0
+    },
+    "photo/-3.58906,40.62426": {
+      "lon": -3.5890577,
+      "lat": 40.6242636,
+      "bearing_deg": 168.0
+    },
+    "photo/-3.58925,40.62426": {
+      "lon": -3.5892548,
+      "lat": 40.6242622,
+      "bearing_deg": 78.0
+    },
+    "photo/-3.58922,40.62417": {
+      "lon": -3.5892216,
+      "lat": 40.6241651,
+      "bearing_deg": 78.0
+    },
+    "photo/-3.58918,40.62406": {
+      "lon": -3.5891845,
+      "lat": 40.6240647,
+      "bearing_deg": 78.0
+    },
+    "photo/-3.54095,40.43487": {
+      "lon": -3.5409472,
+      "lat": 40.4348745,
+      "bearing_deg": 161.0
+    },
+    "photo/-3.54086,40.43471": {
+      "lon": -3.5408555,
+      "lat": 40.4347069,
+      "bearing_deg": 161.0
+    },
+    "photo/-3.54076,40.43454": {
+      "lon": -3.5407615,
+      "lat": 40.4345394,
+      "bearing_deg": 161.0
+    },
+    "photo/-3.54067,40.43437": {
+      "lon": -3.5406694,
+      "lat": 40.4343683,
+      "bearing_deg": 161.0
+    },
+    "photo/-3.51042,40.32440": {
+      "lon": -3.510419,
+      "lat": 40.3244033,
+      "bearing_deg": 161.0
+    },
+    "photo/-3.51031,40.32444": {
+      "lon": -3.5103062,
+      "lat": 40.3244403,
+      "bearing_deg": 161.0
+    },
+    "photo/-3.51033,40.32424": {
+      "lon": -3.5103255,
+      "lat": 40.3242385,
+      "bearing_deg": 161.0
+    },
+    "photo/-3.51021,40.32428": {
+      "lon": -3.5102138,
+      "lat": 40.3242754,
+      "bearing_deg": 161.0
+    },
+    "photo/-3.51023,40.32407": {
+      "lon": -3.5102332,
+      "lat": 40.3240736,
+      "bearing_deg": 161.0
+    },
+    "photo/-3.51012,40.32411": {
+      "lon": -3.5101203,
+      "lat": 40.3241106,
+      "bearing_deg": 161.0
+    },
+    "photo/-3.48728,40.36977": {
+      "lon": -3.4872788,
+      "lat": 40.3697682,
+      "bearing_deg": 62.0
+    },
+    "photo/-3.48707,40.36987": {
+      "lon": -3.4870688,
+      "lat": 40.3698728,
+      "bearing_deg": 62.0
+    },
+    "photo/-3.48689,40.36999": {
+      "lon": -3.4868879,
+      "lat": 40.3699856,
+      "bearing_deg": 62.0
+    },
+    "photo/-3.48669,40.37009": {
+      "lon": -3.4866905,
+      "lat": 40.3700858,
+      "bearing_deg": 62.0
+    },
+    "photo/-3.91627,40.54863": {
+      "lon": -3.9162734,
+      "lat": 40.5486337,
+      "bearing_deg": 45.0
+    },
+    "photo/-3.91618,40.54858": {
+      "lon": -3.9161804,
+      "lat": 40.5485781,
+      "bearing_deg": 45.0
+    },
+    "photo/-3.91608,40.54875": {
+      "lon": -3.9160829,
+      "lat": 40.548754,
+      "bearing_deg": 44.0
+    },
+    "photo/-3.91604,40.54849": {
+      "lon": -3.9160419,
+      "lat": 40.5484937,
+      "bearing_deg": 44.0
+    },
+    "photo/-3.90004,40.53286": {
+      "lon": -3.900043,
+      "lat": 40.5328565,
+      "bearing_deg": 82.0
+    },
+    "photo/-3.90001,40.53276": {
+      "lon": -3.9000138,
+      "lat": 40.5327566,
+      "bearing_deg": 82.0
+    },
+    "photo/-3.90174,40.53757": {
+      "lon": -3.9017402,
+      "lat": 40.5375691,
+      "bearing_deg": 175.0
+    },
+    "photo/-3.90158,40.53759": {
+      "lon": -3.9015835,
+      "lat": 40.5375938,
+      "bearing_deg": 174.0
+    },
+    "photo/-3.90146,40.53761": {
+      "lon": -3.9014618,
+      "lat": 40.5376146,
+      "bearing_deg": 174.0
+    },
+    "photo/-3.90130,40.53764": {
+      "lon": -3.9013018,
+      "lat": 40.5376422,
+      "bearing_deg": 174.0
+    },
+    "photo/-3.87888,40.39566": {
+      "lon": -3.87888,
+      "lat": 40.3956619,
+      "bearing_deg": 50.0
+    },
+    "photo/-3.87877,40.39559": {
+      "lon": -3.8787653,
+      "lat": 40.3955878,
+      "bearing_deg": 50.0
+    },
+    "photo/-3.84348,40.33002": {
+      "lon": -3.8434835,
+      "lat": 40.330022,
+      "bearing_deg": 2.0
+    },
+    "photo/-3.84378,40.33043": {
+      "lon": -3.8437833,
+      "lat": 40.3304271,
+      "bearing_deg": 2.0
+    },
+    "photo/-3.84365,40.33044": {
+      "lon": -3.8436466,
+      "lat": 40.3304352,
+      "bearing_deg": 2.0
+    },
+    "photo/-3.84364,40.33024": {
+      "lon": -3.8436388,
+      "lat": 40.3302422,
+      "bearing_deg": 2.0
+    },
+    "photo/-3.83317,40.44211": {
+      "lon": -3.8331736,
+      "lat": 40.4421075,
+      "bearing_deg": 59.0
+    },
+    "photo/-3.80539,40.36208": {
+      "lon": -3.8053918,
+      "lat": 40.3620758,
+      "bearing_deg": 48.0
+    },
+    "photo/-3.84303,40.47524": {
+      "lon": -3.8430285,
+      "lat": 40.4752384,
+      "bearing_deg": 151.0
+    },
+    "photo/-3.84284,40.47512": {
+      "lon": -3.8428363,
+      "lat": 40.4751221,
+      "bearing_deg": 86.0
+    },
+    "photo/-3.81769,40.34233": {
+      "lon": -3.8176896,
+      "lat": 40.3423314,
+      "bearing_deg": 120.0
+    },
+    "photo/-3.81776,40.34224": {
+      "lon": -3.8177565,
+      "lat": 40.3422374,
+      "bearing_deg": 120.0
+    },
+    "photo/-3.81782,40.34216": {
+      "lon": -3.8178154,
+      "lat": 40.3421566,
+      "bearing_deg": 120.0
+    },
+    "photo/-3.81537,40.44214": {
+      "lon": -3.8153729,
+      "lat": 40.442142,
+      "bearing_deg": 121.0
+    },
+    "photo/-3.81543,40.44206": {
+      "lon": -3.8154289,
+      "lat": 40.442055,
+      "bearing_deg": 121.0
+    },
+    "photo/-3.80168,40.36725": {
+      "lon": -3.8016789,
+      "lat": 40.3672466,
+      "bearing_deg": 135.0
+    },
+    "photo/-3.80151,40.36712": {
+      "lon": -3.8015075,
+      "lat": 40.3671226,
+      "bearing_deg": 135.0
+    },
+    "photo/-3.80156,40.36734": {
+      "lon": -3.8015649,
+      "lat": 40.3673415,
+      "bearing_deg": 135.0
+    },
+    "photo/-3.80139,40.36722": {
+      "lon": -3.8013881,
+      "lat": 40.3672214,
+      "bearing_deg": 135.0
+    },
+    "photo/-3.80825,40.43658": {
+      "lon": -3.8082537,
+      "lat": 40.4365836,
+      "bearing_deg": 167.0
+    },
+    "photo/-3.80778,40.43673": {
+      "lon": -3.8077849,
+      "lat": 40.4367346,
+      "bearing_deg": 167.0
+    },
+    "photo/-3.80771,40.43655": {
+      "lon": -3.8077069,
+      "lat": 40.4365457,
+      "bearing_deg": 167.0
+    },
+    "photo/-3.80814,40.45627": {
+      "lon": -3.8081364,
+      "lat": 40.4562706,
+      "bearing_deg": 154.0
+    },
+    "photo/-3.79660,40.39761": {
+      "lon": -3.7965999,
+      "lat": 40.3976062,
+      "bearing_deg": 178.0
+    },
+    "photo/-3.79645,40.39762": {
+      "lon": -3.7964511,
+      "lat": 40.397624,
+      "bearing_deg": 178.0
+    },
+    "photo/-3.79656,40.39742": {
+      "lon": -3.7965618,
+      "lat": 40.397415,
+      "bearing_deg": 178.0
+    },
+    "photo/-3.79641,40.39742": {
+      "lon": -3.7964117,
+      "lat": 40.3974212,
+      "bearing_deg": 178.0
+    },
+    "photo/-3.78389,40.35880": {
+      "lon": -3.7838858,
+      "lat": 40.3587962,
+      "bearing_deg": 137.0
+    },
+    "photo/-3.78397,40.35872": {
+      "lon": -3.7839668,
+      "lat": 40.3587248,
+      "bearing_deg": 137.0
+    },
+    "photo/-3.78405,40.35865": {
+      "lon": -3.7840539,
+      "lat": 40.3586549,
+      "bearing_deg": 137.0
+    },
+    "photo/-3.78559,40.37771": {
+      "lon": -3.7855936,
+      "lat": 40.3777089,
+      "bearing_deg": 153.0
+    },
+    "photo/-3.78541,40.37758": {
+      "lon": -3.7854102,
+      "lat": 40.377582,
+      "bearing_deg": 153.0
+    },
+    "photo/-3.79508,40.45114": {
+      "lon": -3.7950774,
+      "lat": 40.4511401,
+      "bearing_deg": 76.0
+    },
+    "photo/-3.79490,40.45129": {
+      "lon": -3.7948968,
+      "lat": 40.4512876,
+      "bearing_deg": 76.0
+    },
+    "photo/-3.79486,40.45120": {
+      "lon": -3.7948589,
+      "lat": 40.4512043,
+      "bearing_deg": 76.0
+    },
+    "photo/-3.79480,40.45093": {
+      "lon": -3.7947997,
+      "lat": 40.4509333,
+      "bearing_deg": 166.0
+    },
+    "photo/-3.79469,40.45096": {
+      "lon": -3.7946868,
+      "lat": 40.450958,
+      "bearing_deg": 166.0
+    },
+    "photo/-3.79473,40.45076": {
+      "lon": -3.7947294,
+      "lat": 40.450762,
+      "bearing_deg": 166.0
+    },
+    "photo/-3.79462,40.45078": {
+      "lon": -3.7946162,
+      "lat": 40.4507849,
+      "bearing_deg": 166.0
+    },
+    "photo/-3.79466,40.45059": {
+      "lon": -3.794659,
+      "lat": 40.4505907,
+      "bearing_deg": 166.0
+    },
+    "photo/-3.79455,40.45062": {
+      "lon": -3.7945461,
+      "lat": 40.4506154,
+      "bearing_deg": 166.0
+    },
+    "photo/-3.78926,40.64602": {
+      "lon": -3.7892609,
+      "lat": 40.6460169,
+      "bearing_deg": 2.5
+    },
+    "photo/-3.78911,40.64602": {
+      "lon": -3.7891077,
+      "lat": 40.6460215,
+      "bearing_deg": 2.5
+    },
+    "photo/-3.78925,40.64582": {
+      "lon": -3.7892486,
+      "lat": 40.6458152,
+      "bearing_deg": 2.5
+    },
+    "photo/-3.78910,40.64582": {
+      "lon": -3.7890988,
+      "lat": 40.6458177,
+      "bearing_deg": 2.5
+    },
+    "photo/-3.78920,40.64632": {
+      "lon": -3.789197,
+      "lat": 40.6463177,
+      "bearing_deg": 3.0
+    },
+    "photo/-3.78903,40.64632": {
+      "lon": -3.7890314,
+      "lat": 40.6463158,
+      "bearing_deg": 3.0
+    },
+    "photo/-3.78887,40.64632": {
+      "lon": -3.7888723,
+      "lat": 40.6463198,
+      "bearing_deg": 3.0
+    },
+    "photo/-3.78871,40.64632": {
+      "lon": -3.7887095,
+      "lat": 40.6463222,
+      "bearing_deg": 3.0
+    },
+    "photo/-3.80466,40.41897": {
+      "lon": -3.8046589,
+      "lat": 40.4189744,
+      "bearing_deg": 3.0
+    },
+    "photo/-3.78380,40.45160": {
+      "lon": -3.7837962,
+      "lat": 40.4516006,
+      "bearing_deg": 3.0
+    },
+    "photo/-3.78367,40.45161": {
+      "lon": -3.7836674,
+      "lat": 40.4516082,
+      "bearing_deg": 3.0
+    },
+    "photo/-3.77485,40.47205": {
+      "lon": -3.7748514,
+      "lat": 40.4720501,
+      "bearing_deg": 163.0
+    },
+    "photo/-3.77476,40.47188": {
+      "lon": -3.7747601,
+      "lat": 40.4718818,
+      "bearing_deg": 163.0
+    },
+    "photo/-3.75700,40.37953": {
+      "lon": -3.7570031,
+      "lat": 40.3795276,
+      "bearing_deg": 166.0
+    },
+    "photo/-3.75688,40.37956": {
+      "lon": -3.7568771,
+      "lat": 40.379562,
+      "bearing_deg": 165.0
+    },
+    "photo/-3.74694,40.38040": {
+      "lon": -3.7469354,
+      "lat": 40.3804025,
+      "bearing_deg": 1.0
+    },
+    "photo/-3.74681,40.38051": {
+      "lon": -3.7468104,
+      "lat": 40.3805061,
+      "bearing_deg": 3.0
+    },
+    "photo/-3.78338,40.45125": {
+      "lon": -3.7833845,
+      "lat": 40.4512452,
+      "bearing_deg": 3.0
+    },
+    "photo/-3.88761,40.49071": {
+      "lon": -3.8876053,
+      "lat": 40.4907062,
+      "bearing_deg": 165.0
+    },
+    "photo/-3.81754,40.34243": {
+      "lon": -3.8175415,
+      "lat": 40.3424256,
+      "bearing_deg": 120.0
+    },
+    "photo/-3.81809,40.34192": {
+      "lon": -3.8180926,
+      "lat": 40.3419206,
+      "bearing_deg": 31.0
+    },
+    "photo/-3.81822,40.34176": {
+      "lon": -3.8182198,
+      "lat": 40.34176,
+      "bearing_deg": 31.0
+    },
+    "photo/-3.73648,40.39944": {
+      "lon": -3.7364769,
+      "lat": 40.3994447,
+      "bearing_deg": 0.0
+    },
+    "photo/-3.73636,40.39945": {
+      "lon": -3.7363575,
+      "lat": 40.3994516,
+      "bearing_deg": 0.0
+    },
+    "photo/-3.73619,40.39946": {
+      "lon": -3.7361937,
+      "lat": 40.3994612,
+      "bearing_deg": 0.0
+    },
+    "photo/-3.73608,40.39947": {
+      "lon": -3.7360767,
+      "lat": 40.3994681,
+      "bearing_deg": 0.0
+    },
+    "photo/-3.73592,40.39948": {
+      "lon": -3.7359175,
+      "lat": 40.3994774,
+      "bearing_deg": 0.0
+    },
+    "photo/-3.73580,40.39948": {
+      "lon": -3.7357981,
+      "lat": 40.3994844,
+      "bearing_deg": 0.0
+    },
+    "photo/-3.73631,40.39919": {
+      "lon": -3.7363128,
+      "lat": 40.3991933,
+      "bearing_deg": 0.0
+    },
+    "photo/-3.73619,40.39920": {
+      "lon": -3.7361934,
+      "lat": 40.3992003,
+      "bearing_deg": 0.0
+    },
+    "photo/-3.73603,40.39921": {
+      "lon": -3.7360331,
+      "lat": 40.3992096,
+      "bearing_deg": 0.0
+    },
+    "photo/-3.73591,40.39922": {
+      "lon": -3.7359126,
+      "lat": 40.3992167,
+      "bearing_deg": 0.0
+    },
+    "photo/-3.73576,40.39923": {
+      "lon": -3.7357581,
+      "lat": 40.3992257,
+      "bearing_deg": 0.0
+    },
+    "photo/-3.73564,40.39923": {
+      "lon": -3.7356399,
+      "lat": 40.3992327,
+      "bearing_deg": 0.0
+    },
+    "photo/-3.72658,40.48764": {
+      "lon": -3.7265836,
+      "lat": 40.4876399,
+      "bearing_deg": 93.0
+    },
+    "photo/-3.72736,40.48709": {
+      "lon": -3.7273629,
+      "lat": 40.4870894,
+      "bearing_deg": 4.0
+    },
+    "photo/-3.72724,40.48709": {
+      "lon": -3.727238,
+      "lat": 40.4870895,
+      "bearing_deg": 4.0
+    },
+    "photo/-3.71774,40.44205": {
+      "lon": -3.7177436,
+      "lat": 40.4420454,
+      "bearing_deg": 75.0
+    },
+    "photo/-3.71771,40.44195": {
+      "lon": -3.717705,
+      "lat": 40.4419541,
+      "bearing_deg": 75.0
+    },
+    "photo/-3.71764,40.44185": {
+      "lon": -3.7176382,
+      "lat": 40.4418518,
+      "bearing_deg": 75.0
+    },
+    "photo/-3.71333,40.45377": {
+      "lon": -3.7133316,
+      "lat": 40.4537744,
+      "bearing_deg": 160.0
+    },
+    "photo/-3.71345,40.45373": {
+      "lon": -3.7134507,
+      "lat": 40.4537288,
+      "bearing_deg": 160.0
+    },
+    "photo/-3.71357,40.45369": {
+      "lon": -3.7135739,
+      "lat": 40.4536883,
+      "bearing_deg": 160.0
+    },
+    "photo/-3.71370,40.45364": {
+      "lon": -3.7136991,
+      "lat": 40.4536441,
+      "bearing_deg": 160.0
+    },
+    "photo/-3.71383,40.45236": {
+      "lon": -3.7138321,
+      "lat": 40.4523584,
+      "bearing_deg": 14.0
+    },
+    "photo/-3.73215,40.43798": {
+      "lon": -3.7321503,
+      "lat": 40.4379808,
+      "bearing_deg": 170.0
+    },
+    "photo/-3.71285,40.37627": {
+      "lon": -3.7128463,
+      "lat": 40.3762706,
+      "bearing_deg": 3.0
+    },
+    "photo/-3.71270,40.37627": {
+      "lon": -3.7127027,
+      "lat": 40.37627,
+      "bearing_deg": 3.0
+    },
+    "photo/-3.71288,40.37595": {
+      "lon": -3.7128846,
+      "lat": 40.3759462,
+      "bearing_deg": 2.0
+    },
+    "photo/-3.71274,40.37595": {
+      "lon": -3.7127376,
+      "lat": 40.3759476,
+      "bearing_deg": 2.0
+    },
+    "photo/-3.71262,40.37595": {
+      "lon": -3.7126164,
+      "lat": 40.3759474,
+      "bearing_deg": 2.0
+    },
+    "photo/-3.71343,40.45244": {
+      "lon": -3.7134289,
+      "lat": 40.4524386,
+      "bearing_deg": 102.0
+    },
+    "photo/-3.70899,40.44096": {
+      "lon": -3.7089919,
+      "lat": 40.4409604,
+      "bearing_deg": 154.0
+    },
+    "photo/-3.70889,40.44101": {
+      "lon": -3.7088889,
+      "lat": 40.4410141,
+      "bearing_deg": 154.0
+    },
+    "photo/-3.70878,40.44107": {
+      "lon": -3.7087792,
+      "lat": 40.4410709,
+      "bearing_deg": 154.0
+    },
+    "photo/-3.75821,40.49267": {
+      "lon": -3.7582055,
+      "lat": 40.4926728,
+      "bearing_deg": 10.0
+    },
+    "photo/-3.75809,40.49266": {
+      "lon": -3.7580854,
+      "lat": 40.4926618,
+      "bearing_deg": 10.0
+    },
+    "photo/-3.75823,40.49249": {
+      "lon": -3.7582309,
+      "lat": 40.4924922,
+      "bearing_deg": 10.0
+    },
+    "photo/-3.75811,40.49248": {
+      "lon": -3.7581099,
+      "lat": 40.492484,
+      "bearing_deg": 10.0
+    },
+    "photo/-3.75821,40.49225": {
+      "lon": -3.7582064,
+      "lat": 40.4922489,
+      "bearing_deg": 5.0
+    },
+    "photo/-3.75809,40.49225": {
+      "lon": -3.7580907,
+      "lat": 40.4922467,
+      "bearing_deg": 5.0
+    },
+    "photo/-3.75821,40.49206": {
+      "lon": -3.7582078,
+      "lat": 40.4920643,
+      "bearing_deg": 4.0
+    },
+    "photo/-3.75809,40.49206": {
+      "lon": -3.7580888,
+      "lat": 40.4920641,
+      "bearing_deg": 4.0
+    },
+    "photo/-3.75789,40.49241": {
+      "lon": -3.7578886,
+      "lat": 40.4924052,
+      "bearing_deg": 15.0
+    },
+    "photo/-3.75784,40.49260": {
+      "lon": -3.7578365,
+      "lat": 40.4926018,
+      "bearing_deg": 15.0
+    },
+    "photo/-3.75771,40.49258": {
+      "lon": -3.7577134,
+      "lat": 40.4925847,
+      "bearing_deg": 15.0
+    },
+    "photo/-3.75776,40.49239": {
+      "lon": -3.7577644,
+      "lat": 40.4923891,
+      "bearing_deg": 15.0
     }
   },
   "clubs": {
@@ -432,7 +1517,8 @@
       "cafe_on_site": true
     },
     "way/28683909": {
-      "phone": "+34915063610"
+      "phone": "+34915063610",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=0fd38ed67151c010VgnVCM2000000c205a0aRCRD"
     },
     "way/384429085": {
       "changing_rooms": true,
@@ -565,7 +1651,8 @@
     },
     "way/146373618": {
       "opening_hours": "Mo-Fr 09:30-23:00; Sa,Su 09:00-22:00",
-      "changing_rooms": true
+      "changing_rooms": true,
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=bca52a4e24891110VgnVCM2000000c205a0aRCRD"
     },
     "way/23290499": {
       "website": "https://www.club-brezo-osuna.com/",
@@ -599,7 +1686,8 @@
       "phone": "+34 916 637 663"
     },
     "way/28812900": {
-      "phone": "+34 917 727 100"
+      "phone": "+34 917 727 100",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=dc9942be9971c010VgnVCM1000000b205a0aRCRD"
     },
     "way/32024903": {
       "website": "https://www.ctchamartin.es",
@@ -723,7 +1811,8 @@
     },
     "way/242538505": {
       "phone": "+34 913 205 028",
-      "opening_hours": "Mo-Su 09:00-22:00; PH off"
+      "opening_hours": "Mo-Su 09:00-22:00; PH off",
+      "courts_total": 3
     },
     "way/27493603": {
       "website": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Centro-Deportivo-Municipal-Blanca-Fernandez-Ochoa-La-Mina-/?vgnextfmt=default&vgnextoid=930942be9971c010VgnVCM1000000b205a0aRCRD&vgnextchannel=7911f073808fe410VgnVCM2000000c205a0aRCRD"
@@ -748,9 +1837,226 @@
       "parking_on_site": true
     },
     "way/564090655": {
-      "website": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Equipamientos-deportivos/Centros-deportivos-/Principales-unidades-deportivas/Pistas-de-padel/Centro-Deportivo-Municipal-Pepu-Hernandez/?vgnextfmt=default&vgnextoid=f86186e9a3624110VgnVCM1000000b205a0aRCRD&vgnextchannel=2ba230dcd6500410VgnVCM1000000b205a0aRCRD"
+      "website": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Equipamientos-deportivos/Centros-deportivos-/Principales-unidades-deportivas/Pistas-de-padel/Centro-Deportivo-Municipal-Pepu-Hernandez/?vgnextfmt=default&vgnextoid=f86186e9a3624110VgnVCM1000000b205a0aRCRD&vgnextchannel=2ba230dcd6500410VgnVCM1000000b205a0aRCRD",
+      "phone": "+34 671 356 014"
+    },
+    "way/54044804": {
+      "phone": "+34 913 571 228",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=789fe8ae8d81c010VgnVCM1000000b205a0aRCRD"
+    },
+    "way/23288533": {
+      "phone": "+34 913 290 602",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=b86c79262ef5d010VgnVCM1000000b205a0aRCRD"
+    },
+    "way/339411568": {
+      "phone": "+34 913 314 047",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=8e96b0c40971c010VgnVCM1000000b205a0aRCRD"
+    },
+    "way/14544767": {
+      "phone": "+34 914 039 020",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=f5bc79262ef5d010VgnVCM1000000b205a0aRCRD"
+    },
+    "cluster/way/108878926": {
+      "phone": "+34 914 338 950",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=380d5f463b81c010VgnVCM1000000b205a0aRCRD"
+    },
+    "way/285480164": {
+      "phone": "+34 914 599 871",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=01d7b0c40971c010VgnVCM1000000b205a0aRCRD"
+    },
+    "way/28815335": {
+      "phone": "+34 917 854 214",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=1e57b0c40971c010VgnVCM1000000b205a0aRCRD"
+    },
+    "way/31539825": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=a64f79262ef5d010VgnVCM1000000b205a0aRCRD"
+    },
+    "way/305430349": {
+      "phone": "+34 914 507 344",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=baa7b0c40971c010VgnVCM1000000b205a0aRCRD"
+    },
+    "way/28764886": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=aea1249dbda24110VgnVCM1000000b205a0aRCRD"
+    },
+    "way/128268898": {
+      "phone": "+34 915 089 401",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=d92d79262ef5d010VgnVCM1000000b205a0aRCRD"
+    },
+    "way/85621300": {
+      "phone": "+34 913 553 201",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=c7cee7510551c010VgnVCM2000000c205a0aRCRD"
+    },
+    "relation/17906726": {
+      "phone": "+34 913 818 260",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=705d79262ef5d010VgnVCM1000000b205a0aRCRD"
+    },
+    "relation/18281055": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=177d79262ef5d010VgnVCM1000000b205a0aRCRD"
+    },
+    "way/139267083": {
+      "phone": "+34 914 801 231",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=2ec21fc9c969e710VgnVCM1000001d4a900aRCRD"
+    },
+    "way/30642698": {
+      "phone": "+34 917 588 677",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=5a6842be9971c010VgnVCM1000000b205a0aRCRD"
+    },
+    "way/1030896834": {
+      "phone": "+34 915 888 600",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=6a6952ff55b41110VgnVCM1000000b205a0aRCRD"
+    },
+    "way/107957084": {
+      "phone": "+34 917 432 001",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=e705dfa167204110VgnVCM1000000b205a0aRCRD",
+      "courts_total": 12,
+      "courts_under_roof": 4
+    },
+    "way/107983569": {
+      "phone": "+34 913 003 612",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=64cd79262ef5d010VgnVCM1000000b205a0aRCRD"
+    },
+    "way/173057707": {
+      "phone": "+34 917 769 874"
+    },
+    "way/49016382": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=6b00e8ae8d81c010VgnVCM1000000b205a0aRCRD",
+      "courts_total": 6,
+      "courts_under_roof": 6
+    },
+    "way/135515647": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=23c942be9971c010VgnVCM1000000b205a0aRCRD"
+    },
+    "way/28740876": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=483e79262ef5d010VgnVCM1000000b205a0aRCRD"
+    },
+    "way/28096273": {
+      "phone": "+34 917 774 901",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=ee5e79262ef5d010VgnVCM1000000b205a0aRCRD"
+    },
+    "way/27929403": {
+      "phone": "+34 915 051 532",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=858e79262ef5d010VgnVCM1000000b205a0aRCRD"
+    },
+    "way/31467873": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=424b42be9971c010VgnVCM1000000b205a0aRCRD"
+    },
+    "way/270734948": {
+      "phone": "+34 914 164 259",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=35bb42be9971c010VgnVCM1000000b205a0aRCRD"
+    },
+    "way/31055846": {
+      "phone": "+34 915 902 959",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=28906e8a84805410VgnVCM2000000c205a0aRCRD"
+    },
+    "relation/19848025": {
+      "phone": "+34 917 854 751",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=2b7ee7510551c010VgnVCM2000000c205a0aRCRD"
+    },
+    "cluster/way/258337281": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=4b781021e8d81110VgnVCM1000000b205a0aRCRD",
+      "name": "Pistas de pádel Avenida de Burgos"
+    },
+    "way/408992586": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=75d200123edb2110VgnVCM1000000b205a0aRCRD"
+    },
+    "cluster/way/278400261": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=b541c4c4222f5310VgnVCM2000000c205a0aRCRD",
+      "name": "Pistas de pádel Cordel de Pavones"
+    },
+    "way/206858956": {
+      "phone": "+34 917 266 381",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=015e0a47f441f010VgnVCM2000000c205a0aRCRD"
+    },
+    "way/505057932": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=93832246ce7e5310VgnVCM2000000c205a0aRCRD"
+    },
+    "cluster/way/289308197": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=a507007ddcb21410VgnVCM1000000b205a0aRCRD"
+    },
+    "way/839885677": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=72360e45fe291110VgnVCM2000000c205a0aRCRD"
+    },
+    "cluster/photo/-3.68570,40.45636": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=cbf5c8d56fd81110VgnVCM1000000b205a0aRCRD",
+      "name": "Pistas de pádel Padre Damián"
+    },
+    "cluster/way/359651864": {
+      "phone": "+34 699 354 506",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=71041c7a2c61c010VgnVCM1000000b205a0aRCRD"
+    },
+    "cluster/way/329024174": {
+      "phone": "+34 611 177 515",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=5aa6395961e4f010VgnVCM2000000c205a0aRCRD",
+      "name": "Pistas de pádel Parque Breogán"
+    },
+    "cluster/way/330648400": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=1beae6b20b14c910VgnVCM200000f921e388RCRD",
+      "name": "Pistas de pádel Parque Juan Carlos I"
+    },
+    "way/101233389": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=31edbd18e5b79610VgnVCM1000001d4a900aRCRD"
+    },
+    "way/249442777": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=c053959bdd984310VgnVCM1000000b205a0aRCRD"
+    },
+    "way/23499592": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=32fe94a5989e0110VgnVCM1000000b205a0aRCRD",
+      "courts_total": 15,
+      "courts_under_roof": 8
+    },
+    "way/452964703": {
+      "phone": "+34 915 456 972",
+      "courts_total": 14,
+      "courts_under_roof": 10
+    },
+    "way/1352524455": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=a42e130360391110VgnVCM2000000c205a0aRCRD",
+      "name": "Pádel Tres Olivos",
+      "courts_total": 7,
+      "courts_under_roof": 4
+    },
+    "way/207617318": {
+      "phone": "+34 917 654 330",
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=ca93d9d0f9f33310VgnVCM2000000c205a0aRCRD"
+    },
+    "way/173458091": {
+      "website": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=e9375cb6b2971110VgnVCM1000000b205a0aRCRD"
     }
   },
-  "hide": [],
-  "merge_clubs": []
+  "hide": [
+    "way/258337281",
+    "way/120373227",
+    "way/120373278",
+    "node/10161920192",
+    "node/10161920193",
+    "node/10161920194",
+    "node/10161920195",
+    "node/10161920196",
+    "node/10161920197",
+    "node/10161920198",
+    "node/10161920199",
+    "node/10161920200",
+    "node/10161920201",
+    "node/10161920202",
+    "node/10161920203",
+    "node/10161920204",
+    "node/10161920205",
+    "node/10161920206",
+    "node/14025111972",
+    "way/27493603#court",
+    "way/27884653#court",
+    "way/30474360#court",
+    "way/268522434#court",
+    "way/576033832#court"
+  ],
+  "merge_clubs": [
+    [
+      "cluster/way/1063718089",
+      "way/452964703"
+    ],
+    [
+      "cluster/photo/-3.71486,40.48949",
+      "way/23499592"
+    ]
+  ]
 }

@@ -21,7 +21,8 @@
         "licence": "CC BY 4.0",
         "date": "2026-12-11"
       }
-    ]
+    ],
+    "pnoa": false
   },
   "area_buffer_m": 5000,
   "basemap_margin_deg": 0.05,

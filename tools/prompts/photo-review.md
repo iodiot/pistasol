@@ -25,6 +25,7 @@ Task
 3. For red outlines that are not padel: confirm at full resolution, and note the court id printed by court_photo.py.
 Courts inside a private residential complex (between apartment blocks, beside the residents' pool) are not for public play: do not add them; list them under "unsure" with reason "private residential". Courts at clubs, sports centres, schools, universities and hotels: add.
 The photo can be older than the courts: never list a court under "hide" just because the photo shows bare ground or another surface there (a new club, a rebuilt court); say so under "unsure" instead.
+Green courts are missed the most, and whole rows of padel courts get taken for tennis. Decide by size and lines: a padel enclosure is itself 20 x 10 m, its surface filled to the fence, one net across the middle and a service line near each end; a tennis enclosure is about 36 x 18 m with a surround of another colour. Courts stand side by side (about 11 m between centres), end to end (about 21 m) or in blocks: see where the nets are before deciding which way the long sides run. Write --at=-3.7,40.4 with the equals sign where the longitude is negative. "covered" is for a court hidden by a roof.
 Be careful and conservative: only add what you are sure is a padel court; when unsure, list it under "unsure" with lon,lat and a reason. The photo can be a year or two old.
 
 Output (your final message, nothing else) — a JSON object:
