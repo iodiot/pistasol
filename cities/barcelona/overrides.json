@@ -494,9 +494,9 @@
       "bearing_deg": 38
     },
     "photo/2.15504,41.49336": {
-      "lon": 2.1550341,
-      "lat": 41.493375,
-      "bearing_deg": 145
+      "lon": 2.1550303,
+      "lat": 41.4933707,
+      "bearing_deg": 128
     },
     "photo/2.07655,41.49334": {
       "lon": 2.0765513,
@@ -2944,6 +2944,139 @@
       "lon": 2.0898298,
       "lat": 41.5010426,
       "bearing_deg": 120
+    },
+    "photo/2.26728,41.46989": {
+      "lon": 2.267282,
+      "lat": 41.4698924,
+      "bearing_deg": 98.5
+    },
+    "photo/2.26731,41.46977": {
+      "lon": 2.2673109,
+      "lat": 41.4697745,
+      "bearing_deg": 98.5
+    },
+    "photo/2.26730,41.46967": {
+      "lon": 2.2673013,
+      "lat": 41.4696709,
+      "bearing_deg": 98.5
+    },
+    "photo/2.26726,41.46956": {
+      "lon": 2.2672594,
+      "lat": 41.4695589,
+      "bearing_deg": 98.5
+    },
+    "photo/2.26714,41.46947": {
+      "lon": 2.2671407,
+      "lat": 41.4694681,
+      "bearing_deg": 98.5
+    },
+    "photo/2.26706,41.46936": {
+      "lon": 2.2670628,
+      "lat": 41.469364,
+      "bearing_deg": 98.5
+    },
+    "photo/2.00675,41.36600": {
+      "club": "cluster/way/1350897952",
+      "lon": 2.0067467,
+      "lat": 41.3660012,
+      "bearing_deg": 101
+    },
+    "photo/2.00701,41.36596": {
+      "club": "cluster/way/1350897952",
+      "lon": 2.0070103,
+      "lat": 41.3659602,
+      "bearing_deg": 101
+    },
+    "photo/2.00672,41.36590": {
+      "club": "cluster/way/1350897952",
+      "lon": 2.0067206,
+      "lat": 41.3659046,
+      "bearing_deg": 101
+    },
+    "photo/2.00697,41.36586": {
+      "club": "cluster/way/1350897952",
+      "lon": 2.0069688,
+      "lat": 41.3658635,
+      "bearing_deg": 101
+    },
+    "photo/2.19459,41.42730": {
+      "lon": 2.1945893,
+      "lat": 41.4273033,
+      "bearing_deg": 12.5
+    },
+    "photo/2.19454,41.42713": {
+      "lon": 2.1945412,
+      "lat": 41.4271264,
+      "bearing_deg": 12.5
+    },
+    "photo/2.14391,41.32250": {
+      "lon": 2.1439071,
+      "lat": 41.3224997,
+      "bearing_deg": 27,
+      "access": "private"
+    },
+    "photo/2.14405,41.32245": {
+      "lon": 2.1440511,
+      "lat": 41.3224513,
+      "bearing_deg": 27,
+      "access": "private"
+    },
+    "photo/2.14381,41.32233": {
+      "lon": 2.1438101,
+      "lat": 41.3223297,
+      "bearing_deg": 27,
+      "access": "private"
+    },
+    "photo/2.14394,41.32228": {
+      "lon": 2.1439445,
+      "lat": 41.3222829,
+      "bearing_deg": 27,
+      "access": "private"
+    },
+    "photo/2.06234,41.37407": {
+      "club": "cluster/way/1499577443",
+      "lon": 2.0623378,
+      "lat": 41.3740663,
+      "bearing_deg": 46
+    },
+    "photo/2.06250,41.37419": {
+      "club": "cluster/way/1499577443",
+      "lon": 2.0625023,
+      "lat": 41.3741883,
+      "bearing_deg": 46
+    },
+    "manual/siesports-5": {
+      "club": "cluster/hall/siesports",
+      "lon": 1.9952152,
+      "lat": 41.4455518,
+      "bearing_deg": 0
+    },
+    "manual/catalunya-1": {
+      "club": "way/208066852",
+      "lon": 2.1891853,
+      "lat": 41.5261262,
+      "bearing_deg": 171.5,
+      "number": "1"
+    },
+    "manual/catalunya-2": {
+      "club": "way/208066852",
+      "lon": 2.1893433,
+      "lat": 41.5261436,
+      "bearing_deg": 171.5,
+      "number": "2"
+    },
+    "manual/catalunya-3": {
+      "club": "way/208066852",
+      "lon": 2.1894964,
+      "lat": 41.5261681,
+      "bearing_deg": 171.5,
+      "number": "3"
+    },
+    "manual/baldiri-D": {
+      "club": "way/463719839",
+      "lon": 2.0365747,
+      "lat": 41.3390655,
+      "bearing_deg": 53
     }
   },
   "clubs": {
@@ -3362,7 +3495,8 @@
     },
     "way/112452003": {
       "website": "https://www.ripollet.cat/serveis/esports/instal-lacions-esportives/poliesportiu-municipal",
-      "cafe_on_site": true
+      "cafe_on_site": true,
+      "opening_hours": "Mo-Sa 07:00-23:00; Su,PH 07:00-18:00"
     },
     "cluster/node/5108495831": {
       "opening_hours": "Mo-Su 07:00-01:00",
@@ -3469,7 +3603,9 @@
     },
     "way/449189701": {
       "website": "https://putxetsport.cat",
-      "phone": "+34 931 151 990"
+      "phone": "+34 931 151 990",
+      "opening_hours": "Mo-Fr 07:00-22:30; Sa 08:00-20:00; Su,PH 09:00-14:30",
+      "cafe_on_site": true
     },
     "cluster/photo/2.13745,41.38886": {
       "phone": "+34 934 396 700"
@@ -3803,7 +3939,18 @@
       "cafe_on_site": true
     },
     "cluster/photo/2.19963,41.49538": {
-      "name": "Club Tennis Reixac"
+      "name": "Club Pàdel Tennis Mir",
+      "aliases": [
+        "Club Tennis Reixac"
+      ],
+      "opening_hours": "Mo-Su,PH 08:00-24:00",
+      "address": "Carretera de Sant Adrià a la Roca, km 8,8",
+      "cafe_on_site": true,
+      "changing_rooms": true,
+      "lockers": true,
+      "parking_on_site": true,
+      "racket_rental": true,
+      "playtomic_url": "https://playtomic.com/clubs/club-padel-tenis-mir"
     },
     "split/lets-padel": {
       "name": "Let's Pàdel",
@@ -3923,14 +4070,20 @@
       "website": "https://www.canviaclub.com/",
       "phone": "+34 644 04 01 87",
       "address": "Carrer del Rossinyol 20",
-      "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su 09:00-22:00"
+      "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su 09:00-22:00",
+      "cafe_on_site": true,
+      "racket_rental": true,
+      "courts_total": 11
     },
     "way/465977166": {
       "name": "Àccura Sant Boi",
       "website": "https://clubsaccura.es/",
       "phone": "+34 936 406 686",
       "address": "Carrer dels Pollancres 2",
-      "courts_total": 11
+      "courts_total": 11,
+      "opening_hours": "Mo-Fr 07:00-23:00; Sa,Su 08:00-21:00; PH 08:00-15:00",
+      "lockers": true,
+      "parking_on_site": true
     },
     "way/222558502": {
       "name": "DUIN CEM Pau Gasol",
@@ -4001,7 +4154,15 @@
       "name": "Centre Esportiu Municipal Can Lladó",
       "aliases": [
         "CEM Can Lladó"
-      ]
+      ],
+      "opening_hours": "Mo-Fr 07:00-22:00; Sa 08:00-19:00; Su 09:00-14:00",
+      "address": "Carrer Doctor Mauri",
+      "cafe_on_site": true,
+      "changing_rooms": true,
+      "lockers": true,
+      "parking_on_site": true,
+      "racket_rental": true,
+      "playtomic_url": "https://playtomic.com/clubs/can-llado"
     },
     "cluster/photo/2.07655,41.49334": {
       "name": "Gym Colonial Parque Norte"
@@ -4047,6 +4208,48 @@
       "address": "Carrer de Bosch i Gimpera 5-13",
       "courts_total": 5,
       "courts_under_roof": 2
+    },
+    "cluster/photo/2.06518,41.31696": {
+      "name": "Emilio Sánchez Academy",
+      "aliases": [
+        "Academia Sánchez-Casal"
+      ],
+      "website": "https://emiliosanchezacademy.com/barcelona",
+      "phone": "+34 934 791 616",
+      "address": "Autovia de Castelldefels (C-31), km 191",
+      "cafe_on_site": true
+    },
+    "way/1583625110": {
+      "opening_hours": "Mo-Fr 06:45-23:00; Sa,Su,PH 08:00-21:00; Jan 1,Dec 25 off",
+      "phone": "+34 654 633 324",
+      "cafe_on_site": true
+    },
+    "cluster/way/574885000": {
+      "name": "Àrea Recreativa Aena",
+      "website": "http://www.aenabcnarearecreativa.com/",
+      "address": "Carretera de Viladecans K11, 7175"
+    },
+    "cluster/photo/2.26706,41.46936": {
+      "name": "La Riera Pàdel",
+      "address": "Carrer de la Riera de Sant Jordi 161",
+      "opening_hours": "Mo-Fr 09:00-23:30; Sa,Su 09:00-23:00",
+      "cafe_on_site": true,
+      "changing_rooms": true,
+      "lockers": true,
+      "parking_on_site": true,
+      "racket_rental": true,
+      "playtomic_url": "https://playtomic.com/clubs/la-riera-padel"
+    },
+    "cluster/photo/2.14381,41.32233": {
+      "name": "Instal·lació esportiva del Port de Barcelona"
+    },
+    "way/1572313236": {
+      "aliases": [
+        "CEM La Sagrera"
+      ],
+      "website": "https://agoramsp.com/lasagrera/cat",
+      "opening_hours": "Mo-Fr 06:30-23:00; Sa 08:00-21:00; Su 08:00-15:00",
+      "address": "Carrer de Bonaventura Gispert 37-47"
     }
   },
   "hide": [
@@ -4155,7 +4358,11 @@
     "way/1245558598",
     "way/1245558599",
     "way/1201556829#1",
-    "way/1201556829#2"
+    "way/1201556829#2",
+    "way/1245558592",
+    "way/1245558593",
+    "way/1245558594",
+    "way/463719809"
   ],
   "merge_clubs": [
     [
