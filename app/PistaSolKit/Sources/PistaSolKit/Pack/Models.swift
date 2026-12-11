@@ -24,6 +24,10 @@ public struct GeoBounds: Hashable, Sendable {
     public func contains(_ other: GeoBounds) -> Bool {
         other.minLon >= minLon && other.maxLon <= maxLon && other.minLat >= minLat && other.maxLat <= maxLat
     }
+
+    public func contains(_ p: GeoPoint) -> Bool {
+        p.lon >= minLon && p.lon <= maxLon && p.lat >= minLat && p.lat <= maxLat
+    }
 }
 
 public struct Court: Identifiable, Sendable {

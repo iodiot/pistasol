@@ -262,3 +262,21 @@ let podium = [building("podium-north", x0: -15, y0: -2, x1: 15, y1: 15, height: 
     let shapes = courtShade(court: openCourt(), scene: emptyScene, shadowSet: emptyScene.shadowSet(sun: sun), sun: sun)
     #expect(!shapes.contains { contains($0.outer, LocalPoint(x: 0, y: 9.5)) })
 }
+
+@Test func noSunInTheEyesOfAPlayerInTheShadeOfABuilding() {
+    // A south, B north; a low sun from the north would be in A's eyes, but a tall block north of the court hides it
+    let sun = SunPosition(azimuthDeg: 0, altitudeDeg: 20)
+    let c = openCourt(bearing: 0)
+    #expect(courtSunState(court: c, scene: emptyScene, sun: sun, at: .now, sunset: nil).sunInEyes == .a)
+    let tall = ShadowScene(buildings: [building("b", x0: -20, y0: 12, x1: 20, y1: 40, height: 30)], trees: [], origin: origin)
+    let shaded = courtSunState(court: c, scene: tall, sun: sun, at: .now, sunset: nil)
+    #expect(shaded.exposure == .shade && shaded.sunInEyes == nil && shaded.sunInEyesUntil == nil)
+}
+
+@Test func theSunStaysInTheEyesOfAPlayerWhoseOwnHalfIsLit() {
+    // the block is low: its shade covers B's half only, and A, who faces the sun, stands in the light
+    let sun = SunPosition(azimuthDeg: 0, altitudeDeg: 20)
+    let low = ShadowScene(buildings: [building("b", x0: -20, y0: 12, x1: 20, y1: 40, height: 4)], trees: [], origin: origin)
+    let s = courtSunState(court: openCourt(bearing: 0), scene: low, sun: sun, at: .now, sunset: nil)
+    #expect(s.shadedShare > 0.3 && s.sunInEyes == .a)
+}

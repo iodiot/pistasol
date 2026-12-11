@@ -211,7 +211,8 @@ public func courtSunState(court: Court, scene: ShadowScene, shadowSet: ShadowSet
     let share = state.shadedShareWithWalls
     state.exposure = share > shadeShareThreshold ? .shade : share < sunShareThreshold ? .sun : .partly
 
-    if let end = sunInEyes(court: court, sun: sun) {
+    // a player standing in the shade of a building or a tree does not see the sun
+    if let end = sunInEyes(court: court, sun: sun), !isShaded(end: end, samples: byCity) {
         state.sunInEyes = end
         let limit = (sunset ?? date.addingTimeInterval(8 * 3600)).addingTimeInterval(600)
         var t = date.addingTimeInterval(300)
@@ -222,6 +223,14 @@ public func courtSunState(court: Court, scene: ShadowScene, shadowSet: ShadowSet
         }
     }
     return state
+}
+
+/// Whether buildings and trees shade the half of the court an end's player stands on. The samples run from A to B.
+private func isShaded(end: CourtEnd, samples: [Bool]) -> Bool {
+    let half = samples.count / 2
+    let own = end == .a ? samples.prefix(half) : samples.suffix(half)
+    guard !own.isEmpty else { return false }
+    return Double(own.filter { $0 }.count) / Double(own.count) > shadeShareThreshold
 }
 
 /// Sun and shade on a court at a moment, using the real sun position.

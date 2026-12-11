@@ -5,7 +5,11 @@ import SwiftUI
 
 @MainActor
 final class MapCoordinator: NSObject, MLNMapViewDelegate {
-    nonisolated static let shadowMinZoom = 15.0
+    /// With no court selected, shadows show from this zoom on, around the courts in view: where the club markers
+    /// have given way to the courts themselves.
+    nonisolated static let shadowMinZoom = clubMarkerGoneZoom
+    /// At most this many courts in view (the closest to the middle) get their own shade drawn.
+    nonisolated static let shadedCourtsMax = 40
     /// Shadows around the selected court are full strength up to here and fade into the land by fadeEndM.
     nonisolated static let fadeStartM = 160.0
     nonisolated static let fadeEndM = 240.0
@@ -300,6 +304,9 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
         let selected = model.selectedCourt
         let scrubbing = model.isScrubbing
         let previous = model.courtStates
+        let sceneCache = model.sceneCache
+        let showShade = selected == nil && map.zoomLevel >= Self.shadowMinZoom
+        let shownIDs = showShade ? Set(model.visibleCourts.map(\.id)) : []
         let signpostID = Self.signposter.makeSignpostID()
         let interval = Self.signposter.beginInterval("refresh", id: signpostID)
         let started = Date()
@@ -321,11 +328,22 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
                 let scene = (try? courtScenes.scene(for: court))?.scene ?? empty
                 states[court.id] = courtSunState(court: court, scene: scene, sun: courtSun, at: date, sunset: sunset)
             }
-            // shadows only around the selected court, fading out towards the edge of its scene
+            // shadows around the selected court, fading out towards the edge of its scene; with none selected and the
+            // map close enough, around every court in view
             var shadows: [(ring: [GeoPoint], holes: [[GeoPoint]], fade: Double)] = []
             var courtShade: [(ring: [GeoPoint], holes: [[GeoPoint]], exposure: String)] = []
             var crowns: [(ring: [GeoPoint], fade: Double)] = []
             var diagram: CourtDiagram?
+            // the shade on a court itself: the same smooth shapes the court diagram draws, of buildings, trees and the court's own walls
+            func addCourtShade(_ court: Court) {
+                let cs = (try? courtScenes.scene(for: court))?.scene ?? empty
+                let cSun = sunPosition(at: date, lat: court.center.lat, lon: court.center.lon)
+                let exposure = states[court.id]?.exposure.rawValue ?? Exposure.unknown.rawValue
+                for shape in PistaSolKit.courtShade(court: court, scene: cs, shadowSet: cs.shadowSet(sun: cSun), sun: cSun) {
+                    courtShade.append((shape.outer.map(cs.projection.unproject),
+                                       shape.holes.map { $0.map(cs.projection.unproject) }, exposure))
+                }
+            }
             if let selected {
                 let selSun = sunPosition(at: date, lat: selected.center.lat, lon: selected.center.lon)
                 let scene = (try? courtScenes.scene(for: selected))?.scene ?? empty
@@ -357,14 +375,21 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
                 }
                 diagram = courtDiagram(court: selected, scene: scene, shadowSet: set, sun: selSun)
                 for court in courts where court.id == selected.id || (selected.clubID != nil && court.clubID == selected.clubID) {
-                    let cs = (try? courtScenes.scene(for: court))?.scene ?? empty
-                    let cSun = sunPosition(at: date, lat: court.center.lat, lon: court.center.lon)
-                    let exposure = states[court.id]?.exposure.rawValue ?? Exposure.unknown.rawValue
-                    // the same smooth shapes the court diagram draws: buildings, trees and the court's own walls
-                    for shape in PistaSolKit.courtShade(court: court, scene: cs, shadowSet: cs.shadowSet(sun: cSun), sun: cSun) {
-                        courtShade.append((shape.outer.map(cs.projection.unproject),
-                                           shape.holes.map { $0.map(cs.projection.unproject) }, exposure))
-                    }
+                    addCourtShade(court)
+                }
+            } else if showShade {
+                // a little more than the view, so a small drag does not uncover the edge of the shade
+                let wide = bounds.expanded(byMetres: 60)
+                let around = wide.expanded(byMetres: Self.fadeEndM)
+                let near = courts.filter { around.contains($0.center) && shownIDs.contains($0.id) }
+                if !near.isEmpty, let scene = (try? sceneCache.scene(for: wide))?.scene {
+                    let shade = mapShade(scene: scene, sun: sun, courts: near.map(\.center), view: wide,
+                                         nearM: Self.fadeStartM, farM: Self.fadeEndM, quick: scrubbing)
+                    shadows = shade.shapes.map { ($0.outer, $0.holes, $0.fade) }
+                    crowns = shade.crowns
+                    func offset(_ c: Court) -> Double { hypot((c.center.lon - centre.lon) * 0.75, c.center.lat - centre.lat) }
+                    near.filter { wide.contains($0.center) }
+                        .sorted { offset($0) < offset($1) }.prefix(Self.shadedCourtsMax).forEach(addCourtShade)
                 }
             }
             return Snapshot(shadows: shadows, states: states, diagram: diagram, sunAltitudeDeg: sun.altitudeDeg, courtShade: courtShade,
