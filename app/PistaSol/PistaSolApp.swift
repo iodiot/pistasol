@@ -215,14 +215,20 @@ struct BottomPanel: View {
     /// Pulled down by its top edge, an open card folds and a folded one closes; pulled up, it opens.
     private var pull: some Gesture {
         DragGesture(minimumDistance: 6, coordinateSpace: .global)
-            .onChanged { g in dragDown = max(0, g.translation.height) }
+            .onChanged { g in
+                if dragDown == 0 { Haptics.prepare() }
+                dragDown = max(0, g.translation.height)
+            }
             .onEnded { g in
                 let down = max(g.translation.height, g.predictedEndTranslation.height * 0.5)
+                let opens = g.translation.height < -30 && !expanded, lowers = !opens && down > 70
+                // the card snapping to its new place is felt
+                if opens || lowers { Haptics.snap() }
                 withAnimation(.snappy) {
                     dragDown = 0
-                    if g.translation.height < -30 {
+                    if opens {
                         expanded = true
-                    } else if down > 70 {
+                    } else if lowers {
                         if expanded { expanded = false } else { model.selectedCourtID = nil }
                     }
                 }
@@ -243,7 +249,10 @@ struct BottomPanel: View {
                     .frame(maxWidth: .infinity, minHeight: 22)
                     .padding(.top, -14)
                     .contentShape(Rectangle())
-                    .onTapGesture { withAnimation(.snappy) { expanded.toggle() } }
+                    .onTapGesture {
+                        Haptics.snap()
+                        withAnimation(.snappy) { expanded.toggle() }
+                    }
                     .gesture(pull)
                     .accessibilityLabel(expanded ? Text("Collapse") : Text("Expand"))
                 Group {

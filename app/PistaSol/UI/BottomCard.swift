@@ -39,7 +39,10 @@ final class CardControl {
 
     fileprivate func released(_ dy: CGFloat, predicted: CGFloat) {
         if inSheet { return }
-        if max(dy, predicted * 0.5) > 90 { close() } else { withAnimation(.snappy) { drag = 0 } }
+        if max(dy, predicted * 0.5) > 90 {
+            Haptics.snap()
+            close()
+        } else { withAnimation(.snappy) { drag = 0 } }
     }
 }
 

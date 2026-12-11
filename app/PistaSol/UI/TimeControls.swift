@@ -9,7 +9,6 @@ struct TimeControls: View {
     /// A finger is on the slider. The system clears it even when it takes the touch away (an alert, a call), where a
     /// gesture's end never comes.
     @GestureState private var held = false
-    @State private var haptics = SliderHaptics()
 
     var body: some View {
         let range = sliderRange(day: model.date, lat: model.center.lat, lon: model.center.lon, timeZone: model.timeZone)
@@ -57,11 +56,11 @@ struct TimeControls: View {
             .font(StyleE.serif(10))
             .foregroundStyle(Color(StyleE.secondaryText))
         }
-        .onChange(of: held) { _, held in if held { haptics.prepare() } else { letGo() } }
+        .onChange(of: held) { _, held in if held { Haptics.prepare() } else { letGo() } }
         // under the finger: a tick every half hour, a firmer one where the sun comes or goes
         .onChange(of: notch) { before, now in
             guard model.isScrubbing else { return }
-            haptics.tick(firm: before.light != now.light)
+            Haptics.tick(firm: before.light != now.light)
         }
     }
 
@@ -146,23 +145,5 @@ private enum TrackLight: Equatable {
         case .underRoof: self = .roof
         default: self = .dark
         }
-    }
-}
-
-/// The slider's ticks. UIKit's generators, which are readied as the finger comes down and can be as firm as needed;
-/// SwiftUI's `sensoryFeedback` was not felt on the phone.
-@MainActor
-private final class SliderHaptics {
-    private let light = UIImpactFeedbackGenerator(style: .medium)
-    private let firm = UIImpactFeedbackGenerator(style: .heavy)
-
-    func prepare() {
-        light.prepare()
-        firm.prepare()
-    }
-
-    func tick(firm strong: Bool) {
-        if strong { firm.impactOccurred() } else { light.impactOccurred(intensity: 0.8) }
-        prepare()
     }
 }
