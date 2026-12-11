@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from shapely.affinity import rotate
-from shapely.geometry import Point, box
+from shapely.geometry import MultiPoint, Point, box
 
 from .clubs import Club
 from .courts import NOMINAL_LENGTH_M, NOMINAL_WIDTH_M, Court
@@ -13,7 +13,7 @@ ON_SITE_FIELDS = {"showers", "lockers", "changing_rooms", "racket_rental", "cafe
 CLUB_FIELDS = ({"name", "aliases", "website", "phone", "address", "opening_hours", "playtomic_url", "note", "verified",
                 "courts_total", "courts_under_roof"}
                | ON_SITE_FIELDS)
-ADD_FIELDS = {"club", "lon", "lat", "bearing_deg"} | (COURT_FIELDS - {"bearing_deg"})
+ADD_FIELDS = {"club", "lon", "lat", "bearing_deg", "width_m"} | (COURT_FIELDS - {"bearing_deg"})
 LANGUAGES = {"en", "es", "ca", "uk"}
 
 
@@ -26,11 +26,12 @@ def _added_court(cid: str, fields: dict) -> Court:
                   surface=None, lit=None, indoor=None, covered=None, access=None, fee=None, name=None)
     if "bearing_deg" in fields:
         centre = to_metric(point)
-        hl, hw = NOMINAL_LENGTH_M / 2, NOMINAL_WIDTH_M / 2
+        width = float(fields.get("width_m", NOMINAL_WIDTH_M))       # a single court is as long, but 6 m wide
+        hl, hw = NOMINAL_LENGTH_M / 2, width / 2
         rect = rotate(box(centre.x - hw, centre.y - hl, centre.x + hw, centre.y + hl), -fields["bearing_deg"],
                       origin=(centre.x, centre.y))
         court.polygon, court.bearing_deg, court.plausible = to_wgs84(rect), float(fields["bearing_deg"]), True
-        court.length_m, court.width_m = NOMINAL_LENGTH_M, NOMINAL_WIDTH_M
+        court.length_m, court.width_m = NOMINAL_LENGTH_M, width
     for key, value in fields.items():
         if key in COURT_FIELDS - {"bearing_deg"}:
             setattr(court, key, value)
@@ -93,6 +94,18 @@ def apply_overrides(courts: list[Court], clubs: list[Club], overrides: dict) -> 
             continue
         target.court_ids = sorted(set(target.court_ids) | set(source.court_ids))
         del club_by_id[source_id]
+
+    # a club's courts that are really its neighbour's, under a new id
+    for club_id, split in overrides.get("split_clubs", {}).items():
+        _check("split", club_id, split, {"from", "courts"})
+        source = club_by_id.get(split["from"])
+        taken = [cid for cid in split["courts"] if source is not None and cid in source.court_ids]
+        warnings += [f"stale override: split {cid} from {split['from']}" for cid in split["courts"] if cid not in taken]
+        if not taken:
+            continue
+        source.court_ids = [cid for cid in source.court_ids if cid not in taken]
+        where = [court_by_id[cid].centroid for cid in taken]
+        club_by_id[club_id] = Club(id=club_id, name=None, court_ids=taken, centroid=MultiPoint(where).centroid)
 
     for club_id, fields in overrides.get("clubs", {}).items():
         _check("club", club_id, fields, CLUB_FIELDS)

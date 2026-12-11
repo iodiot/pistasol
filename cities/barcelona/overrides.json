@@ -1810,57 +1810,58 @@
     },
     "manual/fairplay-1": {
       "club": "cluster/way/1265831651",
-      "lon": 2.1342312,
-      "lat": 41.3529674,
-      "bearing_deg": 155
+      "lon": 2.1343105,
+      "lat": 41.3529524,
+      "bearing_deg": 65
     },
     "manual/fairplay-2": {
       "club": "cluster/way/1265831651",
-      "lon": 2.1343704,
-      "lat": 41.3530182,
+      "lon": 2.1344703,
+      "lat": 41.353066,
       "bearing_deg": 155
     },
     "manual/fairplay-3": {
       "club": "cluster/way/1265831651",
-      "lon": 2.1345097,
-      "lat": 41.353069,
+      "lon": 2.1346008,
+      "lat": 41.353113,
       "bearing_deg": 155
     },
     "manual/fairplay-4": {
       "club": "cluster/way/1265831651",
-      "lon": 2.1346489,
-      "lat": 41.3531198,
+      "lon": 2.1347356,
+      "lat": 41.3531616,
       "bearing_deg": 155
     },
     "manual/fairplay-5": {
       "club": "cluster/way/1265831651",
-      "lon": 2.1347882,
-      "lat": 41.3531706,
+      "lon": 2.1348693,
+      "lat": 41.3532098,
       "bearing_deg": 155
     },
     "manual/fairplay-6": {
       "club": "cluster/way/1265831651",
-      "lon": 2.1349274,
-      "lat": 41.3532214,
+      "lon": 2.135031,
+      "lat": 41.3532681,
       "bearing_deg": 155
     },
     "manual/fairplay-7": {
       "club": "cluster/way/1265831651",
-      "lon": 2.1350666,
-      "lat": 41.3532722,
+      "lon": 2.1352172,
+      "lat": 41.3532963,
       "bearing_deg": 155
     },
     "manual/fairplay-8": {
       "club": "cluster/way/1265831651",
-      "lon": 2.1352059,
-      "lat": 41.353323,
+      "lon": 2.1353466,
+      "lat": 41.353343,
       "bearing_deg": 155
     },
     "manual/fairplay-9": {
       "club": "cluster/way/1265831651",
-      "lon": 2.1353451,
-      "lat": 41.3533738,
-      "bearing_deg": 155
+      "lon": 2.1351571,
+      "lat": 41.3534244,
+      "bearing_deg": 65,
+      "width_m": 6
     },
     "manual/torribera-1": {
       "club": "way/36942168",
@@ -2908,7 +2909,8 @@
       "changing_rooms": true,
       "cafe_on_site": true,
       "racket_rental": true,
-      "parking_on_site": false
+      "parking_on_site": false,
+      "address": "Carrer del Foc 2"
     },
     "way/1346389090": {
       "website": "https://www.nickpadel.com/",

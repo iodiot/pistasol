@@ -4,6 +4,7 @@ import pytest
 
 from padelpack.clubs import build_clubs
 from padelpack.courts import build_courts
+from padelpack.geo import to_metric
 from padelpack.overrides import apply_overrides
 from padelpack.report import write_report
 
@@ -130,3 +131,29 @@ def test_court_in_a_hall_can_be_added_without_a_bearing(data):
     assert court.indoor is True and (court.centroid.x, court.centroid.y) == (2.2, 41.4)
     club, = build_clubs([court], [])
     assert club.id == "cluster/hall/somewhere" and club.name == "Somewhere Indoor"
+
+
+def test_split_club_takes_some_courts_out(data):
+    courts, clubs, warnings = apply(data, {
+        "split_clubs": {"split/way/102": {"from": "way/200", "courts": ["way/102"]}},
+        "clubs": {"split/way/102": {"name": "The other club"}}})
+    ids = {c.id: c for c in clubs}
+    assert ids["split/way/102"].court_ids == ["way/102"] and ids["split/way/102"].name == "The other club"
+    assert "way/102" not in ids["way/200"].court_ids
+    centre = next(c.centroid for c in courts if c.id == "way/102")
+    assert ids["split/way/102"].centroid.distance(centre) < 1e-9
+    assert not [w for w in warnings if "way/102" in w]
+
+
+def test_split_club_warns_of_courts_that_are_gone(data):
+    _, clubs, warnings = apply(data, {"split_clubs": {"split/x": {"from": "way/200", "courts": ["way/999"]}}})
+    assert "stale override: split way/999 from way/200" in warnings
+    assert "split/x" not in {c.id for c in clubs}
+
+
+def test_added_single_court_is_narrower(data):
+    courts, _, _ = apply(data, {"add_courts": {"photo/single": {
+        "club": "way/200", "lon": 2.1, "lat": 41.4, "bearing_deg": 65, "width_m": 6}}})
+    c = next(c for c in courts if c.id == "photo/single")
+    assert (c.length_m, c.width_m, c.bearing_deg) == (20.0, 6.0, 65.0)
+    assert to_metric(c.polygon).area == pytest.approx(120, abs=1)
