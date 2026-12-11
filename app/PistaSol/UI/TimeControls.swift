@@ -4,6 +4,11 @@ import SwiftUI
 /// Time-of-day slider whose track shows sun and shade over the day.
 struct TimeControls: View {
     @Bindable var model: AppModel
+    /// Where on the handle it was taken hold of, from its middle: the handle does not jump under the finger.
+    @State private var grip: CGFloat?
+    /// A finger is on the slider. The system clears it even when it takes the touch away (an alert, a call), where a
+    /// gesture's end never comes.
+    @GestureState private var held = false
 
     var body: some View {
         let range = sliderRange(day: model.date, lat: model.center.lat, lon: model.center.lon, timeZone: model.timeZone)
@@ -13,7 +18,9 @@ struct TimeControls: View {
                 let width = geo.size.width
                 let x = (value - range.lowerBound) / (range.upperBound - range.lowerBound) * width
                 ZStack(alignment: .leading) {
-                    Capsule().fill(LinearGradient(stops: trackStops(range: range), startPoint: .leading, endPoint: .trailing))
+                    Track(day: localDayRange(containing: model.date, timeZone: model.timeZone).start, range: range,
+                          profile: model.selectedCourt == nil ? nil : model.selectedProfile, centre: model.center)
+                        .equatable()
                         .frame(height: 9)
                     Circle().fill(Color(StyleE.sheet))
                         .overlay(Circle().stroke(Color(StyleE.ink), lineWidth: 2.5))
@@ -22,22 +29,21 @@ struct TimeControls: View {
                         .offset(x: x - 12)
                 }
                 .frame(height: 28)
-                .contentShape(Rectangle())
-                .gesture(DragGesture(minimumDistance: 0)
+                // a finger's width above and below takes hold too, before the card does
+                .contentShape(Rectangle().inset(by: -14))
+                .highPriorityGesture(DragGesture(minimumDistance: 0)
+                    .updating($held) { _, held, _ in held = true }
                     .onChanged { g in
                         if !model.isScrubbing { model.isScrubbing = true }
-                        let minutes = range.lowerBound + min(max(g.location.x / width, 0), 1) * (range.upperBound - range.lowerBound)
+                        let offset = grip ?? (abs(g.startLocation.x - x) <= 24 ? g.startLocation.x - x : 0)
+                        if grip == nil { grip = offset }
+                        let minutes = range.lowerBound + min(max((g.location.x - offset) / width, 0), 1) * (range.upperBound - range.lowerBound)
                         // whole minutes: fine enough for shadows to glide, coarse enough to skip no-op updates
                         let snapped = minutes.rounded()
                         let date = dateForSlider(minutes: snapped, day: model.date, timeZone: model.timeZone)
                         if date != model.date { model.date = date }
                     }
-                    .onEnded { _ in
-                        // snap to five minutes when let go, so the label reads cleanly
-                        let m = sliderMinutes(for: model.date, timeZone: model.timeZone)
-                        model.date = dateForSlider(minutes: (m / 5).rounded() * 5, day: model.date, timeZone: model.timeZone)
-                        model.isScrubbing = false
-                    })
+                )
             }
             .frame(height: 28)
             HStack {
@@ -50,36 +56,61 @@ struct TimeControls: View {
             .font(StyleE.serif(10))
             .foregroundStyle(Color(StyleE.secondaryText))
         }
+        .onChange(of: held) { _, held in if !held { letGo() } }
+    }
+
+    /// Snaps to five minutes, so the label reads cleanly.
+    private func letGo() {
+        let m = sliderMinutes(for: model.date, timeZone: model.timeZone)
+        model.date = dateForSlider(minutes: (m / 5).rounded() * 5, day: model.date, timeZone: model.timeZone)
+        model.isScrubbing = false
+        grip = nil
     }
 
     private func label(_ minutes: Double) -> String {
         clockLabel(dateForSlider(minutes: minutes, day: model.date, timeZone: model.timeZone), timeZone: model.timeZone)
     }
+}
 
-    /// Gold where the selected court (or the city) is in sun, blue in shade, grey at night.
-    private func trackStops(range: ClosedRange<Double>) -> [Gradient.Stop] {
-        let span = range.upperBound - range.lowerBound
-        var stops: [Gradient.Stop] = []
+/// The slider's track: gold where the selected court (or the city) is in sun, blue in shade, grey at night. Equatable,
+/// so it is drawn again for another day or court, not for every minute the slider passes.
+private struct Track: View, Equatable {
+    /// The shown day's first moment.
+    let day: Date
+    let range: ClosedRange<Double>
+    /// The selected court's day, nil with none selected (or its day still being worked out).
+    let profile: [(Date, Exposure)]?
+    let centre: GeoPoint
+
+    nonisolated static func == (a: Track, b: Track) -> Bool {
+        a.day == b.day && a.range == b.range && a.centre.lon == b.centre.lon && a.centre.lat == b.centre.lat
+            && (a.profile == nil) == (b.profile == nil)
+            && (a.profile ?? []).elementsEqual(b.profile ?? []) { $0.0 == $1.0 && $0.1 == $1.1 }
+    }
+
+    var body: some View {
+        Capsule().fill(LinearGradient(stops: stops, startPoint: .leading, endPoint: .trailing))
+    }
+
+    private var stops: [Gradient.Stop] {
         let steps = 48
-        for i in 0...steps {
-            let minutes = range.lowerBound + span * Double(i) / Double(steps)
-            let t = dateForSlider(minutes: minutes, day: model.date, timeZone: model.timeZone)
-            stops.append(.init(color: color(at: t), location: Double(i) / Double(steps)))
+        return (0...steps).map { i in
+            let share = Double(i) / Double(steps)
+            let t = day.addingTimeInterval((range.lowerBound + (range.upperBound - range.lowerBound) * share) * 60)
+            return .init(color: color(at: t), location: share)
         }
-        return stops
     }
 
     private func color(at t: Date) -> Color {
-        if model.selectedCourt != nil, let profile = model.selectedProfile {
-            let exposure = profile.last { $0.0 <= t }?.1 ?? .noSun
-            switch exposure {
+        if let profile {
+            switch profile.last(where: { $0.0 <= t })?.1 ?? .noSun {
             case .sun, .partly: return Color(StyleE.courtSun)
             case .shade: return Color(StyleE.courtShade).opacity(0.75)
             case .underRoof: return Color(StyleE.courtRoof)
             default: return Color(StyleE.courtNoSun).opacity(0.7)
             }
         }
-        let sun = sunPosition(at: t, lat: model.center.lat, lon: model.center.lon)
+        let sun = sunPosition(at: t, lat: centre.lat, lon: centre.lon)
         return sun.isUp ? Color(StyleE.courtSun) : Color(StyleE.courtShade).opacity(0.55)
     }
 }

@@ -51,8 +51,14 @@ public func area(_ polygon: [LocalPoint]) -> Double {
 public struct LocalBox: Sendable {
     public var minX, minY, maxX, maxY: Double
     public init(_ points: [LocalPoint]) {
-        minX = points.map(\.x).min() ?? 0; maxX = points.map(\.x).max() ?? 0
-        minY = points.map(\.y).min() ?? 0; maxY = points.map(\.y).max() ?? 0
+        // one pass and no arrays made: every shadow piece gets a box on every step of the time slider
+        let first = points.first ?? LocalPoint(x: 0, y: 0)
+        var lo = first, hi = first
+        for p in points.dropFirst() {
+            lo.x = min(lo.x, p.x); lo.y = min(lo.y, p.y)
+            hi.x = max(hi.x, p.x); hi.y = max(hi.y, p.y)
+        }
+        minX = lo.x; maxX = hi.x; minY = lo.y; maxY = hi.y
     }
     public func contains(_ p: LocalPoint) -> Bool { p.x >= minX && p.x <= maxX && p.y >= minY && p.y <= maxY }
 }

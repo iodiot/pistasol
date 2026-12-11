@@ -354,9 +354,10 @@ final class MapCoordinator: NSObject, MLNMapViewDelegate {
                 for (piece, d) in zip(set.polygons, pieceDistances(set, scene: scene)) where d < Self.fadeEndM {
                     near.append(piece)
                 }
+                // (on a coarser grid while the time slider moves, to keep up with the finger)
                 // roofs stay lit: the shade lies on the ground and starts at each building's walls
                 let roofs = scene.footprints(within: Self.fadeEndM + 180)
-                for shape in softShade(near, halfExtentM: Self.fadeEndM + 180, roofs: roofs) {
+                for shape in softShade(near, halfExtentM: Self.fadeEndM + 180, cellM: scrubbing ? 2.5 : 1, roofs: roofs) {
                     // a shape fades by where its outline's middle lies
                     let c = shape.outer.reduce(LocalPoint(x: 0, y: 0), +) * (1 / Double(shape.outer.count))
                     let fade = min(1, max(0, (hypot(c.x, c.y) - Self.fadeStartM) / (Self.fadeEndM - Self.fadeStartM)))
