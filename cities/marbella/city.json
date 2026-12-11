@@ -1,0 +1,23 @@
+{
+  "id": "marbella",
+  "name": "Marbella",
+  "country": "ES",
+  "osm_extract_url": "https://download.geofabrik.de/europe/spain/andalucia-latest.osm.pbf",
+  "boundary_relation_id": 340756,
+  "bbox": [
+    -5.12,
+    36.37,
+    -4.63,
+    36.63
+  ],
+  "timezone": "Europe/Madrid",
+  "sources": {
+    "catastro_buildings_atom": "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/29/ES.SDGC.BU.atom_29.xml"
+  },
+  "area_buffer_m": 8000,
+  "basemap_margin_deg": 0.05,
+  "center": [
+    -4.8855,
+    36.5101
+  ]
+}

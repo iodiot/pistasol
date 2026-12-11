@@ -1,0 +1,827 @@
+{
+  "courts": {},
+  "clubs": {
+    "cluster/photo/-5.07802,36.45790": {
+      "name": "Unicorn Racket Club",
+      "address": "Calle Lima 14",
+      "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su 09:00-22:00; PH 09:00-21:00",
+      "courts_total": 11,
+      "courts_under_roof": 0,
+      "playtomic_url": "https://playtomic.com/clubs/unicorn-racket-club",
+      "changing_rooms": true,
+      "lockers": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/photo/-5.04804,36.45734": {
+      "name": "Villa Padierna Racquet Club",
+      "address": "Calle Adriano, Urbanización Costalita",
+      "website": "https://www.villapadierna.es/en/padel/",
+      "phone": "+34 606 059 391",
+      "courts_total": 15,
+      "parking_on_site": true
+    },
+    "way/576972083": {
+      "name": "Bel-Air Tennis & Padel Club",
+      "address": "Calle del Tenis, Urbanización Bel-Air",
+      "website": "https://www.belairtennis.com/",
+      "phone": "+34 952 883 221",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa,Su 09:00-14:00",
+      "courts_total": 5,
+      "playtomic_url": "https://playtomic.com/clubs/club-tenis-y-padel-belair",
+      "cafe_on_site": true
+    },
+    "way/1414591567": {
+      "name": "RozaRossa",
+      "aliases": [
+        "RozaRossa Tennis and Padel Club"
+      ],
+      "address": "Calle Violeta 106, Urbanización El Paraíso",
+      "website": "https://en.rozarossa.es/",
+      "phone": "+34 651 377 751",
+      "opening_hours": "Mo-Su 09:00-22:00",
+      "courts_total": 5,
+      "playtomic_url": "https://playtomic.com/clubs/rozarossa",
+      "racket_rental": true,
+      "cafe_on_site": true
+    },
+    "cluster/photo/-5.01196,36.46247": {
+      "name": "CAP Racket Club",
+      "address": "Avenida de las Golondrinas",
+      "website": "https://www.capracketclub.com/",
+      "phone": "+34 683 142 443",
+      "playtomic_url": "https://playtomic.com/clubs/cap-racket-club",
+      "cafe_on_site": true
+    },
+    "way/581202364": {
+      "name": "Nueva Alcántara Club",
+      "aliases": [
+        "NAC"
+      ],
+      "address": "Avenida de Barcelona 8",
+      "website": "https://nuevaalcantaraclub.com/",
+      "phone": "+34 639 779 315",
+      "opening_hours": "Mo-Su 09:00-23:00"
+    },
+    "way/323488843": {
+      "name": "Polideportivo San Pedro Alcántara",
+      "aliases": [
+        "Polideportivo San Pedro"
+      ]
+    },
+    "cluster/photo/-4.98150,36.50210": {
+      "name": "Los Naranjos Padel Club",
+      "address": "Avenida Valle Inclán 41",
+      "website": "https://losnaranjospadel.com/",
+      "phone": "+34 694 22 57 07",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "courts_total": 18,
+      "courts_under_roof": 4,
+      "playtomic_url": "https://playtomic.com/clubs/los-naranjos-padel-club",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true
+    },
+    "way/480405166": {
+      "address": "Calle Río Amazonas",
+      "website": "https://www.realclubpadelmarbella.com/",
+      "phone": "+34 625 043 894",
+      "opening_hours": "Mo-Sa 07:00-23:00; Su 08:00-23:00",
+      "courts_total": 6,
+      "courts_under_roof": 0,
+      "changing_rooms": true,
+      "showers": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/photo/-4.97399,36.48564": {
+      "name": "Padel Center Banús",
+      "address": "Calle Ana de Austria 1",
+      "opening_hours": "Mo-Su 09:00-23:30",
+      "courts_total": 4,
+      "courts_under_roof": 0,
+      "playtomic_url": "https://playtomic.com/clubs/padel-center-banus",
+      "changing_rooms": true,
+      "racket_rental": true,
+      "cafe_on_site": true
+    },
+    "cluster/photo/-4.95067,36.49306": {
+      "name": "Club de Pádel Los Granados",
+      "address": "Calle Los Granados",
+      "opening_hours": "Mo-Su,PH 08:00-23:30",
+      "courts_total": 3,
+      "courts_under_roof": 0,
+      "playtomic_url": "https://playtomic.com/clubs/club-de-padel-los-granados",
+      "changing_rooms": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "way/612293007": {
+      "name": "Manolo Santana Racquets Club",
+      "address": "Carretera de Istán km 2",
+      "website": "https://manolosantana.es/",
+      "phone": "+34 952 77 85 80",
+      "opening_hours": "Mo-Sa 09:00-22:00; Su 09:00-17:00",
+      "courts_total": 4,
+      "playtomic_url": "https://playtomic.com/clubs/new-manolo-santana",
+      "cafe_on_site": true,
+      "parking_on_site": true
+    },
+    "cluster/photo/-4.92614,36.50273": {
+      "name": "Puente Romano Tennis Club",
+      "address": "Bulevar Príncipe Alfonso von Hohenlohe",
+      "website": "https://tenis.puenteromano.com/",
+      "phone": "+34 952 82 61 03",
+      "opening_hours": "Mo-Su 08:00-21:00",
+      "cafe_on_site": true
+    },
+    "way/605727045": {
+      "address": "Calle Algarrobo, Urbanización El Mirador",
+      "website": "https://elmiradorclub.com/",
+      "phone": "+34 952 86 07 07",
+      "opening_hours": "Mo-Su 09:00-22:00",
+      "courts_total": 6,
+      "changing_rooms": true,
+      "showers": true,
+      "racket_rental": true,
+      "cafe_on_site": true
+    },
+    "way/986029578": {
+      "address": "Avenida Cánovas del Castillo",
+      "website": "https://www.marbella.es/web/deportes/instalaciones-deportivas/polideportivo-paco-cantos.html",
+      "phone": "+34 952 761 185",
+      "opening_hours": "Mo-Fr 09:00-22:00; Sa,Su 09:00-21:00",
+      "courts_total": 3
+    },
+    "way/445398120": {
+      "name": "Complejo Polideportivo Francisco Norte",
+      "address": "Calle Francisco Norte 10",
+      "website": "https://www.marbella.es/web/deportes/instalaciones-deportivas/complejo-polideportivo-francisco-norte.html",
+      "phone": "+34 952 761 185",
+      "opening_hours": "Mo-Su 09:00-21:00",
+      "courts_total": 4
+    },
+    "cluster/photo/-4.89125,36.52709": {
+      "name": "Club Med Magna Marbella",
+      "website": "https://www.clubmed.fr/l/padel-marbella",
+      "courts_total": 6
+    },
+    "cluster/photo/-4.82606,36.50548": {
+      "name": "Los Monteros Racquet Club",
+      "address": "Autovía del Mediterráneo km 187",
+      "website": "https://racketmonteros.com/",
+      "phone": "+34 680 556 378",
+      "opening_hours": "Mo-Fr 08:30-22:00; Sa 08:30-20:00; Su 09:00-14:00",
+      "courts_total": 6,
+      "courts_under_roof": 0,
+      "cafe_on_site": true
+    },
+    "way/1167623995": {
+      "address": "Avenida Zurita",
+      "website": "https://doncarlosresort.com/en/rafa-nadal-tennis-center",
+      "phone": "+34 646 31 34 51",
+      "opening_hours": "Mo-Su 08:00-21:00",
+      "courts_total": 2,
+      "racket_rental": true,
+      "cafe_on_site": true
+    },
+    "cluster/hall/la-cala": {
+      "address": "Calle Mirador del Golf 1",
+      "website": "https://www.lacala.com/sports/racquet-club/",
+      "phone": "+34 952 669 005",
+      "courts_total": 3,
+      "playtomic_url": "https://playtomic.com/clubs/la-cala-padel",
+      "racket_rental": true
+    },
+    "way/1253224521": {
+      "name": "Finca Naundrup Padel",
+      "address": "Calle José de Orbaneja 10",
+      "phone": "+34 633 411 874",
+      "courts_total": 4,
+      "courts_under_roof": 0,
+      "playtomic_url": "https://playtomic.com/clubs/finca-naundrup-padel",
+      "changing_rooms": true,
+      "racket_rental": true,
+      "cafe_on_site": true
+    },
+    "way/1253612429": {
+      "address": "Calle Juliana, Urbanización Miraflores",
+      "opening_hours": "Mo-Su 08:00-23:30",
+      "courts_total": 2,
+      "courts_under_roof": 0,
+      "playtomic_url": "https://playtomic.com/clubs/miraflores-tennis-club",
+      "changing_rooms": true,
+      "cafe_on_site": true
+    },
+    "way/328937658": {
+      "name": "Oxygen Sportsclub Calahonda",
+      "aliases": [
+        "Oxygen Sports & Wellness Club"
+      ],
+      "address": "Avenida de España 24",
+      "website": "https://www.oxygen-sportsclub.com/",
+      "phone": "+34 951 745 610"
+    },
+    "way/1253617132": {
+      "address": "Boulevard Marie Curie 7",
+      "website": "https://cerradodelaguila.es/",
+      "phone": "+34 951 77 35 23",
+      "courts_total": 13,
+      "courts_under_roof": 6
+    },
+    "cluster/way/1276027345": {
+      "name": "Club Deportivo Raquetas de Mijas",
+      "aliases": [
+        "Raquetas de Mijas"
+      ],
+      "address": "Calle Tomillo 1, Urbanización La Torre",
+      "website": "https://www.raquetasdemijas.com/",
+      "phone": "+34 951 001 111",
+      "opening_hours": "Mo-Fr 09:00-23:30; Sa,Su 09:00-22:00",
+      "courts_total": 10,
+      "courts_under_roof": 9,
+      "cafe_on_site": true
+    }
+  },
+  "add_courts": {
+    "photo/-5.07918,36.45764": {
+      "lon": -5.0791775,
+      "lat": 36.4576383,
+      "bearing_deg": 174.0
+    },
+    "photo/-5.07904,36.45769": {
+      "lon": -5.079044,
+      "lat": 36.4576924,
+      "bearing_deg": 174.0
+    },
+    "photo/-5.07889,36.45772": {
+      "lon": -5.0788912,
+      "lat": 36.4577208,
+      "bearing_deg": 174.0
+    },
+    "photo/-5.07875,36.45774": {
+      "lon": -5.0787489,
+      "lat": 36.4577439,
+      "bearing_deg": 174.0
+    },
+    "photo/-5.07858,36.45772": {
+      "lon": -5.078579,
+      "lat": 36.4577151,
+      "bearing_deg": 174.0
+    },
+    "photo/-5.07845,36.45772": {
+      "lon": -5.0784455,
+      "lat": 36.4577152,
+      "bearing_deg": 174.0
+    },
+    "photo/-5.07861,36.45789": {
+      "lon": -5.0786087,
+      "lat": 36.4578928,
+      "bearing_deg": 88.0
+    },
+    "photo/-5.07802,36.45790": {
+      "lon": -5.0780194,
+      "lat": 36.457897,
+      "bearing_deg": 0.0
+    },
+    "photo/-5.04817,36.45778": {
+      "lon": -5.0481731,
+      "lat": 36.4577837,
+      "bearing_deg": 28.1
+    },
+    "photo/-5.04834,36.45759": {
+      "lon": -5.0483403,
+      "lat": 36.4575944,
+      "bearing_deg": 26.6
+    },
+    "photo/-5.04841,36.45737": {
+      "lon": -5.048407,
+      "lat": 36.4573727,
+      "bearing_deg": 29.7
+    },
+    "photo/-5.04815,36.45737": {
+      "lon": -5.0481545,
+      "lat": 36.457372,
+      "bearing_deg": 25.3
+    },
+    "photo/-5.04804,36.45734": {
+      "lon": -5.0480415,
+      "lat": 36.4573379,
+      "bearing_deg": 25.3
+    },
+    "photo/-5.04824,36.45719": {
+      "lon": -5.0482369,
+      "lat": 36.4571934,
+      "bearing_deg": 25.3
+    },
+    "photo/-5.04812,36.45716": {
+      "lon": -5.048124,
+      "lat": 36.4571594,
+      "bearing_deg": 25.3
+    },
+    "photo/-5.04756,36.45859": {
+      "lon": -5.0475569,
+      "lat": 36.4585932,
+      "bearing_deg": 25.3
+    },
+    "photo/-5.04748,36.45876": {
+      "lon": -5.0474782,
+      "lat": 36.4587637,
+      "bearing_deg": 25.3
+    },
+    "photo/-5.04729,36.45840": {
+      "lon": -5.0472905,
+      "lat": 36.458401,
+      "bearing_deg": 26.6
+    },
+    "photo/-5.04740,36.45844": {
+      "lon": -5.0474024,
+      "lat": 36.4584371,
+      "bearing_deg": 26.6
+    },
+    "photo/-5.04720,36.45858": {
+      "lon": -5.0472033,
+      "lat": 36.4585774,
+      "bearing_deg": 26.6
+    },
+    "photo/-5.04732,36.45861": {
+      "lon": -5.0473152,
+      "lat": 36.4586135,
+      "bearing_deg": 26.6
+    },
+    "photo/-5.04285,36.47004": {
+      "lon": -5.0428513,
+      "lat": 36.4700425,
+      "bearing_deg": 180.0
+    },
+    "photo/-5.04268,36.47005": {
+      "lon": -5.04268,
+      "lat": 36.4700542,
+      "bearing_deg": 180.0
+    },
+    "photo/-5.04252,36.47006": {
+      "lon": -5.0425197,
+      "lat": 36.470065,
+      "bearing_deg": 180.0
+    },
+    "photo/-5.04263,36.47019": {
+      "lon": -5.0426331,
+      "lat": 36.4701922,
+      "bearing_deg": 90.0
+    },
+    "photo/-5.04265,36.47039": {
+      "lon": -5.042648,
+      "lat": 36.4703889,
+      "bearing_deg": 180.0
+    },
+    "photo/-5.02995,36.46734": {
+      "club": "way/1414591567",
+      "lon": -5.0299524,
+      "lat": 36.4673415,
+      "bearing_deg": 180.0
+    },
+    "photo/-5.02993,36.46715": {
+      "club": "way/1414591567",
+      "lon": -5.0299329,
+      "lat": 36.467154,
+      "bearing_deg": 180.0
+    },
+    "photo/-5.02983,36.46686": {
+      "club": "way/1414591567",
+      "lon": -5.0298296,
+      "lat": 36.4668554,
+      "bearing_deg": 180.0
+    },
+    "photo/-5.01212,36.46267": {
+      "lon": -5.0121163,
+      "lat": 36.4626664,
+      "bearing_deg": 180.0
+    },
+    "photo/-5.01198,36.46268": {
+      "lon": -5.0119781,
+      "lat": 36.4626757,
+      "bearing_deg": 180.0
+    },
+    "photo/-5.01223,36.46245": {
+      "lon": -5.0122327,
+      "lat": 36.4624472,
+      "bearing_deg": 180.0
+    },
+    "photo/-5.01209,36.46246": {
+      "lon": -5.0120946,
+      "lat": 36.4624566,
+      "bearing_deg": 180.0
+    },
+    "photo/-5.01196,36.46247": {
+      "lon": -5.0119564,
+      "lat": 36.4624659,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.98869,36.49268": {
+      "lon": -4.9886869,
+      "lat": 36.4926781,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.98854,36.49269": {
+      "lon": -4.9885376,
+      "lat": 36.4926881,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.98839,36.49270": {
+      "lon": -4.9883884,
+      "lat": 36.4926982,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.98824,36.49271": {
+      "lon": -4.9882446,
+      "lat": 36.4927079,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.98187,36.50253": {
+      "lon": -4.9818665,
+      "lat": 36.5025316,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.98172,36.50254": {
+      "lon": -4.9817172,
+      "lat": 36.5025417,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.98157,36.50255": {
+      "lon": -4.9815679,
+      "lat": 36.5025518,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.98183,36.50230": {
+      "lon": -4.9818314,
+      "lat": 36.5023003,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.98168,36.50231": {
+      "lon": -4.9816766,
+      "lat": 36.5023107,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.98152,36.50232": {
+      "lon": -4.9815218,
+      "lat": 36.5023211,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.98181,36.50208": {
+      "lon": -4.9818084,
+      "lat": 36.5020771,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.98165,36.50209": {
+      "lon": -4.9816535,
+      "lat": 36.5020875,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.98150,36.50210": {
+      "lon": -4.9814987,
+      "lat": 36.5020979,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.97188,36.48778": {
+      "club": "way/480405166",
+      "lon": -4.9718824,
+      "lat": 36.4877833,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.97176,36.48779": {
+      "club": "way/480405166",
+      "lon": -4.9717552,
+      "lat": 36.4877918,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.97162,36.48780": {
+      "club": "way/480405166",
+      "lon": -4.9716225,
+      "lat": 36.4878007,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.97140,36.48782": {
+      "club": "way/480405166",
+      "lon": -4.9714014,
+      "lat": 36.4878156,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.97127,36.48782": {
+      "club": "way/480405166",
+      "lon": -4.9712687,
+      "lat": 36.4878245,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.97114,36.48783": {
+      "club": "way/480405166",
+      "lon": -4.9711361,
+      "lat": 36.4878335,
+      "bearing_deg": 180.0
+    },
+    "photo/-4.97424,36.48565": {
+      "lon": -4.9742378,
+      "lat": 36.4856503,
+      "bearing_deg": 0.0
+    },
+    "photo/-4.97412,36.48566": {
+      "lon": -4.9741162,
+      "lat": 36.4856585,
+      "bearing_deg": 0.0
+    },
+    "photo/-4.97399,36.48564": {
+      "lon": -4.9739918,
+      "lat": 36.4856399,
+      "bearing_deg": 0.0
+    },
+    "photo/-4.97413,36.48551": {
+      "lon": -4.9741346,
+      "lat": 36.4855134,
+      "bearing_deg": 90.0
+    },
+    "photo/-4.95067,36.49306": {
+      "lon": -4.950673,
+      "lat": 36.4930597,
+      "bearing_deg": 15.0
+    },
+    "photo/-4.95075,36.49292": {
+      "lon": -4.9507477,
+      "lat": 36.4929199,
+      "bearing_deg": 15.0
+    },
+    "photo/-4.95088,36.49282": {
+      "lon": -4.9508823,
+      "lat": 36.492821,
+      "bearing_deg": 15.0
+    },
+    "photo/-4.94946,36.51211": {
+      "lon": -4.9494577,
+      "lat": 36.5121089,
+      "bearing_deg": 177.0
+    },
+    "photo/-4.94931,36.51212": {
+      "lon": -4.949314,
+      "lat": 36.5121186,
+      "bearing_deg": 177.0
+    },
+    "photo/-4.94940,36.51190": {
+      "lon": -4.9493974,
+      "lat": 36.5119017,
+      "bearing_deg": 175.0
+    },
+    "photo/-4.94926,36.51191": {
+      "lon": -4.9492592,
+      "lat": 36.511911,
+      "bearing_deg": 175.0
+    },
+    "photo/-4.92635,36.50285": {
+      "lon": -4.9263464,
+      "lat": 36.5028538,
+      "bearing_deg": 152.0
+    },
+    "photo/-4.92622,36.50290": {
+      "lon": -4.9262174,
+      "lat": 36.5028984,
+      "bearing_deg": 152.0
+    },
+    "photo/-4.92627,36.50269": {
+      "lon": -4.9262737,
+      "lat": 36.5026878,
+      "bearing_deg": 152.0
+    },
+    "photo/-4.92614,36.50273": {
+      "lon": -4.9261447,
+      "lat": 36.5027324,
+      "bearing_deg": 152.0
+    },
+    "photo/-4.89925,36.52025": {
+      "club": "way/605727045",
+      "lon": -4.8992528,
+      "lat": 36.5202473,
+      "bearing_deg": 75.3
+    },
+    "photo/-4.89964,36.52019": {
+      "club": "way/605727045",
+      "lon": -4.8996429,
+      "lat": 36.5201861,
+      "bearing_deg": 164.7
+    },
+    "photo/-4.89987,36.52012": {
+      "club": "way/605727045",
+      "lon": -4.8998713,
+      "lat": 36.520119,
+      "bearing_deg": 164.7
+    },
+    "photo/-4.89976,36.52015": {
+      "club": "way/605727045",
+      "lon": -4.8997571,
+      "lat": 36.5201525,
+      "bearing_deg": 164.7
+    },
+    "photo/-4.89907,36.51249": {
+      "lon": -4.89907,
+      "lat": 36.5124852,
+      "bearing_deg": 0.0
+    },
+    "photo/-4.89892,36.51250": {
+      "lon": -4.8989151,
+      "lat": 36.5124956,
+      "bearing_deg": 0.0
+    },
+    "photo/-4.89911,36.51229": {
+      "lon": -4.8991112,
+      "lat": 36.5122892,
+      "bearing_deg": 90.0
+    },
+    "photo/-4.88991,36.50912": {
+      "lon": -4.8899058,
+      "lat": 36.5091156,
+      "bearing_deg": 95.0
+    },
+    "photo/-4.88990,36.50898": {
+      "lon": -4.8898976,
+      "lat": 36.5089812,
+      "bearing_deg": 95.0
+    },
+    "photo/-4.88935,36.50886": {
+      "lon": -4.8893512,
+      "lat": 36.5088648,
+      "bearing_deg": 175.0
+    },
+    "photo/-4.88953,36.50875": {
+      "lon": -4.8895347,
+      "lat": 36.5087537,
+      "bearing_deg": 95.0
+    },
+    "photo/-4.82635,36.50565": {
+      "lon": -4.8263473,
+      "lat": 36.5056493,
+      "bearing_deg": 0.0
+    },
+    "photo/-4.82621,36.50566": {
+      "lon": -4.8262145,
+      "lat": 36.5056581,
+      "bearing_deg": 0.0
+    },
+    "photo/-4.82608,36.50567": {
+      "lon": -4.8260817,
+      "lat": 36.5056669,
+      "bearing_deg": 0.0
+    },
+    "photo/-4.82633,36.50547": {
+      "lon": -4.8263287,
+      "lat": 36.5054663,
+      "bearing_deg": 0.0
+    },
+    "photo/-4.82620,36.50547": {
+      "lon": -4.826196,
+      "lat": 36.505475,
+      "bearing_deg": 0.0
+    },
+    "photo/-4.82606,36.50548": {
+      "lon": -4.8260632,
+      "lat": 36.5054838,
+      "bearing_deg": 0.0
+    },
+    "photo/-4.77348,36.49024": {
+      "lon": -4.7734773,
+      "lat": 36.4902446,
+      "bearing_deg": 0.0
+    },
+    "photo/-4.77334,36.49025": {
+      "lon": -4.7733445,
+      "lat": 36.4902533,
+      "bearing_deg": 0.0
+    },
+    "photo/-4.89125,36.52709": {
+      "lon": -4.8912517,
+      "lat": 36.5270912,
+      "bearing_deg": 3.8,
+      "access": "customers"
+    },
+    "photo/-4.89126,36.52728": {
+      "lon": -4.8912553,
+      "lat": 36.5272753,
+      "bearing_deg": 3.8,
+      "access": "customers"
+    },
+    "photo/-4.90699,36.51112": {
+      "lon": -4.9069886,
+      "lat": 36.5111241,
+      "bearing_deg": 177.9,
+      "access": "private"
+    },
+    "photo/-4.90687,36.51114": {
+      "lon": -4.9068664,
+      "lat": 36.5111359,
+      "bearing_deg": 177.9,
+      "access": "private"
+    },
+    "hall/la-cala": {
+      "lon": -4.72109759,
+      "lat": 36.5420507,
+      "name": "La Cala Resort Racquet Club"
+    },
+    "photo/-4.98479,36.47940": {
+      "lon": -4.9847875,
+      "lat": 36.4794009,
+      "bearing_deg": 146.0
+    },
+    "photo/-4.98468,36.47947": {
+      "lon": -4.9846834,
+      "lat": 36.4794708,
+      "bearing_deg": 146.0
+    },
+    "photo/-4.98456,36.47953": {
+      "lon": -4.9845618,
+      "lat": 36.4795329,
+      "bearing_deg": 146.0
+    },
+    "photo/-4.98506,36.47911": {
+      "lon": -4.9850639,
+      "lat": 36.4791126,
+      "bearing_deg": 146.0
+    },
+    "photo/-4.98496,36.47919": {
+      "lon": -4.9849602,
+      "lat": 36.479187,
+      "bearing_deg": 146.0
+    },
+    "photo/-4.98485,36.47926": {
+      "lon": -4.9848511,
+      "lat": 36.4792617,
+      "bearing_deg": 146.0
+    },
+    "photo/-4.98463,36.47924": {
+      "lon": -4.9846318,
+      "lat": 36.4792405,
+      "bearing_deg": 146.0
+    },
+    "photo/-4.98448,36.47910": {
+      "lon": -4.9844835,
+      "lat": 36.4790977,
+      "bearing_deg": 146.0
+    },
+    "photo/-4.98441,36.47927": {
+      "lon": -4.9844126,
+      "lat": 36.4792733,
+      "bearing_deg": 146.0
+    },
+    "photo/-4.98488,36.47894": {
+      "lon": -4.9848842,
+      "lat": 36.4789359,
+      "bearing_deg": 146.0
+    },
+    "photo/-4.98478,36.47901": {
+      "lon": -4.9847751,
+      "lat": 36.4790107,
+      "bearing_deg": 146.0
+    },
+    "photo/-4.98472,36.47878": {
+      "lon": -4.9847175,
+      "lat": 36.4787763,
+      "bearing_deg": 146.0
+    },
+    "photo/-4.98458,36.47883": {
+      "lon": -4.9845784,
+      "lat": 36.4788306,
+      "bearing_deg": 146.0
+    },
+    "photo/-4.98446,36.47890": {
+      "lon": -4.9844632,
+      "lat": 36.4789013,
+      "bearing_deg": 146.0
+    },
+    "photo/-4.98432,36.47895": {
+      "lon": -4.9843177,
+      "lat": 36.4789471,
+      "bearing_deg": 146.0
+    },
+    "photo/-4.98422,36.47901": {
+      "lon": -4.9842182,
+      "lat": 36.4790077,
+      "bearing_deg": 146.0
+    }
+  },
+  "merge_clubs": [
+    [
+      "cluster/photo/-5.04720,36.45858",
+      "cluster/photo/-5.04804,36.45734"
+    ],
+    [
+      "cluster/way/1181743982",
+      "way/328937658"
+    ],
+    [
+      "cluster/way/231715565",
+      "way/1253617132"
+    ],
+    [
+      "cluster/way/579475305",
+      "way/1253611830"
+    ]
+  ],
+  "hide": []
+}
