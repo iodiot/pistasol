@@ -23,6 +23,8 @@ from .osm import RawFeature
 LEVEL_HEIGHT_M = 3.2
 DEFAULT_HEIGHT_M = 12.0
 ROOF_DEFAULT_HEIGHT_M = 4.0
+# Where no cadastre fills the gaps: a shed, a house, anything larger (footprint up to so many m2, height).
+HEIGHT_BY_SIZE = ((60.0, 4.0), (250.0, 7.0), (float("inf"), 10.0))
 # What is left of a building once the parts drawn inside it are cut out: less than this share of it is drawing error.
 REST_MIN_SHARE = 0.1
 REST_MIN_WIDTH_M = 1.0
@@ -91,7 +93,8 @@ def _osm_height(tags: dict[str, str]) -> tuple[float, HeightSource] | None:
     return None
 
 
-def resolve_buildings(buildings: list[RawFeature], catastro: list[CatastroBuilding] | None) -> list[Building]:
+def resolve_buildings(buildings: list[RawFeature], catastro: list[CatastroBuilding] | None,
+                      by_size: bool = False) -> list[Building]:
     cat_tree = STRtree([c.footprint for c in catastro]) if catastro else None
     part_features = [f for f in buildings if _is_part(f)]
     parts_m = [p if (p := to_metric(f.geom)).is_valid else p.buffer(0) for f in part_features]
@@ -115,6 +118,9 @@ def resolve_buildings(buildings: list[RawFeature], catastro: list[CatastroBuildi
                         result.append(Building(f"{f.osm_id}#{n}", to_wgs84(shape), floors * LEVEL_HEIGHT_M,
                                                "catastro_floors", False))
                 continue
+        if found is None and by_size:
+            area = to_metric(f.geom).area
+            found = (next(h for most, h in HEIGHT_BY_SIZE if area <= most), "default")
         height, source = found or (DEFAULT_HEIGHT_M, "default")
         pieces = [f.geom] if is_roof or _is_part(f) else _outside_its_parts(f.geom, parts_m, part_tree)
         for n, piece in enumerate(pieces, 1):

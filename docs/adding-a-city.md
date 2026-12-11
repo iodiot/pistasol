@@ -93,6 +93,7 @@ metres (EPSG:25831); everything is stored as WGS84 longitude/latitude.
 }
 ```
 
+- `hide_buildings`: ids of buildings the map draws where there is none (a roof drawn over an open-air court).
 - Court fields: `indoor`, `covered`, `lit`, `bearing_deg`, `surface`, `access`, `fee`, `name`, `number`, `verified`.
 - `add_courts`: a court the map lacks, seen on the aerial photo, as `{"manual/<club id>-<n>": {"club": ..., "lon":
   ..., "lat": ..., "bearing_deg": ...}}` plus any court field. It is a standard 20 × 10 m court at that centre.
@@ -141,7 +142,11 @@ the city knows first-hand (they play there) is fine.
      and the default, so check how many buildings fall back to the default in `manifest.json`.
    - `trees_csv`: only if the city publishes a tree inventory. The reader in `trees.py` knows Barcelona's columns
      (`codi`, `longitud`, `latitud`, `categoria_arbrat`, `tipus_element`); another city needs its own small reader,
-     or no trees (shadows then come from buildings only).
+     or no trees (shadows then come from buildings only). Porto's inventory (`trees_csv_aged`: its coordinate system)
+     records each tree's kind and age, and the size is estimated from them.
+   - `country`: the ISO code ("ES", "PT"); the app lists the cities by country, under its flag.
+   - `photo`: the aerial photo the review tools use (`wms`, `layer`, and `crs` when the service does not know
+     EPSG:25831), else Spain's PNOA. Porto's is the DGT's 25 cm one of 2025.
 3. **Overrides**: start with `{"courts": {}, "clubs": {}, "merge_clubs": [], "hide": []}` in
    `cities/<id>/overrides.json`.
 4. **Build**: `cd pipeline && uv run padelpack build <id>`. The first run downloads the extract and the Catastro

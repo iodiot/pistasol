@@ -1,6 +1,6 @@
 # Pista Sol
 
-A free iPhone app that shows padel courts on a warm, hand-styled map and tells you whether a court will be in the sun or in the shade at the hour you want to play. Over 2,500 courts in Barcelona, Madrid, València and the towns around each: pick a city and it downloads, or let it come up by itself when you are there. More cities will follow. [Get it on the App Store](https://apps.apple.com/app/id6845448587).
+A free iPhone app that shows padel courts on a warm, hand-styled map and tells you whether a court will be in the sun or in the shade at the hour you want to play. Over 2,500 courts in Barcelona, Madrid, València, Porto and the towns around each: pick a city and it downloads, or let it come up by itself when you are there. More cities will follow. [Get it on the App Store](https://apps.apple.com/app/id6845448587).
 
 ![Pista Sol on iPhone and iPhone Duo](release/app-store/creative-assets-1.0/product-page-header-3840x1646.png)
 
@@ -9,7 +9,7 @@ A free iPhone app that shows padel courts on a warm, hand-styled map and tells y
 - **Wind and weather.** Wind along the court, temperature, gusts, rain and air quality, with the best time to play.
 - **Clubs.** What the club offers and what is within about 150 metres: parking, transit, shared bikes, cafés.
 - **iPhone Duo.** On the open screen the card becomes a side panel clear of the fold.
-- English, Spanish, Catalan and Ukrainian.
+- English, Spanish, Catalan, Brazilian Portuguese and Ukrainian.
 
 Website: [iodiot.github.io/pistasol](https://iodiot.github.io/pistasol/) · [Privacy](https://iodiot.github.io/pistasol/privacy/) · [Support](https://iodiot.github.io/pistasol/support/)
 

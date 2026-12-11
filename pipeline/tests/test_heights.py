@@ -169,3 +169,14 @@ def test_a_tower_in_the_middle_leaves_no_hole_in_the_rest():
     # each piece is a building of its own: pieces that touch do not make a valid shape together
     assert rest and all(p.geom_type == "Polygon" and p.is_valid and not p.interiors for p in rest)
     assert sum(to_metric(p).area for p in rest) == pytest.approx(100 * 50 - 20 * 30, rel=0.01)
+
+
+def test_without_a_cadastre_an_unknown_height_goes_by_the_size_of_the_building():
+    from shapely.geometry import box as metric_box
+    def height(side):
+        shape = to_wgs84(metric_box(430000, 4580000, 430000 + side, 4580000 + side))
+        return resolve_buildings([b("way/1", {"building": "yes"}, shape)], None, by_size=True)[0].height_m
+    assert (height(6), height(12), height(30)) == (4.0, 7.0, 10.0)       # a shed, a house, a hall
+    tall = resolve_buildings([b("way/1", {"building": "yes", "building:levels": "5"},
+                                to_wgs84(metric_box(430000, 4580000, 430006, 4580006)))], None, by_size=True)[0]
+    assert tall.height_m == 16.0

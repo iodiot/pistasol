@@ -527,30 +527,30 @@
         }
       }
     },
-    "Building heights come from OpenStreetMap and, in Spain, the Cadastre; where unknown, 12 m is assumed. Tree sizes are estimated from the city's tree inventory. Shadows are estimates.": {
+    "Building heights come from OpenStreetMap and, in Spain, the Cadastre; where unknown, a usual height is assumed. Tree sizes are estimated from the city's tree inventory. Shadows are estimates.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las alturas de los edificios vienen de OpenStreetMap y, en España, del Catastro; si no se conocen, se asumen 12 m. El tamaño de los árboles se estima a partir del inventario municipal. Las sombras son estimaciones."
+            "value": "Las alturas de los edificios vienen de OpenStreetMap y, en España, del Catastro; si no se conocen, se supone una altura habitual. El tamaño de los árboles se estima a partir del inventario municipal. Las sombras son estimaciones."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les alçades dels edificis venen d’OpenStreetMap i, a Espanya, del Cadastre; si no es coneixen, se suposen 12 m. La mida dels arbres s’estima a partir de l’inventari municipal. Les ombres són estimacions."
+            "value": "Les alçades dels edificis venen d’OpenStreetMap i, a Espanya, del Cadastre; si no es coneixen, se suposa una alçada habitual. La mida dels arbres s’estima a partir de l’inventari municipal. Les ombres són estimacions."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Висоту будинків узято з OpenStreetMap і, в Іспанії, з кадастру; якщо її не відомо, вважаємо 12 м. Розмір дерев оцінено за міським реєстром. Тіні приблизні."
+            "value": "Висоту будинків узято з OpenStreetMap і, в Іспанії, з кадастру; якщо її не відомо, беремо звичайну. Розмір дерев оцінено за міським реєстром. Тіні приблизні."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "As alturas dos prédios vêm do OpenStreetMap e, na Espanha, do Cadastro; quando desconhecidas, supõe-se 12 m. O tamanho das árvores é estimado pelo inventário da cidade. As sombras são estimativas."
+            "value": "As alturas dos prédios vêm do OpenStreetMap e, na Espanha, do Cadastro; quando desconhecidas, supõe-se uma altura comum. O tamanho das árvores é estimado pelo inventário da cidade. As sombras são estimativas."
           }
         }
       }

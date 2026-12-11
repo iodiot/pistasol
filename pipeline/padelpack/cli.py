@@ -136,7 +136,8 @@ def build(city: CityConfig, root: Path, osm: Path | None, tiles: bool) -> int:
     shapely.prepare(shade_area)
     near = [b for b in raw.buildings if shade_area.intersects(b.geom)]
     log.info("buildings near courts: %d of %d", len(near), len(raw.buildings))
-    buildings = resolve_buildings(near, catastro)
+    wrong = set(overrides.get("hide_buildings", []))     # outlines the map draws where there is no building
+    buildings = resolve_buildings([b for b in near if b.osm_id not in wrong], catastro, by_size=catastro is None)
     if (data / "trees.csv").exists() and city.sources.get("trees_csv_aged"):
         trees = load_trees_aged_csv(data / "trees.csv", shade_area, city.sources["trees_csv_aged"])
     elif (data / "trees.csv").exists() and city.sources.get("trees_csv_columns"):

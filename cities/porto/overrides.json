@@ -1,6 +1,725 @@
 {
-  "courts": {},
-  "clubs": {},
+  "courts": {
+    "node/12964476401#court": {
+      "indoor": true
+    },
+    "node/14045851701#court": {
+      "indoor": true
+    },
+    "way/305248356#court": {
+      "indoor": true
+    },
+    "way/440374792#court": {
+      "indoor": true
+    },
+    "way/1332906868": {
+      "indoor": true
+    }
+  },
+  "clubs": {
+    "cluster/hall/az-fluvial": {
+      "website": "https://a-zpadel.com/pages/top-padel-fluvial",
+      "phone": "+351 226 163 295",
+      "address": "Rua Aleixo da Mota 306",
+      "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su,PH 09:00-20:00",
+      "playtomic_url": "https://playtomic.io/wl/f3e590a1-57b8-4780-8d5b-47b7a086ccfa",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "courts_total": 4,
+      "courts_under_roof": 4,
+      "name": "A-Z Padel Fluvial",
+      "aliases": [
+        "Top-padel Fluvial"
+      ]
+    },
+    "cluster/hall/your-top-padel": {
+      "website": "https://a-zpadel.com/pages/your-top-padel",
+      "phone": "+351 965 423 718",
+      "address": "Rua Eng. Ferreira Dias 241",
+      "opening_hours": "Mo-Th 09:00-23:00; Fr 09:00-23:30; Sa,Su,PH 09:00-21:00",
+      "playtomic_url": "https://playtomic.com/clubs/your-top-padel",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "courts_total": 6,
+      "courts_under_roof": 6,
+      "name": "Your Top-padel",
+      "aliases": [
+        "Top-padel Industrial"
+      ]
+    },
+    "cluster/hall/norte-padel": {
+      "website": "https://www.nortepadel.com",
+      "phone": "+351 222 448 288",
+      "address": "Avenida Fontes Pereira de Melo 246",
+      "playtomic_url": "https://playtomic.io/tenants/e57c4d5b-fbac-41c8-8657-fa106a237739/reservations",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "courts_total": 4,
+      "name": "Norte Padel"
+    },
+    "cluster/hall/alley-courts": {
+      "website": "https://alleycourts.com",
+      "phone": "+351 925 078 757",
+      "address": "Rua Manuel Pinto de Azevedo 64",
+      "opening_hours": "Mo-Su,PH 09:00-24:00",
+      "playtomic_url": "https://playtomic.io/alley-courts/61ca8b43-6141-4a77-b6d7-20abe1ef69df",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "courts_total": 4,
+      "courts_under_roof": 4,
+      "name": "Alley Courts"
+    },
+    "cluster/hall/alley-courts-ii": {
+      "website": "https://alleycourts.com",
+      "phone": "+351 925 078 787",
+      "address": "Rua Doutor Plácido da Costa 91",
+      "opening_hours": "Mo-Sa 16:00-24:00; Su,PH 09:00-24:00",
+      "playtomic_url": "https://playtomic.io/alley-courts-ii-campo-da-asprela-fadeup/0e4712de-a418-4143-afbb-b3ace4caa2dd",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "courts_total": 4,
+      "courts_under_roof": 4,
+      "name": "Alley Courts II FADEUP",
+      "aliases": [
+        "Campo da Asprela"
+      ]
+    },
+    "cluster/hall/douro-pasteleira": {
+      "address": "Rua de Bartolomeu Velho 680",
+      "opening_hours": "Mo-Th 07:30-23:00; Fr 07:30-21:00; Sa,Su,PH 09:00-21:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/douro-padel-pasteleira",
+      "courts_total": 12,
+      "courts_under_roof": 12,
+      "name": "D'Ouro Padel Pasteleira"
+    },
+    "cluster/hall/pure-sports": {
+      "address": "Rua Fernão Mendes Pinto s/n",
+      "opening_hours": "Mo-Fr 18:30-23:30; Sa,Su,PH 08:00-23:30",
+      "changing_rooms": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/pure-sports-escola-francisco-torrinha",
+      "courts_total": 2,
+      "courts_under_roof": 2,
+      "name": "Pure Sports Francisco Torrinha"
+    },
+    "cluster/hall/monserrate-indoor": {
+      "website": "https://quintademonserrate.com/indoor-matosinhos/",
+      "phone": "+351 936 891 188",
+      "address": "Rua Sousa Aroso 901",
+      "playtomic_url": "https://playtomic.io/wl/e37c12f4-2082-42d7-b728-195cf97785be",
+      "courts_total": 6,
+      "courts_under_roof": 6,
+      "name": "Quinta de Monserrate Indoor"
+    },
+    "cluster/hall/padelovers": {
+      "website": "https://padelovers.pt",
+      "phone": "+351 220 980 938",
+      "address": "Rua Gonçalves Zarco 1706",
+      "opening_hours": "Mo-Th 09:30-15:00,16:00-24:00; Fr 09:30-15:00,16:00-22:00; Sa,Su,PH 09:00-20:00",
+      "playtomic_url": "https://playtomic.io/padelovers-matosinhos/b9d6b20e-db11-449a-aadc-003d9e480b6b",
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "courts_total": 5,
+      "courts_under_roof": 5,
+      "name": "PadeLovers"
+    },
+    "cluster/hall/mar-padel": {
+      "website": "https://marpadel.com",
+      "phone": "+351 229 968 020",
+      "address": "Rua Veloso Salgado 1135",
+      "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su 09:00-21:00",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "courts_total": 8,
+      "courts_under_roof": 8,
+      "name": "Mar Padel"
+    },
+    "cluster/hall/88-padel-house": {
+      "website": "https://88padelhouse.pt",
+      "phone": "+351 933 335 203",
+      "address": "Rua da Bataria 267",
+      "playtomic_url": "https://playtomic.com/clubs/88-padel-house",
+      "courts_total": 6,
+      "courts_under_roof": 6,
+      "name": "88 Padel House"
+    },
+    "cluster/hall/black-padel": {
+      "address": "Rua do Progresso 329",
+      "opening_hours": "Mo-Fr 07:00-24:00; Sa 09:00-18:00; Su 09:00-19:00; PH 09:00-24:00",
+      "changing_rooms": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/black-padel",
+      "courts_total": 8,
+      "courts_under_roof": 8,
+      "name": "Black Padel"
+    },
+    "cluster/hall/off-padel": {
+      "website": "https://offpadel.pt",
+      "phone": "+351 960 253 883",
+      "address": "Rua Oriental 511",
+      "opening_hours": "Mo-Su 09:00-24:00",
+      "playtomic_url": "https://playtomic.io/off-padel/36382779-2ae2-4614-ac49-a5eff271d867",
+      "courts_total": 6,
+      "courts_under_roof": 6,
+      "name": "Off Padel"
+    },
+    "cluster/hall/the-lob": {
+      "address": "Rua de Picoutos 108",
+      "opening_hours": "Mo-Sa 08:00-24:00; Su,PH 08:00-21:00",
+      "changing_rooms": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/the-lob-padel-pickleball",
+      "courts_total": 4,
+      "courts_under_roof": 4,
+      "name": "The Lob"
+    },
+    "cluster/hall/monserrate-gaia": {
+      "website": "https://quintademonserrate.com/clube-gaia/",
+      "phone": "+351 969 449 063",
+      "address": "Rua da Rocha 211",
+      "changing_rooms": true,
+      "courts_total": 8,
+      "courts_under_roof": 6,
+      "name": "Quinta de Monserrate Gaia"
+    },
+    "cluster/hall/major-douro": {
+      "website": "https://majorpadelclub.com/web/douro/",
+      "phone": "+351 917 314 625",
+      "address": "Rua Arcos do Sardão 611, Arm. C e D",
+      "playtomic_url": "https://playtomic.io/major-padel-clube-douro/1813600c-0b07-4054-a492-a35cde1d4742",
+      "showers": true,
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "courts_total": 8,
+      "courts_under_roof": 7,
+      "name": "Major Padel Club Douro"
+    },
+    "cluster/hall/m9": {
+      "address": "Rua Ernesto São Simão",
+      "opening_hours": "Mo-Fr 09:00-24:00; Sa,Su,PH 09:00-21:00",
+      "changing_rooms": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/m9-padel-center",
+      "courts_total": 9,
+      "courts_under_roof": 9,
+      "name": "M9 Padel Center"
+    },
+    "cluster/hall/padel-arena": {
+      "address": "Rua Vilar do Senhor 468",
+      "opening_hours": "Mo-Fr 09:00-24:00; Sa,Su 08:00-21:00; PH 08:00-24:00",
+      "changing_rooms": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/padel-arena-maia",
+      "courts_total": 4,
+      "courts_under_roof": 4,
+      "name": "Padel Arena"
+    },
+    "cluster/hall/maia-padel": {
+      "website": "https://maiapadel.pt",
+      "phone": "+351 966 730 262",
+      "address": "Avenida Central de Milheirós 766",
+      "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su,PH 08:30-20:00",
+      "playtomic_url": "https://playtomic.com/clubs/maia-padel",
+      "changing_rooms": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "courts_total": 2,
+      "courts_under_roof": 2,
+      "name": "Maia Padel"
+    },
+    "cluster/hall/outlier": {
+      "address": "Rua D. Miguel 375",
+      "opening_hours": "Mo-Fr 08:00-23:00; Sa 08:00-22:00; Su,PH 09:00-20:00",
+      "changing_rooms": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/outlier-padel-club",
+      "courts_total": 3,
+      "courts_under_roof": 3,
+      "name": "Outlier Padel Club"
+    },
+    "cluster/hall/go-padel": {
+      "address": "Rua do Bazar 322",
+      "opening_hours": "Mo-Fr 10:00-23:00; Sa,Su,PH 08:00-20:00",
+      "changing_rooms": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/clube-go-padel",
+      "courts_total": 4,
+      "courts_under_roof": 4,
+      "name": "Clube Go Padel",
+      "aliases": [
+        "Go Padel"
+      ]
+    },
+    "cluster/hall/az-maia": {
+      "website": "https://a-zpadel.com/pages/top-padel-maia",
+      "phone": "+351 937 321 040",
+      "address": "Rua Central de Mandim 984",
+      "opening_hours": "Mo-Th 09:00-23:00; Fr 09:00-22:00; Sa,Su,PH 09:00-21:00",
+      "playtomic_url": "https://playtomic.io/wl/b345b5cc-ac90-4e68-a4fb-d25929606168",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "courts_total": 4,
+      "courts_under_roof": 4,
+      "name": "A-Z Padel Maia",
+      "aliases": [
+        "Top-padel Maia"
+      ]
+    },
+    "cluster/hall/proracket": {
+      "website": "https://proracket.pt/public/",
+      "phone": "+351 223 258 104",
+      "address": "Travessa da Amieira 36",
+      "playtomic_url": "https://playtomic.io/proracket-squash-padel/48f4807a-4e91-4b9f-8d46-49eaadbff305",
+      "courts_total": 8,
+      "courts_under_roof": 8,
+      "name": "Proracket"
+    },
+    "cluster/photo/-8.63828,41.12549": {
+      "website": "https://a-zpadel.com/pages/top-padel-quinta-do-fojo",
+      "phone": "+351 927 364 508",
+      "address": "Rua Nova do Fojo 238",
+      "opening_hours": "Mo-Th 09:00-23:30; Fr 09:00-21:00; Sa,Su,PH 09:00-20:00",
+      "playtomic_url": "https://playtomic.io/wl/217deaaf-d39b-4d68-8bd6-d433c389c1f8",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "courts_total": 6,
+      "courts_under_roof": 4,
+      "name": "A-Z Padel Quinta do Fojo",
+      "aliases": [
+        "Top-padel Quinta do Fojo"
+      ]
+    },
+    "cluster/photo/-8.67683,41.18039": {
+      "website": "https://quintademonserrate.com/quinta-de-monserrate-matosinhos/",
+      "phone": "+351 915 501 423",
+      "address": "Rua Avelino Casebre",
+      "playtomic_url": "https://playtomic.io/wl/0c85a89f-f1b0-41ee-92b8-d206586fdceb",
+      "cafe_on_site": true,
+      "courts_total": 8,
+      "name": "Quinta de Monserrate Matosinhos"
+    },
+    "way/755451318": {
+      "website": "https://quintademonserrate.com/parque-da-cidade/",
+      "phone": "+351 910 139 430",
+      "address": "Estrada da Circunvalação 15687",
+      "opening_hours": "Mo-Su 09:00-23:00",
+      "playtomic_url": "https://playtomic.io/wl/ba67f606-e25d-4d21-b81d-74a3ee39d673",
+      "courts_total": 4,
+      "courts_under_roof": 3,
+      "name": "Quinta de Monserrate Parque da Cidade"
+    },
+    "cluster/way/1210714860": {
+      "address": "Parque Urbano de Fânzeres",
+      "opening_hours": "Mo-Sa 10:00-23:00; Su 10:00-19:00",
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/ponto-b",
+      "courts_total": 2,
+      "name": "Ponto B",
+      "aliases": [
+        "Parque Urbano de Fânzeres"
+      ]
+    },
+    "cluster/photo/-8.53390,41.14735": {
+      "address": "Colégio Paulo VI, Rua do Taralhão 71",
+      "opening_hours": "Mo-Fr 17:30-24:00; Sa 09:00-20:30; Su 09:00-12:30",
+      "changing_rooms": true,
+      "racket_rental": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/academia-de-padel-paulo-vi",
+      "courts_total": 1,
+      "name": "Academia de Padel Paulo VI"
+    },
+    "cluster/photo/-8.62725,41.11360": {
+      "website": "https://justclub.pt/vila-nova-de-gaia/",
+      "phone": "+351 962 180 045",
+      "address": "Rua das Oliveiras 340",
+      "opening_hours": "Mo-Fr 09:00-24:00; Sa,Su 09:00-20:00",
+      "playtomic_url": "https://playtomic.com/clubs/just-club",
+      "cafe_on_site": true,
+      "courts_total": 5,
+      "courts_under_roof": 4,
+      "name": "JUST Club"
+    },
+    "cluster/photo/-8.69343,41.21745": {
+      "address": "Rua do Progresso 236",
+      "opening_hours": "Mo,Tu,Th,Fr 10:00-24:00; We 09:30-24:00; Sa,Su 09:00-20:30; PH 10:00-24:00",
+      "changing_rooms": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/padel-one-perafita",
+      "courts_total": 5,
+      "courts_under_roof": 4,
+      "name": "Padel One"
+    },
+    "cluster/photo/-8.62713,41.16810": {
+      "website": "https://www.bfreshhotel.pt",
+      "phone": "+351 309 307 016",
+      "address": "Rua dos Castelos 96",
+      "parking_on_site": true,
+      "name": "Hotel BFresh"
+    },
+    "cluster/photo/-8.63642,41.16290": {
+      "name": "Popclub"
+    },
+    "node/14045851701": {
+      "website": "https://padelathleticclub.pt/pt",
+      "phone": "+351 912 581 458",
+      "address": "Rua Engenheiro Ferreira Dias 1010",
+      "opening_hours": "Mo-Su 07:00-24:00",
+      "showers": true,
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "courts_total": 14,
+      "courts_under_roof": 14,
+      "aliases": [
+        "PAC"
+      ]
+    },
+    "node/12964476401": {
+      "address": "Rua Gonçalves Zarco 1813",
+      "opening_hours": "Mo-Fr 09:00-24:00; Sa,Su 09:00-20:00; PH 09:00-24:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/padel-tribe",
+      "courts_total": 4,
+      "courts_under_roof": 4,
+      "website": null
+    },
+    "way/440374792": {
+      "address": "Avenida Vasco da Gama 774",
+      "opening_hours": "Mo-Fr 07:00-01:00; Sa,Su 07:00-21:00; PH 07:00-01:00",
+      "changing_rooms": true,
+      "racket_rental": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/total-padel",
+      "courts_total": 4,
+      "courts_under_roof": 4,
+      "name": "Total Padel"
+    },
+    "way/305248356": {
+      "website": "https://www.lemonfit.pt/lemonfit-padel-maia",
+      "phone": "+351 218 081 934",
+      "address": "Avenida Visconde de Barreiros 298",
+      "opening_hours": "Mo-Fr 06:30-24:00; Sa 08:00-24:00; Su 08:00-14:00; PH 08:00-20:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "courts_total": 2,
+      "name": "Lemonfit Maia",
+      "aliases": [
+        "Lemon Fit"
+      ]
+    },
+    "way/305711227": {
+      "website": "https://www.ctporto.com",
+      "phone": "+351 925 231 613",
+      "address": "Rua Damião de Góis 405",
+      "opening_hours": "Mo-Fr 09:00-22:30; Sa,Su,PH 09:00-20:30",
+      "playtomic_url": "https://playtomic.io/clube-de-tenis-do-porto-padel-ctp/486a9ca8-b51b-445a-9234-597cb1e4ac05",
+      "changing_rooms": true,
+      "cafe_on_site": true,
+      "parking_on_site": true,
+      "courts_total": 4,
+      "courts_under_roof": 3
+    },
+    "cluster/way/1332906868": {
+      "website": "https://padelpointermesinde.pt",
+      "phone": "+351 910 280 111",
+      "address": "Rua José Régio 100",
+      "opening_hours": "Mo-Fr 09:00-23:00; Sa,Su,PH 09:00-20:00",
+      "playtomic_url": "https://playtomic.com/clubs/padel-point-ermesinde",
+      "name": "Padel Point Ermesinde"
+    }
+  },
   "merge_clubs": [],
-  "hide": []
+  "hide": [
+    "way/1104645032",
+    "way/1104645033",
+    "way/1210714860"
+  ],
+  "hide_buildings": [
+    "way/1104647434"
+  ],
+  "add_courts": {
+    "photo/-8.63667,41.16304": {
+      "lon": -8.6366729,
+      "lat": 41.1630412,
+      "bearing_deg": 29.0
+    },
+    "photo/-8.63654,41.16297": {
+      "lon": -8.636541,
+      "lat": 41.1629684,
+      "bearing_deg": 29.0
+    },
+    "photo/-8.63642,41.16290": {
+      "lon": -8.6364162,
+      "lat": 41.1628958,
+      "bearing_deg": 29.0
+    },
+    "photo/-8.63863,41.12546": {
+      "lon": -8.6386312,
+      "lat": 41.1254624,
+      "bearing_deg": 93.0
+    },
+    "photo/-8.63828,41.12549": {
+      "lon": -8.6382772,
+      "lat": 41.1254897,
+      "bearing_deg": 93.0
+    },
+    "photo/-8.67698,41.18040": {
+      "lon": -8.6769772,
+      "lat": 41.1804019,
+      "bearing_deg": 12.0
+    },
+    "photo/-8.67683,41.18039": {
+      "lon": -8.676833,
+      "lat": 41.1803934,
+      "bearing_deg": 12.0
+    },
+    "photo/-8.67722,41.18022": {
+      "lon": -8.6772176,
+      "lat": 41.1802245,
+      "bearing_deg": 13.0,
+      "covered": true
+    },
+    "photo/-8.67708,41.18021": {
+      "lon": -8.6770763,
+      "lat": 41.180213,
+      "bearing_deg": 13.0,
+      "covered": true
+    },
+    "photo/-8.67693,41.18020": {
+      "lon": -8.6769344,
+      "lat": 41.1802042,
+      "bearing_deg": 13.0,
+      "covered": true
+    },
+    "photo/-8.64096,41.09385": {
+      "lon": -8.6409619,
+      "lat": 41.0938514,
+      "bearing_deg": 8.0
+    },
+    "photo/-8.53894,41.16050": {
+      "lon": -8.538944,
+      "lat": 41.1604958,
+      "bearing_deg": 138
+    },
+    "photo/-8.53869,41.16032": {
+      "lon": -8.5386876,
+      "lat": 41.1603242,
+      "bearing_deg": 138
+    },
+    "photo/-8.53390,41.14735": {
+      "lon": -8.5339007,
+      "lat": 41.14735,
+      "bearing_deg": 5
+    },
+    "photo/-8.52362,41.17405": {
+      "lon": -8.5236183,
+      "lat": 41.1740534,
+      "bearing_deg": 81
+    },
+    "photo/-8.68152,41.17158": {
+      "lon": -8.6815159,
+      "lat": 41.1715762,
+      "bearing_deg": 166.5
+    },
+    "photo/-8.62725,41.11360": {
+      "lon": -8.6272533,
+      "lat": 41.1136025,
+      "bearing_deg": 35.0
+    },
+    "photo/-8.69343,41.21745": {
+      "lon": -8.6934262,
+      "lat": 41.2174542,
+      "bearing_deg": 66.5
+    },
+    "photo/-8.62713,41.16810": {
+      "lon": -8.627128,
+      "lat": 41.1681017,
+      "bearing_deg": 6.5
+    },
+    "manual/ctp-1": {
+      "club": "way/305711227",
+      "lon": -8.6141076,
+      "lat": 41.1614242,
+      "bearing_deg": 107.5
+    },
+    "hall/az-fluvial": {
+      "lon": -8.655459,
+      "lat": 41.150643,
+      "indoor": true,
+      "name": "A-Z Padel Fluvial"
+    },
+    "hall/your-top-padel": {
+      "lon": -8.6429722,
+      "lat": 41.1711944,
+      "indoor": true,
+      "name": "Your Top-padel"
+    },
+    "hall/norte-padel": {
+      "lon": -8.6516332,
+      "lat": 41.1778412,
+      "indoor": true,
+      "name": "Norte Padel"
+    },
+    "hall/alley-courts": {
+      "lon": -8.644941,
+      "lat": 41.170468,
+      "indoor": true,
+      "name": "Alley Courts"
+    },
+    "hall/alley-courts-ii": {
+      "lon": -8.603062,
+      "lat": 41.178404,
+      "indoor": true,
+      "name": "Alley Courts II FADEUP"
+    },
+    "hall/douro-pasteleira": {
+      "lon": -8.66376853,
+      "lat": 41.15282098,
+      "indoor": true,
+      "name": "D'Ouro Padel Pasteleira"
+    },
+    "hall/pure-sports": {
+      "lon": -8.67118584,
+      "lat": 41.15736041,
+      "indoor": true,
+      "name": "Pure Sports Francisco Torrinha"
+    },
+    "hall/monserrate-indoor": {
+      "lon": -8.680584,
+      "lat": 41.177398,
+      "indoor": true,
+      "name": "Quinta de Monserrate Indoor"
+    },
+    "hall/padelovers": {
+      "lon": -8.684,
+      "lat": 41.2044,
+      "indoor": true,
+      "name": "PadeLovers"
+    },
+    "hall/mar-padel": {
+      "lon": -8.6852419,
+      "lat": 41.2036434,
+      "indoor": true,
+      "name": "Mar Padel"
+    },
+    "hall/88-padel-house": {
+      "lon": -8.6955,
+      "lat": 41.2049,
+      "indoor": true,
+      "name": "88 Padel House"
+    },
+    "hall/black-padel": {
+      "lon": -8.697618,
+      "lat": 41.217127,
+      "indoor": true,
+      "name": "Black Padel"
+    },
+    "hall/off-padel": {
+      "lon": -8.691335,
+      "lat": 41.225111,
+      "indoor": true,
+      "name": "Off Padel"
+    },
+    "hall/the-lob": {
+      "lon": -8.6249355,
+      "lat": 41.1901858,
+      "indoor": true,
+      "name": "The Lob"
+    },
+    "hall/monserrate-gaia": {
+      "lon": -8.6377,
+      "lat": 41.0874,
+      "indoor": true,
+      "name": "Quinta de Monserrate Gaia"
+    },
+    "hall/major-douro": {
+      "lon": -8.5792679,
+      "lat": 41.1171546,
+      "indoor": true,
+      "name": "Major Padel Club Douro"
+    },
+    "hall/m9": {
+      "lon": -8.63549563,
+      "lat": 41.23245354,
+      "indoor": true,
+      "name": "M9 Padel Center"
+    },
+    "hall/padel-arena": {
+      "lon": -8.69152602,
+      "lat": 41.23887125,
+      "indoor": true,
+      "name": "Padel Arena"
+    },
+    "hall/maia-padel": {
+      "lon": -8.5817418,
+      "lat": 41.2261959,
+      "indoor": true,
+      "name": "Maia Padel"
+    },
+    "hall/outlier": {
+      "lon": -8.50891989,
+      "lat": 41.10487967,
+      "indoor": true,
+      "name": "Outlier Padel Club"
+    },
+    "hall/go-padel": {
+      "lon": -8.55918851,
+      "lat": 41.1854486,
+      "indoor": true,
+      "name": "Clube Go Padel"
+    },
+    "hall/az-maia": {
+      "lon": -8.627643,
+      "lat": 41.251864,
+      "indoor": true,
+      "name": "A-Z Padel Maia"
+    },
+    "hall/proracket": {
+      "lon": -8.620617,
+      "lat": 41.184244,
+      "covered": true,
+      "name": "Proracket"
+    }
+  }
 }

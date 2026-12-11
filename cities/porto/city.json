@@ -5,13 +5,13 @@
   "osm_extract_url": "https://download.geofabrik.de/europe/portugal/portugal-latest.osm.pbf",
   "boundary_relation_id": 3372453,
   "bbox": [
-    -8.765,
-    41.083,
-    -8.479,
-    41.241
+    -8.8,
+    41.06,
+    -8.45,
+    41.265
   ],
   "timezone": "Europe/Lisbon",
-  "area_buffer_m": 6000,
+  "area_buffer_m": 8500,
   "basemap_margin_deg": 0.05,
   "sources": {
     "trees_csv": "https://dadosabertos.cm-porto.pt/dataset/7177befc-9e19-11f1-84ed-6abdb6d5cf34/resource/ed573cc6-3c01-462d-b136-f6a4d059e9a6/download/identificacao-e-caracterizacao-do-arvoredo-do-municipio-do-porto.csv",
