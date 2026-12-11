@@ -241,7 +241,7 @@ struct BottomPanel: View {
                 CourtHeader(model: model, court: court)
                 ViewThatFits(in: .vertical) {
                     sideContent(court)
-                    ScrollView { sideContent(court) }
+                    ScrollView { sideContent(court).padding(.horizontal, 20) }.padding(.horizontal, -20)
                 }
             } else if let court = model.selectedCourt {
                 // the whole top edge is the handle, not just the small bar
@@ -264,7 +264,10 @@ struct BottomPanel: View {
                             CourtSheet(model: model, court: court, showHeader: false)
                             CourtDetail(model: model, court: court)
                         }
+                        .padding(.horizontal, 20)
                     }
+                    // the scroll is as wide as the card, so the hours run to its edges and are not cut short of them
+                    .padding(.horizontal, -20)
                     // open, the card rises to a fixed line, like a sheet, and scrolls inside
                     .containerRelativeFrame(.vertical) { height, _ in height * 0.6 }
                 } else {
