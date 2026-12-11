@@ -325,7 +325,8 @@
       "playtomic_url": "https://playtomic.io/wl/0c85a89f-f1b0-41ee-92b8-d206586fdceb",
       "cafe_on_site": true,
       "courts_total": 8,
-      "name": "Quinta de Monserrate Matosinhos"
+      "name": "Quinta de Monserrate Matosinhos",
+      "courts_under_roof": 3
     },
     "way/755451318": {
       "website": "https://quintademonserrate.com/parque-da-cidade/",
@@ -380,7 +381,8 @@
       "playtomic_url": "https://playtomic.com/clubs/padel-one-perafita",
       "courts_total": 5,
       "courts_under_roof": 4,
-      "name": "Padel One"
+      "name": "Padel One",
+      "parking_on_site": true
     },
     "cluster/photo/-8.62713,41.16810": {
       "website": "https://www.bfreshhotel.pt",
@@ -716,8 +718,8 @@
       "name": "A-Z Padel Maia"
     },
     "hall/proracket": {
-      "lon": -8.620617,
-      "lat": 41.184244,
+      "lon": -8.62129,
+      "lat": 41.18436,
       "covered": true,
       "name": "Proracket"
     }

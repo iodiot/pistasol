@@ -31,7 +31,7 @@ metres (EPSG:25831); everything is stored as WGS84 longitude/latitude.
 3. **Read OSM** (`osm.py`): one pass collects padel courts (`sport=padel`), club areas
    (`leisure=sports_centre|club|sports_hall`, `club=sport`), named padel places, named sports places, schools and
    parks, buildings, transit stops, parking and amenities. The city is the boundary relation buffered by
-   `area_buffer_m` (Barcelona: 5 km, so L'Hospitalet, Cornellà, Sant Cugat… count too).
+   `area_buffer_m` (Barcelona: 7 km, so L'Hospitalet, Cornellà, Sant Cugat… count too).
 4. **Courts** (`courts.py`): each court polygon is fitted with its minimum rotated rectangle, which gives the length,
    width and orientation (bearing of the long side). A shape of 16–25 × 8–13 m is a real court. A court under a
    building or `building=roof` (≥ 50 % overlap) is marked indoor or covered. A named padel place with no mapped court

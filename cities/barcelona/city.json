@@ -29,7 +29,7 @@
       }
     ]
   },
-  "area_buffer_m": 5000,
+  "area_buffer_m": 7000,
   "basemap_margin_deg": 0.05,
   "photo": {
     "wms": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms",
