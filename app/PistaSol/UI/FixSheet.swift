@@ -186,8 +186,13 @@ struct FixSheet: View {
                 try await FixBox.send(id: id, report: report, summary: summary, city: city, court: court)
                 thank()
             } catch {
-                trouble = FixTrouble(error)
-                if trouble == nil { thank() }
+                if let why = FixTrouble(error) {
+                    // "Try again" may fail at once, with its alert still on the way out: another would not come up
+                    try? await Task.sleep(for: .seconds(0.7))
+                    trouble = why
+                } else {
+                    thank()
+                }
             }
             sending = false
         }
