@@ -4,8 +4,8 @@ Where: App Store Connect → Apps → Pista Sol → Featuring → Nominations �
 Submitted 2026-12-12 06:07 (nomination ID 8bf13e93-f0e1-401b-b0cd-e083c7d5706b). Apple writes only if the app is chosen.
 
 **Type:** App Enhancements
-**Name:** Pista Sol: five cities, Portuguese and iPhone Duo
-**Publish date:** 2026-12-12 (what it describes is already live in 1.0.3)
+**Name:** Pista Sol: sun ring, clouds and iPhone Duo
+**Publish date:** 2026-12-15 (1.0.4; updated in App Store Connect 2026-12-12 14:20)
 **Regions:** all (the form's default); platform iPhone; four languages
 **Languages of the app:** English, Spanish, Catalan, Portuguese (Brazil), Ukrainian
 
