@@ -9,20 +9,15 @@ Submitted 2026-12-12 06:07 (nomination ID 8bf13e93-f0e1-401b-b0cd-e083c7d5706b).
 **Regions:** all (the form's default); platform iPhone; four languages
 **Languages of the app:** English, Spanish, Catalan, Portuguese (Brazil), Ukrainian
 
-**Description (at most 1,000 characters):**
+**Description (at most 1,000 characters; updated 2026-12-12 06:09 with the iPhone Duo paragraph):**
 
-Padel is played everywhere in Spain and Portugal, and most courts are outdoors. Pista Sol answers the question every player
-asks before booking: will my court be in the sun or in the shade at 7 pm?
+Padel is played everywhere in Spain and Portugal, and most courts are outdoors. Pista Sol answers the question every player asks before booking: will my court be in the sun or in the shade at 7 pm?
 
-The app shows 3,000+ padel courts in Barcelona, Madrid, València, Porto and Marbella on a hand-styled map. For any court and
-any hour, it draws the shadows of real buildings and trees right on the court, worked out on the iPhone from building
-heights and the sun's position. It shows which end gets the sun in the eyes, how the wind crosses the court,
-and the weather for that hour from Apple Weather.
+The app shows 3,000+ padel courts in Barcelona, Madrid, València, Porto and Marbella. For any court and any hour, it draws the shadows of real buildings and trees right on the court, worked out on the iPhone from building heights and the sun's position, plus sun in the eyes, wind and Apple Weather for that hour.
 
-New since launch: Porto and Marbella, Portuguese, a layout made for iPhone Duo,
-and one-tap corrections that go to the developer through iCloud.
+Built for iPhone Duo: the map tools live in the system's vertical bar; unfolded, the court card sits on one half, clear of the fold, with the map on the other; folded, the court lies beside the time on the wide outer screen. Folding or unfolding keeps what is open and frames the court again.
 
-Free, no account, no ads, no tracking. Made by one developer in Barcelona with open data only.
+Also new since launch: Porto, Marbella, Portuguese and one-tap corrections through iCloud. Free, no account, no ads, no tracking.
 
 **Helpful details (sent):**
 Pista Sol is built by one independent developer and uses open data only: OpenStreetMap, national and regional cadastres,
