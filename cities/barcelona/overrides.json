@@ -3093,6 +3093,12 @@
       "lat": 41.4333787,
       "indoor": true,
       "name": "PADELAND Indoor Papiol"
+    },
+    "hall/magna-padel": {
+      "lon": 2.097502,
+      "lat": 41.478925,
+      "indoor": true,
+      "name": "Magna Padel"
     }
   },
   "clubs": {
@@ -3649,23 +3655,6 @@
       "cafe_on_site": true,
       "playtomic_url": "https://playtomic.com/clubs/cn-sant-andreu",
       "address": "Rambla de Fabra i Puig 47"
-    },
-    "way/1090710626": {
-      "phone": "+34 629 464 612",
-      "cafe_on_site": true,
-      "name": "Santcu Padel",
-      "aliases": [
-        "Barcelona Sports Academy",
-        "SantCu Paddle"
-      ],
-      "website": null,
-      "address": "Avinguda de Cerdanyola 115",
-      "opening_hours": "Mo 10:00-23:30; Tu-Fr 09:00-23:30; Sa,Su,PH 09:00-22:00",
-      "changing_rooms": true,
-      "lockers": true,
-      "racket_rental": true,
-      "parking_on_site": true,
-      "playtomic_url": "https://playtomic.com/clubs/santcu-padel"
     },
     "way/449189701": {
       "website": "https://putxetsport.cat",
@@ -4396,6 +4385,38 @@
       "playtomic_url": "https://playtomic.com/clubs/gaiper-extreme-padel",
       "courts_total": 4,
       "courts_under_roof": 0
+    },
+    "way/1090710626": {
+      "name": "Magna Padel",
+      "aliases": [
+        "Magna",
+        "Magna Pàdel"
+      ],
+      "website": "https://www.magna.es/",
+      "address": "Carretera de Cerdanyola a Sant Cugat, km 4,6",
+      "playtomic_url": "https://playtomic.com/clubs/magna-padel",
+      "courts_total": 17,
+      "courts_under_roof": 9,
+      "parking_on_site": true,
+      "cafe_on_site": true
+    },
+    "split/santcu-padel": {
+      "phone": "+34 629 464 612",
+      "cafe_on_site": true,
+      "name": "Santcu Padel",
+      "aliases": [
+        "Barcelona Sports Academy",
+        "SantCu Paddle"
+      ],
+      "website": null,
+      "address": "Avinguda de Cerdanyola 115",
+      "opening_hours": "Mo 10:00-23:30; Tu-Fr 09:00-23:30; Sa,Su,PH 09:00-22:00",
+      "changing_rooms": true,
+      "lockers": true,
+      "racket_rental": true,
+      "parking_on_site": true,
+      "playtomic_url": "https://playtomic.com/clubs/santcu-padel",
+      "courts_total": 7
     }
   },
   "hide": [
@@ -4545,6 +4566,18 @@
         "way/1215273460",
         "way/1215273461",
         "way/1215273462"
+      ]
+    },
+    "split/santcu-padel": {
+      "from": "way/1090710626",
+      "courts": [
+        "photo/2.09684,41.47840",
+        "photo/2.09695,41.47858",
+        "photo/2.09703,41.47832",
+        "photo/2.09717,41.47854",
+        "photo/2.09726,41.47823",
+        "photo/2.09736,41.47844",
+        "photo/2.09758,41.47833"
       ]
     }
   }
