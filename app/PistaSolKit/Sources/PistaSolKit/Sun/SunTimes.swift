@@ -5,6 +5,10 @@ public struct SunTimes: Sendable, Equatable {
     public var sunset: Date?
     /// Evening golden hour: the sun drops below 6°.
     public var goldenHourStart: Date?
+
+    public init(sunrise: Date? = nil, sunset: Date? = nil, goldenHourStart: Date? = nil) {
+        self.sunrise = sunrise; self.sunset = sunset; self.goldenHourStart = goldenHourStart
+    }
 }
 
 /// Apparent sunrise/sunset altitude (refraction + solar radius).

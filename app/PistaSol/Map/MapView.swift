@@ -23,6 +23,10 @@ struct MapView: UIViewRepresentable {
         map.gestureRecognizers?.filter { $0 is UITapGestureRecognizer }.forEach { tap.require(toFail: $0) }
         map.addGestureRecognizer(tap)
         map.isPitchEnabled = false
+        // left alone the map moves at 60 frames a second, on a 120 Hz screen too; a 60 Hz one takes what it can
+        map.preferredFramesPerSecond = MLNMapViewPreferredFramesPerSecond(rawValue: 120)
+        // the location dot points where the phone faces: among courts all round, which one is ahead
+        map.showsUserHeadingIndicator = true
         map.attributionButton.isHidden = true
         map.logoView.isHidden = true
         map.compassViewPosition = .topRight
@@ -44,9 +48,10 @@ struct MapView: UIViewRepresentable {
         _ = model.selectedCourtID
         _ = model.flyTo
         _ = model.isScrubbing
+        _ = model.isBusy
         _ = model.panelFrame
         _ = model.topBarBottom
-        if let c = model.selectedCourt { _ = model.weatherStore.state(place: model.weatherPlace(for: c), day: model.date, timeZone: model.timeZone) }
+        _ = model.forecast
         _ = model.outdoorOnly; _ = model.litOnly; _ = model.publicOnly
         map.showsUserLocation = model.location.location != nil
         placeCompass(map)

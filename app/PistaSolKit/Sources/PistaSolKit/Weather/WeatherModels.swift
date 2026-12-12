@@ -12,12 +12,13 @@ public struct HourlyWeather: Sendable, Equatable {
     public var rainMm: Double
     public var uvIndex: Int
     public var symbol: String           // SF Symbol name
+    public var cloudCover: Double?      // 0…1
 
     public init(date: Date, temperatureC: Double, feelsLikeC: Double, windKmh: Double, gustKmh: Double,
-                windFromDeg: Double, rainChance: Double, rainMm: Double, uvIndex: Int, symbol: String) {
+                windFromDeg: Double, rainChance: Double, rainMm: Double, uvIndex: Int, symbol: String, cloudCover: Double? = nil) {
         self.date = date; self.temperatureC = temperatureC; self.feelsLikeC = feelsLikeC; self.windKmh = windKmh
         self.gustKmh = gustKmh; self.windFromDeg = windFromDeg; self.rainChance = rainChance; self.rainMm = rainMm
-        self.uvIndex = uvIndex; self.symbol = symbol
+        self.uvIndex = uvIndex; self.symbol = symbol; self.cloudCover = cloudCover
     }
 }
 

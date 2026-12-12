@@ -11,30 +11,42 @@ enum FixBox {
     /// Whether the phone's iCloud account lets one be sent; yes, when there is no telling.
     static func canSend() async -> Bool {
         #if DEBUG
-        if UserDefaults.standard.bool(forKey: "PSFakeSend") { return true }
+        if UserDefaults.standard.string(forKey: "PSFakeSend") != nil { return true }
         #endif
         guard let status = try? await CKContainer(identifier: container).accountStatus() else { return true }
         return FixTrouble(status) == nil
     }
 
-    /// `id` stays the same when one is sent again, so that it never arrives twice.
-    static func send(id: String, report: String, summary: String, city: String, court: String) async throws {
+    /// What is said about one court, and maybe its club.
+    struct Letter: Sendable {
+        /// Stays the same when the letter is sent again, so that it never arrives twice.
+        var id: String
+        var report: String, summary: String, city: String, court: String
+    }
+
+    /// Sends them all together. Throws when any did not arrive; those that did are known by their names next time.
+    static func send(_ letters: [Letter]) async throws {
         #if DEBUG
-        // -PSFakeSend YES: as if it was sent, for a simulator without iCloud
+        // -PSFakeSend YES: as if it was sent, for a simulator without iCloud; fail: as if there was no connection
+        if UserDefaults.standard.string(forKey: "PSFakeSend") == "fail" { throw CKError(.networkUnavailable) }
         if UserDefaults.standard.bool(forKey: "PSFakeSend") { try await Task.sleep(for: .seconds(1)); return }
         #endif
-        let record = CKRecord(recordType: recordType, recordID: CKRecord.ID(recordName: id))
-        record["report"] = report
-        record["summary"] = summary
-        record["city"] = city
-        record["court"] = court
+        let records = letters.map { letter in
+            let record = CKRecord(recordType: recordType, recordID: CKRecord.ID(recordName: letter.id))
+            record["report"] = letter.report
+            record["summary"] = letter.summary
+            record["city"] = letter.city
+            record["court"] = letter.court
+            return record
+        }
         let settings = CKOperation.Configuration()
         settings.qualityOfService = .userInitiated
         settings.timeoutIntervalForRequest = 15
         settings.timeoutIntervalForResource = 30
-        try await CKContainer(identifier: container).publicCloudDatabase.configuredWith(configuration: settings) {
-            _ = try await $0.save(record)
+        let results = try await CKContainer(identifier: container).publicCloudDatabase.configuredWith(configuration: settings) {
+            try await $0.modifyRecords(saving: records, deleting: [], savePolicy: .ifServerRecordUnchanged, atomically: false).saveResults
         }
+        for case .failure(let error) in results.values where FixTrouble(error) != nil { throw error }
     }
 
     /// The phone's model, as "iPhone18,2".

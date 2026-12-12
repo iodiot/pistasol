@@ -1,11 +1,12 @@
 import PistaSolKit
 import SwiftUI
 
-/// The part of the card shown when it is pulled up.
-struct CourtDetail: View {
+/// The court's whole day: the best time to play, the hours, the wind, the sun and the air.
+struct CourtDay: View {
     @Bindable var model: AppModel
     let court: Court
-    @Environment(\.locale) private var locale
+    /// On a page of its own it carries the weather's mark; under the court's the mark is there already.
+    var showsMark = true
 
     var body: some View {
         let place = model.weatherPlace(for: court)
@@ -14,8 +15,7 @@ struct CourtDetail: View {
             return nil
         }()
         let club = model.club(for: court)
-        VStack(alignment: .leading, spacing: 14) {
-            Divider()
+        VStack(alignment: .leading, spacing: 12) {
             // a best time is always shown: the shown day's, or the next day's once the shown one has none left
             if let best = best(weather: weather, club: club) {
                 Label(bestText(best, tomorrow: false), systemImage: "sparkles")
@@ -24,21 +24,17 @@ struct CourtDetail: View {
                 Label(bestText(best, tomorrow: true), systemImage: "sparkles")
                     .font(StyleE.serif(13, bold: true)).foregroundStyle(Color(StyleE.ink))
             }
-            WeatherRow(court: court, state: model.weatherStore.state(place: place, day: model.date, timeZone: model.timeZone),
-                       date: model.date, attribution: nil, detailed: true)
             HourlyStrip(model: model, court: court, weather: weather)
-            Text(sunTimes(court)).font(StyleE.serif(11)).foregroundStyle(Color(StyleE.secondaryText))
+            WeatherRow(court: court, state: model.weatherStore.state(place: place, day: model.date, timeZone: model.timeZone),
+                       date: model.date, attribution: model.weatherStore.attribution,
+                       openMeteo: model.weatherStore.isOpenMeteo(place: place, day: model.date, timeZone: model.timeZone),
+                       detailed: true, showsMark: showsMark)
+            Text(sunTimes(court)).font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
             if let air = airLine(model.weatherStore.airQuality(place: place, day: model.date, timeZone: model.timeZone)) {
                 Label(air, systemImage: "aqi.medium").font(StyleE.serif(12))
             }
-            AmenitiesSection(amenities: model.amenities(for: court))
-            if let hours = club?.openingHours {
-                OpeningHoursSection(hours: hours, words: hoursWords(locale), at: model.date, timeZone: model.timeZone)
-            }
-            if let address = club?.address {
-                Label(address, systemImage: "mappin.and.ellipse").font(StyleE.serif(12))
-            }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .foregroundStyle(Color(StyleE.sheetText))
         // the next day's forecast, for when the best time moves to it
         .task(id: "\(place)|\(nextDay.timeIntervalSince1970)") {
@@ -60,7 +56,7 @@ struct CourtDetail: View {
             if case .loaded(let d?)? = model.weatherStore.state(place: place, day: nextDay, timeZone: model.timeZone) { return d }
             return nil
         }()
-        return bestTime(court: court, profile: profile, weather: weather, openingHours: club?.openingHours,
+        return bestTime(court: court, profile: underSky(profile, weather), weather: weather, openingHours: club?.openingHours,
                         from: nextDay, timeZone: model.timeZone)
     }
 
@@ -114,6 +110,33 @@ struct CourtDetail: View {
         let pollen = [r.grassPollen, r.olivePollen, r.birchPollen].compactMap { $0 }.max() ?? 0
         let pWord = loc(pollen < 10 ? "pollen low" : pollen < 50 ? "pollen moderate" : "pollen high")
         return String(localized: "Air: \(word) (EAQI \(aqi)) · pollen \(pWord)", bundle: .app)
+    }
+}
+
+/// The club: when it is open, where it is, what it has and what is around.
+struct CourtClub: View {
+    let model: AppModel
+    let court: Court
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        let club = model.club(for: court), amenities = model.amenities(for: court)
+        VStack(alignment: .leading, spacing: 14) {
+            if let hours = club?.openingHours {
+                OpeningHoursSection(hours: hours, words: hoursWords(locale), at: model.date, timeZone: model.timeZone)
+            }
+            if let address = club?.address {
+                Label(address, systemImage: "mappin.and.ellipse").font(StyleE.serif(12))
+            }
+            AmenitiesSection(amenities: amenities)
+            if club?.openingHours == nil, club?.address == nil, amenities.isEmpty,
+               club?.website == nil, club?.phone == nil, club?.playtomicURL == nil, club?.courtsTotal == nil {
+                Text("Nothing is known about this club yet. You can add it with the wrench above.")
+                    .font(StyleE.serif(13, italic: true)).foregroundStyle(Color(StyleE.secondaryText))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .foregroundStyle(Color(StyleE.sheetText))
     }
 }
 

@@ -25,7 +25,7 @@ struct WeatherKitProvider: WeatherProvider {
                           rainChance: h.precipitationChance,
                           rainMm: h.precipitationAmount.converted(to: .millimeters).value,
                           uvIndex: h.uvIndex.value,
-                          symbol: h.symbolName)
+                          symbol: h.symbolName, cloudCover: h.cloudCover)
         })
     }
 }
@@ -45,7 +45,7 @@ struct OpenMeteoProvider: WeatherProvider {
     }
 }
 
-/// Fixed weather for screenshots and offline testing (launch argument -PSFakeWeather calm|still|windy|gale|rain).
+/// Fixed weather for screenshots and offline testing (launch argument -PSFakeWeather calm|still|windy|gale|rain|snow|mixed).
 struct FakeWeatherProvider: WeatherProvider {
     let kind: String
 
@@ -64,6 +64,15 @@ struct FakeWeatherProvider: WeatherProvider {
             case "gale":
                 return HourlyWeather(date: t, temperatureC: warm - 2, feelsLikeC: warm - 6, windKmh: 36, gustKmh: 55, windFromDeg: 0,
                                      rainChance: 0.1, rainMm: 0, uvIndex: h > 10 && h < 16 ? 5 : 1, symbol: "wind")
+            case "snow":
+                return HourlyWeather(date: t, temperatureC: -1, feelsLikeC: -4, windKmh: 10, gustKmh: 18, windFromDeg: 20,
+                                     rainChance: 0.8, rainMm: 1, uvIndex: 1, symbol: "cloud.snow", cloudCover: 1)
+            case "mixed":   // clear till one, then cloud, then rain, a storm and the sun again
+                let symbol = h < 13 ? "sun.max" : h < 14 ? "cloud" : h < 15 ? "cloud.rain" : h < 16 ? "cloud.bolt.rain" : h < 18 ? "cloud.sun" : "moon.stars"
+                let isWet = h == 14 || h == 15
+                return HourlyWeather(date: t, temperatureC: warm, feelsLikeC: warm, windKmh: 9, gustKmh: 15, windFromDeg: 135,
+                                     rainChance: isWet ? 0.8 : 0.1, rainMm: isWet ? 2 : 0, uvIndex: 3, symbol: symbol,
+                                     cloudCover: h < 13 ? 0.1 : h < 16 ? 0.95 : 0.4)
             case "rain":
                 return HourlyWeather(date: t, temperatureC: warm - 3, feelsLikeC: warm - 4, windKmh: 14, gustKmh: 24, windFromDeg: 200,
                                      rainChance: h < 17 ? 0.7 : 0.2, rainMm: h < 17 ? 1.1 : 0, uvIndex: 1, symbol: h < 17 ? "cloud.rain" : "cloud")

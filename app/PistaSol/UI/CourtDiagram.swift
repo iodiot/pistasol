@@ -5,6 +5,11 @@ import SwiftUI
 struct CourtDiagramView: View {
     let diagram: CourtDiagram?
     let exposure: Exposure?
+    /// The sun's day round the horizon, as the ring on the map has it, and the way the court faces.
+    var day: [SunRingBand] = []
+    var bearing = 0.0
+    /// What is before the sun.
+    var sky = Sky.open
     var windRelativeDeg: Double? = nil
     var windKmh: Double? = nil
     /// Wind too light for an arrow (under `calmWindKmh`): the diagram says so instead of showing nothing.
@@ -16,7 +21,7 @@ struct CourtDiagramView: View {
 
     /// The court's rectangle inside a diagram of this size.
     private static func courtRect(_ size: CGSize, single: Bool) -> CGRect {
-        let court = CGRect(origin: .zero, size: size).insetBy(dx: size.width * 0.09, dy: size.height * 0.13)
+        let court = CGRect(origin: .zero, size: size).insetBy(dx: size.width * 0.11, dy: size.height * 0.165)
         return single ? court.insetBy(dx: 0, dy: court.height * 0.2) : court
     }
 
@@ -63,7 +68,6 @@ struct CourtDiagramView: View {
     private func diagram(windRelativeDeg: Double?) -> some View {
         Canvas { ctx, size in
             // the court sits inside a margin; the sun travels on an ellipse in that margin, never outside the frame
-            let sunR: CGFloat = max(6, size.height * 0.05)
             let court = Self.courtRect(size, single: isSingle)
             // the court's own metres to the drawing's points, and the lines at their places on a 20 m court
             let mx = court.width / (diagram?.lengthM ?? nominalCourtLengthM), my = court.height / (diagram?.widthM ?? nominalCourtWidthM)
@@ -75,22 +79,25 @@ struct CourtDiagramView: View {
                 path.closeSubpath()
                 return path
             }
+            if diagram != nil { drawRing(ctx, size) }
             let rounded = Path(roundedRect: court, cornerRadius: 3)
             let underRoof = exposure == .underRoof
             let unknown = diagram == nil && !underRoof
-            ctx.fill(rounded, with: .color(underRoof ? Color(StyleE.courtRoof)
-                                           : unknown ? Color(StyleE.courtNoSun) : Color(red: 0.25, green: 0.56, blue: 0.77)))
+            // of the colour it has on the map at this moment
+            let look = exposure ?? .unknown
+            let noSun = diagram.map { CourtLook.noSun(altitudeDeg: $0.sunAltitudeDeg) } ?? StyleE.courtNoSun
+            ctx.fill(rounded, with: .color(Color(CourtLook.colour(look, noSun: noSun))))
             if let diagram {
                 var clipped = ctx
                 clipped.clip(to: rounded)
                 // shade is shade: the same smooth shapes the map draws on this court (buildings, trees and the
-                // court's own walls merged, corners rounded), laid over the court at one opacity
+                // court's own walls merged, corners rounded), in the map's colour for it
                 var shade = Path()
                 for shape in diagram.shade {
                     shade.addPath(path(shape.outer))
                     for hole in shape.holes { shade.addPath(path(hole)) }
                 }
-                clipped.fill(shade, with: .color(Color(red: 0.12, green: 0.16, blue: 0.35).opacity(0.42)), style: FillStyle(eoFill: true))
+                clipped.fill(shade, with: .color(Color(CourtLook.shade(look))), style: FillStyle(eoFill: true))
             }
             ctx.stroke(rounded, with: .color(.white), lineWidth: 1.5)
             var lines = Path()
@@ -109,8 +116,12 @@ struct CourtDiagramView: View {
             let letter = max(11, size.height * 0.11)
             // each letter in the middle of its back zone, between the back wall and the service line (6.95 m from the net)
             let backZone = (10 - 6.95) / 2 * sx
-            ctx.draw(Text("A").font(StyleE.serif(letter, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.minX + backZone, y: court.midY))
-            ctx.draw(Text("B").font(StyleE.serif(letter, bold: true)).foregroundStyle(.white), at: CGPoint(x: court.maxX - backZone, y: court.midY))
+            // in a white disc, as the courts' numbers on the map: it reads on every colour
+            for (name, x) in [("A", court.minX + backZone), ("B", court.maxX - backZone)] {
+                let r = letter * 0.78
+                ctx.fill(Path(ellipseIn: CGRect(x: x - r, y: court.midY - r, width: 2 * r, height: 2 * r)), with: .color(.white.opacity(0.92)))
+                ctx.draw(Text(name).font(StyleE.serif(letter, bold: true)).foregroundStyle(Color(StyleE.ink)), at: CGPoint(x: x, y: court.midY))
+            }
             if let w = windRelativeDeg {
                 let (tail, tip, d, len) = Self.windArrow(size, deg: w, single: isSingle)
                 var arrow = Path()
@@ -151,20 +162,54 @@ struct CourtDiagramView: View {
                 ctx.fill(Path(roundedRect: pill, cornerRadius: pill.height / 2), with: .color(Color(StyleE.halo)))
                 ctx.draw(label, at: at)
             }
-            if let diagram, diagram.sunAltitudeDeg > 0 {
-                // sun marker on an ellipse around the court, in the direction the light comes from
-                let a = diagram.sunRelativeDeg * .pi / 180
-                let r = CGSize(width: size.width / 2 - sunR - 2, height: size.height / 2 - sunR - 2)
-                let c = CGPoint(x: size.width / 2 + cos(a) * r.width, y: size.height / 2 + sin(a) * r.height)
-                var orbit = Path(ellipseIn: CGRect(x: size.width / 2 - r.width, y: size.height / 2 - r.height,
-                                                   width: r.width * 2, height: r.height * 2))
-                orbit = orbit.strokedPath(StrokeStyle(lineWidth: 1, dash: [3, 3]))
-                ctx.fill(orbit, with: .color(Color(StyleE.ink).opacity(0.25)))
-                let dot = Path(ellipseIn: CGRect(x: c.x - sunR, y: c.y - sunR, width: sunR * 2, height: sunR * 2))
-                ctx.fill(dot, with: .color(Color(StyleE.courtSun)))
-                ctx.stroke(dot, with: .color(Color(StyleE.ink)), lineWidth: 2)
-            }
+            if let diagram { drawSun(ctx, size, diagram) }
         }
         .accessibilityLabel("Court diagram")
+    }
+    // MARK: - The ring
+
+    private static func sunRadius(_ size: CGSize) -> CGFloat { max(6, size.height * 0.052) }
+    /// As far as the glow goes, which is what the ring keeps from the edge.
+    private static func glowRadius(_ size: CGSize) -> CGFloat { sunRadius(size) * 1.85 }
+
+    /// Where a direction from the middle, measured from the court's own axis, meets the ring. The ring is an oval drawn
+    /// out to the corners, so that it goes all round the court, and the sun on it stands just where the light comes from.
+    private static func onRing(_ size: CGSize, _ degrees: Double) -> CGPoint {
+        let edge = glowRadius(size)
+        let a = degrees * .pi / 180, x = cos(a), y = sin(a), corners = 5.0
+        let far = pow(pow(abs(x) / (size.width / 2 - edge), corners) + pow(abs(y) / (size.height / 2 - edge), corners), -1 / corners)
+        return CGPoint(x: size.width / 2 + x * far, y: size.height / 2 + y * far)
+    }
+
+    /// The same ring as round the court on the map, turned as the court is here.
+    private func drawRing(_ ctx: GraphicsContext, _ size: CGSize) {
+        func arc(_ from: Double, _ to: Double) -> Path {
+            var path = Path()
+            path.addLines(stride(from: from, to: to, by: 1).map { Self.onRing(size, $0 - bearing) } + [Self.onRing(size, to - bearing)])
+            return path
+        }
+        let width = max(4, size.height * 0.032)
+        ctx.stroke(arc(0, 360), with: .color(Color(SunMark.trackColour)), lineWidth: width)
+        for band in day { ctx.stroke(arc(band.from, band.to), with: .color(Color(SunMark.colour(band.light))), lineWidth: width) }
+    }
+
+    /// The sun where its light comes from, or at night the moon, over everything.
+    private func drawSun(_ ctx: GraphicsContext, _ size: CGSize, _ diagram: CourtDiagram) {
+        let r = Self.sunRadius(size), at = Self.onRing(size, diagram.sunRelativeDeg)
+        var ctx = ctx
+        ctx.translateBy(x: at.x, y: at.y)
+        let isUp = diagram.sunAltitudeDeg > 0, isSun = isUp && !sky.hidesSun, disc = Path(SunMark.disc(r))
+        if isSun {
+            let glow = Color(StyleE.courtSun)
+            ctx.fill(Path(SunMark.disc(Self.glowRadius(size))), with: .radialGradient(Gradient(colors: [glow.opacity(0.8), glow.opacity(0.35), glow.opacity(0)]),
+                                                                       center: .zero, startRadius: r * 0.6, endRadius: Self.glowRadius(size)))
+            ctx.stroke(Path(SunMark.rays(r)), with: .color(Color(SunMark.rayColour)), style: StrokeStyle(lineWidth: max(1.2, r * 0.17), lineCap: .round))
+        }
+        ctx.fill(disc, with: .color(Color(isSun ? StyleE.courtSun : isUp ? SunMark.cloudColour : StyleE.ink)))
+        ctx.stroke(disc, with: .color(.white), lineWidth: max(1.5, r * 0.2))
+        if !isUp { ctx.fill(Path(SunMark.crescent(r)), with: .color(Color(StyleE.sheet))) }
+        if isUp, !isSun {
+            ctx.draw(Text(Image(systemName: SunMark.symbol(sky))).font(.system(size: r * 0.95, weight: .semibold)).foregroundStyle(.white), at: .zero)
+        }
     }
 }

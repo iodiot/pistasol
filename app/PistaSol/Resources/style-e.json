@@ -192,31 +192,6 @@
     "fill-color": "#D9C9A6",
     "fill-outline-color": "#FFFFFF"
    }
-  },
-  {
-   "id": "place-points",
-   "type": "circle",
-   "source": "basemap",
-   "source-layer": "place",
-   "filter": [
-    "in",
-    [
-     "get",
-     "class"
-    ],
-    [
-     "literal",
-     [
-      "suburb",
-      "quarter",
-      "neighbourhood"
-     ]
-    ]
-   ],
-   "paint": {
-    "circle-radius": 1,
-    "circle-opacity": 0.01
-   }
   }
  ]
 }

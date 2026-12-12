@@ -76,7 +76,7 @@ struct TopBar: View {
                         timeLabel(day + "\(digit)\(digit):\(digit)\(digit)", icon: "sun.max.fill")
                     }
                     .hidden()
-                    timeLabel(day + clockLabel(model.date, timeZone: model.timeZone), icon: isSunUp ? "sun.max.fill" : "moon.fill")
+                    timeLabel(day + clockLabel(model.date, timeZone: model.timeZone), icon: isSunUp ? SunMark.symbol(model.sky) : "moon.fill")
                 }
                 .font(StyleE.serif(14, bold: true))
                 .foregroundStyle(Color(StyleE.sheet))
@@ -159,7 +159,8 @@ struct CityPicker: View {
     }
 
     private var list: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        let groups = byCountry(cities.cities)
+        return VStack(alignment: .leading, spacing: 14) {
             VStack(spacing: 0) {
                 if cities.cities.isEmpty {
                     // no list of cities yet (offline): the city on screen
@@ -170,10 +171,10 @@ struct CityPicker: View {
                     }
                     .padding(.vertical, 10)
                 }
-                ForEach(byCountry(cities.cities)) { country in
+                ForEach(groups) { country in
                     if let code = country.code {
                         CountryHeader(code: code).frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.top, country.id == byCountry(cities.cities).first?.id ? 0 : 18).padding(.bottom, 2)
+                            .padding(.top, country.id == groups.first?.id ? 0 : 18).padding(.bottom, 2)
                     }
                     ForEach(country.cities) { entry in
                         row(entry)
@@ -197,6 +198,7 @@ struct CityPicker: View {
         let installed = cities.isInstalled(entry.id)
         let current = entry.id == cities.currentCity
         let progress = cities.progress[entry.id]
+        let hasUpdate = installed && cities.hasUpdate(entry)
         return HStack(spacing: 12) {
             Button {
                 if cities.isInstalled(entry.id) {
@@ -213,7 +215,7 @@ struct CityPicker: View {
                                 Text("Downloading new data").font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
                             }
                             ProgressView(value: progress).tint(Color(StyleE.ink)).frame(maxWidth: 180)
-                        } else if installed, cities.hasUpdate(entry) {
+                        } else if hasUpdate {
                             Text("New data").font(StyleE.serif(12)).foregroundStyle(Color(StyleE.accent))
                         } else if !installed {
                             let s = entry.sizeText
@@ -231,7 +233,7 @@ struct CityPicker: View {
                 .contentShape(Rectangle())
             }
             .disabled(progress != nil)
-            if installed, progress == nil, cities.hasUpdate(entry) {
+            if hasUpdate, progress == nil {
                 let s = entry.sizeText
                 Button(String(localized: "Update · \(s)", bundle: .app)) {
                     Task { await cities.download(entry, thenShow: false) }
@@ -259,10 +261,7 @@ struct DateSheet: View {
             Button("Now") { model.showNow(); card.close() }.font(StyleE.serif(16, bold: true))
         })
         CardScroll {
-            DatePicker("Day", selection: dayBinding, displayedComponents: .date)
-                .datePickerStyle(.graphical)
-                .environment(\.timeZone, model.timeZone)
-                .tint(Color(StyleE.ink))
+            DayCalendar(day: dayBinding, timeZone: model.timeZone)
         }
     }
 
@@ -271,5 +270,41 @@ struct DateSheet: View {
         Binding(get: { model.date }, set: { newDay in
             model.date = sameWallTime(as: model.date, onDayOf: newDay, timeZone: model.timeZone)
         })
+    }
+}
+
+/// The system's calendar, always of one size: SwiftUI's own gives it less room at first than after a day is picked,
+/// and its rows jump apart. Six weeks fit.
+private struct DayCalendar: UIViewRepresentable {
+    @Binding var day: Date
+    let timeZone: TimeZone
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    func makeUIView(context: Context) -> UIDatePicker {
+        let picker = UIDatePicker(frame: CGRect(x: 0, y: 0, width: 340, height: 360))
+        picker.datePickerMode = .date
+        picker.preferredDatePickerStyle = .inline
+        picker.tintColor = StyleE.ink
+        picker.setContentHuggingPriority(.defaultLow, for: .vertical)
+        picker.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        picker.addTarget(context.coordinator, action: #selector(Coordinator.picked), for: .valueChanged)
+        return picker
+    }
+
+    func updateUIView(_ picker: UIDatePicker, context: Context) {
+        context.coordinator.pick = { day = $0 }
+        if picker.locale != context.environment.locale { picker.locale = context.environment.locale }
+        if picker.timeZone != timeZone { picker.timeZone = timeZone }
+        if picker.date != day { picker.date = day }
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UIDatePicker, context: Context) -> CGSize? {
+        CGSize(width: proposal.width ?? 340, height: 360)
+    }
+
+    @MainActor final class Coordinator: NSObject {
+        var pick: (Date) -> Void = { _ in }
+        @objc func picked(_ picker: UIDatePicker) { pick(picker.date) }
     }
 }

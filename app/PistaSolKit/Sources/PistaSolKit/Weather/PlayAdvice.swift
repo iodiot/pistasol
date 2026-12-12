@@ -21,7 +21,7 @@ public func windStrength(kmh: Double) -> WindStrength {
 }
 
 public enum PlayWarning: Sendable, Equatable {
-    case windy(gustKmh: Int), rainLikely(percent: Int), wetCourt(hoursAgo: Int), highUV(Int), heat(Int)
+    case windy(gustKmh: Int), rainLikely(percent: Int), snowLikely(percent: Int), wetCourt(hoursAgo: Int), highUV(Int), heat(Int)
 }
 
 public enum CourtWind: Sendable, Equatable {
@@ -57,7 +57,10 @@ public func playWarnings(court: Court, weather: ForecastDay, at: Date) -> [PlayW
     var out: [PlayWarning] = []
     if !court.isUnderRoof {
         if h.gustKmh >= windyGustKmh { out.append(.windy(gustKmh: Int(h.gustKmh.rounded()))) }
-        if h.rainChance >= rainLikelyChance { out.append(.rainLikely(percent: Int((h.rainChance * 100).rounded()))) }
+        if h.rainChance >= rainLikelyChance {
+            let percent = Int((h.rainChance * 100).rounded())
+            out.append(h.sky == .snow ? .snowLikely(percent: percent) : .rainLikely(percent: percent))
+        }
         let hourStart = h.date
         if weather.rainInLast(hours: wetCourtHours, before: hourStart) >= wetCourtMm,
            let last = weather.hours.last(where: { $0.date < hourStart && $0.rainMm > 0 }) {

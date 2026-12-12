@@ -3,18 +3,6 @@ import Observation
 import PistaSolKit
 
 /// A court's number drawn over the court on the map.
-struct CourtNumberLabel: Identifiable, Equatable {
-    var id: String
-    var number: String
-    var point: CGPoint
-}
-
-struct PlaceLabel: Identifiable, Equatable {
-    var id: String { name }
-    var name: String
-    var point: CGPoint
-}
-
 @Observable @MainActor
 final class AppModel {
     let pack: CityPack
@@ -38,18 +26,15 @@ final class AppModel {
     /// The system places a vertical bar on this scene (iPhone Duo): the map tools live in it as toolbar items.
     var hasVerticalBar = false
     /// Which map tools show over the card's corner, by the room between the top bar and the card: settings, filters and
-    /// locate; with less room locate alone; and over a card opened to its full height none: closing or lowering the card
-    /// brings them back.
+    /// locate; with less room locate alone, or none: closing the card brings them back.
     var tools: MapTools {
         guard panelFrame != .zero else { return .all }
         let room = panelFrame.minY - topBarBottom - 2 * mapControlMargin
         let all = 3 * mapControlSize + 2   // with the lines between them
         return room >= all ? .all : room >= mapControlSize ? .locate : .none
     }
-    var placeLabels: [PlaceLabel] = []
-    var courtNumberLabels: [CourtNumberLabel] = []
-    /// The bottom card shows the full court detail; kept here so a language switch, which rebuilds the views, leaves it open.
-    var cardExpanded = false
+    /// What the court's card shows; kept here so a language switch, which rebuilds the views, leaves it there.
+    var cardTab = CardTab.court
     var isScrubbing = false
     let location = LocationController()
     /// Where the map should fly next (search result, "where am I"); the map clears it.
@@ -62,6 +47,8 @@ final class AppModel {
     var toast: String?
     /// The person is correcting the selected court's mistakes.
     var fixing = false
+    /// Corrections that could not be sent, and the names they were sent under: they are there when the page is opened again.
+    @ObservationIgnored var unsentFix: (fix: ClubFix, tried: [String: (id: String, summary: String)])?
     /// Something is open over the map, or the time slider is held: no moment to change the data under it.
     var isBusy = false
     /// Busy with something another city coming up would take away (the list of cities is not: it is where one is asked for).
@@ -72,11 +59,23 @@ final class AppModel {
     var litOnly = false
     var publicOnly = false
     var filtersActive: Bool { outdoorOnly || litOnly || publicOnly }
-    var visibleCourts: [Court] { filterCourts(courts, outdoorOnly: outdoorOnly, litOnly: litOnly, publicOnly: publicOnly) }
+    /// Kept between calls: the map asks for it on every frame it moves, and a city has up to some 1,600 courts.
+    var visibleCourts: [Court] {
+        let key = [outdoorOnly, litOnly, publicOnly]
+        if let cached = visibleCache, cached.key == key { return cached.courts }
+        let found = filterCourts(courts, outdoorOnly: outdoorOnly, litOnly: litOnly, publicOnly: publicOnly)
+        visibleCache = (key, found)
+        return found
+    }
+    @ObservationIgnored private var visibleCache: (key: [Bool], courts: [Court])?
     /// Sun state per court id for the current date, filled by the map after each refresh.
     var courtStates: [String: CourtSunState] = [:]
     /// Sun/shade through the day for the selected court, for the slider track and the sheet.
     var selectedProfile: [(Date, Exposure)]?
+    /// The same round the horizon, for the ring round the court on the map and in the card.
+    var selectedDay: [SunRingBand] = []
+    /// Sunrise and sunset at the selected court on the shown day.
+    var selectedTimes = SunTimes()
     /// The same for the day after: the best time moves to it when the shown day has no time to play left.
     var nextDayProfile: [(Date, Exposure)]?
     /// Shadows on the selected court in its own frame, for the sheet's diagram.
@@ -104,6 +103,20 @@ final class AppModel {
 
     /// Weather is cached per club (or per court when it has no club).
     func weatherPlace(for court: Court) -> String { court.clubID ?? court.id }
+    /// The weather in the middle of the city, for the whole map.
+    static let cityPlace = "city"
+
+    /// The forecast the map and the card go by for the shown day: at the court picked, or else in the city.
+    var forecast: ForecastDay? { forecast(on: date) }
+    func forecast(on day: Date) -> ForecastDay? {
+        for place in [selectedCourt.map(weatherPlace), Self.cityPlace] {
+            if let place, case .loaded(let found?)? = weatherStore.state(place: place, day: day, timeZone: timeZone) { return found }
+        }
+        return nil
+    }
+
+    /// What is between the sun and the courts at the time shown.
+    var sky: Sky { forecast?.hour(at: date)?.sky ?? .open }
 
     /// `launchArguments`: take the day, camera and court from the launch arguments (screenshots, tests); only the
     /// first city shown does.
@@ -151,7 +164,7 @@ final class AppModel {
         publicOnly = old.publicOnly
         if let id = old.selectedCourtID, courts.contains(where: { $0.id == id }) {
             selectedCourtID = id
-            cardExpanded = old.cardExpanded
+            cardTab = old.cardTab
         }
         if let zoom = old.mapZoom { initialCamera = (old.mapCentre.lon, old.mapCentre.lat, zoom) }
     }

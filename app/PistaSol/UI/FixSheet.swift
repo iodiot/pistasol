@@ -2,17 +2,20 @@ import MapLibre
 import PistaSolKit
 import SwiftUI
 
-/// What is wrong about a court or its club: the person corrects it and sends it.
+/// What is wrong about a club and its courts: the person corrects it, as many courts as they like, and sends it.
 struct FixSheet: View {
     let model: AppModel
-    let court: Court
-    @State private var fix: CourtFix
-    @State private var id = UUID().uuidString
-    /// What was sent last, for a second try to be known from a changed correction.
-    @State private var tried: String?
+    /// The court the page was opened from.
+    let opened: Court
+    /// All the club's courts.
+    private let courts: [String: Court]
+    @State private var all: ClubFix
+    /// For each court, what was sent last and under which name: a second try is known from a changed correction.
+    @State private var tried: [String: (id: String, summary: String)] = [:]
     @State private var sending = false
     @State private var sent = false
     @State private var canSend = true
+    @State private var isTyping = false
     @Environment(\.scenePhase) private var scenePhase
     @State private var trouble: FixTrouble?
     @Environment(\.dismiss) private var dismiss
@@ -20,49 +23,37 @@ struct FixSheet: View {
 
     init(model: AppModel, court: Court) {
         self.model = model
-        self.court = court
+        opened = court
         let onSite = model.amenities(for: court).filter { $0.source == "override" }.map(\.kind)
-        _fix = State(initialValue: CourtFix(court: court, club: model.club(for: court), onSite: Set(onSite)))
+        var all = ClubFix(opened: court, among: model.courts, club: model.club(for: court), onSite: Set(onSite))
+        let ids = Set(all.courts.map(\.courtID))
+        courts = Dictionary(model.courts.filter { ids.contains($0.id) }.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+            .merging([court.id: court]) { a, _ in a }
+        if let unsent = model.unsentFix, Set(unsent.fix.courts.map(\.courtID)) == ids {
+            all = unsent.fix
+            all.pick(court.id)
+            _tried = State(initialValue: unsent.tried)
+        }
+        _all = State(initialValue: all)
     }
+
+    private var fix: CourtFix { all.court }
 
     var body: some View {
         NavigationStack {
-            List {
-                if !canSend { signedOut }
-                Section("The court") {
-                    Toggle("There is no court here", isOn: $fix.notThere)
-                    if !fix.notThere { courtRows }
+            VStack(spacing: all.courts.count > 1 ? -22 : 0) {
+                // it stays over the list: the courts are gone through one after another, with the keyboard up
+                if all.courts.count > 1 {
+                    ClubCourtsMap(model: model, marks: all.courts.map(mark), picked: fix.courtID) { all.pick($0) }
+                        .frame(height: 250)
+                        .disabled(sending)
+                        .accessibilityElement()
+                        .accessibilityLabel("The court")
+                        .accessibilityValue(fix.number.isEmpty ? Text("Not known") : Text(verbatim: fix.number))
+                        .accessibilityAdjustableAction { step($0 == .increment ? 1 : -1) }
                 }
-                Section("At the club") {
-                    ForEach(CourtFix.onSiteKinds, id: \.self) { kind in
-                        if let style = AmenityStyle.all[kind] {
-                            AnswerRow(answer: onSite(kind)) {
-                                Label { Text(kind == "cafe_on_site" ? "Café or restaurant" : LocalizedStringKey(style.name)) } icon: { Image(systemName: style.icon) }
-                            }
-                        }
-                    }
-                }
-                Section("The club") {
-                    longField("Name", $fix.name)
-                    longField("Website", $fix.website).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
-                    hoursRow
-                    field("Phone", $fix.phone).keyboardType(.phonePad)
-                    field("Courts in all", $fix.courtsTotal).keyboardType(.numberPad)
-                }
-                Section {
-                    TextField("What else is wrong?", text: $fix.comment, axis: .vertical).lineLimit(3...8)
-                } header: {
-                    Text("Anything else")
-                } footer: {
-                    Text("Your corrections go straight to Pista Sol, without your name or email.")
-                        .font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
-                }
+                page
             }
-            .disabled(sending)
-            .font(StyleE.serif(15))
-            .tint(Color(StyleE.ink))
-            .scrollContentBackground(.hidden)
-            .scrollDismissesKeyboard(.interactively)
             .background(Color(StyleE.sheet).ignoresSafeArea())
             .overlay { if sent { thanks } }
             .sensoryFeedback(.success, trigger: sent)
@@ -77,7 +68,7 @@ struct FixSheet: View {
                         if sending {
                             ProgressView()
                         } else {
-                            Button("Send", systemImage: "paperplane.fill") { send() }.tint(Color(StyleE.ink)).disabled(!fix.isWorthSending || !canSend)
+                            Button("Send", systemImage: "paperplane.fill") { send() }.tint(Color(StyleE.ink)).disabled(!all.isWorthSending || !canSend)
                         }
                     }
                 }
@@ -104,10 +95,87 @@ struct FixSheet: View {
         }
     }
 
+    private var page: some View {
+        ScrollViewReader { list in
+            List {
+                if !canSend { signedOut }
+                Section {
+                    Toggle("There is no court here", isOn: $all.court.notThere).id("court")
+                    if !fix.notThere { courtRows }
+                } header: {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("The court")
+                        if all.courts.count > 1 {
+                            Text("Tap another court on the map to fix it too. They are all sent together.")
+                                .font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
+                        }
+                    }
+                }
+                Section("At the club") {
+                    ForEach(CourtFix.onSiteKinds, id: \.self) { kind in
+                        if let style = AmenityStyle.all[kind] {
+                            AnswerRow(answer: onSite(kind)) {
+                                Label { Text(kind == "cafe_on_site" ? "Café or restaurant" : LocalizedStringKey(style.name)) } icon: { Image(systemName: style.icon) }
+                            }
+                        }
+                    }
+                }
+                Section("The club") {
+                    longField("Name", $all.club.name)
+                    longField("Website", $all.club.website).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
+                    hoursRow
+                    field(String(localized: "Phone", bundle: .app), $all.club.phone, .phonePad)
+                    field(String(localized: "Courts in all", bundle: .app), $all.club.courtsTotal, .numberPad)
+                }
+                Section {
+                    TextField("What else is wrong?", text: $all.club.comment, axis: .vertical).lineLimit(3...8)
+                } header: {
+                    Text("Anything else")
+                } footer: {
+                    Text("Your corrections go straight to Pista Sol, without your name or email.")
+                        .font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
+                }
+            }
+            .disabled(sending)
+            .font(StyleE.serif(15))
+            .tint(Color(StyleE.ink))
+            .scrollContentBackground(.hidden)
+            .scrollDismissesKeyboard(.interactively)
+            .background { CardShape() }
+            .contentMargins(.top, all.courts.count > 1 ? 16 : nil, for: .scrollContent)
+            .clipShape(RoundTop())
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in isTyping = true }
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in isTyping = false }
+            .onChange(of: fix.courtID) {
+                // while the numbers are typed in one after another, the number is what must stay over the keyboard
+                withAnimation { if isTyping, !fix.notThere { list.scrollTo("number", anchor: .bottom) } else { list.scrollTo("court", anchor: .center) } }
+            }
+        }
+    }
+
+    /// A court as it is on the map now, after what was said about it.
+    private func mark(_ fix: CourtFix) -> ClubCourtsMap.Mark {
+        var court = courts[fix.courtID] ?? opened
+        if fix.changes.contains(where: { ["bearing_deg", "lon", "lat"].contains($0.field) }) {
+            court.polygon = nil
+            court.center = fix.center
+            court.bearingDeg = fix.bearingDeg
+        }
+        let number = fix.number.trimmingCharacters(in: .whitespaces)
+        return ClubCourtsMap.Mark(id: fix.courtID, ring: ShadowFeatures.courtRing(court), center: court.center, label: number.isEmpty ? "?" : number,
+                                  isChanged: fix.isCourtChanged, isGone: fix.notThere)
+    }
+
+    /// The next court in the order of their numbers, for who does not see the map.
+    private func step(_ by: Int) {
+        guard let i = all.courts.firstIndex(where: { $0.courtID == fix.courtID }), all.courts.indices.contains(i + by) else { return }
+        all.pick(all.courts[i + by].courtID)
+    }
+
     @ViewBuilder private var courtRows: some View {
-        field("Number", $fix.number).keyboardType(.numberPad)
+        field(String(localized: "Number", bundle: .app), $all.court.number, .numberPad).id("number")
         NavigationLink {
-            CourtPlacePage(model: model, court: court, fix: $fix)
+            CourtPlacePage(model: model, court: courts[fix.courtID] ?? opened, fix: $all.court)
         } label: {
             LabeledContent("Direction and place") {
                 if let b = fix.bearingDeg { Text(verbatim: "\(Int(b.rounded()))° \(compassName(b))") }
@@ -115,13 +183,13 @@ struct FixSheet: View {
         }
         LabeledContent("Roof") {
             MenuValue(text: placeName(fix.place)) {
-                Picker("Roof", selection: $fix.place) {
+                Picker("Roof", selection: $all.court.place) {
                     ForEach(CourtFix.Place.allCases, id: \.self) { Text(placeName($0)).tag($0) }
                 }
             }
         }
-        AnswerRow(answer: $fix.lit) { Text("Lights") }
-        Toggle("Private, for residents", isOn: $fix.isPrivate)
+        AnswerRow(answer: $all.court.lit) { Text("Lights") }
+        Toggle("Private, for residents", isOn: $all.court.isPrivate)
     }
 
     private func placeName(_ p: CourtFix.Place) -> LocalizedStringKey {
@@ -133,12 +201,15 @@ struct FixSheet: View {
     }
 
     private func onSite(_ kind: String) -> Binding<Bool?> {
-        Binding(get: { fix.onSite[kind] }, set: { fix.onSite[kind] = $0 })
+        Binding(get: { all.club.onSite[kind] }, set: { all.club.onSite[kind] = $0 })
     }
 
-    private func field(_ title: LocalizedStringKey, _ text: Binding<String>) -> some View {
-        LabeledContent(title) {
-            TextField("Not known", text: text).multilineTextAlignment(.trailing).foregroundStyle(Color(StyleE.ink))
+    /// The field takes the whole row after its title, to be easy to hit.
+    private func field(_ title: String, _ text: Binding<String>, _ keyboard: UIKeyboardType) -> some View {
+        HStack(spacing: 12) {
+            Text(verbatim: title).accessibilityHidden(true)
+            ShortField(title: title, text: text, keyboard: keyboard, staysAtEnd: keyboard == .numberPad)
+                .padding(.vertical, -5)   // as tall as a finger needs, in a row as tall as the others
         }
     }
 
@@ -156,12 +227,12 @@ struct FixSheet: View {
     }
 
     @ViewBuilder private var hoursRow: some View {
-        let start = model.club(for: court)?.openingHours ?? ""
-        if let page = HoursPage(start: start, hours: $fix.openingHours) {
+        let start = model.club(for: opened)?.openingHours ?? ""
+        if let page = HoursPage(start: start, hours: $all.club.openingHours) {
             NavigationLink { page } label: {
                 VStack(alignment: .leading, spacing: 5) {
                     Text("Opening hours").font(StyleE.serif(12)).foregroundStyle(Color(StyleE.secondaryText))
-                    if let rows = openingHoursRows(fix.openingHours, words: hoursWords(locale), on: model.date, timeZone: model.timeZone) {
+                    if let rows = openingHoursRows(all.club.openingHours, words: hoursWords(locale), on: model.date, timeZone: model.timeZone) {
                         Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 4) {
                             ForEach(rows.indices, id: \.self) { i in
                                 GridRow(alignment: .firstTextBaseline) {
@@ -177,13 +248,13 @@ struct FixSheet: View {
                 .padding(.vertical, 2)
             }
         } else {
-            longField("Opening hours", $fix.openingHours)
+            longField("Opening hours", $all.club.openingHours)
         }
     }
 
     // MARK: - Sending
 
-    private var report: String {
+    private func report(_ fix: CourtFix) -> String {
         let info = Bundle.main.infoDictionary
         let version = info?["CFBundleShortVersionString"] as? String ?? "?", build = info?["CFBundleVersion"] as? String ?? "?"
         let manifest = model.pack.manifest
@@ -194,20 +265,23 @@ struct FixSheet: View {
 
     private func send() {
         sending = true
-        let comment = fix.comment.trimmingCharacters(in: .whitespacesAndNewlines)
-        let summary = [comment, fix.summary].filter { !$0.isEmpty }.joined(separator: "\n")
-        // a try that seemed to fail may have arrived: the same again is one record, but what was changed since is another
-        if let tried, tried != summary { id = UUID().uuidString }
-        tried = summary
-        let (id, report, city, court) = (id, report, model.pack.manifest.city, court.id)
+        let letters = all.letters.map { fix in
+            let comment = fix.comment.trimmingCharacters(in: .whitespacesAndNewlines)
+            let summary = [comment, fix.summary].filter { !$0.isEmpty }.joined(separator: "\n")
+            // a try that seemed to fail may have arrived: the same again is one record, but what was changed since is another
+            let id = tried[fix.courtID].flatMap { $0.summary == summary ? $0.id : nil } ?? UUID().uuidString
+            tried[fix.courtID] = (id, summary)
+            return FixBox.Letter(id: id, report: report(fix), summary: summary, city: model.pack.manifest.city, court: fix.courtID)
+        }
         Task {
             do {
-                try await FixBox.send(id: id, report: report, summary: summary, city: city, court: court)
+                try await FixBox.send(letters)
                 thank()
             } catch {
                 if let why = FixTrouble(error) {
                     // "Try again" may fail at once, with its alert still on the way out: another would not come up
                     try? await Task.sleep(for: .seconds(0.7))
+                    model.unsentFix = (all, tried)
                     trouble = why
                 } else {
                     thank()
@@ -244,11 +318,20 @@ struct FixSheet: View {
     }
 
     private func thank() {
+        model.unsentFix = nil
         withAnimation { sent = true }
         Task {
             try? await Task.sleep(for: .seconds(2.5))
             dismiss()
         }
+    }
+}
+
+/// Round at the top as a card is, and going on past the bottom, where the list runs under the home indicator.
+private struct RoundTop: Shape {
+    func path(in rect: CGRect) -> Path {
+        UnevenRoundedRectangle(topLeadingRadius: 22, topTrailingRadius: 22, style: .continuous)
+            .path(in: CGRect(x: rect.minX, y: rect.minY, width: rect.width, height: rect.height + 200))
     }
 }
 
@@ -349,7 +432,7 @@ private struct CourtPlacePage: View {
                 .opacity(isChanged ? 1 : 0)
             Path { p in p.move(to: middle); p.addLine(to: knob) }
                 .stroke(Color(StyleE.ink), lineWidth: 2.5)
-            Rectangle().fill(Color(StyleE.courtSun).opacity(0.85))
+            Rectangle().fill(Color(StyleE.courtShade).opacity(0.9))
                 .overlay {
                     Path { p in
                         p.move(to: CGPoint(x: 0, y: h / 2)); p.addLine(to: CGPoint(x: w, y: h / 2))

@@ -26,7 +26,7 @@ public struct CourtFix: Sendable, Equatable {
     public var onSite: [String: Bool]
     public var comment = ""
 
-    private let court: String
+    public let courtID: String
     private let club: String?
     private let before: Before
 
@@ -38,7 +38,7 @@ public struct CourtFix: Sendable, Equatable {
     }
 
     public init(court: Court, club: Club?, onSite: Set<String>) {
-        self.court = court.id
+        courtID = court.id
         self.club = club?.id ?? court.clubID
         number = court.number ?? ""
         bearingDeg = court.bearingDeg
@@ -134,6 +134,9 @@ public struct CourtFix: Sendable, Equatable {
         return out
     }
 
+    /// Whether anything about the court itself is changed, the club left aside.
+    public var isCourtChanged: Bool { changes.contains { $0.about == .court } }
+
     public var isWorthSending: Bool {
         !changes.isEmpty || !comment.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
@@ -172,7 +175,7 @@ public struct CourtFix: Sendable, Equatable {
         let d: [String: Any] = [
             "pista_sol_fix": 1, "app": app, "ios": system, "device": device, "language": language, "city": city, "pack": pack,
             "sent": sent.formatted(.iso8601),
-            "court": court, "court_number": before.number, "club": known(club), "club_name": before.name,
+            "court": courtID, "court_number": before.number, "club": known(club), "club_name": before.name,
             "lon": number(before.center.lon, 1e7), "lat": number(before.center.lat, 1e7),
             "bearing_deg": known(before.bearingDeg.map { number($0, 10) }),
             "court_now": ["number_estimated": before.numberEstimated, "covered": before.place == .underRoof,

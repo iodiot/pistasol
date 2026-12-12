@@ -22,6 +22,7 @@ struct HourlyStrip: View {
                 }
             }
             .contentMargins(.horizontal, 20, for: .scrollContent)
+            .scrollFade(.horizontal, length: 52)
             .onChange(of: shownHour, initial: true) { _, hour in strip.scrollTo(hour, anchor: .center) }
         }
         .padding(.horizontal, -20)

@@ -14,38 +14,54 @@ struct CardShape: View {
 @MainActor @Observable
 final class CardControl {
     fileprivate(set) var shown = false
-    fileprivate(set) var drag: CGFloat = 0
     /// The card is in a system sheet, which slides and drags it by itself.
     fileprivate let inSheet: Bool
     @ObservationIgnored fileprivate var end: () -> Void = {}
+    @ObservationIgnored fileprivate let slide = CardSlide()
+    /// How far down the card is out of sight: as far as it is tall. From a whole screen away most of the slide would
+    /// pass unseen, and the card would shoot in at the end of it.
+    @ObservationIgnored fileprivate var away: CGFloat = 900
+    @ObservationIgnored private var pulledDown = false
 
     fileprivate init(inSheet: Bool) { self.inSheet = inSheet }
 
-    fileprivate func open() { withAnimation(.snappy) { shown = true } }
+    fileprivate func open() {
+        guard !shown else { return }
+        withAnimation(.snappy) { shown = true }
+        slide.spring(from: away, to: 0, duration: 0.45, bounce: 0.08)
+    }
 
     /// Slides the card away, then does `after` (what would rebuild the screen under it).
     func close(after: @escaping () -> Void = {}) {
         if inSheet { end(); after(); return }
         guard shown else { return }
-        withAnimation(.snappy(duration: 0.28)) {
-            shown = false
-        } completion: { [self] in
+        withAnimation(.snappy(duration: 0.28)) { shown = false }
+        slide.spring(to: away, duration: 0.3, bounce: 0) { [self] in
             end()
             after()
         }
     }
 
-    fileprivate func pulled(_ dy: CGFloat) { if !inSheet { drag = max(0, dy) } }
+    fileprivate func pulled(_ dy: CGFloat) {
+        guard !inSheet, shown else { return }
+        pulledDown = true
+        slide.hold(max(0, dy))
+    }
 
     /// The touch was taken away (an alert, a call): the card goes back to its place.
-    fileprivate func letGo() { if shown, drag != 0 { withAnimation(.snappy) { drag = 0 } } }
+    fileprivate func letGo() {
+        guard shown, pulledDown else { return }
+        pulledDown = false
+        slide.spring(to: 0, duration: 0.4, bounce: 0.08)
+    }
 
     fileprivate func released(_ dy: CGFloat, predicted: CGFloat) {
         if inSheet { return }
         if max(dy, predicted * 0.5) > 90 {
+            pulledDown = false
             Haptics.snap()
             close()
-        } else { withAnimation(.snappy) { drag = 0 } }
+        } else { letGo() }
     }
 }
 
@@ -53,20 +69,26 @@ extension View {
     /// A card like the court's over the map: as tall as its content, the full width of the screen and down to its
     /// bottom edge. (The system's sheets float clear of the edges when they are not full height.) With `system`, on
     /// the iPhone Duo, it is a system sheet instead: the system places those clear of the fold.
+    ///
+    /// The card lies over this screen itself, not in a full-screen cover: a cover is a screen of its own, built and
+    /// drawn apart, and on a phone that cost frames as the card slid in and out. What moves it is `CardSlide`.
     func bottomCard<Card: View>(isPresented: Binding<Bool>, system: Bool, @ViewBuilder card: @escaping () -> Card) -> some View {
         sheet(isPresented: Binding(get: { isPresented.wrappedValue && system }, set: { isPresented.wrappedValue = $0 })) {
             CardSheet(end: { isPresented.wrappedValue = false }, content: card())
         }
-        .fullScreenCover(isPresented: Binding(get: { isPresented.wrappedValue && !system }, set: { isPresented.wrappedValue = $0 })) {
-            CardStage(end: {
-                var still = Transaction()
-                still.disablesAnimations = true
-                withTransaction(still) { isPresented.wrappedValue = false }
-            }, content: card())
-            .presentationBackground(.clear)
-            .preferredColorScheme(.light)
+        .overlay {
+            if isPresented.wrappedValue && !system {
+                CardStage(end: {
+                    var still = Transaction()
+                    still.disablesAnimations = true
+                    withTransaction(still) { isPresented.wrappedValue = false }
+                }, content: card())
+                .environment(\.colorScheme, .light)
+                // like a cover: what is under it is out of reach for VoiceOver, and escape closes it
+                .accessibilityAddTraits(.isModal)
+            }
         }
-        // the card slides by itself; the cover that holds it does not
+        // the card slides by itself; the layer that holds it comes and goes at once
         .transaction(value: isPresented.wrappedValue) { if !system { $0.disablesAnimations = true } }
     }
 }
@@ -100,27 +122,34 @@ private struct CardStage<Content: View>: View {
     @State private var control = CardControl(inSheet: false)
 
     var body: some View {
+        ZStack {
+            Color.black.opacity(control.shown ? 0.2 : 0).ignoresSafeArea().accessibilityHidden(true)
+            CardHost(slide: control.slide, ready: { control.open() }) { screen }
+                .ignoresSafeArea()
+        }
+        .foregroundStyle(Color(StyleE.sheetText))
+        .environment(control)
+        .accessibilityAction(.escape) { control.close() }
+        .onAppear { control.end = end }
+    }
+
+    /// The card at the bottom of a clear screen, which closes it when touched.
+    private var screen: some View {
         GeometryReader { geo in
             ZStack(alignment: .bottom) {
-                Color.black.opacity(control.shown ? 0.2 : 0).ignoresSafeArea()
+                Color.clear.ignoresSafeArea()
                     .contentShape(Rectangle())
                     .onTapGesture { control.close() }
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 10) { content }
                     .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 12)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background { CardShape() }
+                    // past the screen's edge, so that nothing shows under the card when it springs a little too high
+                    .background { CardShape().padding(.bottom, -(geo.safeAreaInsets.bottom + 60)) }
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { control.away = $0 + geo.safeAreaInsets.bottom + 12 }
                     .frame(maxHeight: max(0, geo.size.height - 56), alignment: .bottom)
-                    .offset(y: control.shown ? control.drag : geo.size.height + 120)
             }
             .frame(width: geo.size.width, height: geo.size.height, alignment: .bottom)
-        }
-        .foregroundStyle(Color(StyleE.sheetText))
-        .environment(control)
-        .accessibilityAction(.escape) { control.close() }
-        .onAppear {
-            control.end = end
-            control.open()
         }
     }
 }

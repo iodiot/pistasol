@@ -57,7 +57,7 @@ struct AmenityIconsRow: View {
             // without a wide gap after a short caption; a group with nothing in it is left out
             Grid(alignment: .topLeading, horizontalSpacing: 10, verticalSpacing: 6) {
                 if !onSite.isEmpty { row("At the club", onSite) }
-                // the card keeps to one line here; the full list is in the expanded card
+                // the card keeps to one line here; the full list is further down
                 if !near.isEmpty { row("Nearby", Array(near.prefix(7))) }
             }
         }

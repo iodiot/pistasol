@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "PistaSolKit",
-    platforms: [.iOS("27.0"), .macOS("27.0")],
+    platforms: [.iOS("18.0"), .macOS("27.0")],
     products: [.library(name: "PistaSolKit", targets: ["PistaSolKit"])],
     targets: [
         // optimised in debug builds too: the shadows take fifty times as long unoptimised, and the time slider stutters

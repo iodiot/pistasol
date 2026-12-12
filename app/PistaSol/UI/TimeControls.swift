@@ -14,12 +14,13 @@ struct TimeControls: View {
         let range = sliderRange(day: model.date, lat: model.center.lat, lon: model.center.lon, timeZone: model.timeZone)
         let value = min(max(sliderMinutes(for: model.date, timeZone: model.timeZone), range.lowerBound), range.upperBound)
         VStack(spacing: 6) {
+            if model.selectedCourt == nil { CityWeather(model: model) }
             GeometryReader { geo in
                 let width = geo.size.width
                 let x = (value - range.lowerBound) / (range.upperBound - range.lowerBound) * width
                 ZStack(alignment: .leading) {
                     Track(day: localDayRange(containing: model.date, timeZone: model.timeZone).start, range: range,
-                          profile: model.selectedCourt == nil ? nil : model.selectedProfile, centre: model.center)
+                          profile: model.selectedCourt == nil ? nil : model.selectedProfile, forecast: model.forecast, centre: model.center)
                         .equatable()
                         .frame(height: 9)
                     Circle().fill(Color(StyleE.sheet))
@@ -83,7 +84,7 @@ struct TimeControls: View {
         let minutes = sliderMinutes(for: model.date, timeZone: model.timeZone)
         return Notch(halfHour: Int((minutes / 30).rounded(.down)),
                      light: TrackLight(at: model.date, profile: model.selectedCourt == nil ? nil : model.selectedProfile,
-                                       centre: model.center))
+                                       forecast: model.forecast, centre: model.center))
     }
 
     /// Snaps to five minutes, so the label reads cleanly.
@@ -107,10 +108,11 @@ private struct Track: View, Equatable {
     let range: ClosedRange<Double>
     /// The selected court's day, nil with none selected (or its day still being worked out).
     let profile: [(Date, Exposure)]?
+    let forecast: ForecastDay?
     let centre: GeoPoint
 
     nonisolated static func == (a: Track, b: Track) -> Bool {
-        a.day == b.day && a.range == b.range && a.centre.lon == b.centre.lon && a.centre.lat == b.centre.lat
+        a.day == b.day && a.range == b.range && a.centre.lon == b.centre.lon && a.centre.lat == b.centre.lat && a.forecast == b.forecast
             && (a.profile == nil) == (b.profile == nil)
             && (a.profile ?? []).elementsEqual(b.profile ?? []) { $0.0 == $1.0 && $0.1 == $1.1 }
     }
@@ -129,7 +131,7 @@ private struct Track: View, Equatable {
     }
 
     private func color(at t: Date) -> Color {
-        switch TrackLight(at: t, profile: profile, centre: centre) {
+        switch TrackLight(at: t, profile: profile, forecast: forecast, centre: centre) {
         case .sun: Color(StyleE.courtSun)
         case .shade: Color(StyleE.courtShade).opacity(0.75)
         case .roof: Color(StyleE.courtRoof)
@@ -143,9 +145,10 @@ private struct Track: View, Equatable {
 private enum TrackLight: Equatable {
     case sun, shade, roof, dark, cityNight
 
-    init(at t: Date, profile: [(Date, Exposure)]?, centre: GeoPoint) {
+    init(at t: Date, profile: [(Date, Exposure)]?, forecast: ForecastDay?, centre: GeoPoint) {
         guard let profile else {
-            self = sunPosition(at: t, lat: centre.lat, lon: centre.lon).isUp ? .sun : .cityNight
+            let isUp = sunPosition(at: t, lat: centre.lat, lon: centre.lon).isUp
+            self = !isUp ? .cityNight : forecast?.hour(at: t)?.sky.hidesSun == true ? .shade : .sun
             return
         }
         switch profile.last(where: { $0.0 <= t })?.1 ?? .noSun {

@@ -59,6 +59,7 @@ private struct OpenMeteoForecastResponse: Decodable {
         var uv_index: [Double?]
         var weather_code: [Int?]
         var is_day: [Int?]
+        var cloud_cover: [Double?]?
     }
     var hourly: Hourly
 }
@@ -75,7 +76,7 @@ public func openMeteoForecastURL(lat: Double, lon: Double, day: Date, timeZone: 
         URLQueryItem(name: "latitude", value: String(format: "%.4f", lat)),
         URLQueryItem(name: "longitude", value: String(format: "%.4f", lon)),
         URLQueryItem(name: "hourly", value: "temperature_2m,apparent_temperature,wind_speed_10m,wind_gusts_10m,wind_direction_10m,"
-                     + "precipitation_probability,precipitation,uv_index,weather_code,is_day"),
+                     + "precipitation_probability,precipitation,uv_index,weather_code,is_day,cloud_cover"),
         URLQueryItem(name: "timezone", value: timeZone.identifier),
         URLQueryItem(name: "start_date", value: f.string(from: start.addingTimeInterval(-3600))),
         URLQueryItem(name: "end_date", value: f.string(from: start)),
@@ -117,6 +118,7 @@ public func decodeOpenMeteoForecast(_ data: Data, timeZone: TimeZone) throws -> 
                              rainChance: (ahead(h.precipitation_probability) ?? 0) / 100,
                              rainMm: ahead(h.precipitation) ?? 0,
                              uvIndex: Int((at(h.uv_index) ?? 0).rounded()),
-                             symbol: symbolForWMO(at(h.weather_code) ?? 3, isDay: (at(h.is_day) ?? 1) == 1))
+                             symbol: symbolForWMO(at(h.weather_code) ?? 3, isDay: (at(h.is_day) ?? 1) == 1),
+                             cloudCover: h.cloud_cover.flatMap { at($0) }.map { $0 / 100 })
     })
 }

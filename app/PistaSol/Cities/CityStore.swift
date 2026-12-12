@@ -126,8 +126,20 @@ final class CityStore {
 
     /// A newer pack of an installed city is on the list.
     func hasUpdate(_ entry: CityEntry) -> Bool {
-        guard let dir = directory(for: entry.id), let pack = try? CityPack(directory: dir) else { return false }
-        return packVersion(pack.manifest.version, isOlderThan: entry.version)
+        guard let version = installedVersion(entry.id) else { return false }
+        return packVersion(version, isOlderThan: entry.version)
+    }
+
+    /// The version of a city's pack on the phone, read once from its manifest: the city menu asks for it on every
+    /// redraw, which a download's progress brings many times a second.
+    @ObservationIgnored private var versions: [String: String] = [:]
+    private func installedVersion(_ id: String) -> String? {
+        if let known = versions[id] { return known }
+        guard let dir = directory(for: id),
+              let data = try? Data(contentsOf: dir.appending(path: "manifest.json")),
+              let manifest = try? JSONDecoder().decode(PackManifest.self, from: data) else { return nil }
+        versions[id] = manifest.version
+        return manifest.version
     }
 
     /// A newer pack of the city on screen: on its way, or waiting when its download failed.
@@ -188,6 +200,22 @@ final class CityStore {
         }
     }
 
+    /// The person pressed "where am I" and is not in the city on screen. It is their own ask, so the city they are
+    /// in comes up even after they picked another one, or is offered when it is not on the phone. False when no
+    /// city on the list holds them.
+    func showCity(at p: GeoPoint) -> Bool {
+        guard let city = index.city(at: p), city.id != currentCity else { return false }
+        here = p
+        locationHandled = true
+        if isInstalled(city.id) {
+            show(city.id)
+            model?.toast = String(localized: "You're in \(city.name): showing its courts", bundle: .app)
+        } else {
+            offer = city
+        }
+        return true
+    }
+
     func left() { leftAt = Date() }
 
     /// After a while away the person may be in another city.
@@ -228,6 +256,7 @@ final class CityStore {
             return
         }
         installed.insert(listed.id)
+        versions[listed.id] = nil
         retryAt[listed.id] = nil
         if listed.id == currentCity {
             newDataWaits = listed.id
@@ -260,8 +289,10 @@ final class CityStore {
             let base = done
             try await Self.fetch(file, to: staging.appending(path: file.name), anyNetwork: anyNetwork) { [weak self] written in
                 Task { @MainActor in
-                    guard let self, self.progress[entry.id] != nil else { return }
-                    self.progress[entry.id] = max(self.progress[entry.id] ?? 0, min(1, Double(base + written) / total))
+                    guard let self, let shown = self.progress[entry.id] else { return }
+                    // a whole per cent at a time: every redraw of the city menu costs, and chunks come many a second
+                    let now = min(1, Double(base + written) / total)
+                    if now - shown >= 0.01 || now == 1 { self.progress[entry.id] = now }
                 }
             }
             done += file.bytes
@@ -276,6 +307,7 @@ final class CityStore {
         guard id != currentCity else { return }
         try? FileManager.default.removeItem(at: packsRoot.appending(path: id, directoryHint: .isDirectory))
         installed.remove(id)
+        versions[id] = nil
     }
 
     /// SHA-256 of the files a city's folder already holds, by name.

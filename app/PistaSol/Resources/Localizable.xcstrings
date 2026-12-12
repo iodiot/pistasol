@@ -85,6 +85,34 @@
         }
       }
     },
+    "%@: sun in eyes until %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: sol de cara hasta las %2$@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: sol de cara fins a les %2$@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: сонце в очі до %2$@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: sol nos olhos até %2$@"
+          }
+        }
+      }
+    },
     "%lld": {
       "localizations": {
         "es": {
@@ -383,6 +411,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "A"
+          }
+        }
+      }
+    },
+    "All in the shade from %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toda a la sombra desde las %@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tota a l'ombra des de les %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повністю в тіні з %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toda na sombra a partir das %@"
+          }
+        }
+      }
+    },
+    "All in the sun from %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toda al sol desde las %@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tota al sol des de les %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повністю на сонці з %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toda no sol a partir das %@"
+          }
+        }
+      }
+    },
+    "Apple Weather, legal information": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Clima, información legal"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Temps, informació legal"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Погода, юридична інформація"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Tempo, informações legais"
           }
         }
       }
@@ -695,6 +807,34 @@
         }
       }
     },
+    "Club": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Club"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Club"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Клуб"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clube"
+          }
+        }
+      }
+    },
     "Club or address": {
       "localizations": {
         "es": {
@@ -723,30 +863,30 @@
         }
       }
     },
-    "Collapse": {
+    "Court": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Contraer"
+            "value": "Pista"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plegar"
+            "value": "Pista"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Згорнути"
+            "value": "Корт"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recolher"
+            "value": "Quadra"
           }
         }
       }
@@ -953,34 +1093,6 @@
         }
       }
     },
-    "Expand": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ampliar"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desplegar"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Розгорнути"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Expandir"
-          }
-        }
-      }
-    },
     "Filters": {
       "localizations": {
         "es": {
@@ -1033,6 +1145,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscar quadra"
+          }
+        }
+      }
+    },
+    "Fog": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niebla"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boira"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Туман"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neblina"
+          }
+        }
+      }
+    },
+    "Fog from %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niebla desde las %@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boira des de les %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Туман з %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neblina a partir das %@"
           }
         }
       }
@@ -1229,6 +1397,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Informações legais"
+          }
+        }
+      }
+    },
+    "Lights on this court": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pista tiene iluminación"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pista té il·luminació"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На корті є освітлення"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A quadra tem iluminação"
           }
         }
       }
@@ -1485,6 +1681,118 @@
         }
       }
     },
+    "No courts near you yet. Pista Sol covers %@.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay pistas cerca de ti. Pista Sol cubre %@."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encara no hi ha pistes a prop teu. Pista Sol cobreix %@."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поблизу вас ще немає кортів. Pista Sol охоплює %@."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda não há quadras perto de você. O Pista Sol cobre %@."
+          }
+        }
+      }
+    },
+    "No lights on this court": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pista no tiene iluminación"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pista no té il·luminació"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На корті немає освітлення"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A quadra não tem iluminação"
+          }
+        }
+      }
+    },
+    "No more sun here that day": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ese día ya no le da el sol"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquell dia ja no hi toca el sol"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Того дня сонця тут уже не буде"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nesse dia não bate mais sol aqui"
+          }
+        }
+      }
+    },
+    "No more sun here today": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy ya no le da el sol"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avui ja no hi toca el sol"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сьогодні сонця тут уже не буде"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoje não bate mais sol aqui"
+          }
+        }
+      }
+    },
     "No sun": {
       "localizations": {
         "es": {
@@ -1509,6 +1817,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sem sol"
+          }
+        }
+      }
+    },
+    "Nothing is known about this club yet. You can add it with the wrench above.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no sabemos nada de este club. Puedes añadirlo con la llave de arriba."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encara no sabem res d'aquest club. Ho pots afegir amb la clau de dalt."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Про цей клуб ще нічого не відомо. Ви можете додати це ключем угорі."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda não sabemos nada sobre este clube. Você pode acrescentar com a chave acima."
           }
         }
       }
@@ -1653,6 +1989,62 @@
         }
       }
     },
+    "Overcast": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nublado"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ennuvolat"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хмарно"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nublado"
+          }
+        }
+      }
+    },
+    "Overcast from %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nublado desde las %@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ennuvolat des de les %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хмарно з %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nublado a partir das %@"
+          }
+        }
+      }
+    },
     "Padel court": {
       "localizations": {
         "es": {
@@ -1793,6 +2185,62 @@
         }
       }
     },
+    "Rain": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lluvia"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluja"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дощ"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuva"
+          }
+        }
+      }
+    },
+    "Rain from %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lluvia desde las %@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluja des de les %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дощ з %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuva a partir das %@"
+          }
+        }
+      }
+    },
     "Rain likely (%lld%%)": {
       "localizations": {
         "es": {
@@ -1849,6 +2297,62 @@
         }
       }
     },
+    "Shade from %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sombra desde las %@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ombra des de les %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тінь з %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sombra a partir das %@"
+          }
+        }
+      }
+    },
+    "Sheltered from sun and rain": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A cubierto del sol y la lluvia"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A cobert del sol i la pluja"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Захищено від сонця й дощу"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protegida do sol e da chuva"
+          }
+        }
+      }
+    },
     "Show my location": {
       "localizations": {
         "es": {
@@ -1877,6 +2381,146 @@
         }
       }
     },
+    "Snow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieve"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сніг"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neve"
+          }
+        }
+      }
+    },
+    "Snow from %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieve desde las %@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu des de les %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сніг з %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neve a partir das %@"
+          }
+        }
+      }
+    },
+    "Snow likely (%lld%%)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probable nieve (%lld%%)"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu probable (%lld%%)"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ймовірний сніг (%lld%%)"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neve provável (%lld%%)"
+          }
+        }
+      }
+    },
+    "Sun from %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol desde las %@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol des de les %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сонце з %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol a partir das %@"
+          }
+        }
+      }
+    },
+    "Sun until sunset at %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol hasta la puesta, a las %@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol fins a la posta, a les %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сонце до заходу о %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol até o pôr do sol, às %@"
+          }
+        }
+      }
+    },
     "Sunrise %@": {
       "localizations": {
         "es": {
@@ -1901,6 +2545,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nascer do sol %@"
+          }
+        }
+      }
+    },
+    "Sunrise %@, sun here from %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amanece a las %1$@, sol aquí desde las %2$@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surt el sol a les %1$@, aquí des de les %2$@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Схід о %1$@, сонце тут з %2$@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nascer do sol às %1$@, sol aqui a partir das %2$@"
           }
         }
       }
@@ -1957,6 +2629,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Suporte"
+          }
+        }
+      }
+    },
+    "Tap another court on the map to fix it too. They are all sent together.": {
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca una altra pista al mapa per corregir-la també. S'envien totes juntes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca otra pista en el mapa para corregirla también. Se envían todas juntas."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque em outra quadra no mapa para corrigi-la também. Todas são enviadas juntas."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Торкніться іншого корту на карті, щоб виправити і його. Усе надсилається разом."
+          }
+        }
+      }
+    },
+    "Thunderstorm": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tormenta"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempesta"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Гроза"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempestade"
+          }
+        }
+      }
+    },
+    "Thunderstorm from %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tormenta desde las %@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempesta des de les %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Гроза з %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempestade a partir das %@"
           }
         }
       }
@@ -2269,34 +3025,6 @@
         }
       }
     },
-    "sun is down": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "el sol se ha puesto"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "el sol s'ha post"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "сонце сіло"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "o sol já se pôs"
-          }
-        }
-      }
-    },
     "under a roof": {
       "localizations": {
         "es": {
@@ -2321,34 +3049,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "sob um telhado"
-          }
-        }
-      }
-    },
-    "until %@": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "hasta las %@"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "fins a les %@"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "до %@"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "até as %@"
           }
         }
       }
@@ -3265,34 +3965,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "vento forte"
-          }
-        }
-      }
-    },
-    "You're outside %@": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Estás fuera de %@"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ets fora de %@"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ви за межами міста %@"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Você está fora de %@"
           }
         }
       }

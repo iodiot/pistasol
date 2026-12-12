@@ -68,7 +68,7 @@ struct ContentView: View {
 
     /// Changes only when the selected court or the local day changes, not while scrubbing within a day.
     private var weatherKey: String {
-        guard let court = model.selectedCourt else { return "" }
+        guard let court = model.selectedCourt else { return WeatherStore.key(AppModel.cityPlace, model.date, model.timeZone) }
         return WeatherStore.key(model.weatherPlace(for: court), model.date, model.timeZone)
     }
 
@@ -77,8 +77,6 @@ struct ContentView: View {
             // the map stays as it is when the language changes: a new one would load its style and work out
             // every court's sun again
             MapView(model: model).ignoresSafeArea()
-            CourtNumbersOverlay(labels: model.courtNumberLabels).ignoresSafeArea().allowsHitTesting(false)
-            PlaceLabelsOverlay(labels: model.placeLabels).ignoresSafeArea().allowsHitTesting(false)
             // the bar and the card are rebuilt when the language changes, so all their text is looked up again
             controls.id(language)
         }
@@ -110,11 +108,18 @@ struct ContentView: View {
         .fixCover(isPresented: $model.fixing, model: model)
         .overlay(alignment: .top) {
             if let toast = model.toast {
+                // a long one wraps, so it is a rounded box rather than a capsule, and stays longer to be read
                 Text(LocalizedStringKey(toast)).font(StyleE.serif(14, bold: true)).foregroundStyle(Color(StyleE.sheet))
+                    .multilineTextAlignment(.center)
                     .padding(.horizontal, 16).padding(.vertical, 10)
-                    .background(Capsule().fill(Color(StyleE.ink)))
+                    .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color(StyleE.ink)))
+                    .padding(.horizontal, 24)
                     .padding(.top, 70)
-                    .task { try? await Task.sleep(for: .seconds(2.5)); model.toast = nil }
+                    .task(id: toast) {
+                        // cut short when another comes in its place, which is to have its own time
+                        guard (try? await Task.sleep(for: .seconds(toast.count > 60 ? 4.5 : 2.5))) != nil else { return }
+                        model.toast = nil
+                    }
             }
         }
         // a court looked at and its card closed: the one moment a rating is asked for, and rarely
@@ -139,9 +144,12 @@ struct ContentView: View {
         }
         .onChange(of: model.location.recentreCount) { _, _ in
             guard let p = model.location.recentreTarget else { return }
-            if model.isInsideCity(p) { model.flyZoom = 15; model.flyTo = p } else { 
-                let city = model.pack.manifest.name
-                model.toast = String(localized: "You're outside \(city)", bundle: .app)
+            if model.isInsideCity(p) { model.flyZoom = 15; model.flyTo = p } else if !cities.showCity(at: p) {
+                // the app has no courts where they are: name the cities it has, from the list it downloads,
+                // so a new city shows up here with no app update
+                let names = cities.cities.map(\.name)
+                let list = (names.isEmpty ? [model.pack.manifest.name] : names).formatted(.list(type: .and).locale(language.locale))
+                model.toast = String(localized: "No courts near you yet. Pista Sol covers \(list).", bundle: .app)
             }
         }
         .task(id: weatherKey) { loadWeather() }
@@ -175,6 +183,7 @@ struct ContentView: View {
     private var isBusy: Bool { showSearch || showCities || showDate || model.showSettings || model.fixing || model.isScrubbing }
 
     private func loadWeather() {
+        model.weatherStore.load(place: AppModel.cityPlace, at: model.center, day: model.date, timeZone: model.timeZone)
         guard let court = model.selectedCourt else { return }
         model.weatherStore.load(place: model.weatherPlace(for: court), at: court.center, day: model.date, timeZone: model.timeZone)
     }
@@ -213,10 +222,8 @@ struct ContentView: View {
                     // devices whose safe area has no top inset (iPhone Duo) still need air under the rounded corner
                     .padding(.top, 10)
                 Spacer(minLength: mapControlMargin)
-                BottomPanel(model: model, barInset: barInset)
+                BottomPanel(model: model)
                     .padding(.trailing, -barInset)
-                    // open, the card takes all the height under the top bar
-                    .layoutPriority(model.cardExpanded ? 1 : 0)
                     // the map tools float just above the card's trailing corner, moving with it
                     .overlay(alignment: .topTrailing) {
                         // the guide sits on a container: SwiftUI drops it from a view inside an `if`
@@ -238,50 +245,38 @@ struct BottomPanel: View {
     @Bindable var model: AppModel
     /// A side panel on wide screens: always shows the whole card, scrolling only when it does not fit.
     var side = false
-    /// The card runs to the screen's edge, and an open one rises under the vertical bar: its header keeps clear of it.
-    var barInset: CGFloat = 0
-    private var expanded: Bool {
-        get { model.cardExpanded }
-        nonmutating set { model.cardExpanded = newValue }
-    }
     /// How far the card follows a finger dragging it down.
     @State private var dragDown: CGFloat = 0
     /// A finger drags it. The system clears it even when it takes the touch away, where a gesture's end never comes.
     @GestureState private var pulling = false
 
-    /// The card answers a finger anywhere on it: pushed up, a folded card opens to its full height at once, without
-    /// waiting for the finger to lift; pulled down, it follows the finger, and let go far enough an open card folds
-    /// and a folded one closes.
+    /// The finger went sideways first: it leafs through the pages and does not move the card.
+    @State private var isLeafing: Bool?
+
+    /// Pulled down by its top or its first page, the card follows the finger, and let go far enough it closes.
     private var pull: some Gesture {
         DragGesture(minimumDistance: 8, coordinateSpace: .global)
             .updating($pulling) { _, pulling, _ in pulling = true }
             .onChanged { g in
-                if dragDown == 0 { Haptics.prepare() }
-                if !expanded, g.translation.height < -24, abs(g.translation.height) > abs(g.translation.width) {
-                    Haptics.snap()
-                    withAnimation(.snappy) { dragDown = 0; expanded = true }
-                    return
+                if isLeafing == nil {
+                    isLeafing = abs(g.translation.width) > abs(g.translation.height)
+                    Haptics.prepare()
                 }
-                dragDown = max(0, g.translation.height)
+                if isLeafing == false { dragDown = max(0, g.translation.height) }
             }
             .onEnded { g in
                 let down = max(g.translation.height, g.predictedEndTranslation.height * 0.5)
-                let lowers = dragDown > 0 && down > 70
-                if lowers { Haptics.snap() }
-                withAnimation(.snappy) {
-                    dragDown = 0
-                    if lowers {
-                        if expanded { expanded = false } else { model.selectedCourtID = nil }
-                    }
-                }
+                if dragDown > 0, down > 70 { close() } else { withAnimation(.snappy) { dragDown = 0 } }
             }
     }
 
-    /// An open card scrolled to its top and pulled further down folds, as a sheet does.
-    private func pulledPastTop(_ overscroll: CGFloat) {
-        guard expanded, overscroll < -70 else { return }
+    private func close() {
+        guard model.selectedCourtID != nil else { return }
         Haptics.snap()
-        withAnimation(.snappy) { expanded = false }
+        withAnimation(.snappy) {
+            dragDown = 0
+            model.selectedCourtID = nil
+        }
     }
 
     var body: some View {
@@ -290,54 +285,32 @@ struct BottomPanel: View {
                 CourtHeader(model: model, court: court)
                 ViewThatFits(in: .vertical) {
                     sideContent(court)
-                    ScrollView { sideContent(court).padding(.horizontal, 20) }.padding(.horizontal, -20)
+                    ScrollView { sideContent(court).padding(.horizontal, 20) }.scrollFade(.vertical, length: 24).padding(.horizontal, -20)
                 }
             } else if let court = model.selectedCourt {
-                // the whole top edge is the handle, not just the small bar
-                Capsule().fill(Color(StyleE.secondaryText).opacity(0.4)).frame(width: 40, height: 5)
-                    .frame(maxWidth: .infinity, minHeight: 22)
-                    .padding(.top, -14)
-                    .contentShape(Rectangle())
-                    .onTapGesture {
-                        Haptics.snap()
-                        withAnimation(.snappy) { expanded.toggle() }
-                    }
-                    .gesture(pull)
-                    .accessibilityLabel(expanded ? Text("Collapse") : Text("Expand"))
-                if expanded {
-                    // the club and the close button stay at the top; the rest scrolls under them
+                VStack(alignment: .leading, spacing: 10) {
+                    // the whole top edge is the handle, not just the small bar
+                    Capsule().fill(Color(StyleE.secondaryText).opacity(0.4)).frame(width: 40, height: 5)
+                        .frame(maxWidth: .infinity, minHeight: 22)
+                        .padding(.top, -14)
+                        .accessibilityHidden(true)
                     CourtHeader(model: model, court: court, showClose: !model.hasVerticalBar)
-                        .padding(.trailing, barInset)
-                        .contentShape(Rectangle())
-                        .simultaneousGesture(pull)
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 10) {
-                            CourtSheet(model: model, court: court, showHeader: false, compact: model.hasVerticalBar)
-                            CourtDetail(model: model, court: court)
-                        }
-                        .padding(.horizontal, 20)
-                    }
-                    // the scroll is as wide as the card, so the hours run to its edges and are not cut short of them
-                    .padding(.horizontal, -20)
-                    // open, the card rises to just under the top bar and scrolls inside
-                    .frame(maxHeight: .infinity, alignment: .top)
-                    .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in
-                        pulledPastTop(y)
-                    }
-                } else {
-                    VStack(alignment: .leading, spacing: 8) {
-                        CourtHeader(model: model, court: court, showClose: !model.hasVerticalBar)
-                        CourtSheet(model: model, court: court, showHeader: false, compact: model.hasVerticalBar)
-                    }
-                    .contentShape(Rectangle())
-                    // with the buttons inside still pressed by a tap: a finger that moves drags the card
-                    .simultaneousGesture(pull)
+                    CardTabs(tab: $model.cardTab)
                 }
+                .contentShape(Rectangle())
+                // with the buttons inside still pressed by a tap: a finger that moves drags the card
+                .simultaneousGesture(pull)
+                CourtPages(model: model, court: court, compact: model.hasVerticalBar, pulledDown: close)
+                    .simultaneousGesture(pull, isEnabled: model.cardTab == .court)
             }
             TimeControls(model: model)
         }
-        .onChange(of: model.selectedCourtID) { _, id in if id == nil { expanded = false } }
-        .onChange(of: pulling) { _, pulling in if !pulling, dragDown != 0 { withAnimation(.snappy) { dragDown = 0 } } }
+        .onChange(of: model.selectedCourtID) { _, id in if id == nil { model.cardTab = .court } }
+        .onChange(of: pulling) { _, pulling in
+            guard !pulling else { return }
+            isLeafing = nil
+            if dragDown != 0 { withAnimation(.snappy) { dragDown = 0 } }
+        }
         .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, side ? 8 : 4)
         .frame(maxWidth: side ? nil : .infinity, alignment: .leading)
         .background { cardShape }
@@ -345,6 +318,8 @@ struct BottomPanel: View {
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { model.panelFrame = $0 }
         .padding(.bottom, side ? 6 : 0)
         .offset(y: side ? 0 : dragDown)
+        // larger than this, its lines no longer fit the card, which does not scroll
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 
     /// A side panel floats with all its corners round; the bottom card spans the screen and runs down under the
@@ -362,7 +337,9 @@ extension BottomPanel {
     fileprivate func sideContent(_ court: Court) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             CourtSheet(model: model, court: court, showHeader: false)
-            CourtDetail(model: model, court: court)
+            Divider()
+            CourtDay(model: model, court: court, showsMark: false)
+            CourtClub(model: model, court: court)
         }
     }
 }
