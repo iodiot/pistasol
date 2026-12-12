@@ -2,7 +2,7 @@
 
 A free iPhone app that shows padel courts on a warm, hand-styled map and tells you whether a court will be in the sun or in the shade at the hour you want to play. Over 2,500 courts in Barcelona, Madrid, València, Porto and the towns around each: pick a city and it downloads, or let it come up by itself when you are there. More cities will follow. [Get it on the App Store](https://apps.apple.com/app/id6845448587).
 
-![Pista Sol on iPhone and iPhone Duo](release/app-store/creative-assets-1.0/product-page-header-3840x1646.png)
+![Pista Sol on iPhone and iPhone Duo](release/app-store/creative-assets/product-page-header-3840x1646.png)
 
 - **Sun and shade by the hour.** Drag the slider through the day or pick another date. Shadows of nearby buildings and trees move with it, worked out from real building heights.
 - **Sun in the eyes.** The court card says which end, A or B, faces a low sun and until when.

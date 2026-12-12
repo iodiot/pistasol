@@ -10,8 +10,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
-SHOTS = ROOT / "release/app-store/screenshots-1.0"
-OUT = ROOT / "release/app-store/creative-assets-1.0"
+SHOTS = ROOT / "release/app-store/screenshots"
+OUT = ROOT / "release/app-store/creative-assets"
 LAND = (243, 230, 207)
 INK = (43, 45, 92)
 BEZEL = (24, 24, 30)
@@ -19,7 +19,7 @@ BEZEL = (24, 24, 30)
 
 def background(size: tuple[int, int]) -> Image.Image:
     w, h = size
-    city = Image.open(SHOTS / "iphone/03-city-map.png").convert("RGB")
+    city = Image.open(SHOTS / "iphone/04-city-map.png").convert("RGB")
     band = city.crop((0, 700, city.width, 2150))            # the map without the top bar and the slider
     scale = max(w / band.width, h / band.height) * 1.05
     band = band.resize((int(band.width * scale), int(band.height * scale)), Image.LANCZOS)
@@ -40,14 +40,8 @@ def background(size: tuple[int, int]) -> Image.Image:
     return Image.composite(dark, bg, shade)
 
 
-def device(shot: Path, height: int, radius_frac: float, bezel_frac: float, island: bool = False,
-           fold: bool = False) -> Image.Image:
+def device(shot: Path, height: int, radius_frac: float, bezel_frac: float, fold: bool = False) -> Image.Image:
     img = Image.open(shot).convert("RGB")
-    if island:
-        # the camera island, as on the phone (screenshots leave it out)
-        d = ImageDraw.Draw(img)
-        k = img.width / 1206
-        d.rounded_rectangle((603 * k - 142 * k, 40 * k, 603 * k + 142 * k, 150 * k), 55 * k, fill=(0, 0, 0))
     if fold:
         # a faint crease down the middle of the unfolded screen
         overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
@@ -86,9 +80,9 @@ def place(canvas: Image.Image, item: Image.Image, cx: int, cy: int) -> None:
 def build(size: tuple[int, int], duo_h: int, phone_h: int, side: int, name: str) -> None:
     w, h = size
     canvas = background(size)
-    duo = device(SHOTS / "duo/01-open.png", duo_h, 0.06, 0.025, fold=True)
-    left = device(SHOTS / "iphone/02-sun-in-eyes-wind.png", phone_h, 0.12, 0.03, island=True)
-    right = device(SHOTS / "iphone/03-city-map.png", phone_h, 0.12, 0.03, island=True)
+    duo = device(SHOTS / "duo/01-open-court.png", duo_h, 0.06, 0.025, fold=True)
+    left = device(SHOTS / "iphone/02-sun-in-eyes-wind.png", phone_h, 0.12, 0.03)
+    right = device(SHOTS / "iphone/04-city-map.png", phone_h, 0.12, 0.03)
     place(canvas, left, w // 2 - side, h // 2)
     place(canvas, right, w // 2 + side, h // 2)
     place(canvas, duo, w // 2, h // 2)

@@ -9,15 +9,17 @@ Submitted 2026-12-12 06:07 (nomination ID 8bf13e93-f0e1-401b-b0cd-e083c7d5706b).
 **Regions:** all (the form's default); platform iPhone; four languages
 **Languages of the app:** English, Spanish, Catalan, Portuguese (Brazil), Ukrainian
 
-**Description (at most 1,000 characters; updated 2026-12-12 06:09 with the iPhone Duo paragraph):**
+**Description (at most 1,000 characters; 1.0.4):**
 
 Padel is played everywhere in Spain and Portugal, and most courts are outdoors. Pista Sol answers the question every player asks before booking: will my court be in the sun or in the shade at 7 pm?
 
-The app shows 3,000+ padel courts in Barcelona, Madrid, València, Porto and Marbella. For any court and any hour, it draws the shadows of real buildings and trees right on the court, worked out on the iPhone from building heights and the sun's position, plus sun in the eyes, wind and Apple Weather for that hour.
+It shows 3,000+ padel courts in Barcelona, Madrid, València, Porto and Marbella. For any court and hour it draws the shadows of real buildings and trees on the court, worked out on the iPhone, plus sun in the eyes, wind and Apple Weather.
 
-Built for iPhone Duo: the map tools live in the system's vertical bar; unfolded, the court card sits on one half, clear of the fold, with the map on the other; folded, the court lies beside the time on the wide outer screen. Folding or unfolding keeps what is open and frames the court again.
+New in 1.0.4: a ring round the court follows the sun from sunrise to sunset; clouds, rain and snow now turn courts to shade; the court card has three pages, Court, Day and Club; players fix a whole club's courts at once on a map.
 
-Also new since launch: Porto, Marbella, Portuguese and one-tap corrections through iCloud. Free, no account, no ads, no tracking.
+Built for iPhone Duo: map tools in the system's vertical bar; unfolded, the court card on one half, clear of the fold, and the map on the other; folding keeps what is open.
+
+Free, no account, no ads, no tracking. English, Spanish, Catalan, Portuguese and Ukrainian.
 
 **Helpful details (sent):**
 Pista Sol is built by one independent developer and uses open data only: OpenStreetMap, national and regional cadastres,
