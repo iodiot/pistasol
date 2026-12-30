@@ -21,4 +21,9 @@ The Pista Sol app, its name and its icon are not covered by this licence. All ri
 
 Questions, or a wish to use the data in a product: hello@pistasol.app
 
+### Club data collected by us
+
+Opening hours, contacts, what a club has on site, and the places of many courts were collected and checked by Pista Sol,
+club by club. Please write to us before you use them in a product or publish them elsewhere: hello@pistasol.app
+
 A mistake on the map? Tap the wrench on the court's card in the app.
